@@ -27,3 +27,19 @@ Este documento describe cómo definir y leer niveles basados en un sistema de ma
 ---
 
 ## Ejemplo de Nivel (`FLOOR_1`)
+
+```
+|                |
+|                |
+|     D    D     |
+|    --------    |
+|  ------------  |
+|  DD        DD  |
+|-------  -------|
+|    DD          |
+|   ----------   |
+|                |
+|----  ----  ----|
+|      J         |
+|@@@@@@@@@@@@@@@@|
+```
