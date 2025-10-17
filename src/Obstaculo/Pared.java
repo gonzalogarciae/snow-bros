@@ -4,10 +4,9 @@ import Fabricas.Sprites;
 import Logica.Jugador;
 import Proyectil.BolaDeNieve;
 
-public class ParedesDestructibles extends Obstaculo{
-    //tiene puntaje 150 al jugador
+public class Pared extends Obstaculo{
 
-    public ParedesDestructibles(Sprites sprites, int posicionX, int posicionY){
+    public Pared(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
     }
 
