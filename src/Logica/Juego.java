@@ -1,6 +1,9 @@
 package Logica;
 import Grafica.ControladorGrafica;
 import Parser.GeneradorNivel;
+import Fabricas.FabricaEntidades;
+import Fabricas.SpritesOriginales;
+import Parser.GeneradorNivel;
 
 public class Juego implements ControladorJuego{
    
@@ -74,8 +77,8 @@ public class Juego implements ControladorJuego{
 		registrarObserversParaEntidades(nivel.getPowerUps());
 	}
    
-   protected void registrarObserverJugador(Jugador vehiculo_jugador) {
-		Observer observerJugador = controladorGrafica.registrarJugador(vehiculoJugador);
+   protected void registrarObserverJugador(Jugador jugador) {
+		Observer observerJugador = controladorGrafica.registrarJugador(jugador);
 		vehiculo_jugador.registrar_observer(observerJugador);
 	}
 	
