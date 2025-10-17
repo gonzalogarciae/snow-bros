@@ -1,5 +1,7 @@
 package Enemigo;
 
+import Fabricas.Sprites;
+
 public class Moghera extends Jefe {
 
     public Moghera(Sprites sprites, int posicionX, int posicionY){
