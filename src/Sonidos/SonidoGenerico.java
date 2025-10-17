@@ -1,0 +1,49 @@
+
+import javax.sound.sampled.AudioInputStream;
+import javax.sound.sampled.AudioSystem;
+import javax.sound.sampled.Clip;
+
+public class SonidoGenerico implements Sonido {
+  private Clip clip;
+
+    public SonidoGenerico(String ruta)  {
+      try {
+           // ruta= "Sonido_Mp3\Jump.wav";
+            java.net.URL url = getClass().getResource(ruta);
+            if (url == null) {
+                System.err.println("Archivo no encontrado: " + ruta);
+                return;
+            }
+
+            AudioInputStream audioIn = AudioSystem.getAudioInputStream(url);
+            clip = AudioSystem.getClip();
+            clip.open(audioIn);
+
+        } catch (Exception e) {
+            System.err.println("Error al cargar sonido: " + ruta);
+            e.printStackTrace();
+        }
+    }
+
+    
+    public void reproducir() {
+        if (clip != null) {
+            clip.setFramePosition(0);
+            clip.start();
+        }
+    }
+
+    
+    public void pausar() {
+        if (clip.isRunning()) {
+            clip.stop();
+        }
+    }
+
+    
+    public void detener() {
+        clip.stop();
+        clip.close();
+    }
+}
+
