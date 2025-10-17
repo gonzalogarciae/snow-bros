@@ -8,8 +8,8 @@ public class Jugador extends Entidad implements Visitable{
     protected int puntaje;
     protected int velocidad;
     protected boolean enElAire;
-    protected int danoActual;
-    protected int danoPorDefecto;
+    protected int danioActual;
+    protected int danioPorDefecto;
 
     public Jugador(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
@@ -23,16 +23,8 @@ public class Jugador extends Entidad implements Visitable{
         //hacer
     }
 
-    public void actualizarVelocidad(int velocidad, int tiempo){
+    public void setVelocidad(int velocidad, int tiempo){
         //
-    }
-
-    public void actualizarPosicionX(int posicionX){
-        this.posicionX = posicionX;
-    }
-
-    public void actualizarPosicionY(int posicionY){
-        this.posicionY = posicionY;
     }
 
     public boolean estaSaltando(){
@@ -44,17 +36,17 @@ public class Jugador extends Entidad implements Visitable{
         return vidas == 0;
     }
 
-    public void actualizarPuntaje(int puntaje){
+    public void setPuntaje(int puntaje){
         this.puntaje += puntaje;
     }
 
-    public void actualizarVidas(int v){
+    public void setVidas(int v){
         this.vidas += vidas;
     }
 
-    public void actualizarDano(int dano, int tiempo){
+    public void setDanio(int danio, int tiempo){
         //ver implementacion y nombre de DAÑO
-        this.danoActual *= dano;
+        this.danioActual *= dano;
     }
 
     public void accept(Visitor v){

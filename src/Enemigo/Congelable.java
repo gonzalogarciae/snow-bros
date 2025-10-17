@@ -9,7 +9,7 @@ public class Congelable extends Enemigo implements Visitable{
     public Congelable(Sprites sprites, int posicionX, int posicionY, int puntajeEmpujado, int puntajeCongelado){){
         super(sprites, posicionX, posicionY, puntajeEmpujado, puntajeCongelado);
     }
-    public void accept(Colisionable c){
+    public void accept(Visitor c){
         //hacer
     }
 }
