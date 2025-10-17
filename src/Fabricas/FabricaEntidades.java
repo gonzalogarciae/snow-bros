@@ -22,6 +22,9 @@ import PowerUp.VidaExtra;
 import Proyectil.BolaDeFuego;
 import Proyectil.BolaDeNieve;
 import Proyectil.Bomba;
+import Plataforma.Estatica;
+import Plataforma.Movil;
+import Plataforma.Quebradiza;
 
 public class FabricaEntidades {
 
