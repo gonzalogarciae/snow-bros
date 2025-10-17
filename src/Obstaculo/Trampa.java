@@ -4,9 +4,9 @@ import Fabricas.Sprites;
 import Logica.Jugador;
 import Proyectil.BolaDeNieve;
 
-public class Trampas extends Obstaculo{
+public class Trampa extends Obstaculo{
 
-    public Trampas(Sprites sprites, int posicionX, int posicionY){
+    public Trampa(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
     }
 
