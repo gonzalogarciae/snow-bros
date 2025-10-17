@@ -4,7 +4,7 @@ import Fabricas.Sprites;
 import Visitor.Visitable;
 import Visitor.Visitor;
 
-public class Jugador extends Entidad implements Visitable{
+public class Jugador extends Entidad implements EntidadJugador,Visitable{
 
     protected int vidas;
     protected int puntaje;
@@ -59,5 +59,29 @@ public class Jugador extends Entidad implements Visitable{
 
     public void accept(Visitor v){
 
+    }
+
+    @Override
+    public Sprites getSprites() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getSprites'");
+    }
+
+    @Override
+    public int getVidas() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getVidas'");
+    }
+
+    @Override
+    public int getPuntaje() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getPuntaje'");
+    }
+
+    @Override
+    public int getVelocidad() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getVelocidad'");
     }
 }

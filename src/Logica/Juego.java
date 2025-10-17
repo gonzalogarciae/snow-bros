@@ -1,6 +1,10 @@
 package Logica;
 import Grafica.ControladorGrafica;
+import Grafica.Observer;
 import Parser.GeneradorNivel;
+
+import java.util.List;
+
 import Fabricas.FabricaEntidades;
 import Fabricas.SpritesOriginales;
 import Parser.GeneradorNivel;
@@ -79,12 +83,12 @@ public class Juego implements ControladorJuego{
    
    protected void registrarObserverJugador(Jugador jugador) {
 		Observer observerJugador = controladorGrafica.registrarJugador(jugador);
-		vehiculo_jugador.registrar_observer(observerJugador);
+		jugador.registrarObserver(observerJugador);
 	}
 	
 	protected void registrarObserverSilueta(Silueta siluetaRuta) {
 		Observer observer = controladorGrafica.registrarSilueta(siluetaRuta);
-		silueta_ruta.registrar_observer(observer);
+		siluetaRuta.registrarObserver(observer);
 	}
 	
 	protected void registrarObserversParaEntidades(List<? extends Entidad> entidades) {
