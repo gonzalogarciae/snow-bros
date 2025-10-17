@@ -3,8 +3,6 @@ package Fabricas;
 import java.util.HashMap;
 import java.util.Map;
 
-import PowerUp.PowerUp;
-
 public abstract class FabricaSpritesOriginal {
     
     protected String rutaACarpeta;
@@ -32,13 +30,13 @@ public abstract class FabricaSpritesOriginal {
     
     public Sprites getJugador() {
         Map<Integer,String> mapeoEstadoImagen = new HashMap<Integer,String>();
-        mapeoEstadoImagen.put(30, rutaACarpeta + "/jugador_izquierda.gif");
-        mapeoEstadoImagen.put(60, rutaACarpeta + "/jugador_derecha.gif");
-        mapeoEstadoImagen.put(90, rutaACarpeta + "/jugador_saltando.png");
-        mapeoEstadoImagen.put(91, rutaACarpeta + "/jugador_caido.png");
-        mapeoEstadoImagen.put(89, rutaACarpeta + "/jugador_escalando.png");
-        mapeoEstadoImagen.put(31, rutaACarpeta + "/jugador_izquierdaInvulnerable.gif");
-        mapeoEstadoImagen.put(61, rutaACarpeta + "/jugador_derecha_invulnerable.gif");
+        mapeoEstadoImagen.put(30, rutaACarpeta + "/jugadorIzquierda.gif");
+        mapeoEstadoImagen.put(60, rutaACarpeta + "/jugadorDerecha.gif");
+        mapeoEstadoImagen.put(90, rutaACarpeta + "/jugadorSaltando.png");
+        mapeoEstadoImagen.put(91, rutaACarpeta + "/jugadorCaido.png");
+        mapeoEstadoImagen.put(89, rutaACarpeta + "/jugadorEscalando.png");
+        mapeoEstadoImagen.put(31, rutaACarpeta + "/jugadorIzquierdaInvulnerable.gif");
+        mapeoEstadoImagen.put(61, rutaACarpeta + "/jugadorDerechaInvulnerable.gif");
 
         return new Sprites(mapeoEstadoImagen, 90);
     }
@@ -102,8 +100,8 @@ public abstract class FabricaSpritesOriginal {
     
     public Sprites getDemonioRojo() {
         Map<Integer,String> mapeoEstadoImagen = new HashMap<Integer,String>();
-        mapeoEstadoImagen.put(30, rutaACarpeta + "/demonio_rojo_izquierda.gif");
-        mapeoEstadoImagen.put(60, rutaACarpeta + "/demonio_rojo_derecha.gif");
+        mapeoEstadoImagen.put(30, rutaACarpeta + "/demonio_rojo_izquierda.png");
+        mapeoEstadoImagen.put(60, rutaACarpeta + "/demonio_rojo_derecha.png");
        
         
         return new Sprites(mapeoEstadoImagen, 90);

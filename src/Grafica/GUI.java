@@ -2,12 +2,13 @@ package Grafica;
 
 import javax.swing.JFrame;
 
+import Logica.ControladorJuego;
+import Logica.EntidadJugador;
+import Logica.EntidadLogica;
+
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 
-import Juego.ControladorJuego;
-import Juego.EntidadJugador;
-import Juego.EntidadLogica;
 
 public class GUI implements ControladorVistas, ControladorGrafica{
 	protected JFrame ventana;
@@ -47,7 +48,7 @@ public class GUI implements ControladorVistas, ControladorGrafica{
                     controladorJuego.cambiarDireccionJugador(ConstantesTeclado.ARRIBA);
                 }
 				if (e.getKeyCode() == KeyEvent.VK_SPACE){
-					controladorJuego.lanzarBolasDeNieve();
+					controladorJuego.lanzarBolaDeNieve();
 				}
 			}
 		});
@@ -73,24 +74,24 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 	
 	// De interfaz ControladorGrafica
 
-	public void registrarControladorJuego(ControladorJuego controlador_juego){
+	public void registrarControladorJuego(ControladorJuego controladorJuego){
 		this.controladorJuego = controladorJuego;
 	}
 	
 	public Observer registrarEntidad(EntidadLogica entidadLogica) {
-		Observer observerEntidad = panelPantallaJuego.incorporar_entidad(entidadLogica);
+		Observer observerEntidad = panelPantallaJuego.incorporarEntidad(entidadLogica);
 		refrescar();
 		return observerEntidad;
 	}
 	
-	public Observer registrarJugador(EntidadJugador entidad_jugador) {
-		Observer observerJugador = panelPantallaJuego.incorporar_entidad_jugador(entidad_jugador);
+	public Observer registrarJugador(EntidadJugador entidadJugador) {
+		Observer observerJugador = panelPantallaJuego.incorporarEntidadJugador(entidadJugador);
 		refrescar();
 		return observerJugador;
 	}
 	
 	public Observer registrarSilueta(EntidadLogica silueta) {
-		Observer observerSilueta = panelPantallaJuego.incorporar_silueta(silueta);
+		Observer observerSilueta = panelPantallaJuego.incorporarSilueta(silueta);
 		refrescar();
 		return observerSilueta;
 	}
