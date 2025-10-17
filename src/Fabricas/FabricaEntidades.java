@@ -1,10 +1,9 @@
 package Fabricas;
-
 public class FabricaEntidades {
 
-    protected FabricaSprites fabricaSprites;
+    protected FabricaSpritesOriginal fabricaSprites;
 
-    public FabricaEntidades(FabricaSprites fabricaSprites) {
+    public FabricaEntidades(FabricaSpritesOriginal fabricaSprites) {
         this.fabricaSprites = fabricaSprites;
     }
 

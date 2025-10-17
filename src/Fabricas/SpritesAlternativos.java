@@ -1,6 +1,8 @@
-package Fabrica;
+package Fabricas;
 
-public class SpritesAlternativos extends FabricaSpritesAlternativo {
+import Fabricas.FabricaSpritesAlternativos;
+
+public class SpritesAlternativos extends FabricaSpritesAlternativos {
 
 	public SpritesAlternativos() {
 		super("imagenes/SpritesAlternativos");
