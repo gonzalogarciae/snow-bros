@@ -17,9 +17,8 @@ public class Plataforma extends Entidad implements Visitor{
 
     protected int puntaje;
 
-    public Plataforma(Sprites sprites, int posicionX, int posicionY, int puntaje){
+    public Plataforma(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
-        this.puntaje = puntaje;
     }
 
     public int getPuntaje(){
