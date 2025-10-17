@@ -8,7 +8,7 @@ import Visitor.Visitor;
 public class RanaDeFuego extends Congelable {
 
     public RanaDeFuego(Sprites sprites, int posicionX, int posicionY){
-        super(sprites, posicionX, posicionY, 150, 300);
+        super(sprites, posicionX, posicionY, 150, 300, 0);
     }
 
     public void lanzarHabilidad(){

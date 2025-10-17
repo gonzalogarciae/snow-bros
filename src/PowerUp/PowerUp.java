@@ -29,7 +29,6 @@ public class PowerUp extends Entidad implements Visitor{
         return puntaje;
     }
 
-    @Override
     public void visit(Jugador j){
         //
     }

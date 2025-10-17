@@ -1,5 +1,6 @@
 package Proyectil;
 
+import Enemigo.*;
 import Fabricas.Sprites;
 import Visitor.Visitor;
 
@@ -9,7 +10,27 @@ public class BolaDeNieve extends Proyectil{
         super(sprites, posicionX, posicionY);
     }
 
-    public void accept(Visitor c){
-        //hacer
+    public void visit(RanaDeFuego r){
+
+    }
+
+    public void visit(TrollAmarillo t){
+
+    }
+
+    public void visit(DemonioRojo d){
+
+    }
+
+    public void visit(Calabaza c){
+
+    }
+
+    public void visit(Moghera m){
+
+    }
+
+    public void visit(Kamakichi k){
+
     }
 }
