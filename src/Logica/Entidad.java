@@ -9,11 +9,11 @@ public class Entidad implements EntidadLogica{
     
     protected int posicionX;
     protected int posicionY;
-    Sprites sprites;
+    protected Sprites misSprites;
     protected List<Observer> misObservers;
 
     public Entidad(Sprites sprites, int posicionX, int posicionY){
-        this.sprites = sprites;
+        this.misSprites = sprites;
         this.posicionX = posicionX;
         this.posicionY = posicionY;
     }
