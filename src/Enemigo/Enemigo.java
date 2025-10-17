@@ -1,6 +1,6 @@
 package Enemigo;
 
-public class Enemigo {
+public class Enemigo extends Entidad{
 
     protected int puntajeEmpujado;
     protected int puntajeCongelado;

@@ -1,6 +1,6 @@
 package PowerUp;
 
-public class PowerUp {
+public class PowerUp extends Entidad{
 
     protected int puntaje;
     protected static final int TIEMPO_EFECTO = 5;
