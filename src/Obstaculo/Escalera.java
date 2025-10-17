@@ -1,6 +1,8 @@
 package Obstaculo;
 
+import Enemigo.*;
 import Fabricas.Sprites;
+import Logica.Jugador;
 
 public class Escalera extends Obstaculo{
 
