@@ -1,5 +1,6 @@
 package Logica;
 
+import EstadoDireccion.EstadoDireccion;
 import Fabricas.Sprites;
 import Visitor.Visitable;
 import Visitor.Visitor;
@@ -12,6 +13,7 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     protected boolean enElAire;
     protected int danioActual;
     protected int danioPorDefecto;
+    protected EstadoDireccion  estadoDireccion;
 
     public Jugador(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
@@ -19,24 +21,18 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
 
     public void setDireccion(int direccion){
 		estadoDireccion.cambiarDireccion(direccion);
-		this.misSprites.set_estado_actual(getClaveRepresentandoEstado());
+		this.misSprites.setEstadoActual(getClaveRepresentandoEstado());
 		notificarObservers();
 	}
 
-    public void moverIzquierda(){
-        //hacer
-    }
-
-    public void moverDerecha(){
-        //hacer
-    }
+    protected int getClaveRepresentandoEstado(){
+		// To DO: Este metodo solo considera como estado la direccion a la que apunta el auto
+		// La clave debera considerar cuestiones extras, como por ejmplo, si contiene misiles,
+		// lo que posiblemente redundara en otros sprites representando al jugador.
+		return estadoDireccion.getDireccionEnGrados();
+	}
 
     public void setVelocidad(int velocidad, int tiempo){
-        //
-    }
-
-    public boolean estaSaltando(){
-
         //
     }
 
