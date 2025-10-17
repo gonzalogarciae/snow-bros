@@ -13,8 +13,10 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 
-import Juego.EntidadJugador;
-import Juego.EntidadLogica;
+import Logica.EntidadJugador;
+import Logica.EntidadLogica;
+
+
 
 public class PanelPantallaJuego extends PanelVista {
 

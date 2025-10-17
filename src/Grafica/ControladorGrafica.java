@@ -1,13 +1,13 @@
 package Grafica;
 
-import Juego.ControladorJuego;
-import Juego.EntidadJugador;
-import Juego.EntidadLogica;
+import Logica.ControladorJuego;
+import Logica.EntidadJugador;
+import Logica.EntidadLogica;
 
 public interface ControladorGrafica {
     public void registrarControladorJuego(ControladorJuego controladorJuego);
     public void mostrarPantallaInicial();
-    public void mostrarPantallaCarrera();
+    public void mostrarPantallaJuego();
 	public void mostrarPantallaFinJuego();
 	public Observer registrarEntidad(EntidadLogica entidadLogica);
 	public Observer registrarJugador(EntidadJugador entidadJugador);

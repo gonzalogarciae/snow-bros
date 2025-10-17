@@ -7,28 +7,28 @@ import Logica.EntidadLogica;
 public class ObserverGrafico extends JLabel implements Observer{
 	
 	private static final long serialVersionUID = 1L;
-	protected EntidadLogica entidad_observada;
+	protected EntidadLogica entidadObservada;
 	
-	public ObserverGrafico(EntidadLogica entidad_observada) {
+	public ObserverGrafico(EntidadLogica entidadObservada) {
 		super();
-		this.entidad_observada = entidad_observada;
+		this.entidadObservada = entidadObservada;
 		actualizar();
 	}
 	
 	public void actualizar() {
-		actualizar_imagen();
-		actualizar_posicion_tamano();
+		actualizarImagen();
+		actualizarPosicionTamano();
 	}
 	
-	protected void actualizar_imagen() {
-		String ruta_imagen = entidad_observada.getSprite().get_ruta_imagen_actual();
-		ImageIcon icono = new ImageIcon(getClass().getClassLoader().getResource(ruta_imagen));
+	protected void actualizarImagen() {
+		String rutaImagen = entidadObservada.getSprites().getRutaImagenActual();
+		ImageIcon icono = new ImageIcon(getClass().getClassLoader().getResource(rutaImagen));
 		setIcon(icono);
 	}
 	
-	protected void actualizar_posicion_tamano() {
-		int x = AdaptadorPosicionPixel.transformarX(entidad_observada.getPosX());
-		int y = AdaptadorPosicionPixel.transformarY(entidad_observada.getPosY());
+	protected void actualizarPosicionTamano() {
+		int x = AdaptadorPosicionPixel.transformarX(entidadObservada.getPosicionX());
+		int y = AdaptadorPosicionPixel.transformarY(entidadObservada.getPosicionY());
 		int ancho = this.getIcon().getIconWidth();
 		int alto = this.getIcon().getIconHeight();
 		setBounds(x, y, ancho, alto);
