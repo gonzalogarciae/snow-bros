@@ -28,7 +28,7 @@ public class Juego implements ControladorJuego{
    } 
 
    public void iniciar(){
-      nivel= parser.GenerarNivel(1,fabricaEntidades);
+      nivel= parser.generarNivel(1,fabricaEntidades);
       registrarObservers();
       controladorGrafica.mostrarPantallaInicial();
       //hilos
