@@ -74,7 +74,7 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 	
 	// De interfaz ControladorGrafica
 
-	public void registrarControladorJuego(ControladorJuego controlador_juego){
+	public void registrarControladorJuego(ControladorJuego controladorJuego){
 		this.controladorJuego = controladorJuego;
 	}
 	
