@@ -97,5 +97,17 @@ public class Juego implements ControladorJuego{
 			entidad.registrarObserver(observer);
 		}
 	}
+
+   @Override
+   public void cambiarModoJuego(int modo) {
+      // TODO Auto-generated method stub
+      throw new UnsupportedOperationException("Unimplemented method 'cambiarModoJuego'");
+   }
+
+   @Override
+   public void lanzarBolaDeNieve() {
+      // TODO Auto-generated method stub
+      throw new UnsupportedOperationException("Unimplemented method 'lanzarBolaDeNieve'");
+   }
     	
 }

@@ -4,7 +4,9 @@ import Fabricas.Sprites;
 
 public class Quebradiza extends Plataforma{
 
-    public Plataforma(Sprites sprites, int posicionX, int posicionY){
-        super(sprites, posicionX, posicionY, 300);
-    }    
+    public Quebradiza(Sprites sprites, int posicionX, int posicionY, int puntaje) {
+        super(sprites, posicionX, posicionY, puntaje);
+        //TODO Auto-generated constructor stub
+    }
+
 }
