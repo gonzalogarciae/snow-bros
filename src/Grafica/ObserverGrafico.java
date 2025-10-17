@@ -21,14 +21,14 @@ public class ObserverGrafico extends JLabel implements Observer{
 	}
 	
 	protected void actualizarImagen() {
-		String rutaImagen = entidadObservada.getSprites().get_ruta_imagen_actual();
+		String rutaImagen = entidadObservada.getSprites().getRutaImagenActual();
 		ImageIcon icono = new ImageIcon(getClass().getClassLoader().getResource(rutaImagen));
 		setIcon(icono);
 	}
 	
 	protected void actualizarPosicionTamano() {
-		int x = AdaptadorPosicionPixel.transformarX(entidadObservada.getPosX());
-		int y = AdaptadorPosicionPixel.transformarY(entidadObservada.getPosY());
+		int x = AdaptadorPosicionPixel.transformarX(entidadObservada.getPosicionX());
+		int y = AdaptadorPosicionPixel.transformarY(entidadObservada.getPosicionY());
 		int ancho = this.getIcon().getIconWidth();
 		int alto = this.getIcon().getIconHeight();
 		setBounds(x, y, ancho, alto);

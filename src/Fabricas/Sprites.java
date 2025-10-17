@@ -12,11 +12,11 @@ public class Sprites {
 		this.estadoActual = estadoActual;
 	}
 	
-	public void set_estadoActual(int estadoActual){
+	public void setEstadoActual(int estadoActual){
 		this.estadoActual = estadoActual;
 	}
 
-	public String get_ruta_imagen_actual() {
+	public String getRutaImagenActual() {
 		return mapeoImagenEstado.get(estadoActual);
 	}
 
