@@ -1,6 +1,6 @@
 package Logica;
 
-import Fabrica.Sprites;
+import Fabricas.Sprites;
 
 public class Jugador extends Entidad implements Visitable{
 

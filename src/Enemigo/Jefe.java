@@ -1,6 +1,6 @@
 package Enemigo;
 
-import Fabrica.Sprites;
+import Fabricas.Sprites;
 
 public class Jefe extends Enemigo implements Visitor{
     

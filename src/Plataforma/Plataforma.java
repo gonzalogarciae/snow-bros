@@ -1,6 +1,6 @@
 package Plataforma;
 
-import Fabrica.Sprites;
+import Fabricas.Sprites;
 
 public class Plataforma extends Entidad implements Visitor{
 

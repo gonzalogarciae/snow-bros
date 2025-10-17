@@ -1,6 +1,6 @@
 package Proyectil;
 
-import Fabrica.Sprites;
+import Fabricas.Sprites;
 
 public class Proyectil extends Entidad implements Visitor{
 

@@ -1,6 +1,6 @@
 package Obstaculo;
 
-import Fabrica.Sprites;
+import Fabricas.Sprites;
 
 public class Trampas extends Obstaculo{
 

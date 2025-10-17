@@ -1,6 +1,6 @@
 package Obstaculo;
 
-import Fabrica.Sprites;
+import Fabricas.Sprites;
 
 public class Obstaculo extends Entidad implements Visitor{
 

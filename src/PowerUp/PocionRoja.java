@@ -1,6 +1,6 @@
 package PowerUp;
 
-import Fabrica.Sprites;
+import Fabricas.Sprites;
 
 public class PocionRoja extends PowerUp {
 

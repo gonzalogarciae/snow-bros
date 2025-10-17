@@ -1,6 +1,6 @@
 package Obstaculo;
 
-import Fabrica.Sprites;
+import Fabricas.Sprites;
 
 public class SueloRebaladizo extends Obstaculo{
     //le da 5 de velocidad a jugador
