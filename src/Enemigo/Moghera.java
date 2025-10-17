@@ -1,6 +1,8 @@
 package Enemigo;
 
 import Fabricas.Sprites;
+import Logica.Jugador;
+import Proyectil.BolaDeNieve;
 
 public class Moghera extends Jefe {
 

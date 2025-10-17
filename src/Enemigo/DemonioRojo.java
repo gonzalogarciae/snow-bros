@@ -1,6 +1,9 @@
 package Enemigo;
 
 import Fabricas.Sprites;
+import Logica.Jugador;
+import Proyectil.BolaDeNieve;
+import Visitor.Visitor;
 
 public class DemonioRojo extends Congelable {
 
@@ -8,6 +11,7 @@ public class DemonioRojo extends Congelable {
         super(sprites, posicionX, posicionY, 150, 300);
     }
 
+    @Override
     public void accept(Visitor c){
         //hacer
     }

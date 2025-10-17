@@ -1,6 +1,8 @@
 package Logica;
 
 import Fabricas.Sprites;
+import Visitor.Visitable;
+import Visitor.Visitor;
 
 public class Jugador extends Entidad implements Visitable{
 
@@ -14,6 +16,12 @@ public class Jugador extends Entidad implements Visitable{
     public Jugador(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
     }
+
+    public void setDireccion(int direccion){
+		estadoDireccion.cambiarDireccion(direccion);
+		this.misSprites.set_estado_actual(getClaveRepresentandoEstado());
+		notificarObservers();
+	}
 
     public void moverIzquierda(){
         //hacer
@@ -46,7 +54,7 @@ public class Jugador extends Entidad implements Visitable{
 
     public void setDanio(int danio, int tiempo){
         //ver implementacion y nombre de DAÑO
-        this.danioActual *= dano;
+        this.danioActual *= danio;
     }
 
     public void accept(Visitor v){

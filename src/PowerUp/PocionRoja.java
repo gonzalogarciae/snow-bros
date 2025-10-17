@@ -1,6 +1,7 @@
 package PowerUp;
 
 import Fabricas.Sprites;
+import Logica.Jugador;
 
 public class PocionRoja extends PowerUp {
 
@@ -8,6 +9,7 @@ public class PocionRoja extends PowerUp {
 		super(sprites, posicionX, posicionY, 300);
 	}
 
+    @Override
 	public void visit(Jugador jugador){
 		//hacer
 	}

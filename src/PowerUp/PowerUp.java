@@ -1,6 +1,10 @@
 package PowerUp;
 
 import Fabricas.Sprites;
+import Logica.Entidad;
+import Logica.Jugador;
+import Visitor.Visitor;
+
 
 public class PowerUp extends Entidad implements Visitor{
 
@@ -15,6 +19,11 @@ public class PowerUp extends Entidad implements Visitor{
 
     public int getPuntaje(){
         return puntaje;
+    }
+
+    @Override
+    public void visit(Jugador j){
+        //
     }
     
 }

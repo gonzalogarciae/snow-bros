@@ -1,6 +1,7 @@
 package Enemigo;
 
 import Fabricas.Sprites;
+import Logica.Entidad;
 
 public class Enemigo extends Entidad{
 
