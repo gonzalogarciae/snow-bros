@@ -1,6 +1,8 @@
 package PowerUp;
 
-public class PowerUp extends Entidad{
+import Fabrica.Sprites;
+
+public class PowerUp extends Entidad implements Visitor{
 
     protected int puntaje;
     protected static final int TIEMPO_EFECTO = 5;

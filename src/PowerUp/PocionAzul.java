@@ -1,5 +1,7 @@
 package PowerUp;
 
+import Fabrica.Sprites;
+
 public class PocionAzul extends PowerUp {
 
     public PocionAzul(Sprites sprites, int posicionX, int posicionY) {

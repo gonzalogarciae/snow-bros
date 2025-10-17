@@ -1,6 +1,7 @@
 package Visitor;
 
-//imports
+import Enemigo.*;
+import Logica.Jugador;
 
 public interface Visitor{
     public void visit(Jugador j);

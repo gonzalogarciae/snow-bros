@@ -1,5 +1,7 @@
 package PowerUp;
 
+import Fabrica.Sprites;
+
 public class VidaExtra extends PowerUp {
 
     public VidaExtra(Sprites sprites, int posicionX, int posicionY) {

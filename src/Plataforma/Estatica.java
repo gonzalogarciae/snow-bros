@@ -1,5 +1,7 @@
 package Plataforma;
 
+import Fabrica.Sprites;
+
 public class Estatica extends Plataforma{;
 
     public Estatica(Sprites sprites, int posicionX, int posicionY, int puntaje){

@@ -1,5 +1,7 @@
 package Enemigo;
 
+import Fabrica.Sprites;
+
 public class TrollAmarillo extends Congelable {
 
     public TrollAmarillo(Sprites sprites, int posicionX, int posicionY){

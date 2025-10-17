@@ -1,5 +1,7 @@
 package Enemigo;
 
+import Fabrica.Sprites;
+
 public class Enemigo extends Entidad{
 
     protected int puntajeEmpujado;

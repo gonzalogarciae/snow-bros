@@ -1,5 +1,7 @@
 package Enemigo;
 
+import Fabrica.Sprites;
+
 public class DemonioRojo extends Congelable {
 
     public DemonioRojo(Sprites sprites, int posicionX, int posicionY){

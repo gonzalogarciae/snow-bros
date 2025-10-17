@@ -1,5 +1,7 @@
 package Obstaculo;
 
+import Fabrica.Sprites;
+
 public class Escalera extends Obstaculo{
 
     public Escalera(Sprites sprites, int posicionX, int posicionY){

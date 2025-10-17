@@ -1,6 +1,8 @@
 package Plataforma;
 
-public class Plataforma extends Entidad{
+import Fabrica.Sprites;
+
+public class Plataforma extends Entidad implements Visitor{
 
     protected int puntaje;
 

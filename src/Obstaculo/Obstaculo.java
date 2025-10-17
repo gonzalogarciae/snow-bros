@@ -1,6 +1,8 @@
 package Obstaculo;
 
-public class Obstaculo extends Entidad{
+import Fabrica.Sprites;
+
+public class Obstaculo extends Entidad implements Visitor{
 
     public Obstaculo(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);

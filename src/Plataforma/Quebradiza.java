@@ -1,5 +1,7 @@
 package Plataforma;
 
+import Fabrica.Sprites;
+
 public class Quebradiza extends Plataforma{
 
     public Plataforma(Sprites sprites, int posicionX, int posicionY){

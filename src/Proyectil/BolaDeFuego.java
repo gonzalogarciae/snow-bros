@@ -1,5 +1,7 @@
 package Proyectil;
 
+import Fabrica.Sprites;
+
 public class BolaDeFuego extends Proyectil{
 
     public BolaDeFuego(Sprites sprites, int posicionX, int posicionY){

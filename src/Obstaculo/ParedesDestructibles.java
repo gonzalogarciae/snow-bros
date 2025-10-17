@@ -1,5 +1,7 @@
 package Obstaculo;
 
+import Fabrica.Sprites;
+
 public class ParedesDestructibles extends Obstaculo{
     //tiene puntaje 150 al jugador
 

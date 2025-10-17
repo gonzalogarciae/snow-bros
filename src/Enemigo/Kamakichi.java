@@ -1,5 +1,7 @@
 package Enemigo;
 
+import Fabrica.Sprites;
+
 public class Kamakichi extends Jefe {
 
     public Kamakichi(Sprites sprites, int posicionX, int posicionY){

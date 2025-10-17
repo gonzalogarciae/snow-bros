@@ -1,5 +1,7 @@
 package Enemigo;
 
+import Fabrica.Sprites;
+
 public class RanaDeFuego extends Congelable {
 
     public RanaDeFuego(Sprites sprites, int posicionX, int posicionY){

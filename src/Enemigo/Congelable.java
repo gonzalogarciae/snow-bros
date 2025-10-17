@@ -1,6 +1,8 @@
 package Enemigo;
 
-public class Congelable extends Enemigo {
+import Fabrica.Sprites;
+
+public class Congelable extends Enemigo implements Visitable{
 
     protected int disparosRecibidos = 5;
 

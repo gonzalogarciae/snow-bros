@@ -1,5 +1,7 @@
 package Enemigo;
 
+import Fabrica.Sprites;
+
 public class Fantasma extends Enemigo {
 
     public Fantasma(Sprites sprites, int posicionX, int posicionY){
