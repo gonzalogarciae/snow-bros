@@ -1,6 +1,7 @@
 package PowerUp;
 
 import Fabricas.Sprites;
+import Logica.Jugador;
 
 public class Fruta extends PowerUp {
 

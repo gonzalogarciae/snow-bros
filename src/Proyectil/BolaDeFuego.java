@@ -1,6 +1,7 @@
 package Proyectil;
 
 import Fabricas.Sprites;
+import Visitor.Visitor;
 
 public class BolaDeFuego extends Proyectil{
 

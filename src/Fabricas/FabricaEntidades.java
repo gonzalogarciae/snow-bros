@@ -12,7 +12,7 @@ import Enemigo.Calabaza;
 import Obstaculo.Escalera;
 import Obstaculo.Pared;
 import Obstaculo.ParedDestructible;
-import Obstaculo.SueloRebaladizo;
+import Obstaculo.SueloResbaladizo;
 import Obstaculo.Trampas;
 import PowerUp.Fruta;
 import PowerUp.PocionAzul;
@@ -22,6 +22,9 @@ import PowerUp.VidaExtra;
 import Proyectil.BolaDeFuego;
 import Proyectil.BolaDeNieve;
 import Proyectil.Bomba;
+import Plataforma.PlataformaEstatica;
+import Plataforma.PltaformaMovil;
+import Plataforma.PlataformaQuebradiza;
 
 public class FabricaEntidades {
 

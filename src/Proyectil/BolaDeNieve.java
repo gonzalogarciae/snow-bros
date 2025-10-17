@@ -2,6 +2,7 @@ package Proyectil;
 
 import Enemigo.*;
 import Fabricas.Sprites;
+import Visitor.Visitor;
 
 public class BolaDeNieve extends Proyectil{
 
