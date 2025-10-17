@@ -14,34 +14,39 @@ public class Juego implements ControladorJuego{
    protected int vidas=3;
 
    public Juego(ControladorGrafica controladorGrafica){
-    this.controladorGrafica= controladorGrafica;
-    fabricaEntidades= new FabricaEntidades( new SpritesOriginales());
-    //generadorRutas
-    //parser=new 
+      this.controladorGrafica= controladorGrafica;
+      fabricaEntidades= new FabricaEntidades( new SpritesOriginales());
+      //generadorRutas
+      //parser=new 
    }
   
    public void configurar(){
-    controladorGrafica.mostrarPantallaInicial();
+      controladorGrafica.mostrarPantallaInicial();
    } 
 
    public void iniciar(){
-    nivel= parser.GenerarNivel(1,fabricaEntidades);
-    registrarObservers();
-    controladorGrafica.mostrarPantallaInicial();
-    //hilos
+      nivel= parser.GenerarNivel(1,fabricaEntidades);
+      registrarObservers();
+      controladorGrafica.mostrarPantallaInicial();
+      //hilos
    }
+
    public void reiniciarNivel(){
-    //
+      //
    }
+
    public void suerarNivel(){
-    //
+      //
    }
+
    public int getPuntaje(){
-    return puntajes;
+      return puntajes;
    }
+
    public int getVidas(){
-    return vidas;
+      return vidas;
    }
+
    /*public int actualizarVidas(){
 
    }
@@ -51,13 +56,15 @@ public class Juego implements ControladorJuego{
    public boolean gameOver(){
    }
    */
+
    public void cambiarDireccionJugador(int direccion){
-    nivel.getJugador().setDireccion(direccion);
+      nivel.getJugador().setDireccion(direccion);
    }
   
    public void moverJugador(){
-    nivel.getJugador.mover();
+      nivel.getJugador.mover();
    }
+
    protected void registrarObservers() {
 		registrarObserverJugador(nivel.getJugador());
 		//registrarObserverSilueta(nivel.get_silueta());
@@ -66,7 +73,8 @@ public class Juego implements ControladorJuego{
 		registrarObserversParaEntidades(nivel.getPlataforma());
 		registrarObserversParaEntidades(nivel.getPowerUps());
 	}
-    	protected void registrarObserverJugador(Jugador vehiculo_jugador) {
+   
+   protected void registrarObserverJugador(Jugador vehiculo_jugador) {
 		Observer observerJugador = controladorGrafica.registrarJugador(vehiculoJugador);
 		vehiculo_jugador.registrar_observer(observerJugador);
 	}
