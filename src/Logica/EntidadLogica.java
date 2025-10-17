@@ -1,6 +1,6 @@
 package Logica;
 
-import Fabrica.Sprites;
+import Fabricas.Sprites;
 
 public interface EntidadLogica {
  	public Sprites getSprites();
