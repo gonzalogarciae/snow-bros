@@ -2,10 +2,10 @@ package Obstaculo;
 
 import Fabricas.Sprites;
 
-public class ParedesDestructibles extends Obstaculo{
+public class ParedDestructible extends Obstaculo{
     //tiene puntaje 150 al jugador
 
-    public ParedesDestructibles(Sprites sprites, int posicionX, int posicionY){
+    public ParedDestructible(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
     }
 

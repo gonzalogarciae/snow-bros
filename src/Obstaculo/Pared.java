@@ -2,9 +2,9 @@ package Obstaculo;
 
 import Fabricas.Sprites;
 
-public class Paredes extends Obstaculo{
+public class Pared extends Obstaculo{
 
-    public Paredes(Sprites sprites, int posicionX, int posicionY){
+    public Pared(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
     }
 
