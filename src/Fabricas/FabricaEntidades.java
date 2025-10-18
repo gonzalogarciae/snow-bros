@@ -160,9 +160,18 @@ public class FabricaEntidades {
         return plataformaEstatica;
     }
 
+    //si plataforma tiene altura mayor que 1 entonces sus bordes son tratados como una pared
+    //pienso agregar casos especiales para la busqueda de los sprites de plataformas con determinada altura y largo
+    public PlataformaEstatica getPlataformaEstatica(int x, int y, int largo, int alto) {
+        Sprites spritesPlataformaEstatica = fabricaSprites.getPlataformaEstatica();
+        PlataformaEstatica plataformaEstatica = new PlataformaEstatica(spritesPlataformaEstatica, x, y);
+        return plataformaEstatica;
+    }
+
     public PlataformaQuebradiza getPlataformaQuebradiza(int x, int y, int puntaje) {
         Sprites spritesPlataformaQuebradiza = fabricaSprites.getPlataformaQuebradiza();
-        PlataformaQuebradiza plataformaQuebradiza = new PlataformaQuebradiza(spritesPlataformaQuebradiza, x, y, puntaje);
+        PlataformaQuebradiza plataformaQuebradiza = new PlataformaQuebradiza(spritesPlataformaQuebradiza, x, y,
+                puntaje);
         return plataformaQuebradiza;
     }
 

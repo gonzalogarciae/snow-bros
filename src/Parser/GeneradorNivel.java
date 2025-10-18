@@ -1,26 +1,133 @@
 package Parser;
 
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.util.List;
-import FabricaEntidades
+import Entidades.*;
 import Fabricas.FabricaEntidades;
+import java.io.IOException;
+import java.nio.file.*;
+import java.util.*;
 
 public class GeneradorNivel {
 
-    public Nivel GenerarNivel(int nivel_numero, FabricaEntidades fabrica_entidades) {
-        // Construir la ruta al archivo FLOOR_{nivel_numero}.txt
-        String nombreArchivo = "src/Niveles/FLOOR_" + nivel_numero + ".txt";
-        Path rutaNivel = Paths.get(nombreArchivo);
+   List<String> lineas;
+   boolean[][] procesado;
+   static final int TILE_SIZE = 16;
 
-        // Leer todas las líneas del archivo
-        List<String> lineas = Files.readAllLines(rutaNivel);
+   public Nivel GenerarNivel(int nivelNumero, FabricaEntidades fabricaEntidades) {
 
-        // TODO: Implementar la creación del objeto Nivel utilizando las líneas leídas
+      String nombreArchivo = "src/Niveles/FLOOR_" + nivelNumero + ".txt";
+      Path rutaNivel = Paths.get(nombreArchivo);
 
-        // Crear y devolver el objeto Nivel
-        Nivel nivel = new Nivel(nivel_numero, lineas);
-        return nivel;
-    }
+      try {
+         lineas = Files.readAllLines(rutaNivel);
+      } catch (IOException e) {
+         System.err.println("Error leyendo archivo: " + e.getMessage());
+         return null;
+      }
+
+      int altura = lineas.size();
+      int ancho = lineas.get(0).length();
+      procesado = new boolean[altura][ancho];
+
+      Nivel nivel = new Nivel(nivelNumero);
+      ProcesarLineas(fabricaEntidades, nivel);
+
+      return nivel;
+   }
+
+   void ProcesarLineas(FabricaEntidades fabricaEntidades, Nivel nivel) {
+      for (int y = 0; y < lineas.size(); y++) {
+         String linea = lineas.get(y);
+         for (int x = 0; x < linea.length(); x++) {
+            if (procesado[y][x]) continue;
+
+            procesado[y][x] = true;
+            char c = linea.charAt(x);
+
+
+            // compute world position
+            int worldX = x * TILE_SIZE;
+            int worldY = (lineas.size() - 1 - y) * TILE_SIZE;
+
+            switch (c) {
+               case '-': {
+                            int lastHeight = PlataformaAltura(y, x);
+                            int startX = x;
+                            int length = 0;
+
+                            while (x < linea.length()) {
+                               c = linea.charAt(x);
+                               if (c != '-') break;
+                               if (PlataformaAltura(y, x) != lastHeight) break;
+
+                               for (int yy = y; yy < y + lastHeight && yy < lineas.size(); yy++) {
+                                  procesado[yy][x] = true;
+                               }
+                               x++;
+                               length++;
+                            }
+
+                            int worldWidth = length * TILE_SIZE;
+                            int worldHeight = lastHeight * TILE_SIZE;
+
+                            Plataforma plataforma = fabricaEntidades.getPlataformaEstatica(worldX, worldY, worldWidth, worldHeight);
+                            nivel.agregarEntidad(plataforma);
+                            break;
+               }
+
+               case '|': {
+                            Plataforma pared = fabricaEntidades.getPared(worldX, worldY, TILE_SIZE, TILE_SIZE);
+                            nivel.agregarEntidad(pared);
+                            break;
+               }
+
+               case 'D':
+               case 'T':
+               case 'R':
+               case 'C':
+               case 'F':
+               case 'M':
+               case 'K':
+               case 'J': {
+                            int count = 1;
+
+                            // check if the next character is the same
+                            if (x + 1 < linea.length() && linea.charAt(x + 1) == c) {
+                               procesado[y][x + 1] = true; // mark next as processed
+                               count = 2;
+                            }
+
+                            // compute world position, midpoint if needed
+                            int worldX = ((2 * x + (count - 1)) * TILE_SIZE) / 2;
+                            int worldY = (lineas.size() - 1 - y) * TILE_SIZE;
+
+                            switch (c) {
+                               case 'D': nivel.agregarEntidad(fabricaEntidades.getDemonio(worldX, worldY)); break;
+                               case 'T': nivel.agregarEntidad(fabricaEntidades.getTrollAmarillo(worldX, worldY)); break;
+                               case 'R': nivel.agregarEntidad(fabricaEntidades.getRanaDeFuego(worldX, worldY)); break;
+                               case 'C': nivel.agregarEntidad(fabricaEntidades.getCalabaza(worldX, worldY)); break;
+                               case 'F': nivel.agregarEntidad(fabricaEntidades.getFantasma(worldX, worldY)); break;
+                               case 'M': nivel.agregarEntidad(fabricaEntidades.getMoghera(worldX, worldY)); break;
+                               case 'K': nivel.agregarEntidad(fabricaEntidades.getKamakichi(worldX, worldY)); break;
+                               case 'J': nivel.agregarEntidad(fabricaEntidades.getJugador(worldX, worldY)); break;
+                            }
+                            break;
+               }
+               default:
+                         // espacio u otros caracteres = vacío
+                         break;
+            }
+         }
+      }
+   }
+
+   int PlataformaAltura(int lineasY, int lineasX) {
+      int height = 0;
+      while (lineasY + height < lineas.size()) {
+         String lineaActual = lineas.get(lineasY + height);
+         if (lineasX >= lineaActual.length()) break;
+         if (lineaActual.charAt(lineasX) != '-') break;
+         height++;
+      }
+      return height;
+   }
 }
