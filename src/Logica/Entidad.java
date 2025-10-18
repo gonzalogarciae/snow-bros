@@ -1,9 +1,8 @@
 package Logica;
 
-import java.util.List;
-
 import Fabricas.Sprites;
 import Grafica.Observer;
+import java.util.List;
 
 public class Entidad implements EntidadLogica{
     
@@ -49,8 +48,7 @@ public class Entidad implements EntidadLogica{
 
     @Override
     public Sprites getSprites() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getSprites'");
+        return misSprites;
     }
     
 }

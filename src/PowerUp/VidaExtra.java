@@ -5,12 +5,14 @@ import Logica.Jugador;
 
 public class VidaExtra extends PowerUp {
 
-    public VidaExtra(Sprites sprites, int posicionX, int posicionY) {
+	protected int puntaje = 0;
+
+    public VidaExtra(Sprites sprites, int posicionX, int posicionY, int puntaje) {
 		super(sprites, posicionX, posicionY, 0);
 	}
 
     @Override
 	public void visit(Jugador jugador){
-		//hacer
+		jugador.setVidas(1);
 	}
 }

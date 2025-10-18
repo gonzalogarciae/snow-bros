@@ -5,12 +5,15 @@ import Logica.Jugador;
 
 public class PocionAzul extends PowerUp {
 
-    public PocionAzul(Sprites sprites, int posicionX, int posicionY) {
+	protected int puntaje = 300;
+
+    public PocionAzul(Sprites sprites, int posicionX, int posicionY, int puntaje) {
 		super(sprites, posicionX, posicionY, 300);
 	}
 
     @Override
 	public void visit(Jugador jugador){
-		//hacer
+		jugador.setVelocidad(1, 7);
+		//ver
 	}
 }

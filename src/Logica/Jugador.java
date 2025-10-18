@@ -33,7 +33,7 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
 	}
 
     public void setVelocidad(int velocidad, int tiempo){
-        //
+        this.velocidad += velocidad;
     }
 
     public boolean muerto(){
@@ -44,40 +44,36 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         this.puntaje += puntaje;
     }
 
-    public void setVidas(int v){
+    public void setVidas(int vidas){
         this.vidas += vidas;
     }
 
     public void setDanio(int danio, int tiempo){
-        //ver implementacion y nombre de DAÑO
-        this.danioActual *= danio;
+        this.danioActual += danio;
     }
 
+    @Override
     public void accept(Visitor v){
 
     }
 
     @Override
     public Sprites getSprites() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getSprites'");
+        return misSprites;
     }
 
     @Override
     public int getVidas() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getVidas'");
+        return vidas;
     }
 
     @Override
     public int getPuntaje() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getPuntaje'");
+        return puntaje;
     }
 
     @Override
     public int getVelocidad() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getVelocidad'");
+        return velocidad;
     }
 }
