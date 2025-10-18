@@ -14,7 +14,7 @@ public class GeneradorNivel {
 
    public Nivel GenerarNivel(int nivelNumero, FabricaEntidades fabricaEntidades) {
 
-      String nombreArchivo = "src/Niveles/FLOOR_" + nivelNumero + ".txt";
+      String nombreArchivo = "src/Parser/FLOOR_" + nivelNumero + ".txt";
       Path rutaNivel = Paths.get(nombreArchivo);
 
       try {
