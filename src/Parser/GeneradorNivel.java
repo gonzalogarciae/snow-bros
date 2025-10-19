@@ -10,9 +10,9 @@ import java.util.*;
 
 public class GeneradorNivel {
 
-   List<String> lineas;
-   boolean[][] procesado;
-   static final int TILE_SIZE = 16;
+   protected List<String> lineas;
+   protected boolean[][] procesado;
+   protected static final int TILE_SIZE = 16;
 
    public Nivel generarNivel(int nivelNumero, FabricaEntidades fabricaEntidades) {
 
@@ -31,12 +31,12 @@ public class GeneradorNivel {
       procesado = new boolean[altura][ancho];
 
       Nivel nivel = new Nivel(nivelNumero);
-      ProcesarLineas(fabricaEntidades, nivel);
+      procesarLineas(fabricaEntidades, nivel);
 
       return nivel;
    }
 
-   void ProcesarLineas(FabricaEntidades fabricaEntidades, Nivel nivel) {
+   private void procesarLineas(FabricaEntidades fabricaEntidades, Nivel nivel) {
       for (int y = 0; y < lineas.size(); y++) {
          String linea = lineas.get(y);
          for (int x = 0; x < linea.length(); x++) {
@@ -52,14 +52,14 @@ public class GeneradorNivel {
 
             switch (c) {
                case '-': {
-                            int lastHeight = PlataformaAltura(y, x);
+                            int lastHeight = plataformaAltura(y, x);
                             int startX = x;
                             int length = 0;
 
                             while (x < linea.length()) {
                                c = linea.charAt(x);
                                if (c != '-') break;
-                               if (PlataformaAltura(y, x) != lastHeight) break;
+                               if (plataformaAltura(y, x) != lastHeight) break;
 
                                for (int yy = y; yy < y + lastHeight && yy < lineas.size(); yy++) {
                                   procesado[yy][x] = true;
@@ -77,9 +77,9 @@ public class GeneradorNivel {
                }
 
                case '|': {
-                            Plataforma pared = fabricaEntidades.getPared(worldX, worldY, TILE_SIZE, TILE_SIZE);
-                            nivel.agregarEntidad(pared);
-                            break;
+                           Plataforma pared = fabricaEntidades.getPared(worldX, worldY, TILE_SIZE, TILE_SIZE);
+                           nivel.agregarEntidad(pared);
+                           break;
                }
 
                case 'D':
@@ -99,8 +99,8 @@ public class GeneradorNivel {
                             }
 
                             // compute world position, midpoint if needed
-                            int worldX = ((2 * x + (count - 1)) * TILE_SIZE) / 2;
-                            int worldY = (lineas.size() - 1 - y) * TILE_SIZE;
+                            worldX = ((2 * x + (count - 1)) * TILE_SIZE) / 2;
+                            worldY = (lineas.size() - 1 - y) * TILE_SIZE;
 
                             switch (c) {
                                case 'D': nivel.agregarEnemigo(fabricaEntidades.getDemonioRojo(worldX, worldY)); break;
@@ -122,7 +122,7 @@ public class GeneradorNivel {
       }
    }
 
-   int PlataformaAltura(int lineasY, int lineasX) {
+   private int plataformaAltura(int lineasY, int lineasX) {
       int height = 0;
       while (lineasY + height < lineas.size()) {
          String lineaActual = lineas.get(lineasY + height);

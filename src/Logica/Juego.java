@@ -31,7 +31,7 @@ public class Juego implements ControladorJuego{
    public void iniciar(){
       nivel= parser.generarNivel(1,fabricaEntidades);
       registrarObservers();
-      controladorGrafica.mostrarPantallaInicial();
+      controladorGrafica.mostrarPantallaJuego();
       //hilos
    }
 
