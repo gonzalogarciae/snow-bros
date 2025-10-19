@@ -33,7 +33,7 @@ public abstract class FabricaSpritesAlternativo {
         mapeoEstadoImagen.put(30, rutaACarpeta + "/bart_izquierda.gif");
         mapeoEstadoImagen.put(60, rutaACarpeta + "/bart_derecha.gif");
         mapeoEstadoImagen.put(91, rutaACarpeta + "/bart_caido.png");
-        mapeoEstadoImagen.put(89, rutaACarpeta + "/bart_escalando.png");
+        mapeoEstadoImagen.put(89, rutaACarpeta + "/bart_escalando.gif");
         mapeoEstadoImagen.put(31, rutaACarpeta + "/bart_izquierda_invulnerable.gif");
         mapeoEstadoImagen.put(61, rutaACarpeta + "/bart_derecha_invulnerable.gif");
 
@@ -126,8 +126,8 @@ public abstract class FabricaSpritesAlternativo {
 
      public Sprites getFantasma() {
         Map<Integer,String> mapeoEstadoImagen = new HashMap<Integer,String>();
-        mapeoEstadoImagen.put(30, rutaACarpeta + "/nelson_izquierda.png");
-        mapeoEstadoImagen.put(60, rutaACarpeta + "/nelson_derecha.png");
+        mapeoEstadoImagen.put(30, rutaACarpeta + "/nelson_izquierda.gif");
+        mapeoEstadoImagen.put(60, rutaACarpeta + "/nelson_derecha.gif");
        
         
         return new Sprites(mapeoEstadoImagen, 90);
