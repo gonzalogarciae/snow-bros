@@ -57,27 +57,27 @@ public class FabricaEntidades {
         return trampa;
     }
 
-    public PocionAzul getPocionAzul(int x, int y) {
+    public PocionAzul getPocionAzul(int x, int y,int puntaje) {
         Sprites spritesPocionAzul = fabricaSprites.getPocionAzul();
-        PocionAzul pocionAzul = new PocionAzul(spritesPocionAzul, x, y);
+        PocionAzul pocionAzul = new PocionAzul(spritesPocionAzul, x, y,puntaje);
         return pocionAzul;
     }
 
-    public PocionVerde getPocionVerde(int x, int y) {
+    public PocionVerde getPocionVerde(int x, int y,int puntaje) {
         Sprites spritesPocionVerde = fabricaSprites.getPocionVerde();
-        PocionVerde pocionVerde = new PocionVerde(spritesPocionVerde, x, y);
+        PocionVerde pocionVerde = new PocionVerde(spritesPocionVerde, x, y,puntaje);
         return pocionVerde;
     }
 
-    public PocionRoja getPocionRoja(int x, int y) {
+    public PocionRoja getPocionRoja(int x, int y,int puntaje) {
         Sprites spritesPocionRoja = fabricaSprites.getPocionRoja();
-        PocionRoja pocionRoja = new PocionRoja(spritesPocionRoja, x, y);
+        PocionRoja pocionRoja = new PocionRoja(spritesPocionRoja, x, y,puntaje);
         return pocionRoja;
     }
 
-    public VidaExtra getVidaExtra(int x, int y) {
+    public VidaExtra getVidaExtra(int x, int y,int puntaje) {
         Sprites spritesVidaExtra = fabricaSprites.getVidaExtra();
-        VidaExtra vidaExtra = new VidaExtra(spritesVidaExtra, x, y);
+        VidaExtra vidaExtra = new VidaExtra(spritesVidaExtra, x, y,puntaje);
         return vidaExtra;
     }
 
