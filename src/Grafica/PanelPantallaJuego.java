@@ -130,14 +130,20 @@ public class PanelPantallaJuego extends PanelVista {
 	protected void agregarPanelInformacion() {
 		panelInformacion = new JPanel();
 		panelInformacion.setLayout(null);
-		panelInformacion.setPreferredSize(new Dimension(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_INFOMRACION_ALTO));
+		panelInformacion.setPreferredSize(new Dimension(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_INFORMACION_ALTO));
 		agregarImagenFondoPanelInformacion();
 		agregarLabelsEditablesInformacion();
 		add(panelInformacion, BorderLayout.NORTH);
 	}
 	
 	protected void agregarImagenFondoPanelInformacion() {
-		
+		imagenFondoPanelInformacion = new JLabel();
+		ImageIcon iconoImagen = new ImageIcon(this.getClass().getResource("/Imagenes/pantallaInformacion.png"));
+		Image imagenEscalada = iconoImagen.getImage().getScaledInstance(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_INFORMACION_ALTO, Image.SCALE_SMOOTH);
+		Icon iconoImagenEscalado = new ImageIcon(imagenEscalada);
+		imagenFondoPanelInformacion.setIcon(iconoImagenEscalado);
+		imagenFondoPanelInformacion.setBounds(0,0, ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_INFORMACION_ALTO);
+		panelInformacion.add(imagenFondoPanelInformacion);
 	}
 	
 	protected void agregarLabelsEditablesInformacion() {

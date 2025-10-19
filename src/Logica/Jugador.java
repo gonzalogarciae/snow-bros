@@ -17,6 +17,11 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
 
     public Jugador(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
+        vidas = 3;
+        puntaje = 0;
+        velocidad = 40; //ver
+        danioActual = 1; //ver
+        danioPorDefecto = 1;
     }
 
     public void setDireccion(int direccion){
