@@ -1,20 +1,16 @@
 package Grafica;
 
+import Logica.EntidadJugador;
+import Logica.EntidadLogica;
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.Dimension;
-import java.awt.Font;
 import java.awt.Image;
 import java.awt.Point;
-
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
-
-import Logica.EntidadJugador;
-import Logica.EntidadLogica;
 
 
 
@@ -111,7 +107,7 @@ public class PanelPantallaJuego extends PanelVista {
 	
 	protected void agregarPanelJuegoConFondoYScroll() {
 		imagenFondoPanelJuego = new JLabel();
-		ImageIcon iconoImagen = new ImageIcon(this.getClass().getResource("/Imagenes/fondoJuego.png"));
+		ImageIcon iconoImagen = new ImageIcon(this.getClass().getResource("/Imagenes/fondoJuego1.png"));
 		Image imagenEscalada = iconoImagen.getImage().getScaledInstance(ConstantesVistas.PANEL_JUEGO_ANCHO, ConstantesVistas.PANEL_ALTO, Image.SCALE_SMOOTH);
 		Icon iconoImagenEscalado = new ImageIcon(imagenEscalada);
 		imagenFondoPanelJuego.setIcon(iconoImagenEscalado);

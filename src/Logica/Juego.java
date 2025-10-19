@@ -1,13 +1,10 @@
 package Logica;
+import Fabricas.FabricaEntidades;
+import Fabricas.SpritesOriginales;
 import Grafica.ControladorGrafica;
 import Grafica.Observer;
 import Parser.GeneradorNivel;
-
 import java.util.List;
-
-import Fabricas.FabricaEntidades;
-import Fabricas.SpritesOriginales;
-import Parser.GeneradorNivel;
 
 public class Juego implements ControladorJuego{
    
@@ -28,7 +25,7 @@ public class Juego implements ControladorJuego{
    }
   
    public void configurar(){
-      controladorGrafica.mostrarPantallaInicial();
+      controladorGrafica.mostrarPantallaJuego();
    } 
 
    public void iniciar(){
@@ -42,7 +39,7 @@ public class Juego implements ControladorJuego{
       //
    }
 
-   public void suerarNivel(){
+   public void superarNivel(){
       //
    }
 
