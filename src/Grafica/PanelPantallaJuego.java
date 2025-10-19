@@ -108,35 +108,32 @@ public class PanelPantallaJuego extends PanelVista {
 	protected void agregarPanelJuegoConFondoYScroll() {
 		imagenFondoPanelJuego = new JLabel();
 		ImageIcon iconoImagen = new ImageIcon(this.getClass().getResource("/Imagenes/fondoJuego1.png"));
-		Image imagenEscalada = iconoImagen.getImage().getScaledInstance(ConstantesVistas.PANEL_JUEGO_ANCHO, ConstantesVistas.PANEL_ALTO, Image.SCALE_SMOOTH);
-		Icon iconoImagenEscalado = new ImageIcon(imagenEscalada);
+		Image imagenEscalada = iconoImagen.getImage().getScaledInstance(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.LONGITUD_JUEGO, Image.SCALE_SMOOTH);
+		ImageIcon iconoImagenEscalado = new ImageIcon(imagenEscalada);
 		imagenFondoPanelJuego.setIcon(iconoImagenEscalado);
 		imagenFondoPanelJuego.setLayout(null);
-		imagenFondoPanelJuego.setBounds(0,0, ConstantesVistas.PANEL_JUEGO_ANCHO, ConstantesVistas.PANEL_ALTO);
-		add(imagenFondoPanelJuego);
-		
+		imagenFondoPanelJuego.setBounds(0, 0, ConstantesVistas.PANEL_ANCHO, ConstantesVistas.LONGITUD_JUEGO);
+
 		panelJuego = new JPanel(null);
-		panelJuego.setPreferredSize(new Dimension(ConstantesVistas.PANEL_JUEGO_ANCHO, ConstantesVistas.PANEL_ALTO));
+		panelJuego.setPreferredSize(new Dimension(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.LONGITUD_JUEGO));
 		panelJuego.add(imagenFondoPanelJuego);
-		
+
 		panelScrollJuego = new JScrollPane(panelJuego);
 		panelScrollJuego.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
-		panelScrollJuego.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_NEVER);
+		panelScrollJuego.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
 		panelScrollJuego.setWheelScrollingEnabled(false);
-		panelScrollJuego.setBounds(0, 0, ConstantesVistas.PANEL_JUEGO_ANCHO, ConstantesVistas.PANEL_ALTO);
-			
+		panelScrollJuego.setBounds(0, 0, ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_JUEGO_ALTO);
+
 		add(panelScrollJuego, BorderLayout.CENTER);
 	}
 
-
-		
 	protected void agregarPanelInformacion() {
 		panelInformacion = new JPanel();
 		panelInformacion.setLayout(null);
-		panelInformacion.setPreferredSize(new Dimension(ConstantesVistas.PANEL_INFORMACION_ANCHO, ConstantesVistas.PANEL_ALTO));
+		panelInformacion.setPreferredSize(new Dimension(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_INFOMRACION_ALTO));
 		agregarImagenFondoPanelInformacion();
 		agregarLabelsEditablesInformacion();
-		add(panelInformacion, BorderLayout.EAST);
+		add(panelInformacion, BorderLayout.NORTH);
 	}
 	
 	protected void agregarImagenFondoPanelInformacion() {
