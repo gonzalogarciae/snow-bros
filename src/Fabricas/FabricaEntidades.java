@@ -1,30 +1,11 @@
 package Fabricas;
 
-import Logica.Silueta;
-import Logica.Jugador;
-import Enemigo.DemonioRojo;
-import Enemigo.Fantasma;
-import Enemigo.Kamakichi;
-import Enemigo.Moghera;
-import Enemigo.RanaDeFuego;
-import Enemigo.TrollAmarillo;
-import Enemigo.Calabaza;
-import Obstaculo.Escalera;
-import Obstaculo.Pared;
-import Obstaculo.ParedDestructible;
-import Obstaculo.SueloResbaladizo;
-import Obstaculo.Trampa;
-import PowerUp.Fruta;
-import PowerUp.PocionAzul;
-import PowerUp.PocionRoja;
-import PowerUp.PocionVerde;
-import PowerUp.VidaExtra;
-import Proyectil.BolaDeFuego;
-import Proyectil.BolaDeNieve;
-import Proyectil.Bomba;
-import Plataforma.PlataformaEstatica;
-import Plataforma.PlataformaMovil;
-import Plataforma.PlataformaQuebradiza;
+import Logica.*;
+import Enemigo.*;
+import Obstaculo.*;
+import PowerUp.*;
+import Proyectil.*;
+import Plataforma.*;
 
 public class FabricaEntidades {
 

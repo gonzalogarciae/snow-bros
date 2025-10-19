@@ -1,9 +1,17 @@
+package Logica;
+
 import java.util.LinkedList;
+
+import Enemigo.Enemigo;
+import Obstaculo.Obstaculo;
+import Plataforma.Plataforma;
+import PowerUp.PowerUp;
 
 public class Nivel {
 
     private int numero;
     private Jugador jugador;
+    private Silueta silueta;
     private LinkedList<Obstaculo> obstaculos;
     private LinkedList<Plataforma> plataformas;
     private LinkedList<Enemigo> enemigos;
@@ -39,6 +47,10 @@ public class Nivel {
 
     public LinkedList<PowerUp> getPowerUps() {
         return powerUps;
+    }
+
+    public Silueta getSilueta(){
+        return silueta;
     }
 
     public void agregarJugador(Jugador j) {

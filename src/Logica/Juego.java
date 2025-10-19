@@ -69,15 +69,15 @@ public class Juego implements ControladorJuego{
    }
   
    public void moverJugador(){
-      nivel.getJugador.mover();
+      nivel.getJugador().mover();
    }
 
    protected void registrarObservers() {
 		registrarObserverJugador(nivel.getJugador());
-		//registrarObserverSilueta(nivel.get_silueta());
-		registrarObserversParaEntidades(nivel.getEnemigo());
-		registrarObserversParaEntidades(nivel.getObstaculo());
-		registrarObserversParaEntidades(nivel.getPlataforma());
+		registrarObserverSilueta(nivel.getSilueta());
+		registrarObserversParaEntidades(nivel.getEnemigos());
+		registrarObserversParaEntidades(nivel.getObstaculos());
+		registrarObserversParaEntidades(nivel.getPlataformas());
 		registrarObserversParaEntidades(nivel.getPowerUps());
 	}
    

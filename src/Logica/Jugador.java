@@ -36,10 +36,6 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         this.velocidad += velocidad;
     }
 
-    public boolean muerto(){
-        return vidas == 0;
-    }
-
     public void setPuntaje(int puntaje){
         this.puntaje += puntaje;
     }
@@ -50,11 +46,6 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
 
     public void setDanio(int danio, int tiempo){
         this.danioActual += danio;
-    }
-
-    @Override
-    public void accept(Visitor v){
-
     }
 
     @Override
@@ -75,5 +66,19 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     @Override
     public int getVelocidad() {
         return velocidad;
+    }
+
+    public void mover(){
+		estadoDireccion.mover();
+		notificarObservers();
+	}
+
+     @Override
+    public void accept(Visitor v){
+
+    }
+
+    public boolean muerto(){
+        return vidas == 0;
     }
 }

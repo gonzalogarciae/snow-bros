@@ -1,7 +1,9 @@
 package Parser;
 
-import Entidades.*;
 import Fabricas.FabricaEntidades;
+import Logica.Nivel;
+import Plataforma.Plataforma;
+
 import java.io.IOException;
 import java.nio.file.*;
 import java.util.*;
@@ -12,7 +14,7 @@ public class GeneradorNivel {
    boolean[][] procesado;
    static final int TILE_SIZE = 16;
 
-   public Nivel GenerarNivel(int nivelNumero, FabricaEntidades fabricaEntidades) {
+   public Nivel generarNivel(int nivelNumero, FabricaEntidades fabricaEntidades) {
 
       String nombreArchivo = "src/Parser/FLOOR_" + nivelNumero + ".txt";
       Path rutaNivel = Paths.get(nombreArchivo);
@@ -70,7 +72,7 @@ public class GeneradorNivel {
                             int worldHeight = lastHeight * TILE_SIZE;
 
                             Plataforma plataforma = fabricaEntidades.getPlataformaEstatica(worldX, worldY, worldWidth, worldHeight);
-                            nivel.agregarEntidad(plataforma);
+                            nivel.agregarPlataforma(plataforma);
                             break;
                }
 
@@ -101,14 +103,14 @@ public class GeneradorNivel {
                             int worldY = (lineas.size() - 1 - y) * TILE_SIZE;
 
                             switch (c) {
-                               case 'D': nivel.agregarEntidad(fabricaEntidades.getDemonio(worldX, worldY)); break;
-                               case 'T': nivel.agregarEntidad(fabricaEntidades.getTrollAmarillo(worldX, worldY)); break;
-                               case 'R': nivel.agregarEntidad(fabricaEntidades.getRanaDeFuego(worldX, worldY)); break;
-                               case 'C': nivel.agregarEntidad(fabricaEntidades.getCalabaza(worldX, worldY)); break;
-                               case 'F': nivel.agregarEntidad(fabricaEntidades.getFantasma(worldX, worldY)); break;
-                               case 'M': nivel.agregarEntidad(fabricaEntidades.getMoghera(worldX, worldY)); break;
-                               case 'K': nivel.agregarEntidad(fabricaEntidades.getKamakichi(worldX, worldY)); break;
-                               case 'J': nivel.agregarEntidad(fabricaEntidades.getJugador(worldX, worldY)); break;
+                               case 'D': nivel.agregarEnemigo(fabricaEntidades.getDemonioRojo(worldX, worldY)); break;
+                               case 'T': nivel.agregarEnemigo(fabricaEntidades.getTrollAmarillo(worldX, worldY)); break;
+                               case 'R': nivel.agregarEnemigo(fabricaEntidades.getRanaDeFuego(worldX, worldY)); break;
+                               case 'C': nivel.agregarEnemigo(fabricaEntidades.getCalabaza(worldX, worldY)); break;
+                               case 'F': nivel.agregarEnemigo(fabricaEntidades.getFantasma(worldX, worldY)); break;
+                               case 'M': nivel.agregarEnemigo(fabricaEntidades.getMoghera(worldX, worldY)); break;
+                               case 'K': nivel.agregarEnemigo(fabricaEntidades.getKamakichi(worldX, worldY)); break;
+                               case 'J': nivel.agregarJugador(fabricaEntidades.getJugador(worldX, worldY)); break;
                             }
                             break;
                }

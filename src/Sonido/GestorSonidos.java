@@ -1,14 +1,12 @@
-package Sonidos;
+package Sonido;
+
 import java.util.HashMap;
 import java.util.Map;
-
-
 
 public class GestorSonidos {
     private static final Map<String, Sonido> sonidos = new HashMap<>();
     private static final String RUTA_BASE = "Sonido_Mp3\\";
    
-
     static {
         // Cargar sonidos al iniciar
         sonidos.put("salto", new SonidoGenerico(RUTA_BASE + "SnowBros_salto.wav"));
