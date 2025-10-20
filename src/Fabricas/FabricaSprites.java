@@ -92,8 +92,8 @@ public abstract class FabricaSprites {
     
     public Sprites getDemonioRojo() {
         Map<Integer,String> mapeoEstadoImagen = new HashMap<Integer,String>();
-        mapeoEstadoImagen.put(30, rutaACarpeta + "/demonio_derecha.gif");
-        mapeoEstadoImagen.put(60, rutaACarpeta + "/demonio_izquierda.gif");
+        mapeoEstadoImagen.put(30, rutaACarpeta + "/demonio_rojo_derecha.gif");
+        mapeoEstadoImagen.put(60, rutaACarpeta + "/demonio_rojo_izquierda.gif");
        
         
         return new Sprites(mapeoEstadoImagen, 30);
