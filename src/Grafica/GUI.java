@@ -35,26 +35,39 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 		ventana.setFocusable(true);
 	}
 	
-	protected void registrarOyenteVentana() {
-		ventana.addKeyListener(new KeyAdapter(){
-			public void keyPressed(KeyEvent e){
-				if (e.getKeyCode() == KeyEvent.VK_A){
-               System.out.println("se deberia estar moviendo a la izquierda");
-					controladorJuego.cambiarDireccionJugador(ConstantesTeclado.IZQUIERDA);
-				}
-				if (e.getKeyCode() == KeyEvent.VK_D){
-               System.out.println("se deberia estar moviendo a la derecha");
-					controladorJuego.cambiarDireccionJugador(ConstantesTeclado.DERECHA);
-				}
-                if (e.getKeyCode() == KeyEvent.VK_W){
+protected void registrarOyenteVentana() {
+    ventana.addKeyListener(new KeyAdapter() {
+
+        @Override
+        public void keyPressed(KeyEvent e) {
+            switch (e.getKeyCode()) {
+                case KeyEvent.VK_A:
+                    System.out.println("Moviendo izquierda");
+                    controladorJuego.cambiarDireccionJugador(ConstantesTeclado.IZQUIERDA);
+                    break;
+                case KeyEvent.VK_D:
+                    System.out.println("Moviendo derecha");
+                    controladorJuego.cambiarDireccionJugador(ConstantesTeclado.DERECHA);
+                    break;
+                case KeyEvent.VK_W:
                     controladorJuego.cambiarDireccionJugador(ConstantesTeclado.ARRIBA);
-                }
-				if (e.getKeyCode() == KeyEvent.VK_SPACE){
-					controladorJuego.lanzarBolaDeNieve();
-				}
-			}
-		});
-	}
+                    break;
+                case KeyEvent.VK_SPACE:
+                    controladorJuego.lanzarBolaDeNieve();
+                    break;
+            }
+        }
+
+        @Override
+        public void keyReleased(KeyEvent e) {
+            // When A or D is released, go back to neutral
+            if (e.getKeyCode() == KeyEvent.VK_A || e.getKeyCode() == KeyEvent.VK_D) {
+                controladorJuego.cambiarDireccionJugador(ConstantesTeclado.NEUTRAL); // define NEUTRAL = 90
+            }
+        }
+
+    });
+}
 		
 	// De interfaz ControladorVistas
 	

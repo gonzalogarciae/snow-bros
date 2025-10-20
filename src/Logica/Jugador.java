@@ -32,8 +32,14 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
 	}
 
     protected int getClaveRepresentandoEstado(){
-		return estadoDireccion.getDireccionEnGrados();
-	}
+      //return estadoDireccion.getDireccionEnGrados();
+       return getClaveEstadoSimplificada();
+   }
+
+   protected int getClaveEstadoSimplificada()
+   {
+      return estadoDireccion.getDireccion();
+   }
 
     public void setVelocidad(int velocidad, int tiempo){
         this.velocidad += velocidad;

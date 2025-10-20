@@ -1,8 +1,8 @@
 package Grafica;
 
 public class ConstantesTeclado {
-    public static int DERECHA = 538;
-    public static int IZQUIERDA = 539;
-    public static int ARRIBA = 535;
-    
+    public static final int DERECHA = 1;
+    public static final int IZQUIERDA = -1;
+    public static final int ARRIBA = 2;
+    public static final int NEUTRAL = 0;
 }

@@ -32,11 +32,17 @@ public abstract class FabricaSprites {
         Map<Integer,String> mapeoEstadoImagen = new HashMap<Integer,String>();
         //mapeoEstadoImagen.put(30, rutaACarpeta + "/jugador_izquierda.gif");
         //mapeoEstadoImagen.put(60, rutaACarpeta + "/jugador_derecha.gif");
-        //
+
+        //POR EL MOMENTO
+        //izquierda 
         mapeoEstadoImagen.put(0, rutaACarpeta + "/jugador_saltando.png");
+
+        //derecha 
         mapeoEstadoImagen.put(180, rutaACarpeta + "/jugador_saltando.png");
 
+        //neutral 
         mapeoEstadoImagen.put(90, rutaACarpeta + "/jugador_saltando.png");
+
         mapeoEstadoImagen.put(91, rutaACarpeta + "/jugador_caido.png");
         mapeoEstadoImagen.put(89, rutaACarpeta + "/jugador_escalando.gif");
         mapeoEstadoImagen.put(31, rutaACarpeta + "/jugador_izquierda_invulnerable.gif");
