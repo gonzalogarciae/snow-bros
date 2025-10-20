@@ -57,12 +57,12 @@ public class Juego implements ControladorJuego{
    }
 
    protected void registrarObservers() {
-		registrarObserverJugador(nivelActual.getJugador());
-		registrarObserverSilueta(nivelActual.getSilueta());
-		registrarObserversParaEntidades(nivelActual.getEnemigos());
-		registrarObserversParaEntidades(nivelActual.getObstaculos());
-		registrarObserversParaEntidades(nivelActual.getPlataformas());
-		registrarObserversParaEntidades(nivelActual.getPowerUps());
+      registrarObserverJugador(nivelActual.getJugador());
+      //registrarObserverSilueta(nivelActual.getSilueta());
+      registrarObserversParaEntidades(nivelActual.getEnemigos());
+		//registrarObserversParaEntidades(nivelActual.getObstaculos());
+		//registrarObserversParaEntidades(nivelActual.getPlataformas());
+		//registrarObserversParaEntidades(nivelActual.getPowerUps());
 	}
    
    protected void registrarObserverJugador(Jugador jugador) {
@@ -70,10 +70,23 @@ public class Juego implements ControladorJuego{
 		jugador.registrarObserver(observerJugador);
 	}
 	
-	protected void registrarObserverSilueta(Silueta siluetaRuta) {
-		Observer observer = controladorGrafica.registrarSilueta(siluetaRuta);
-		siluetaRuta.registrarObserver(observer);
-	}
+protected void registrarObserverSilueta(Silueta siluetaRuta) {
+    if (siluetaRuta == null) {
+        System.err.println("[ERROR] Se intentó registrar una Silueta null!");
+        Thread.dumpStack();
+        return; // skip registration entirely
+    }
+
+    Observer observer = controladorGrafica.registrarSilueta(siluetaRuta);
+
+    if (observer != null) {
+        siluetaRuta.registrarObserver(observer);
+    } else {
+        System.out.println("[INFO] No se creó ObserverGrafico para: " 
+            + siluetaRuta.getClass().getSimpleName() 
+            + " en (" + siluetaRuta.getPosicionX() + ", " + siluetaRuta.getPosicionY() + ")");
+    }
+}
 	
 	protected void registrarObserversParaEntidades(List<? extends Entidad> entidades) {
 		for(Entidad entidad : entidades) {

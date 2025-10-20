@@ -46,13 +46,40 @@ public class PanelPantallaJuego extends PanelVista {
 		return observerJugador;
 	}
 	
-	public Observer incorporarSilueta(EntidadLogica entidadLogica) {
-		ObserverGrafico observerGrafico = new ObserverGrafico(entidadLogica);
-		imagenFondoPanelJuego.setIcon(new ImageIcon(getClass().getClassLoader().getResource(entidadLogica.getSprites().getRutaImagenActual())));
-		imagenFondoPanelJuego.setBounds(0,0, imagenFondoPanelJuego.getIcon().getIconWidth(), imagenFondoPanelJuego.getIcon().getIconHeight());
-		panelJuego.setPreferredSize(new Dimension(imagenFondoPanelJuego.getIcon().getIconWidth(), imagenFondoPanelJuego.getIcon().getIconHeight()));
-		return observerGrafico;
-	}
+public Observer incorporarSilueta(EntidadLogica entidadLogica) {
+    if (entidadLogica == null) {
+        System.err.println("[ERROR] Se intentó incorporar null en incorporarSilueta!");
+        Thread.dumpStack();
+        return null;
+    }
+
+    if (entidadLogica.getSprites() == null) {
+        System.err.println("[WARN] La entidad " + entidadLogica.getClass().getSimpleName() +
+                           " en posición (" + entidadLogica.getPosicionX() + ", " + entidadLogica.getPosicionY() +
+                           ") no tiene sprites. ObserverGrafico no será creado.");
+        return null;
+    }
+
+    ObserverGrafico observerGrafico = new ObserverGrafico(entidadLogica);
+
+    // Set icon for the background panel (optional)
+    imagenFondoPanelJuego.setIcon(new ImageIcon(
+        getClass().getClassLoader().getResource(entidadLogica.getSprites().getRutaImagenActual())
+    ));
+    imagenFondoPanelJuego.setBounds(0, 0,
+        imagenFondoPanelJuego.getIcon().getIconWidth(),
+        imagenFondoPanelJuego.getIcon().getIconHeight()
+    );
+    panelJuego.setPreferredSize(new Dimension(
+        imagenFondoPanelJuego.getIcon().getIconWidth(),
+        imagenFondoPanelJuego.getIcon().getIconHeight()
+    ));
+
+    System.out.println("[DEBUG] ObserverGrafico creado para: " + entidadLogica.getClass().getSimpleName() +
+                       " en (" + entidadLogica.getPosicionX() + ", " + entidadLogica.getPosicionY() + ")");
+
+    return observerGrafico;
+}
 		
 	protected void actualizarInfoJugador(EntidadJugador jugador) {
 		actualizarLabelsInformacion(jugador);
@@ -60,7 +87,8 @@ public class PanelPantallaJuego extends PanelVista {
 	}
 	
 	protected void actualizarLabelsInformacion(EntidadJugador jugador) {
-		labelPuntaje.setText( textoConCantidadDigitos(jugador.getPuntaje(), 5) );
+		//labelPuntaje.setText( textoConCantidadDigitos(jugador.getPuntaje(), 5) );
+		labelPuntaje.setText( textoConCantidadDigitos(0, 5) );
 		//faltaria nivel actual, tiempo disponible y vidas restantes como info disponible 
 		
 	}
@@ -146,9 +174,14 @@ public class PanelPantallaJuego extends PanelVista {
 		panelInformacion.add(imagenFondoPanelInformacion);
 	}
 	
-	protected void agregarLabelsEditablesInformacion() {
-		
-	}	
+protected void agregarLabelsEditablesInformacion() {
+    // Initialize the score label
+    labelPuntaje = new JLabel("00000"); // default text
+    labelPuntaje.setBounds(20, 10, 100, 30); // adjust x, y, width, height
+    panelInformacion.add(labelPuntaje);
+
+    // TODO: Initialize other info labels like level, lives, time remaining, etc.
+}
 	
 	protected void decorarLabelsInformacion() {
 		
