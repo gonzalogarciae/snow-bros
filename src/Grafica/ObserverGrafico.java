@@ -1,9 +1,8 @@
 package Grafica;
 
+import Logica.EntidadLogica;
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
-
-import Logica.EntidadLogica;
 public class ObserverGrafico extends JLabel implements Observer{
 	
 	private static final long serialVersionUID = 1L;
@@ -46,9 +45,9 @@ protected void actualizarImagen() {
     }
 
     // ✅ Debug log before setting the icon
-    System.out.println("[DEBUG] Cargando imagen: " + rutaImagen +
+    /*System.out.println("[DEBUG] Cargando imagen: " + rutaImagen +
                        " | Recurso URL: " + resource +
-                       " | Entidad: " + entidadObservada.getClass().getSimpleName());
+                       " | Entidad: " + entidadObservada.getClass().getSimpleName()); */
 
     ImageIcon icono = new ImageIcon(resource);
     setIcon(icono);

@@ -1,10 +1,7 @@
 package Parser;
 
 import Fabricas.FabricaEntidades;
-import Grafica.ConstantesVistas;
 import Logica.Nivel;
-import Plataforma.Plataforma;
-
 import java.io.IOException;
 import java.nio.file.*;
 import java.util.*;
@@ -72,8 +69,7 @@ public class GeneradorNivel {
                         int worldWidth = length * TILE_SIZE;
                         int worldHeight = lastHeight * TILE_SIZE;
 
-                        Plataforma plataforma = fabricaEntidades.getPlataformaEstatica(worldX, worldY, worldWidth, worldHeight);
-                        nivel.agregarPlataforma(plataforma);
+                        nivel.agregarPlataforma(fabricaEntidades.getPlataformaEstatica(worldX, worldY, worldWidth, worldHeight));
 
                         System.out.println("[DEBUG] Plataforma generada en: (" + worldX + ", " + worldY + ") con tamaño (" + worldWidth + "x" + worldHeight + ")");
                         break;

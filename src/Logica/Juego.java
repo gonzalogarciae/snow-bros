@@ -32,7 +32,7 @@ public class Juego implements ControladorJuego{
    // Operaciones para ControladorGrafica
 
    public void iniciar(){
-      nivelActual = generadorNivel.generarNivel(1,fabricaEntidades);
+      nivelActual = generadorNivel.generarNivel(0,fabricaEntidades);
       registrarObservers();
       controladorGrafica.mostrarPantallaJuego();
       hiloJugador = new HiloJugador(this);
@@ -64,7 +64,7 @@ public void cambiarDireccionJugador(int direccion) {
       //registrarObserverSilueta(nivelActual.getSilueta());
       registrarObserversParaEntidades(nivelActual.getEnemigos());
 		//registrarObserversParaEntidades(nivelActual.getObstaculos());
-		//registrarObserversParaEntidades(nivelActual.getPlataformas());
+		registrarObserversParaEntidades(nivelActual.getPlataformas());
 		//registrarObserversParaEntidades(nivelActual.getPowerUps());
 	}
    

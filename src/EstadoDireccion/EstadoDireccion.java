@@ -24,6 +24,6 @@ public class EstadoDireccion {
 
     public void mover(){
         int velocidad = jugador.getVelocidad();
-        jugador.setPosicionX(jugador.getPosicionX() + direccion * velocidad / 30);
+        jugador.setPosicionX(jugador.getPosicionX() + direccion * velocidad);
     }
 }

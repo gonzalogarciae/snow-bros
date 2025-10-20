@@ -5,7 +5,6 @@ import Logica.EntidadLogica;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.Image;
-import java.awt.Point;
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
@@ -125,10 +124,10 @@ public class PanelPantallaJuego extends PanelVista {
 	// Operacion para observer de jugador
 	
 	protected void actualizarScrollHaciaJugador(EntidadJugador jugador) {
-		int posYJugador = AdaptadorPosicionPixel.transformarY(jugador.getPosicionY());
+		/*int posYJugador = AdaptadorPosicionPixel.transformarY(jugador.getPosicionY());
 		int margenDebajoJugador = ConstantesVistas.MARGEN_DEBAJO_JUGADOR;
 		int viewportNuevoY =  (posYJugador + margenDebajoJugador) - ConstantesVistas.PANEL_ALTO;
-		panelScrollJuego.getViewport().setViewPosition(new Point(0,viewportNuevoY));		
+		panelScrollJuego.getViewport().setViewPosition(new Point(0,viewportNuevoY));*/	
 	}
 	
 	// Operaciones propias para construccion de PanelPantallaJuego
