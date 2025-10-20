@@ -30,8 +30,12 @@ public abstract class FabricaSprites {
     
     public Sprites getJugador() {
         Map<Integer,String> mapeoEstadoImagen = new HashMap<Integer,String>();
-        mapeoEstadoImagen.put(30, rutaACarpeta + "/jugador_izquierda.gif");
-        mapeoEstadoImagen.put(60, rutaACarpeta + "/jugador_derecha.gif");
+        //mapeoEstadoImagen.put(30, rutaACarpeta + "/jugador_izquierda.gif");
+        //mapeoEstadoImagen.put(60, rutaACarpeta + "/jugador_derecha.gif");
+        //
+        mapeoEstadoImagen.put(0, rutaACarpeta + "/jugador_saltando.png");
+        mapeoEstadoImagen.put(180, rutaACarpeta + "/jugador_saltando.png");
+
         mapeoEstadoImagen.put(90, rutaACarpeta + "/jugador_saltando.png");
         mapeoEstadoImagen.put(91, rutaACarpeta + "/jugador_caido.png");
         mapeoEstadoImagen.put(89, rutaACarpeta + "/jugador_escalando.gif");

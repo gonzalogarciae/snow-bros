@@ -36,6 +36,7 @@ public class Juego implements ControladorJuego{
       registrarObservers();
       controladorGrafica.mostrarPantallaJuego();
       hiloJugador = new HiloJugador(this);
+      HiloJugador.start();
    }
 
    public void cambiarModoJuego(int modo) {
@@ -54,6 +55,7 @@ public void cambiarDireccionJugador(int direccion) {
    }
 
    public void moverJugador(){
+
       nivelActual.getJugador().mover();
    }
 

@@ -13,20 +13,18 @@ public class EstadoDireccion {
         this.jugador = jugador;
         this.derivaX = new int [] {+3, +5, +0, -5, -5};
         this.derivaY = new int [] {+3, +3, +5, +3, +3};
-        this.direccionEnGrados = 90; //Adelante
+        this.direccionEnGrados = 90; //neutral
     }
 
-    public void cambiarDireccion(int direccion){
-        if (direccion == ConstantesTeclado.DERECHA){
-            direccionEnGrados -=30;
-            direccionEnGrados = (direccionEnGrados == 0 ? 30 : direccionEnGrados);
-        }else{
-            if (direccion == ConstantesTeclado.IZQUIERDA){
-                direccionEnGrados +=30;
-                direccionEnGrados = (direccionEnGrados == 180 ? 150 : direccionEnGrados);
-            }   
-        }
+public void cambiarDireccion(int direccion) {
+    if (direccion == ConstantesTeclado.DERECHA) {
+        direccionEnGrados = 0;
+    } else if (direccion == ConstantesTeclado.IZQUIERDA) {
+        direccionEnGrados = 180;
     }
+
+    System.out.println("[DEBUG] Dirección actual: " + direccionEnGrados + "°");
+}
 
     public int getDireccionEnGrados(){
         return direccionEnGrados;

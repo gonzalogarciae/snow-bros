@@ -31,11 +31,9 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
 		notificarObservers();
 	}
 
-protected int getClaveRepresentandoEstado() {
-    int grados = estadoDireccion.getDireccionEnGrados();
-    System.out.println("[DEBUG] Clave de estado actual (dirección en grados): " + grados);
-    return grados;
-}
+    protected int getClaveRepresentandoEstado(){
+		return estadoDireccion.getDireccionEnGrados();
+	}
 
     public void setVelocidad(int velocidad, int tiempo){
         this.velocidad += velocidad;
