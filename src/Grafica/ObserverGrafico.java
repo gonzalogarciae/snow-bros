@@ -44,11 +44,7 @@ protected void actualizarImagen() {
         return; // skip updating icon
     }
 
-    // ✅ Debug log before setting the icon
-    /*System.out.println("[DEBUG] Cargando imagen: " + rutaImagen +
-                       " | Recurso URL: " + resource +
-                       " | Entidad: " + entidadObservada.getClass().getSimpleName()); */
-
+   
     ImageIcon icono = new ImageIcon(resource);
     setIcon(icono);
 }
@@ -58,6 +54,9 @@ protected void actualizarImagen() {
 		int y = AdaptadorPosicionPixel.transformarY(entidadObservada.getPosicionY());
 		int ancho = this.getIcon().getIconWidth();
 		int alto = this.getIcon().getIconHeight();
+        setBounds(entidadObservada.getPosicionX(), 
+          entidadObservada.getPosicionY(), 
+          ancho, alto);
 		setBounds(x, y, ancho, alto);
 	}
 }

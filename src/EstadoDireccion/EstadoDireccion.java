@@ -1,6 +1,7 @@
 package EstadoDireccion;
 
 import Grafica.ConstantesTeclado;
+import Grafica.ConstantesVistas;
 import Logica.Jugador;
 
 public class EstadoDireccion {
@@ -23,7 +24,16 @@ public class EstadoDireccion {
     }
 
     public void mover(){
-        int velocidad = jugador.getVelocidad();
-        jugador.setPosicionX(jugador.getPosicionX() + direccion * velocidad);
-    }
-}
+       /* int velocidad = jugador.getVelocidad();
+        jugador.setPosicionX(jugador.getPosicionX() + direccion * velocidad);*/
+        if (direccion != ConstantesTeclado.NEUTRAL) {
+            int velocidad = jugador.getVelocidad();
+            int nuevaX = jugador.getPosicionX() + (direccion * velocidad);
+            
+            // Verificar límites del mapa (ajusta según tu nivel)
+            if (nuevaX >= 0 && nuevaX <= (ConstantesVistas.PANEL_ANCHO - 50)) {
+                jugador.setPosicionX(nuevaX);
+            }
+     
+           }   }
+   }

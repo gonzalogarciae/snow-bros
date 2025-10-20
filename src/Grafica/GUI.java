@@ -50,7 +50,9 @@ protected void registrarOyenteVentana() {
                     controladorJuego.cambiarDireccionJugador(ConstantesTeclado.DERECHA);
                     break;
                 case KeyEvent.VK_W:
-                    controladorJuego.cambiarDireccionJugador(ConstantesTeclado.ARRIBA);
+                    //controladorJuego.cambiarDireccionJugador(ConstantesTeclado.ARRIBA);
+					
+					controladorJuego.saltarJugador();
                     break;
                 case KeyEvent.VK_SPACE:
                     controladorJuego.lanzarBolaDeNieve();
@@ -118,6 +120,7 @@ protected void registrarOyenteVentana() {
 	
 	public void mostrarPantallaJuego() {
 		ventana.setContentPane(panelPantallaJuego);
+		
 		refrescar();
 	}
 

@@ -37,12 +37,17 @@ public class Juego implements ControladorJuego{
       controladorGrafica.mostrarPantallaJuego();
       hiloJugador = new HiloJugador(this);
       hiloJugador.start();
+      
+      
    }
 
    public void cambiarModoJuego(int modo) {
       // TODO Auto-generated method stub
       throw new UnsupportedOperationException("Unimplemented method 'cambiarModoJuego'");
    }
+   public void saltarJugador() {
+    nivelActual.getJugador().saltar();
+}
 
 public void cambiarDireccionJugador(int direccion) {
     System.out.println("[DEBUG] Cambiando dirección del jugador a: " + direccion + "°");
@@ -56,7 +61,11 @@ public void cambiarDireccionJugador(int direccion) {
 
    public void moverJugador(){
 
-      nivelActual.getJugador().mover();
+    /*   nivelActual.getJugador().mover();
+       nivelActual.getJugador().actualizarFisica();*/
+       if (nivelActual != null && nivelActual.getJugador() != null) {
+        nivelActual.getJugador().mover();
+    }
    }
 
    protected void registrarObservers() {

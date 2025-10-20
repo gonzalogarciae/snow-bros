@@ -2,6 +2,7 @@ package Logica;
 
 import EstadoDireccion.EstadoDireccion;
 import Fabricas.Sprites;
+import Grafica.ConstantesTeclado;
 import Visitor.Visitable;
 import Visitor.Visitor;
 
@@ -14,6 +15,13 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     protected int danioActual;
     protected int danioPorDefecto;
     protected EstadoDireccion  estadoDireccion;
+    protected ConstantesTeclado direccion;
+    private boolean enSuelo = true; // o false, según tu lógica inicial
+   
+private int velocidadY = 0;
+private static final int GRAVEDAD = -1;
+private static final int FUERZA_SALTO = +15;
+ private static final int Y_SUELO = 310; // Ajusta este valor al "piso" de tu nivel
 
     public Jugador(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
@@ -23,6 +31,9 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         velocidad = 40; //ver
         danioActual = 1; //ver
         danioPorDefecto = 1;
+        enSuelo=true;
+       // this.hitbox = new Hitbox(posicionX, posicionY, ancho, alto);
+        
     }
 
     public void setDireccion(int direccion){
@@ -76,10 +87,54 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     public int getVelocidad() {
         return velocidad;
     }
+    public void saltar() {
+    System.out.println("[DEBUG] saltar() llamado - EnSuelo: " + enSuelo + " | Y actual: " + getPosicionY());
+    
+    if (enSuelo) {
+        velocidadY = FUERZA_SALTO;
+        enSuelo = false;
+        System.out.println("[DEBUG] ¡Saltando! VelocidadY: " + velocidadY);
+    } else {
+        System.out.println("[DEBUG] No puede saltar, está en el aire");
+    }
+}
+  public void actualizarFisica() {
+    // 1. Aplicar gravedad
+    velocidadY += GRAVEDAD;
+
+    // 2. Aplicar movimiento vertical
+    int nuevaY = getPosicionY() + velocidadY;
+    setPosicionY(nuevaY);
+
+    // 3. Verificar colisión con el suelo (versión simple)
+    if (getPosicionY() <= Y_SUELO) {
+        setPosicionY(Y_SUELO);
+        velocidadY = 0;
+        enSuelo = true;
+    } else {
+        enSuelo = false; // está en el aire
+    }
+}
 
     public void mover(){
-		estadoDireccion.mover();
-		notificarObservers();
+
+     
+       int posAnteriorY = getPosicionY();
+        
+        // Movimiento horizontal
+        estadoDireccion.mover();
+        
+        // Física vertical
+        actualizarFisica();
+        System.out.println("[DEBUG] Jugador - Y: " + getPosicionY() + 
+                       " | VelocidadY: " + velocidadY + 
+                       " | EnSuelo: " + enSuelo + 
+                       " | Cambio Y: " + (getPosicionY() - posAnteriorY));
+        
+       // System.out.println("[DEBUG] Y:" + getPosicionY() + " VelY:" + velocidadY + " Suelo:" + enSuelo);
+        
+        notificarObservers();
+     
 	}
 
      @Override
