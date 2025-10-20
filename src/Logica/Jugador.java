@@ -31,12 +31,11 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
 		notificarObservers();
 	}
 
-    protected int getClaveRepresentandoEstado(){
-		// To DO: Este metodo solo considera como estado la direccion a la que apunta el auto
-		// La clave debera considerar cuestiones extras, como por ejmplo, si contiene misiles,
-		// lo que posiblemente redundara en otros sprites representando al jugador.
-		return estadoDireccion.getDireccionEnGrados();
-	}
+protected int getClaveRepresentandoEstado() {
+    int grados = estadoDireccion.getDireccionEnGrados();
+    System.out.println("[DEBUG] Clave de estado actual (dirección en grados): " + grados);
+    return grados;
+}
 
     public void setVelocidad(int velocidad, int tiempo){
         this.velocidad += velocidad;

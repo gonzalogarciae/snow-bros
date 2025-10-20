@@ -30,4 +30,5 @@ public class Enemigo extends Entidad{
     public int getPuntajeCongelado(){
         return puntajeCongelado;
     }
+
 }

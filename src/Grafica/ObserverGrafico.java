@@ -45,6 +45,11 @@ protected void actualizarImagen() {
         return; // skip updating icon
     }
 
+    // ✅ Debug log before setting the icon
+    System.out.println("[DEBUG] Cargando imagen: " + rutaImagen +
+                       " | Recurso URL: " + resource +
+                       " | Entidad: " + entidadObservada.getClass().getSimpleName());
+
     ImageIcon icono = new ImageIcon(resource);
     setIcon(icono);
 }

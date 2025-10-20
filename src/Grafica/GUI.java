@@ -39,9 +39,11 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 		ventana.addKeyListener(new KeyAdapter(){
 			public void keyPressed(KeyEvent e){
 				if (e.getKeyCode() == KeyEvent.VK_A){
+               System.out.println("se deberia estar moviendo a la izquierda");
 					controladorJuego.cambiarDireccionJugador(ConstantesTeclado.IZQUIERDA);
 				}
 				if (e.getKeyCode() == KeyEvent.VK_D){
+               System.out.println("se deberia estar moviendo a la derecha");
 					controladorJuego.cambiarDireccionJugador(ConstantesTeclado.DERECHA);
 				}
                 if (e.getKeyCode() == KeyEvent.VK_W){

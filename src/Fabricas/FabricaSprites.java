@@ -96,7 +96,7 @@ public abstract class FabricaSprites {
         mapeoEstadoImagen.put(60, rutaACarpeta + "/demonio_rojo_izquierda.gif");
        
         
-        return new Sprites(mapeoEstadoImagen, 30);
+        return new Sprites(mapeoEstadoImagen, 60);
     }
     
     public Sprites getTrollAmarillo() {

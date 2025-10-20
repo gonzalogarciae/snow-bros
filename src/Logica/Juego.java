@@ -43,9 +43,10 @@ public class Juego implements ControladorJuego{
       throw new UnsupportedOperationException("Unimplemented method 'cambiarModoJuego'");
    }
 
-   public void cambiarDireccionJugador(int direccion){
-      nivelActual.getJugador().setDireccion(direccion);
-   }
+public void cambiarDireccionJugador(int direccion) {
+    System.out.println("[DEBUG] Cambiando dirección del jugador a: " + direccion + "°");
+    nivelActual.getJugador().setDireccion(direccion);
+}
 
    public void lanzarBolaDeNieve() {
       // TODO Auto-generated method stub
