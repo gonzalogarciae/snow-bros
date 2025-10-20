@@ -9,9 +9,9 @@ import Plataforma.*;
 
 public class FabricaEntidades {
 
-    protected FabricaSpritesOriginal fabricaSprites;
+    protected FabricaSprites fabricaSprites;
 
-    public FabricaEntidades(FabricaSpritesOriginal fabricaSprites) {
+    public FabricaEntidades(FabricaSprites fabricaSprites) {
         this.fabricaSprites = fabricaSprites;
     }
 
