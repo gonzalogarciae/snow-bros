@@ -14,7 +14,7 @@ public class HiloJugador extends Thread{
         while(true){
             juego.moverJugador();
             try {
-                sleep(100);
+                sleep(16);
             } catch (InterruptedException e) {
                 // TODO Auto-generated catch block
                 e.printStackTrace();

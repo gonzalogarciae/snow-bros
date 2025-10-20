@@ -20,7 +20,7 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         estadoDireccion = new EstadoDireccion(this);
         vidas = 3;
         puntaje = 0;
-        velocidad = 40; //ver
+        velocidad = 3; //ver
         danioActual = 1; //ver
         danioPorDefecto = 1;
     }

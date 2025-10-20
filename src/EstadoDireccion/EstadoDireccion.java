@@ -12,18 +12,16 @@ public class EstadoDireccion {
         this.direccion = ConstantesTeclado.NEUTRAL;
     }
 
-    public int getDireccion()
-    {
-       return direccion;
+    public int getDireccion() {
+        return direccion;
     }
 
     public void cambiarDireccion(int dir){
         this.direccion = dir;
-        System.out.println("[DEBUG] Dirección actual: " + direccion);
     }
 
     public void mover(){
-        int velocidad = jugador.getVelocidad();
-        jugador.setPosicionX(jugador.getPosicionX() + direccion * velocidad);
+        // Move linearly: currentX += direction * speed
+        jugador.setPosicionX(jugador.getPosicionX() + direccion * jugador.getVelocidad());
     }
 }
