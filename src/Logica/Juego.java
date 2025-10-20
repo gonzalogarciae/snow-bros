@@ -70,23 +70,23 @@ public class Juego implements ControladorJuego{
 		jugador.registrarObserver(observerJugador);
 	}
 	
-protected void registrarObserverSilueta(Silueta siluetaRuta) {
-    if (siluetaRuta == null) {
+   protected void registrarObserverSilueta(Silueta siluetaRuta) {
+      if (siluetaRuta == null) {
         System.err.println("[ERROR] Se intentó registrar una Silueta null!");
         Thread.dumpStack();
         return; // skip registration entirely
-    }
+      }
 
-    Observer observer = controladorGrafica.registrarSilueta(siluetaRuta);
+      Observer observer = controladorGrafica.registrarSilueta(siluetaRuta);
 
-    if (observer != null) {
+      if (observer != null) {
         siluetaRuta.registrarObserver(observer);
-    } else {
-        System.out.println("[INFO] No se creó ObserverGrafico para: " 
+      } else {
+            System.out.println("[INFO] No se creó ObserverGrafico para: " 
             + siluetaRuta.getClass().getSimpleName() 
             + " en (" + siluetaRuta.getPosicionX() + ", " + siluetaRuta.getPosicionY() + ")");
-    }
-}
+         }
+   }  
 	
 	protected void registrarObserversParaEntidades(List<? extends Entidad> entidades) {
 		for(Entidad entidad : entidades) {
