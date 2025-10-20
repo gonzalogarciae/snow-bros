@@ -17,6 +17,7 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
 
     public Jugador(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
+        estadoDireccion = new EstadoDireccion(this);
         vidas = 3;
         puntaje = 0;
         velocidad = 40; //ver
@@ -86,4 +87,5 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     public boolean muerto(){
         return vidas == 0;
     }
+
 }

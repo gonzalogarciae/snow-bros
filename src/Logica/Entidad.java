@@ -2,6 +2,8 @@ package Logica;
 
 import Fabricas.Sprites;
 import Grafica.Observer;
+
+import java.util.LinkedList;
 import java.util.List;
 
 public class Entidad implements EntidadLogica{
@@ -13,6 +15,7 @@ public class Entidad implements EntidadLogica{
 
     public Entidad(Sprites sprites, int posicionX, int posicionY){
         this.misSprites = sprites;
+        this.misObservers = new LinkedList<Observer>();
         this.posicionX = posicionX;
         this.posicionY = posicionY;
     }

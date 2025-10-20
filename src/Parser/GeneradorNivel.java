@@ -77,9 +77,9 @@ public class GeneradorNivel {
                }
 
                case '|': {
-                           Plataforma pared = fabricaEntidades.getPared(worldX, worldY, TILE_SIZE, TILE_SIZE);
-                           nivel.agregarEntidad(pared);
-                           break;
+                           //Plataforma pared = fabricaEntidades.getPared(worldX, worldY, TILE_SIZE, TILE_SIZE);
+                           //nivel.agregarEntidad(pared);
+                           //break;
                }
 
                case 'D':
@@ -110,7 +110,7 @@ public class GeneradorNivel {
                                case 'F': nivel.agregarEnemigo(fabricaEntidades.getFantasma(worldX, worldY)); break;
                                case 'M': nivel.agregarEnemigo(fabricaEntidades.getMoghera(worldX, worldY)); break;
                                case 'K': nivel.agregarEnemigo(fabricaEntidades.getKamakichi(worldX, worldY)); break;
-                               case 'J': nivel.agregarJugador(fabricaEntidades.getJugador(worldX, worldY)); break;
+                               case 'J': nivel.agregarJugador(fabricaEntidades.getJugador(250, 70)); break;
                             }
                             break;
                }

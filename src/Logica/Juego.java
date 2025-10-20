@@ -3,79 +3,66 @@ import Fabricas.FabricaEntidades;
 import Fabricas.SpritesOriginales;
 import Grafica.ControladorGrafica;
 import Grafica.Observer;
+import Hilos.HiloJugador;
 import Parser.GeneradorNivel;
 import java.util.List;
 
 public class Juego implements ControladorJuego{
    
-   protected Nivel nivel;
+   protected Nivel nivelActual;
    protected boolean reinicialNivel;
-   protected int puntajes;
    protected ControladorGrafica controladorGrafica;
    protected FabricaEntidades fabricaEntidades;
-   //protected HiloJugador hiloJugador;
-   protected GeneradorNivel parser;
-   protected int vidas=3;
+   protected HiloJugador hiloJugador;
+   protected GeneradorNivel generadorNivel;
 
    public Juego(ControladorGrafica controladorGrafica){
-      this.controladorGrafica= controladorGrafica;
+      this.controladorGrafica = controladorGrafica;
       fabricaEntidades= new FabricaEntidades( new SpritesOriginales());
-      //generadorRutas
-      //parser=new 
+      generadorNivel = new GeneradorNivel();
    }
   
+   // Operaciones para Launcher
+
    public void configurar(){
       controladorGrafica.mostrarPantallaJuego();
+      iniciar(); // cuando tengamos la pantalla principal este metodo se borra 
    } 
 
+   // Operaciones para ControladorGrafica
+
    public void iniciar(){
-      nivel= parser.generarNivel(1,fabricaEntidades);
+      nivelActual = generadorNivel.generarNivel(1,fabricaEntidades);
       registrarObservers();
       controladorGrafica.mostrarPantallaJuego();
-      //hilos
+      hiloJugador = new HiloJugador(this);
    }
 
-   public void reiniciarNivel(){
-      //
+   public void cambiarModoJuego(int modo) {
+      // TODO Auto-generated method stub
+      throw new UnsupportedOperationException("Unimplemented method 'cambiarModoJuego'");
    }
-
-   public void superarNivel(){
-      //
-   }
-
-   public int getPuntaje(){
-      return puntajes;
-   }
-
-   public int getVidas(){
-      return vidas;
-   }
-
-   /*public int actualizarVidas(){
-
-   }
-   /*public void modo(int modo) {}
-   public int actualizarPuntos(){
-   }
-   public boolean gameOver(){
-   }
-   */
 
    public void cambiarDireccionJugador(int direccion){
-      nivel.getJugador().setDireccion(direccion);
+      nivelActual.getJugador().setDireccion(direccion);
    }
-  
+
+   public void lanzarBolaDeNieve() {
+      // TODO Auto-generated method stub
+      throw new UnsupportedOperationException("Unimplemented method 'lanzarBolaDeNieve'");
+   }
+
    public void moverJugador(){
-      nivel.getJugador().mover();
+      nivelActual.getJugador().mover();
    }
 
    protected void registrarObservers() {
-		registrarObserverJugador(nivel.getJugador());
-		registrarObserverSilueta(nivel.getSilueta());
-		registrarObserversParaEntidades(nivel.getEnemigos());
-		registrarObserversParaEntidades(nivel.getObstaculos());
-		registrarObserversParaEntidades(nivel.getPlataformas());
-		registrarObserversParaEntidades(nivel.getPowerUps());
+		registrarObserverJugador(nivelActual.getJugador());
+		registrarObserverSilueta(nivelActual.getSilueta());
+		registrarObserversParaEntidades(nivelActual.getEnemigos());
+		registrarObserversParaEntidades(nivelActual.getObstaculos());
+		registrarObserversParaEntidades(nivelActual.getPlataformas());
+		registrarObserversParaEntidades(nivelActual.getPowerUps());
 	}
    
    protected void registrarObserverJugador(Jugador jugador) {
@@ -95,16 +82,15 @@ public class Juego implements ControladorJuego{
 		}
 	}
 
-   @Override
-   public void cambiarModoJuego(int modo) {
-      // TODO Auto-generated method stub
-      throw new UnsupportedOperationException("Unimplemented method 'cambiarModoJuego'");
+   public void reiniciarNivel(){
+      //
    }
 
-   @Override
-   public void lanzarBolaDeNieve() {
-      // TODO Auto-generated method stub
-      throw new UnsupportedOperationException("Unimplemented method 'lanzarBolaDeNieve'");
+   public void superarNivel(){
+      //
    }
+
+   //public boolean gameOver(){
+   //}
     	
 }
