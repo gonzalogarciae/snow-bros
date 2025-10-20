@@ -30,9 +30,16 @@ public void cambiarDireccion(int direccion) {
         return direccionEnGrados;
     }
 
-    public void mover(){
-        jugador.setPosicionX( jugador.getPosicionX() + getDerivaX() * jugador.getVelocidad() / 30);
-        jugador.setPosicionY( jugador.getPosicionY() + getDerivaY() * jugador.getVelocidad() / 30);
+public void mover(){
+        int deltaX = 0;
+
+
+        if (direccionEnGrados == 0) deltaX = +1;      // mover derecha
+        else if (direccionEnGrados == 180) deltaX = -1; // mover izquierda
+
+        jugador.setPosicionX(jugador.getPosicionX() + deltaX * jugador.getVelocidad() / 30);
+
+        System.out.println("[DEBUG] Mover -> Δx: " + deltaX);
     }
 
     protected int getDerivaX(){

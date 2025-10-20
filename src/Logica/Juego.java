@@ -36,7 +36,7 @@ public class Juego implements ControladorJuego{
       registrarObservers();
       controladorGrafica.mostrarPantallaJuego();
       hiloJugador = new HiloJugador(this);
-      HiloJugador.start();
+      hiloJugador.start();
    }
 
    public void cambiarModoJuego(int modo) {
