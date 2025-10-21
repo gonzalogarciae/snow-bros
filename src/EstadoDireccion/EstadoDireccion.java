@@ -13,21 +13,19 @@ public class EstadoDireccion {
         this.direccion = ConstantesTeclado.NEUTRAL;
     }
 
-    public int getDireccion()
-    {
-       return direccion;
+    public int getDireccion() {
+        return direccion;
     }
 
     public void cambiarDireccion(int dir){
         this.direccion = dir;
-        System.out.println("[DEBUG] Dirección actual: " + direccion);
     }
 
-    public void mover(){
-       /* int velocidad = jugador.getVelocidad();
-        jugador.setPosicionX(jugador.getPosicionX() + direccion * velocidad);*/
+  public void mover(){
+        int velocidad = jugador.getVelocidad();
+        jugador.setPosicionX(jugador.getPosicionX() + direccion * velocidad);
         if (direccion != ConstantesTeclado.NEUTRAL) {
-            int velocidad = jugador.getVelocidad();
+           
             int nuevaX = jugador.getPosicionX() + (direccion * velocidad);
             
             // Verificar límites del mapa (ajusta según tu nivel)

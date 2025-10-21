@@ -73,7 +73,7 @@ public void cambiarDireccionJugador(int direccion) {
       //registrarObserverSilueta(nivelActual.getSilueta());
       registrarObserversParaEntidades(nivelActual.getEnemigos());
 		//registrarObserversParaEntidades(nivelActual.getObstaculos());
-		registrarObserversParaEntidades(nivelActual.getPlataformas());
+		//registrarObserversParaEntidades(nivelActual.getPlataformas());
 		//registrarObserversParaEntidades(nivelActual.getPowerUps());
 	}
    
