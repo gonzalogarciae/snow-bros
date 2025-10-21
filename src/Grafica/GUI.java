@@ -67,7 +67,7 @@ protected void registrarOyenteVentana() {
                 controladorJuego.cambiarDireccionJugador(ConstantesTeclado.NEUTRAL); // define NEUTRAL = 90
             }
         }
-
+  //
     });
 }
 		
