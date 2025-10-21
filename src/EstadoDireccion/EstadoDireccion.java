@@ -21,17 +21,15 @@ public class EstadoDireccion {
         this.direccion = dir;
     }
 
-  public void mover(){
+    public void mover(){
         int velocidad = jugador.getVelocidad();
         jugador.setPosicionX(jugador.getPosicionX() + direccion * velocidad);
         if (direccion != ConstantesTeclado.NEUTRAL) {
-           
-            int nuevaX = jugador.getPosicionX() + (direccion * velocidad);
             
-            // Verificar límites del mapa (ajusta según tu nivel)
+            int nuevaX = jugador.getPosicionX() + (direccion * velocidad);
             if (nuevaX >= 0 && nuevaX <= (ConstantesVistas.PANEL_ANCHO - 50)) {
                 jugador.setPosicionX(nuevaX);
             }
-     
-           }   }
-   }
+        }  
+    }
+}

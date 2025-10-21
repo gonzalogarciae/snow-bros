@@ -45,14 +45,11 @@ public class Juego implements ControladorJuego{
       // TODO Auto-generated method stub
       throw new UnsupportedOperationException("Unimplemented method 'cambiarModoJuego'");
    }
-   public void saltarJugador() {
-    nivelActual.getJugador().saltar();
-}
 
-public void cambiarDireccionJugador(int direccion) {
-    System.out.println("[DEBUG] Cambiando dirección del jugador a: " + direccion + "°");
-    nivelActual.getJugador().setDireccion(direccion);
-}
+   public void cambiarDireccionJugador(int direccion) {
+      System.out.println("[DEBUG] Cambiando dirección del jugador a: " + direccion + "°");
+      nivelActual.getJugador().setDireccion(direccion);
+   }
 
    public void lanzarBolaDeNieve() {
       // TODO Auto-generated method stub
@@ -60,12 +57,13 @@ public void cambiarDireccionJugador(int direccion) {
    }
 
    public void moverJugador(){
-
-    /*   nivelActual.getJugador().mover();
-       nivelActual.getJugador().actualizarFisica();*/
-       if (nivelActual != null && nivelActual.getJugador() != null) {
+      if (nivelActual != null && nivelActual.getJugador() != null) {
         nivelActual.getJugador().mover();
-    }
+      }
+   }
+
+   public void saltarJugador() {
+      nivelActual.getJugador().saltar();
    }
 
    protected void registrarObservers() {

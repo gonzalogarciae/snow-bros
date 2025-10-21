@@ -16,12 +16,12 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     protected int danioPorDefecto;
     protected EstadoDireccion  estadoDireccion;
     protected ConstantesTeclado direccion;
-    private boolean enSuelo = true; // o false, según tu lógica inicial
+    protected boolean enSuelo = true; 
    
-private int velocidadY = 0;
-private static final int GRAVEDAD = -1;
-private static final int FUERZA_SALTO = +15;
- private static final int Y_SUELO = 310; // Ajusta este valor al "piso" de tu nivel
+    protected int velocidadY = 0;
+    private static final int GRAVEDAD = -1;
+    private static final int FUERZA_SALTO = +15;
+    private static final int Y_SUELO = 310; 
 
     public Jugador(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
@@ -45,12 +45,11 @@ private static final int FUERZA_SALTO = +15;
     protected int getClaveRepresentandoEstado(){
       //return estadoDireccion.getDireccionEnGrados();
        return getClaveEstadoSimplificada();
-   }
+    }
 
-   protected int getClaveEstadoSimplificada()
-   {
+    protected int getClaveEstadoSimplificada(){
       return estadoDireccion.getDireccion();
-   }
+    }
 
     public void setVelocidad(int velocidad, int tiempo){
         this.velocidad += velocidad;
@@ -87,43 +86,41 @@ private static final int FUERZA_SALTO = +15;
     public int getVelocidad() {
         return velocidad;
     }
+
     public void saltar() {
-    System.out.println("[DEBUG] saltar() llamado - EnSuelo: " + enSuelo + " | Y actual: " + getPosicionY());
+        System.out.println("[DEBUG] saltar() llamado - EnSuelo: " + enSuelo + " | Y actual: " + getPosicionY());
     
-    if (enSuelo) {
-        velocidadY = FUERZA_SALTO;
-        enSuelo = false;
-        System.out.println("[DEBUG] ¡Saltando! VelocidadY: " + velocidadY);
-    } else {
-        System.out.println("[DEBUG] No puede saltar, está en el aire");
+        if (enSuelo) {
+            velocidadY = FUERZA_SALTO;
+            enSuelo = false;
+            System.out.println("[DEBUG] ¡Saltando! VelocidadY: " + velocidadY);
+        } else {
+            System.out.println("[DEBUG] No puede saltar, está en el aire");
+        }
     }
-}
-  public void actualizarFisica() {
-    // 1. Aplicar gravedad
-    velocidadY += GRAVEDAD;
 
-    // 2. Aplicar movimiento vertical
-    int nuevaY = getPosicionY() + velocidadY;
-    setPosicionY(nuevaY);
+    public void actualizarFisica() {
+        // 1. Aplicar gravedad
+        velocidadY += GRAVEDAD;
 
-    // 3. Verificar colisión con el suelo (versión simple)
-    if (getPosicionY() <= Y_SUELO) {
-        setPosicionY(Y_SUELO);
-        velocidadY = 0;
-        enSuelo = true;
-    } else {
-        enSuelo = false; // está en el aire
+        // 2. Aplicar movimiento vertical
+        int nuevaY = getPosicionY() + velocidadY;
+        setPosicionY(nuevaY);
+
+        // 3. Verificar colisión con el suelo
+        if (getPosicionY() <= Y_SUELO) {
+            setPosicionY(Y_SUELO);
+            velocidadY = 0;
+            enSuelo = true;
+        } else {
+            enSuelo = false; 
+        }
     }
-}
 
     public void mover(){
-
-     
-       int posAnteriorY = getPosicionY();
-        
+        int posAnteriorY = getPosicionY();
         // Movimiento horizontal
         estadoDireccion.mover();
-        
         // Física vertical
         actualizarFisica();
         System.out.println("[DEBUG] Jugador - Y: " + getPosicionY() + 
@@ -131,13 +128,11 @@ private static final int FUERZA_SALTO = +15;
                        " | EnSuelo: " + enSuelo + 
                        " | Cambio Y: " + (getPosicionY() - posAnteriorY));
         
-       // System.out.println("[DEBUG] Y:" + getPosicionY() + " VelY:" + velocidadY + " Suelo:" + enSuelo);
-        
+        // System.out.println("[DEBUG] Y:" + getPosicionY() + " VelY:" + velocidadY + " Suelo:" + enSuelo);
         notificarObservers();
-     
 	}
 
-     @Override
+    @Override
     public void accept(Visitor v){
 
     }

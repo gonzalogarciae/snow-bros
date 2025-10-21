@@ -13,25 +13,24 @@ public class GeneradorNivel {
    protected static final int TILE_SIZE = 44;
 
    public Nivel generarNivel(int nivelNumero, FabricaEntidades fabricaEntidades) {
+        String nombreArchivo = "src/Parser/FLOOR_" + nivelNumero + ".txt";
+        Path rutaNivel = Paths.get(nombreArchivo);
 
-      String nombreArchivo = "src/Parser/FLOOR_" + nivelNumero + ".txt";
-      Path rutaNivel = Paths.get(nombreArchivo);
+        try {
+            lineas = Files.readAllLines(rutaNivel);
+        } catch (IOException e) {
+            System.err.println("Error leyendo archivo: " + e.getMessage());
+            return null;
+        }
 
-      try {
-         lineas = Files.readAllLines(rutaNivel);
-      } catch (IOException e) {
-         System.err.println("Error leyendo archivo: " + e.getMessage());
-         return null;
-      }
+        int altura = lineas.size();
+        int ancho = lineas.get(0).length();
+        procesado = new boolean[altura][ancho];
 
-      int altura = lineas.size();
-      int ancho = lineas.get(0).length();
-      procesado = new boolean[altura][ancho];
+        Nivel nivel = new Nivel(nivelNumero);
+        procesarLineas(fabricaEntidades, nivel);
 
-      Nivel nivel = new Nivel(nivelNumero);
-      procesarLineas(fabricaEntidades, nivel);
-
-      return nivel;
+        return nivel;
    }
 
    //private void generarPlataformaExtendida(String linea, int y, int x, Nivel nivel) {
@@ -61,68 +60,68 @@ public class GeneradorNivel {
    //}
 
 
-private void procesarLineas(FabricaEntidades fabricaEntidades, Nivel nivel) {
-    for (int y = 0; y < lineas.size(); y++) {
-        String linea = lineas.get(y);
-        for (int x = 1; x < linea.length()-1; x++) {
-            if (procesado[y][x]) continue;
+    private void procesarLineas(FabricaEntidades fabricaEntidades, Nivel nivel) {
+        for (int y = 0; y < lineas.size(); y++) {
+            String linea = lineas.get(y);
+            for (int x = 1; x < linea.length()-1; x++) {
+                if (procesado[y][x]) continue;
 
-            procesado[y][x] = true;
-            char c = linea.charAt(x);
+                procesado[y][x] = true;
+                char c = linea.charAt(x);
 
-            // coordenadas x sin las los | (limites de la pantalla)
-            int baseWorldX = (x - 1) * TILE_SIZE; 
-            int worldY = (lineas.size() - 1 - y) * TILE_SIZE;
+                // coordenadas x sin las los | (limites de la pantalla)
+                int baseWorldX = (x - 1) * TILE_SIZE; 
+                int worldY = (lineas.size() - 1 - y) * TILE_SIZE;
 
-            switch (c) {
-                case '-': {
-                    int SPACING = 15; // espacio entre plataforma. hay q mejorar la precision de esto
-                    int platformWorldX = baseWorldX + (x - 1) * SPACING;
+                switch (c) {
+                    case '-': {
+                        int SPACING = 15; // espacio entre plataforma. hay q mejorar la precision de esto
+                        int platformWorldX = baseWorldX + (x - 1) * SPACING;
 
-                    nivel.agregarPlataforma(
-                        fabricaEntidades.getPlataformaEstatica(platformWorldX, worldY)
-                    );
+                        nivel.agregarPlataforma(
+                            fabricaEntidades.getPlataformaEstatica(platformWorldX, worldY)
+                        );
 
-                    System.out.println("[DEBUG] Plataforma generada en: (" + platformWorldX + ", " + worldY + ")");
-                    break;
+                        System.out.println("[DEBUG] Plataforma generada en: (" + platformWorldX + ", " + worldY + ")");
+                        break;
+                    }
+
+                    case '|': {
+                        // future walls
+                        break;
+                    }
+
+                    case 'D':
+                        nivel.agregarEnemigo(fabricaEntidades.getDemonioRojo(baseWorldX, worldY));
+                        break;
+                    case 'T':
+                        nivel.agregarEnemigo(fabricaEntidades.getTrollAmarillo(baseWorldX, worldY));
+                        break;
+                    case 'R':
+                        nivel.agregarEnemigo(fabricaEntidades.getRanaDeFuego(baseWorldX, worldY));
+                        break;
+                    case 'C':
+                        nivel.agregarEnemigo(fabricaEntidades.getCalabaza(baseWorldX, worldY));
+                        break;
+                    case 'F':
+                        nivel.agregarEnemigo(fabricaEntidades.getFantasma(baseWorldX, worldY));
+                        break;
+                    case 'M':
+                        nivel.agregarEnemigo(fabricaEntidades.getMoghera(baseWorldX, worldY));
+                        break;
+                    case 'K':
+                        nivel.agregarEnemigo(fabricaEntidades.getKamakichi(baseWorldX, worldY));
+                        break;
+                    case 'J':
+                        nivel.agregarJugador(fabricaEntidades.getJugador(baseWorldX, worldY));
+                        break;
+
+                    default:
+                        break;
                 }
-
-                case '|': {
-                    // future walls
-                    break;
-                }
-
-                case 'D':
-                    nivel.agregarEnemigo(fabricaEntidades.getDemonioRojo(baseWorldX, worldY));
-                    break;
-                case 'T':
-                    nivel.agregarEnemigo(fabricaEntidades.getTrollAmarillo(baseWorldX, worldY));
-                    break;
-                case 'R':
-                    nivel.agregarEnemigo(fabricaEntidades.getRanaDeFuego(baseWorldX, worldY));
-                    break;
-                case 'C':
-                    nivel.agregarEnemigo(fabricaEntidades.getCalabaza(baseWorldX, worldY));
-                    break;
-                case 'F':
-                    nivel.agregarEnemigo(fabricaEntidades.getFantasma(baseWorldX, worldY));
-                    break;
-                case 'M':
-                    nivel.agregarEnemigo(fabricaEntidades.getMoghera(baseWorldX, worldY));
-                    break;
-                case 'K':
-                    nivel.agregarEnemigo(fabricaEntidades.getKamakichi(baseWorldX, worldY));
-                    break;
-                case 'J':
-                    nivel.agregarJugador(fabricaEntidades.getJugador(baseWorldX, worldY));
-                    break;
-
-                default:
-                    break;
             }
         }
     }
-}
 
     private int plataformaAltura(int lineasY, int lineasX) {
        int height = 0;

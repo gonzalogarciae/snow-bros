@@ -174,12 +174,10 @@ public class PanelPantallaJuego extends PanelVista {
 	}
 	
 	protected void agregarLabelsEditablesInformacion() {
-   		// Initialize the score label
-    	labelPuntaje = new JLabel("00000"); // default text
+    	labelPuntaje = new JLabel("00000"); 
     	labelPuntaje.setBounds(20, 10, 100, 30); // adjust x, y, width, height
     	panelInformacion.add(labelPuntaje);
 
-    	// TODO: Initialize other info labels like level, lives, time remaining, etc.
 	}
 	
 	protected void decorarLabelsInformacion() {
