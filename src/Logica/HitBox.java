@@ -1,5 +1,36 @@
 package Logica;
 
-public class HitBox {
+import java.awt.Rectangle;
 
+public class HitBox {
+    private Rectangle rect;
+
+    public HitBox(int x, int y, int ancho, int alto) {
+        rect = new Rectangle(x, y, ancho, alto);
+    }
+
+    public void actualizar(int x, int y) {
+        rect.setLocation(x, y);
+    }
+
+    public boolean colisionaCon(HitBox otra) {
+        return rect.intersects(otra.rect);
+    }
+
+    public int getX() { 
+        return rect.x; 
+    }
+    public int getY() { 
+        return rect.y; 
+    }
+    public int getAncho() { 
+        return rect.width; 
+    }
+    public int getAlto() { 
+        return rect.height; 
+    }
+
+    public Rectangle getRectangulo() {
+        return rect;
+    }
 }
