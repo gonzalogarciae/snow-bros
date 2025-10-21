@@ -27,8 +27,8 @@ public class Plataforma extends Entidad implements Visitor{
 
     @Override
     public void visit(Jugador j) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+       System.out.println("snow bro?");
+       j.enElAire = false;
     }
 
     @Override

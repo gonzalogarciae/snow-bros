@@ -11,7 +11,7 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     protected int vidas;
     protected int puntaje;
     protected int velocidad;
-    protected boolean enElAire;
+    public boolean enElAire;
     protected int danioActual;
     protected int danioPorDefecto;
     protected EstadoDireccion  estadoDireccion;
@@ -88,7 +88,7 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     }
 
     public void saltar() {
-        System.out.println("[DEBUG] saltar() llamado - EnSuelo: " + enSuelo + " | Y actual: " + getPosicionY());
+        //System.out.println("[DEBUG] saltar() llamado - EnSuelo: " + enSuelo + " | Y actual: " + getPosicionY());
     
         if (enSuelo) {
             velocidadY = FUERZA_SALTO;
@@ -123,10 +123,10 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         estadoDireccion.mover();
         // Física vertical
         actualizarFisica();
-        System.out.println("[DEBUG] Jugador - Y: " + getPosicionY() + 
-                       " | VelocidadY: " + velocidadY + 
-                       " | EnSuelo: " + enSuelo + 
-                       " | Cambio Y: " + (getPosicionY() - posAnteriorY));
+        //System.out.println("[DEBUG] Jugador - Y: " + getPosicionY() + 
+                       //" | VelocidadY: " + velocidadY + 
+                       //" | EnSuelo: " + enSuelo + 
+                       //" | Cambio Y: " + (getPosicionY() - posAnteriorY));
         
         // System.out.println("[DEBUG] Y:" + getPosicionY() + " VelY:" + velocidadY + " Suelo:" + enSuelo);
         notificarObservers();
@@ -134,7 +134,7 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
 
     @Override
     public void accept(Visitor v){
-
+       v.visit(this);
     }
 
     public boolean muerto(){
