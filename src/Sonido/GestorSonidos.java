@@ -4,40 +4,70 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class GestorSonidos {
-    private static final Map<String, Sonido> sonidos = new HashMap<>();
-    private static final String RUTA_BASE = "Sonido_Mp3\\";
+    //private static final Map<String, Sonido> sonidos = new HashMap<>();
+   // private static final String RUTA_BASE = "SonidosOriginales\\";
+    private static GestorSonidos instancia;
+
    
-    static {
-        // Cargar sonidos al iniciar
-        sonidos.put("salto", new SonidoGenerico(RUTA_BASE + "SnowBros_salto.wav"));
-        sonidos.put("colision", new SonidoGenerico(RUTA_BASE + "Caida.wav"));
-        sonidos.put("bola_nieve", new SonidoGenerico(RUTA_BASE + "BolaDeNieve.wav"));
-        sonidos.put("Invencible", new SonidoGenerico(RUTA_BASE + "PowerUp.wav"));
-        sonidos.put("nivel", new SonidoGenerico(RUTA_BASE + "SnowBros_sonidoFondo.wav"));
-        sonidos.put("win", new SonidoGenerico(RUTA_BASE + "SnowBros_Win.wav"));
-        sonidos.put("boton", new SonidoGenerico(RUTA_BASE + "boton.wav"));
+    private final Map<String, Sonido> sonidos = new HashMap<>();
+
+  
+    private static final String RUTA_BASE = "SonidosOriginal/";
+
+   
+    private GestorSonidos() {
+        cargarSonidos();
+       
+    }
+      
+    public static GestorSonidos getInstancia() {
+        if (instancia == null) {
+            instancia = new GestorSonidos();
+        }
+        return instancia;
     }
 
-    public static void reproducir(String clave) {
+    private void cargarSonidos() {
+        // Cargar sonidos al iniciar
+        sonidos.put("salto", new SonidoGenerico(RUTA_BASE + "SnowBros_salto.wav"));
+        
+        sonidos.put("empujarBolaDeNieve", new SonidoGenerico(RUTA_BASE + "SnowBros_empujarBolaDeNieve.wav"));
+        sonidos.put("bola_nieve", new SonidoGenerico(RUTA_BASE + "SnowBros_disparo.wav"));
+        sonidos.put("Invencible", new SonidoGenerico(RUTA_BASE + "PowerUp.wav"));
+        sonidos.put("nivel", new SonidoGenerico(RUTA_BASE + "SnowBros_SonidoFondo.wav"));
+        sonidos.put("win", new SonidoGenerico(RUTA_BASE + "SnowBros_Win.wav"));
+        sonidos.put("muerte", new SonidoGenerico(RUTA_BASE + "SnowBros_muerte.wav"));
+    }
+ public void reproducir(String clave) {
         Sonido sonido = sonidos.get(clave);
         if (sonido != null) {
             sonido.reproducir();
         } else {
-            System.err.println(" Sonido no encontrado: " + clave);
+            System.err.println("Sonido no encontrado: " + clave);
         }
     }
 
-   /*public static void loop(String clave) {
+   public void loop(String clave) { 
         Sonido sonido = sonidos.get(clave);
         if (sonido != null) {
             sonido.loop();
+        } else {
+            System.err.println("Sonido no encontrado: " + clave);
         }
-    }*/
+    }
 
-    public static void stop(String clave) {
+    public void detener(String clave) {
         Sonido sonido = sonidos.get(clave);
         if (sonido != null) {
-            sonido.pausar();
+            sonido.detener();
+        }
+    }
+
+    public void detenerTodos() { //  Útil para cuando termina el juego
+        for (Sonido sonido : sonidos.values()) {
+            if (sonido != null) {
+                sonido.detener();
+            }
         }
     }
 }
