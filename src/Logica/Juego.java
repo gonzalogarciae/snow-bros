@@ -26,7 +26,6 @@ public class Juego implements ControladorJuego{
 
    public void configurar(){
       controladorGrafica.mostrarPantallaJuego();
-      iniciar(); // cuando tengamos la pantalla principal este metodo se borra 
    } 
 
    // Operaciones para ControladorGrafica
