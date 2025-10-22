@@ -28,9 +28,8 @@ public class GestorSonidos {
     }
 
     private void cargarSonidos() {
-        // Cargar sonidos al iniciar
+       
         sonidos.put("salto", new SonidoGenerico(RUTA_BASE + "SnowBros_salto.wav"));
-        
         sonidos.put("empujarBolaDeNieve", new SonidoGenerico(RUTA_BASE + "SnowBros_empujarBolaDeNieve.wav"));
         sonidos.put("bola_nieve", new SonidoGenerico(RUTA_BASE + "SnowBros_disparo.wav"));
         sonidos.put("Invencible", new SonidoGenerico(RUTA_BASE + "PowerUp.wav"));
@@ -63,7 +62,7 @@ public class GestorSonidos {
         }
     }
 
-    public void detenerTodos() { //  Útil para cuando termina el juego
+    public void detenerTodos() { // para cuando termina el juego
         for (Sonido sonido : sonidos.values()) {
             if (sonido != null) {
                 sonido.detener();

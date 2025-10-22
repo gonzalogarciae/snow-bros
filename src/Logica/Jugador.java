@@ -3,6 +3,7 @@ package Logica;
 import EstadoDireccion.EstadoDireccion;
 import Fabricas.Sprites;
 import Grafica.ConstantesTeclado;
+import Sonido.GestorSonidos;
 import Visitor.Visitable;
 import Visitor.Visitor;
 
@@ -17,11 +18,14 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     protected EstadoDireccion  estadoDireccion;
     protected ConstantesTeclado direccion;
     protected boolean enSuelo = true; 
-   
+    protected boolean estaCayendo=true; 
     protected int velocidadY = 0;
     private static final int GRAVEDAD = -1;
     private static final int FUERZA_SALTO = +15;
+    protected HitBox hitbox;
     private static final int Y_SUELO = 310; 
+    protected int posicionYAnterior = 0;
+
 
     public Jugador(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
@@ -32,7 +36,8 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         danioActual = 1; //ver
         danioPorDefecto = 1;
         enSuelo=true;
-       // this.hitbox = new Hitbox(posicionX, posicionY, ancho, alto);
+       // this.hitbox = new HitBox(posicionX, posicionY, ancho, alto);
+          posicionYAnterior = getPosicionY();
         
     }
 
@@ -86,6 +91,7 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     public int getVelocidad() {
         return velocidad;
     }
+     public HitBox getHitBox() { return hitbox; }
 
     public void saltar() {
         //System.out.println("[DEBUG] saltar() llamado - EnSuelo: " + enSuelo + " | Y actual: " + getPosicionY());
@@ -93,6 +99,7 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         if (enSuelo) {
             velocidadY = FUERZA_SALTO;
             enSuelo = false;
+            GestorSonidos.getInstancia().reproducir("salto");
             System.out.println("[DEBUG] ¡Saltando! VelocidadY: " + velocidadY);
         } else {
             System.out.println("[DEBUG] No puede saltar, está en el aire");
@@ -100,7 +107,7 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     }
 
     public void actualizarFisica() {
-        // 1. Aplicar gravedad
+         // 1. Aplicar gravedad
         velocidadY += GRAVEDAD;
 
         // 2. Aplicar movimiento vertical
@@ -115,7 +122,16 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         } else {
             enSuelo = false; 
         }
+        /*  velocidadY += GRAVEDAD;
+        setPosicionY(getPosicionY() + velocidadY);
+        //
+         if (getPosicionY() < 400) {
+        setPosicionY(400);
+        velocidadY = 0;
+        enSuelo = true;
+    }*/
     }
+    
 
     public void mover(){
         int posAnteriorY = getPosicionY();
@@ -129,7 +145,13 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
                        //" | Cambio Y: " + (getPosicionY() - posAnteriorY));
         
         // System.out.println("[DEBUG] Y:" + getPosicionY() + " VelY:" + velocidadY + " Suelo:" + enSuelo);
+        //System.out.println("ME ESTOY MOVIENDO");
         notificarObservers();
+       /*   posicionYAnterior = getPosicionY();
+        estadoDireccion.mover();  // Movimiento horizontal
+        actualizarFisica();       // Aplica gravedad
+        hitbox.actualizar(getPosicionX(), getPosicionY());
+        notificarObservers();*/
 	}
 
     @Override
@@ -140,5 +162,16 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     public boolean muerto(){
         return vidas == 0;
     }
+    /*  public void aterrizarEnPlataforma(int yPlataforma) {
+        setPosicionY(yPlataforma - getAlto());
+        velocidadY = 0;
+        enSuelo = true;
+        hitbox.actualizar(getPosicionX(), getPosicionY());
+    }*/
 
+    public int getPosicionYAnterior() { return posicionYAnterior; }
+    //
+    public void setEnSuelo(boolean enSuelo) {
+    this.enSuelo = enSuelo;
+}
 }

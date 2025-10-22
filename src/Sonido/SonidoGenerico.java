@@ -77,7 +77,6 @@ public class SonidoGenerico implements Sonido {
         }
     }
 
-    
     public void detener() {
         clip.stop();
         clip.close();

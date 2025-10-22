@@ -1,10 +1,14 @@
 package Logica;
+
 import Fabricas.FabricaEntidades;
 import Fabricas.SpritesOriginales;
 import Grafica.ControladorGrafica;
 import Grafica.Observer;
 import Hilos.HiloJugador;
 import Parser.GeneradorNivel;
+import Plataforma.Plataforma;
+import Sonido.GestorSonidos;
+
 import java.util.List;
 
 public class Juego implements ControladorJuego{
@@ -26,6 +30,7 @@ public class Juego implements ControladorJuego{
 
    public void configurar(){
       controladorGrafica.mostrarPantallaJuego();
+     
    } 
 
    // Operaciones para ControladorGrafica
@@ -33,6 +38,7 @@ public class Juego implements ControladorJuego{
    public void iniciar(){
       nivelActual = generadorNivel.generarNivel(0,fabricaEntidades);
       registrarObservers();
+     GestorSonidos.getInstancia().loop("nivel");
       controladorGrafica.mostrarPantallaJuego();
       hiloJugador = new HiloJugador(this);
       hiloJugador.start();
@@ -58,9 +64,22 @@ public class Juego implements ControladorJuego{
    public void moverJugador(){
       if (nivelActual != null && nivelActual.getJugador() != null) {
         nivelActual.getJugador().mover();
+       
       }
    }
+  //
+ /* *public void moverJugador() {
+    if (nivelActual == null || nivelActual.getJugador() == null) return;
+   //
+    Jugador jugador = nivelActual.getJugador();
+   jugador.mover(); // Aplica movimiento + gravedad
 
+    // Detectar colisiones con plataformas
+     for (Plataforma p : nivelActual.getPlataformas()) {
+        p.visit(jugador);
+    }
+   
+   }*/
    public void saltarJugador() {
       nivelActual.getJugador().saltar();
    }
