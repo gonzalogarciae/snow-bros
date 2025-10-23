@@ -12,6 +12,7 @@ public class Entidad implements EntidadLogica{
     protected int posicionY;
     protected Sprites misSprites;
     protected List<Observer> misObservers;
+    protected HitBox hitbox;
 
     public Entidad(Sprites sprites, int posicionX, int posicionY){
         this.misSprites = sprites;
@@ -19,6 +20,9 @@ public class Entidad implements EntidadLogica{
         this.posicionX = posicionX;
         this.posicionY = posicionY;
     }
+
+
+    public HitBox getHitBox() { return hitbox; }
 
     public void setPosicionX(int p){
         posicionX = p;
@@ -48,8 +52,6 @@ public class Entidad implements EntidadLogica{
 			o.actualizar();
 		}
 	}
-
-   Rectangle getBounds();
 
     @Override
     public Sprites getSprites() {

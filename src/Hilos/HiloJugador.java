@@ -12,7 +12,8 @@ public class HiloJugador extends Thread{
 
     public void run(){
         while(true){
-            if(!juego.verificarColision())
+            //if(!juego.JugadorEstaColisionando())
+juego.JugadorEstaColisionando();
                juego.moverJugador();
             try {
                 sleep(16);

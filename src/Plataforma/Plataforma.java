@@ -8,8 +8,8 @@ import Enemigo.Moghera;
 import Enemigo.RanaDeFuego;
 import Enemigo.TrollAmarillo;
 import Fabricas.Sprites;
-import Logica.Entidad;
-import Logica.Jugador;
+import Logica.*;
+import Logica.*;
 import Proyectil.BolaDeNieve;
 import Visitor.Visitor;
 
@@ -19,6 +19,9 @@ public class Plataforma extends Entidad implements Visitor{
 
     public Plataforma(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
+
+        //dimensiones del hitbox de prueba
+        hitbox = new HitBox(posicionX, posicionY, 20, 20);
     }
 
     public int getPuntaje(){

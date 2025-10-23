@@ -111,28 +111,35 @@ public class Juego implements ControladorJuego{
       if (observer != null) {
         siluetaRuta.registrarObserver(observer);
       } else {
-            System.out.println("[INFO] No se creó ObserverGrafico para: " 
-            + siluetaRuta.getClass().getSimpleName() 
-            + " en (" + siluetaRuta.getPosicionX() + ", " + siluetaRuta.getPosicionY() + ")");
-         }
-   }  
-	
-	protected void registrarObserversParaEntidades(List<? extends Entidad> entidades) {
-		for(Entidad entidad : entidades) {
-			Observer observer = controladorGrafica.registrarEntidad(entidad);
-			entidad.registrarObserver(observer);
-		}
-	}
-
-   public boolean verificarColision() {
-      por cada eentidad si interseta
-         for(Entidad ent : nivelActual.getPlataformas())
-            if(jugador.getBounds().intersecta(ent.getBounds()))
-//for (Obstacle obs : obstacles) {
-         //if (jugador.getBounds().intersects(obs.getBounds())) {
-            //return true;  // Collision detected
-         //}
+         System.out.println("[INFO] No se creó ObserverGrafico para: " 
+               + siluetaRuta.getClass().getSimpleName() 
+               + " en (" + siluetaRuta.getPosicionX() + ", " + siluetaRuta.getPosicionY() + ")");
       }
+   }  
+
+   protected void registrarObserversParaEntidades(List<? extends Entidad> entidades) {
+      for(Entidad entidad : entidades) {
+         Observer observer = controladorGrafica.registrarEntidad(entidad);
+         entidad.registrarObserver(observer);
+      }
+   }
+
+   public boolean JugadorEstaColisionando() {
+      //por ahora chequeo las colisiones de las plataformas con  el jugador
+      Jugador j = nivelActual.getJugador();
+      for(Entidad ent : nivelActual.getPlataformas())
+         //si estaba cayendo (cuando actua la gravedad y la velocidad pasa a ser 0 a negativa osea cayendo)
+         //if(j.cayendo)
+         if(j.getHitBox().colisionaCon(ent.getHitBox()))
+         {
+            System.out.println("se esta detectando colision entre el jugador y la plataforma");
+
+               j.enElAire = false;
+               j.cayendo = false;
+            return true;
+         }
+      return false;
+   }
 
    public void reiniciarNivel(){
       //

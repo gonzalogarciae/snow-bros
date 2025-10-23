@@ -9,8 +9,6 @@ import Visitor.Visitor;
 
 public class Jugador extends Entidad implements EntidadJugador,Visitable{
 
-    private Rectangle bounds;
-
     protected int vidas;
     protected int puntaje;
     protected int velocidad;
@@ -25,7 +23,6 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     protected int velocidadY = 0;
     private static final int GRAVEDAD = -1;
     private static final int FUERZA_SALTO = +15;
-    protected HitBox hitbox;
     private static final int Y_SUELO = 310; 
     protected int posicionYAnterior = 0;
 
@@ -39,7 +36,9 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         danioActual = 1; //ver
         danioPorDefecto = 1;
         enSuelo=true;
-       // this.hitbox = new HitBox(posicionX, posicionY, ancho, alto);
+
+        //dimensiones del hitbox de prueba
+        hitbox = new HitBox(posicionX, posicionY, 50, 100);
           posicionYAnterior = getPosicionY();
         
     }
@@ -94,7 +93,6 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     public int getVelocidad() {
         return velocidad;
     }
-     public HitBox getHitBox() { return hitbox; }
 
     public void saltar() {
         //System.out.println("[DEBUG] saltar() llamado - EnSuelo: " + enSuelo + " | Y actual: " + getPosicionY());
@@ -142,20 +140,24 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         estadoDireccion.mover();
         // Física vertical
         actualizarFisica();
-        //System.out.println("[DEBUG] Jugador - Y: " + getPosicionY() + 
-                       //" | VelocidadY: " + velocidadY + 
-                       //" | EnSuelo: " + enSuelo + 
-                       //" | Cambio Y: " + (getPosicionY() - posAnteriorY));
-        
-        // System.out.println("[DEBUG] Y:" + getPosicionY() + " VelY:" + velocidadY + " Suelo:" + enSuelo);
-        //System.out.println("ME ESTOY MOVIENDO");
+        hitbox.actualizar(getPosicionX(), getPosicionY());
         notificarObservers();
        /*   posicionYAnterior = getPosicionY();
         estadoDireccion.mover();  // Movimiento horizontal
         actualizarFisica();       // Aplica gravedad
-        hitbox.actualizar(getPosicionX(), getPosicionY());
         notificarObservers();*/
 	}
+
+   void moverLogs()
+   {
+/*        System.out.println("[DEBUG] Jugador - Y: " + getPosicionY() + */
+                       /*" | VelocidadY: " + velocidadY + */
+                       /*" | EnSuelo: " + enSuelo + */
+                       /*" | Cambio Y: " + (getPosicionY() - posAnteriorY));*/
+        
+        /*System.out.println("ME ESTOY MOVIENDO");*/
+
+   }
 
     @Override
     public void accept(Visitor v){

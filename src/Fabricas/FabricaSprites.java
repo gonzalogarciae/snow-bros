@@ -34,21 +34,24 @@ public abstract class FabricaSprites {
         //mapeoEstadoImagen.put(60, rutaACarpeta + "/jugador_derecha.gif");
 
         //POR EL MOMENTO
-        //izquierda 
+
         mapeoEstadoImagen.put(0, rutaACarpeta + "/jugador.png");
 
-        //derecha 
-        mapeoEstadoImagen.put(180, rutaACarpeta + "/jugador.png");
+        //izquierda 
+        mapeoEstadoImagen.put(-1, rutaACarpeta + "/jugador.png");
 
-        //neutral 
-        mapeoEstadoImagen.put(90, rutaACarpeta + "/jugador.png");
+        //derecha 
+        mapeoEstadoImagen.put(1, rutaACarpeta + "/jugador.png");
+
+        //neutral
+        mapeoEstadoImagen.put(1, rutaACarpeta + "/jugador.png");
 
         mapeoEstadoImagen.put(91, rutaACarpeta + "/jugador_caido.png");
         mapeoEstadoImagen.put(89, rutaACarpeta + "/jugador_escalando.gif");
         mapeoEstadoImagen.put(31, rutaACarpeta + "/jugador_izquierda_invulnerable.gif");
         mapeoEstadoImagen.put(61, rutaACarpeta + "/jugador_derecha_invulnerable.gif");
 
-        return new Sprites(mapeoEstadoImagen, 90);
+        return new Sprites(mapeoEstadoImagen, 0);
     }
     
     

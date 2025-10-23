@@ -1,7 +1,7 @@
 package Enemigo;
 
 import Fabricas.Sprites;
-import Logica.Jugador;
+import Logica.*;
 import Proyectil.BolaDeNieve;
 import Visitor.Visitor;
 
@@ -9,6 +9,7 @@ public class DemonioRojo extends Congelable {
 
     public DemonioRojo(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY, 150, 300, 0);
+        hitbox = new HitBox(posicionX, posicionY, 50, 100); 
     }
 
     @Override
