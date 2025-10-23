@@ -146,6 +146,7 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         estadoDireccion.mover();  // Movimiento horizontal
         actualizarFisica();       // Aplica gravedad
         notificarObservers();*/
+        
 	}
 
    void moverLogs()

@@ -61,18 +61,18 @@ public class PanelPantallaPrincipal extends PanelVista {
 
 	protected void decorarBotonModoOriginal() {
 		transparentarBoton(botonOriginal);
-		botonOriginal.setBounds(250, 280, 310, 90);
+		botonOriginal.setBounds(230, 240, 340, 90);
 	}
 	
 	protected void decorarBotonModoAlternativo() {
 		 transparentarBoton(botonAlternativo);
-         botonAlternativo.setBounds(210, 390, 390, 90);
+         botonAlternativo.setBounds(195, 380, 420, 95);
 
 	}
 
 	 private void decorarBotonPuntajes() {
         transparentarBoton(botonPuntajes);
-        botonPuntajes.setBounds(260, 580, 290, 90);
+        botonPuntajes.setBounds(230, 520, 350, 105);
     }
 
 	
