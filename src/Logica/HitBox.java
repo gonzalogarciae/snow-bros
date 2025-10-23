@@ -20,12 +20,15 @@ public class HitBox {
     public int getX() { 
         return rect.x; 
     }
+
     public int getY() { 
         return rect.y; 
     }
+
     public int getAncho() { 
         return rect.width; 
     }
+    
     public int getAlto() { 
         return rect.height; 
     }
