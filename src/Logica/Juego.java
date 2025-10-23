@@ -39,7 +39,7 @@ public class Juego implements ControladorJuego{
    public void iniciar(){
       nivelActual = generadorNivel.generarNivel(0,fabricaEntidades);
       registrarObservers();
-     GestorSonidos.getInstancia().loop("nivel");
+      GestorSonidos.getInstancia().loop("nivel");
       controladorGrafica.mostrarPantallaJuego();
       hiloJugador = new HiloJugador(this);
       hiloJugador.start();
