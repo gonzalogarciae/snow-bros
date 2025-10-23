@@ -29,7 +29,7 @@ public class Juego implements ControladorJuego{
    // Operaciones para Launcher
 
    public void configurar(){
-      controladorGrafica.mostrarPantallaJuego();
+      controladorGrafica.mostrarPantallaInicial();
      
    } 
 

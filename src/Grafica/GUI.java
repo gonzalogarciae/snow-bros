@@ -8,6 +8,7 @@ import Logica.EntidadLogica;
 
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+import javax.swing.JPanel;
 
 
 public class GUI implements ControladorVistas, ControladorGrafica{
@@ -15,14 +16,23 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 	protected PanelPantallaPrincipal panelPantallaPrincipal;
 	protected PanelPantallaJuego panelPantallaJuego;
 	protected PanelPantallaPuntaje panelPantallaPuntaje;
+	protected PanelPantallaModo panelPantallaModo;
+	protected PanelPantallaCargarPartida panelPantallaCargarPartida;
 	protected ControladorJuego controladorJuego;
+	protected ControladorGrafica controladorGrafica;
+	protected int nivel;
+	protected int modoDeJuego;
+	protected int estiloDeJuego;
 	
 	public GUI() {
 		panelPantallaPuntaje = new PanelPantallaPuntaje(this);
 		panelPantallaPrincipal = new PanelPantallaPrincipal(this);
 		panelPantallaJuego = new PanelPantallaJuego(this);
+		panelPantallaCargarPartida = new PanelPantallaCargarPartida(this);
+		panelPantallaModo = new PanelPantallaModo(this);
 		configurarVentana();
 		registrarOyenteVentana();
+		mostrarPantallaInicial();
 	}
 	
 	protected void configurarVentana() {
@@ -71,20 +81,49 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 		
 	// De interfaz ControladorVistas
 	
-	public void accionarInicioJuego() {
+	public void accionarInicioJuego() { 
+		mostrarPantallaJuego();
 		controladorJuego.iniciar();
+	}
+
+	public void accionarPantallaPrincipal(){
+		mostrarPantallaInicial();
 	}
 	
 	public void accionarPantallaPuntajes() {
-		// To Do
+		//TO DO
 	}
 	
 	public void accionarPantallaModoJuego() {
-		// To Do
+		mostrarPantallaModo();
 	}
 	
-	public void cambiarModoJuego(int modo) {
-		// To Do
+	public void accionarPantallaCargarPartida() {
+		mostrarPantallaCargarPartida();
+	}
+	
+	public void setNivel(int lvl){
+        this.nivel = lvl;
+    }
+
+    public int getNivel(){
+        return nivel;
+    }
+
+	public void setModoJuego(int modo) {
+        this.modoDeJuego = modo;
+    }
+
+	public int getModoDeJuego() {
+        return this.modoDeJuego;
+    }
+
+	public void setEstiloDeJuego(int estilo) {
+    	this.estiloDeJuego = estilo;
+	}	
+
+	public int getEstiloDeJuego() {
+		return this.estiloDeJuego;
 	}
 	
 	// De interfaz ControladorGrafica
@@ -115,15 +154,24 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 		ventana.setContentPane(panelPantallaPrincipal);
 		refrescar();
 	}
+
+	public void mostrarPantallaModo(){
+		ventana.setContentPane(panelPantallaModo);
+		refrescar();
+	}
+
+	public void mostrarPantallaCargarPartida(){
+		ventana.setContentPane(panelPantallaCargarPartida);
+		refrescar();
+	}
 	
 	public void mostrarPantallaJuego() {
 		ventana.setContentPane(panelPantallaJuego);
-		
 		refrescar();
 	}
 
 	public void mostrarPantallaFinJuego() {
-		// To Do
+		//TO DO 
 	}
 	
 	protected void refrescar() {

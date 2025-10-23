@@ -1,5 +1,11 @@
 package Grafica;
 
+import java.awt.Image;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+import javax.swing.Icon;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 
@@ -7,7 +13,8 @@ public class PanelPantallaPrincipal extends PanelVista {
 	
 	private static final long serialVersionUID = -3884090044789061650L;
 	private JLabel imagenFondo;
-	private JButton botonIniciar;
+	private JButton botonOriginal;
+	private JButton botonAlternativo;
 	private JButton botonPuntajes;
 
 	public PanelPantallaPrincipal(ControladorVistas controladorVistas) {
@@ -15,40 +22,94 @@ public class PanelPantallaPrincipal extends PanelVista {
 		setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
 		setLayout(null);
 		agregarImagenFondo();
-		agregarBotonIniciar();
-		agregarBotonPuntaje();
+		agregarBotonModoOriginal();
+		agregarBotonModoAlternativo();
+		agregarBotonPuntajes();
+
 	}
 	
 	protected void agregarImagenFondo() {
-		
+		imagenFondo = new JLabel();
+		ImageIcon iconoImagen = new ImageIcon(this.getClass().getResource("/Imagenes/Pantallas/pantalla_inicial.png"));
+		Image imagenEscalada = iconoImagen.getImage().getScaledInstance(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO, Image.SCALE_SMOOTH);
+		Icon iconoImagenEscalado = new ImageIcon(imagenEscalada);
+		imagenFondo.setIcon(iconoImagenEscalado);
+		imagenFondo.setBounds(0,0, ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
+		add(imagenFondo);
 	}
 	
-	protected void agregarBotonIniciar() {
-		
+	protected void agregarBotonModoOriginal() {
+		botonOriginal = new JButton();
+		decorarBotonModoOriginal();
+		registrarOyenteBotonModoOriginal();
+		add(botonOriginal);
 	}
 	
-	protected void agregarBotonPuntaje() {
-		
+	protected void agregarBotonModoAlternativo() {
+		botonAlternativo = new JButton();
+		decorarBotonModoAlternativo();
+		registrarOyenteBotonModoAlternativo();
+		add(botonAlternativo);
 	}
 	
-	protected void decorarBotonIniciar() {
-		
+	private void agregarBotonPuntajes() {
+        botonPuntajes = new JButton();
+        decorarBotonPuntajes();
+        registrarOyenteBotonPuntajes();
+        add(botonPuntajes);
+    }
+
+	protected void decorarBotonModoOriginal() {
+		transparentarBoton(botonOriginal);
+		botonOriginal.setBounds(250, 280, 310, 90);
 	}
 	
-	protected void decorarBotonPuntajes() {
-		
+	protected void decorarBotonModoAlternativo() {
+		 transparentarBoton(botonAlternativo);
+         botonAlternativo.setBounds(210, 390, 390, 90);
+
 	}
+
+	 private void decorarBotonPuntajes() {
+        transparentarBoton(botonPuntajes);
+        botonPuntajes.setBounds(260, 580, 290, 90);
+    }
+
 	
-	protected void registrarOyenteBotonIniciar() {
-		
+	protected void registrarOyenteBotonModoOriginal() {
+		botonOriginal.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				controladorVistas.setModoJuego(1);
+                controladorVistas.accionarPantallaModoJuego();
+                controladorVistas.setNivel(1);
+
+			}
+		});
 	}
+
+	private void registrarOyenteBotonPuntajes() {
+        botonPuntajes.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                controladorVistas.accionarPantallaPuntajes();
+            }
+        });
+    }
+
 	
-	protected void registrarOyenteBotonPuntajes() {
-		
+	protected void registrarOyenteBotonModoAlternativo() {
+		botonAlternativo.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				controladorVistas.setModoJuego(2);
+                controladorVistas.accionarPantallaModoJuego();
+                controladorVistas.setNivel(1);
+
+			}
+		});
 	}
 	
 	protected void transparentarBoton(JButton boton) {
-		
+		boton.setOpaque(false);
+		boton.setContentAreaFilled(false);
+		boton.setBorderPainted(false);
 	}
-	
 }

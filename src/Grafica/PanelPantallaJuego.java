@@ -134,7 +134,7 @@ public class PanelPantallaJuego extends PanelVista {
 	
 	protected void agregarPanelJuegoConFondoYScroll() {
 		imagenFondoPanelJuego = new JLabel();
-		ImageIcon iconoImagen = new ImageIcon(this.getClass().getResource("/Imagenes/fondoJuego1.png"));
+		ImageIcon iconoImagen = new ImageIcon(this.getClass().getResource("/Imagenes/Pantallas/fondoJuego1.png"));
 		Image imagenEscalada = iconoImagen.getImage().getScaledInstance(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.LONGITUD_JUEGO, Image.SCALE_SMOOTH);
 		ImageIcon iconoImagenEscalado = new ImageIcon(imagenEscalada);
 		imagenFondoPanelJuego.setIcon(iconoImagenEscalado);
@@ -165,7 +165,7 @@ public class PanelPantallaJuego extends PanelVista {
 	
 	protected void agregarImagenFondoPanelInformacion() {
 		imagenFondoPanelInformacion = new JLabel();
-		ImageIcon iconoImagen = new ImageIcon(this.getClass().getResource("/Imagenes/pantallaInformacion.png"));
+		ImageIcon iconoImagen = new ImageIcon(this.getClass().getResource("/Imagenes/Pantallas/pantallaInformacion.png"));
 		Image imagenEscalada = iconoImagen.getImage().getScaledInstance(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_INFORMACION_ALTO, Image.SCALE_SMOOTH);
 		Icon iconoImagenEscalado = new ImageIcon(imagenEscalada);
 		imagenFondoPanelInformacion.setIcon(iconoImagenEscalado);
