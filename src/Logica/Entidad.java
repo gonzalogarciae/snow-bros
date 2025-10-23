@@ -49,6 +49,8 @@ public class Entidad implements EntidadLogica{
 		}
 	}
 
+   Rectangle getBounds();
+
     @Override
     public Sprites getSprites() {
         return misSprites;

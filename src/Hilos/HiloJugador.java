@@ -12,7 +12,8 @@ public class HiloJugador extends Thread{
 
     public void run(){
         while(true){
-            juego.moverJugador();
+            if(!juego.verificarColision())
+               juego.moverJugador();
             try {
                 sleep(16);
             } catch (InterruptedException e) {

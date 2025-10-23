@@ -33,6 +33,7 @@ public class Juego implements ControladorJuego{
      
    } 
 
+
    // Operaciones para ControladorGrafica
 
    public void iniciar(){
@@ -122,6 +123,16 @@ public class Juego implements ControladorJuego{
 			entidad.registrarObserver(observer);
 		}
 	}
+
+   public boolean verificarColision() {
+      por cada eentidad si interseta
+         for(Entidad ent : nivelActual.getPlataformas())
+            if(jugador.getBounds().intersecta(ent.getBounds()))
+//for (Obstacle obs : obstacles) {
+         //if (jugador.getBounds().intersects(obs.getBounds())) {
+            //return true;  // Collision detected
+         //}
+      }
 
    public void reiniciarNivel(){
       //

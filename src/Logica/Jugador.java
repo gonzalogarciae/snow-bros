@@ -9,10 +9,13 @@ import Visitor.Visitor;
 
 public class Jugador extends Entidad implements EntidadJugador,Visitable{
 
+    private Rectangle bounds;
+
     protected int vidas;
     protected int puntaje;
     protected int velocidad;
-    public boolean enElAire;
+    public boolean enElAire = false;
+    public boolean cayendo = false;
     protected int danioActual;
     protected int danioPorDefecto;
     protected EstadoDireccion  estadoDireccion;
