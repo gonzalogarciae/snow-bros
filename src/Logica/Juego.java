@@ -4,6 +4,7 @@ import Fabricas.FabricaEntidades;
 import Fabricas.SpritesOriginales;
 import Grafica.ControladorGrafica;
 import Grafica.Observer;
+import Hilos.HiloEnemigos;
 import Hilos.HiloJugador;
 import Obstaculo.Obstaculo;
 import Parser.GeneradorNivel;
@@ -11,11 +12,10 @@ import Plataforma.Plataforma;
 import PowerUp.PowerUp;
 import Proyectil.Proyectil;
 import Sonido.GestorSonidos;
-import Visitor.Visitor;
 
-import java.util.LinkedList;
 import java.util.List;
 
+import Enemigo.Congelable;
 import Enemigo.Enemigo;
 
 public class Juego implements ControladorJuego{
@@ -25,6 +25,7 @@ public class Juego implements ControladorJuego{
    protected ControladorGrafica controladorGrafica;
    protected FabricaEntidades fabricaEntidades;
    protected HiloJugador hiloJugador;
+   protected HiloEnemigos hiloEnemigos;
    protected GeneradorNivel generadorNivel;
 
    public Juego(ControladorGrafica controladorGrafica){
@@ -47,7 +48,9 @@ public class Juego implements ControladorJuego{
       GestorSonidos.getInstancia().loop("nivel");
       controladorGrafica.mostrarPantallaJuego();
       hiloJugador = new HiloJugador(this);
+      hiloEnemigos = new HiloEnemigos(this);
       hiloJugador.start();
+      hiloEnemigos.start();
    }
 
    public void cambiarModoJuego(int modo) {
@@ -74,11 +77,11 @@ public class Juego implements ControladorJuego{
    }
    
    private void detectarColisionDesdeJugador() {
-        Jugador jugador = nivelActual.getJugador();
+      Jugador jugador = nivelActual.getJugador();
 
-        //supongamos el peor de los casos SIEMPRE ESTA CAYENDO
-        //DEJO QUE LA COLISION CON LA PLATAFORMA SI ESTA ENCIMA DE ELLA LO PONGA DE VUELTA EN EL SUELO
-        jugador.enSuperficieChequeo = false;
+      //supongamos el peor de los casos SIEMPRE ESTA CAYENDO
+      //DEJO QUE LA COLISION CON LA PLATAFORMA SI ESTA ENCIMA DE ELLA LO PONGA DE VUELTA EN EL SUELO
+      jugador.enSuperficieChequeo = false;
       
       //for (Obstaculo obstaculo : nivelActual.getObstaculos()){
          //if (jugador.getHitBox().colisionaCon(obstaculo.getHitBox())){
@@ -110,36 +113,46 @@ public class Juego implements ControladorJuego{
       }
    }
 
-   // public void moverEnemigos(){
-   //    LinkedList<Entidad> enemigosMoviles = creacionListaEnemigosMoviles();
-   //    for (Entidad entidad : enemigosMoviles){
-   //       entidad.mover();
-   //    }
-   //    detectarColisionDesdeEnemigo(); 
-   // }
+   public void moverEnemigos(){
+      for (Enemigo enemigo : nivelActual.getEnemigos()){
+         //enemigo.mover();
+      }
+      for (Proyectil proyectil : nivelActual.getProyectiles()){
+         //proyectil.mover();
+      }
+      detectarColisionDesdeEnemigo(); 
+   }
 
-   // private LinkedList<Entidad> creacionListaEnemigosMoviles() {
-   //    LinkedList<Entidad> enemigosMoviles = new LinkedList<>();
-   //    enemigosMoviles.addAll(nivelActual.getEnemigos());
-   //    enemigosMoviles.addAll(nivelActual.getProyectiles());
-   //    return enemigosMoviles;
-   // }
-
-
-   // private void detectarColisionDesdeEnemigo(){
-   //    for (Enemigo jefe : nivelActual.getEnemigos()){
-   //       for (Enemigo e : nivelActual.getEnemigos()){
-   //          if (enemigo.getHitBox().colisionaCon(e.getHitBox())){
-   //             enemigo.accept(e);
-   //          }
-   //       }
-   //          }
-   //       }
-   //    }
-   // }
-
-   //
- 
+   private void detectarColisionDesdeEnemigo(){
+      for (Congelable congelable : nivelActual.getCongelables()){
+         for (Obstaculo obstaculo : nivelActual.getObstaculos()){
+            if (congelable.getHitBox().colisionaCon(obstaculo.getHitBox())){
+               congelable.accept(obstaculo);
+            }
+         }
+         for (Enemigo enemigo : nivelActual.getEnemigos()){
+            if (congelable.getHitBox().colisionaCon(enemigo.getHitBox())){
+               congelable.accept(enemigo);
+            }
+         }
+         for (Plataforma plataforma : nivelActual.getPlataformas()){
+            if (congelable.getHitBox().colisionaCon(plataforma.getHitBox())){
+               congelable.accept(plataforma);
+            }
+         }
+         for (PowerUp power : nivelActual.getPowerUps()){
+            if (congelable.getHitBox().colisionaCon(power.getHitBox())){
+               congelable.accept(power);
+            }
+         }
+         for (Proyectil proyectil : nivelActual.getProyectiles()){
+            if (congelable.getHitBox().colisionaCon(proyectil.getHitBox())){
+               congelable.accept(proyectil);
+            }
+         }
+      } 
+   }
+   
    public void saltarJugador() {
       nivelActual.getJugador().saltar();
    }
