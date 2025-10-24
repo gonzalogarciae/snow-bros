@@ -5,11 +5,18 @@ import Fabricas.SpritesOriginales;
 import Grafica.ControladorGrafica;
 import Grafica.Observer;
 import Hilos.HiloJugador;
+import Obstaculo.Obstaculo;
 import Parser.GeneradorNivel;
 import Plataforma.Plataforma;
+import PowerUp.PowerUp;
+import Proyectil.Proyectil;
 import Sonido.GestorSonidos;
+import Visitor.Visitor;
 
+import java.util.LinkedList;
 import java.util.List;
+
+import Enemigo.Enemigo;
 
 public class Juego implements ControladorJuego{
    
@@ -30,9 +37,7 @@ public class Juego implements ControladorJuego{
 
    public void configurar(){
       controladorGrafica.mostrarPantallaInicial();
-     
    } 
-
 
    // Operaciones para ControladorGrafica
 
@@ -43,8 +48,6 @@ public class Juego implements ControladorJuego{
       controladorGrafica.mostrarPantallaJuego();
       hiloJugador = new HiloJugador(this);
       hiloJugador.start();
-      
-      
    }
 
    public void cambiarModoJuego(int modo) {
@@ -65,22 +68,70 @@ public class Juego implements ControladorJuego{
    public void moverJugador(){
       if (nivelActual != null && nivelActual.getJugador() != null) {
         nivelActual.getJugador().mover();
+        detectarColisionDesdeJugador();
        
       }
    }
-  //
- /* *public void moverJugador() {
-    if (nivelActual == null || nivelActual.getJugador() == null) return;
-   //
-    Jugador jugador = nivelActual.getJugador();
-   jugador.mover(); // Aplica movimiento + gravedad
-
-    // Detectar colisiones con plataformas
-     for (Plataforma p : nivelActual.getPlataformas()) {
-        p.visit(jugador);
-    }
    
-   }*/
+   private void detectarColisionDesdeJugador() {
+      Jugador jugador = nivelActual.getJugador();
+      for (Obstaculo obstaculo : nivelActual.getObstaculos()){
+         if (jugador.getHitBox().colisionaCon(obstaculo.getHitBox())){
+            jugador.accept(obstaculo);
+         }
+      }
+      for (Plataforma plataforma : nivelActual.getPlataformas()){
+         if (jugador.getHitBox().colisionaCon(plataforma.getHitBox())){
+            jugador.accept(plataforma);
+         }
+      }
+      for (Enemigo enemigo: nivelActual.getEnemigos()){
+         if (jugador.getHitBox().colisionaCon(enemigo.getHitBox())){
+            jugador.accept(enemigo);
+         }
+      }
+      for (PowerUp power : nivelActual.getPowerUps()){
+         if (jugador.getHitBox().colisionaCon(power.getHitBox())){
+            jugador.accept(power);
+         }
+      }
+      for (Proyectil proyectil : nivelActual.getProyectiles()){
+         if (jugador.getHitBox().colisionaCon(proyectil.getHitBox())){
+            jugador.accept(proyectil);
+         }
+      }
+   }
+
+   // public void moverEnemigos(){
+   //    LinkedList<Entidad> enemigosMoviles = creacionListaEnemigosMoviles();
+   //    for (Entidad entidad : enemigosMoviles){
+   //       entidad.mover();
+   //    }
+   //    detectarColisionDesdeEnemigo(); 
+   // }
+
+   // private LinkedList<Entidad> creacionListaEnemigosMoviles() {
+   //    LinkedList<Entidad> enemigosMoviles = new LinkedList<>();
+   //    enemigosMoviles.addAll(nivelActual.getEnemigos());
+   //    enemigosMoviles.addAll(nivelActual.getProyectiles());
+   //    return enemigosMoviles;
+   // }
+
+
+   // private void detectarColisionDesdeEnemigo(){
+   //    for (Enemigo jefe : nivelActual.getEnemigos()){
+   //       for (Enemigo e : nivelActual.getEnemigos()){
+   //          if (enemigo.getHitBox().colisionaCon(e.getHitBox())){
+   //             enemigo.accept(e);
+   //          }
+   //       }
+   //          }
+   //       }
+   //    }
+   // }
+
+   //
+ 
    public void saltarJugador() {
       nivelActual.getJugador().saltar();
    }
@@ -100,14 +151,7 @@ public class Juego implements ControladorJuego{
 	}
 	
    protected void registrarObserverSilueta(Silueta siluetaRuta) {
-      if (siluetaRuta == null) {
-        System.err.println("[ERROR] Se intentó registrar una Silueta null!");
-        Thread.dumpStack();
-        return; // skip registration entirely
-      }
-
       Observer observer = controladorGrafica.registrarSilueta(siluetaRuta);
-
       if (observer != null) {
         siluetaRuta.registrarObserver(observer);
       } else {
@@ -122,23 +166,6 @@ public class Juego implements ControladorJuego{
          Observer observer = controladorGrafica.registrarEntidad(entidad);
          entidad.registrarObserver(observer);
       }
-   }
-
-   public boolean JugadorEstaColisionando() {
-      //por ahora chequeo las colisiones de las plataformas con  el jugador
-      Jugador j = nivelActual.getJugador();
-      for(Entidad ent : nivelActual.getPlataformas())
-         //si estaba cayendo (cuando actua la gravedad y la velocidad pasa a ser 0 a negativa osea cayendo)
-         //if(j.cayendo)
-         if(j.getHitBox().colisionaCon(ent.getHitBox()))
-         {
-            System.out.println("se esta detectando colision entre el jugador y la plataforma");
-
-               j.enElAire = false;
-               j.cayendo = false;
-            return true;
-         }
-      return false;
    }
 
    public void reiniciarNivel(){

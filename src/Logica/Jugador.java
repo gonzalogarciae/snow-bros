@@ -12,7 +12,7 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     protected int vidas;
     protected int puntaje;
     protected int velocidad;
-    public boolean enElAire = false;
+    public boolean enElAire = false; 
     public boolean cayendo = false;
     protected int danioActual;
     protected int danioPorDefecto;
@@ -39,7 +39,7 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
 
         //dimensiones del hitbox de prueba
         hitbox = new HitBox(posicionX, posicionY, 50, 100);
-          posicionYAnterior = getPosicionY();
+        posicionYAnterior = getPosicionY();
         
     }
 
@@ -48,15 +48,6 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
 		this.misSprites.setEstadoActual(getClaveRepresentandoEstado());
 		notificarObservers();
 	}
-
-    protected int getClaveRepresentandoEstado(){
-      //return estadoDireccion.getDireccionEnGrados();
-       return getClaveEstadoSimplificada();
-    }
-
-    protected int getClaveEstadoSimplificada(){
-      return estadoDireccion.getDireccion();
-    }
 
     public void setVelocidad(int velocidad, int tiempo){
         this.velocidad += velocidad;
@@ -72,6 +63,15 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
 
     public void setDanio(int danio, int tiempo){
         this.danioActual += danio;
+    }
+
+    protected int getClaveRepresentandoEstado(){
+      //return estadoDireccion.getDireccionEnGrados();
+       return getClaveEstadoSimplificada();
+    }
+
+    protected int getClaveEstadoSimplificada(){
+      return estadoDireccion.getDireccion();
     }
 
     @Override
@@ -176,9 +176,11 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         hitbox.actualizar(getPosicionX(), getPosicionY());
     }*/
 
-    public int getPosicionYAnterior() { return posicionYAnterior; }
-    //
+    public int getPosicionYAnterior() {
+        return posicionYAnterior; 
+    }
+
     public void setEnSuelo(boolean enSuelo) {
-    this.enSuelo = enSuelo;
-}
+        this.enSuelo = enSuelo;
+    }
 }

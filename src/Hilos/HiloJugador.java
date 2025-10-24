@@ -12,16 +12,13 @@ public class HiloJugador extends Thread{
 
     public void run(){
         while(true){
-            //if(!juego.JugadorEstaColisionando())
-juego.JugadorEstaColisionando();
-               juego.moverJugador();
+            juego.moverJugador();
             try {
                 sleep(16);
             } catch (InterruptedException e) {
-                // TODO Auto-generated catch block
                 e.printStackTrace();
             }
-        }
-    }
-
+        }   
+    }    
 }
+    

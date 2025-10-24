@@ -6,6 +6,7 @@ import Enemigo.Enemigo;
 import Obstaculo.Obstaculo;
 import Plataforma.Plataforma;
 import PowerUp.PowerUp;
+import Proyectil.Proyectil;
 
 public class Nivel {
 
@@ -16,6 +17,7 @@ public class Nivel {
     private LinkedList<Plataforma> plataformas;
     private LinkedList<Enemigo> enemigos;
     private LinkedList<PowerUp> powerUps;
+    private LinkedList<Proyectil> proyectiles;
 
     public Nivel(int n) {
         this.numero = n;
@@ -23,6 +25,7 @@ public class Nivel {
         this.plataformas = new LinkedList<>();
         this.enemigos = new LinkedList<>();
         this.powerUps = new LinkedList<>();
+        this.proyectiles = new LinkedList<>();
     }
 
     public int getNumero() {
@@ -49,6 +52,10 @@ public class Nivel {
         return powerUps;
     }
 
+    public LinkedList<Proyectil> getProyectiles(){
+        return proyectiles;
+    }
+
     public Silueta getSilueta(){
         return silueta;
     }
@@ -71,5 +78,9 @@ public class Nivel {
 
     public void agregarEnemigo(Enemigo e) {
         enemigos.add(e);
+    }
+
+    public void agregarProyectil(Proyectil proyectil){
+        proyectiles.add(proyectil);
     }
 }
