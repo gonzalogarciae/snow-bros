@@ -21,10 +21,6 @@ public class Entidad implements EntidadLogica{
         this.posicionY = posicionY;
     }
 
-    public HitBox getHitBox() { 
-        return hitbox; 
-    }
-
     public void setPosicionX(int p){
         posicionX = p;
     }
@@ -40,6 +36,14 @@ public class Entidad implements EntidadLogica{
     public int getPosicionY(){
         return posicionY;
     }
+
+    public HitBox getHitBox() { 
+        return hitbox; 
+    }
+
+    public Sprites getSprites() {
+        return misSprites;
+    }
     
     public void registrarObserver(Observer observer) {
 		this.misObservers.add(observer);
@@ -54,10 +58,5 @@ public class Entidad implements EntidadLogica{
 			o.actualizar();
 		}
 	}
-
-    @Override
-    public Sprites getSprites() {
-        return misSprites;
-    }
     
 }

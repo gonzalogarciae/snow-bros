@@ -2,6 +2,7 @@ package Logica;
 
 import java.util.LinkedList;
 
+import Enemigo.Congelable;
 import Enemigo.Enemigo;
 import Obstaculo.Obstaculo;
 import Plataforma.Plataforma;
@@ -18,6 +19,7 @@ public class Nivel {
     private LinkedList<Enemigo> enemigos;
     private LinkedList<PowerUp> powerUps;
     private LinkedList<Proyectil> proyectiles;
+    private LinkedList<Congelable> congelables;
 
     public Nivel(int n) {
         this.numero = n;
@@ -26,6 +28,7 @@ public class Nivel {
         this.enemigos = new LinkedList<>();
         this.powerUps = new LinkedList<>();
         this.proyectiles = new LinkedList<>();
+        this.congelables = new LinkedList<>();
     }
 
     public int getNumero() {
@@ -60,6 +63,10 @@ public class Nivel {
         return silueta;
     }
 
+    public LinkedList<Congelable> getCongelables(){
+        return congelables;
+    }
+
     public void agregarJugador(Jugador j) {
         this.jugador = j;
     }
@@ -82,5 +89,9 @@ public class Nivel {
 
     public void agregarProyectil(Proyectil proyectil){
         proyectiles.add(proyectil);
+    }
+
+    public void agregarCongelable(Congelable congelable){
+        congelables.add(congelable);
     }
 }

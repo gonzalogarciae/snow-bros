@@ -16,6 +16,7 @@ import Visitor.Visitor;
 import java.util.LinkedList;
 import java.util.List;
 
+import Enemigo.Congelable;
 import Enemigo.Enemigo;
 
 public class Juego implements ControladorJuego{
@@ -102,36 +103,57 @@ public class Juego implements ControladorJuego{
       }
    }
 
-   // public void moverEnemigos(){
-   //    LinkedList<Entidad> enemigosMoviles = creacionListaEnemigosMoviles();
-   //    for (Entidad entidad : enemigosMoviles){
-   //       entidad.mover();
-   //    }
-   //    detectarColisionDesdeEnemigo(); 
-   // }
+   public void moverEnemigos(){
+      LinkedList<Entidad> enemigosMoviles = creacionListaEntidadesMoviles();
+      for (Entidad entidad : enemigosMoviles){
+         //entidad.mover();
+      }
+      detectarColisionDesdeEnemigo(); 
+   }
 
-   // private LinkedList<Entidad> creacionListaEnemigosMoviles() {
-   //    LinkedList<Entidad> enemigosMoviles = new LinkedList<>();
-   //    enemigosMoviles.addAll(nivelActual.getEnemigos());
-   //    enemigosMoviles.addAll(nivelActual.getProyectiles());
-   //    return enemigosMoviles;
-   // }
+   private LinkedList<Entidad> creacionListaEntidadesMoviles() {
+      LinkedList<Entidad> enemigosMoviles = new LinkedList<>();
+      enemigosMoviles.addAll(nivelActual.getEnemigos());
+      enemigosMoviles.addAll(nivelActual.getProyectiles());
+      // ver plataforma movil
+      return enemigosMoviles;
+   }
 
 
-   // private void detectarColisionDesdeEnemigo(){
-   //    for (Enemigo jefe : nivelActual.getEnemigos()){
-   //       for (Enemigo e : nivelActual.getEnemigos()){
-   //          if (enemigo.getHitBox().colisionaCon(e.getHitBox())){
-   //             enemigo.accept(e);
-   //          }
-   //       }
-   //          }
-   //       }
-   //    }
-   // }
+   private void detectarColisionDesdeEnemigo(){
+      for (Congelable congelable : nivelActual.getCongelables()){
+         for (Obstaculo obstaculo : nivelActual.getObstaculos()){
+            if (congelable.getHitBox().colisionaCon(obstaculo.getHitBox())){
+               congelable.accept(obstaculo);
+            }
+         }
 
-   //
- 
+         for (Enemigo enemigo : nivelActual.getEnemigos()){
+            if (congelable.getHitBox().colisionaCon(enemigo.getHitBox())){
+               congelable.accept(enemigo);
+            }
+         }
+
+         for (Plataforma plataforma : nivelActual.getPlataformas()){
+            if (congelable.getHitBox().colisionaCon(plataforma.getHitBox())){
+               congelable.accept(plataforma);
+            }
+         }
+
+         for (PowerUp power : nivelActual.getPowerUps()){
+            if (congelable.getHitBox().colisionaCon(power.getHitBox())){
+               congelable.accept(power);
+            }
+         }
+
+         for (Proyectil proyectil : nivelActual.getProyectiles()){
+            if (congelable.getHitBox().colisionaCon(proyectil.getHitBox())){
+               congelable.accept(proyectil);
+            }
+         }
+      } 
+   }
+
    public void saltarJugador() {
       nivelActual.getJugador().saltar();
    }

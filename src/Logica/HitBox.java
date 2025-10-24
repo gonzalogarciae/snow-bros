@@ -3,7 +3,7 @@ package Logica;
 import java.awt.Rectangle;
 
 public class HitBox {
-    private Rectangle rect;
+    protected Rectangle rect;
 
     public HitBox(int x, int y, int ancho, int alto) {
         rect = new Rectangle(x, y, ancho, alto);
