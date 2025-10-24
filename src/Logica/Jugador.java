@@ -101,6 +101,7 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
             velocidadY = FUERZA_SALTO;
             enSuelo = false;
             GestorSonidos.getInstancia().reproducir("salto");
+            misSprites.setEstadoActual(2);
             System.out.println("[DEBUG] ¡Saltando! VelocidadY: " + velocidadY);
         } else {
             System.out.println("[DEBUG] No puede saltar, está en el aire");

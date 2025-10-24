@@ -13,7 +13,7 @@ public class PocionAzul extends PowerUp {
 
     @Override
 	public void visit(Jugador jugador){
-		jugador.setVelocidad(1, 7);
+		jugador.setVelocidad(3, 7);
 		//ver
 	}
 }
