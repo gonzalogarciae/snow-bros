@@ -44,6 +44,7 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     }
 
     public void setDireccion(int direccion){
+       System.out.println("direccion: " + direccion);
 		estadoDireccion.cambiarDireccion(direccion);
 		this.misSprites.setEstadoActual(getClaveRepresentandoEstado());
 		notificarObservers();
@@ -66,12 +67,7 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     }
 
     protected int getClaveRepresentandoEstado(){
-      //return estadoDireccion.getDireccionEnGrados();
-       return getClaveEstadoSimplificada();
-    }
-
-    protected int getClaveEstadoSimplificada(){
-      return estadoDireccion.getDireccion();
+       return estadoDireccion.getDireccion();
     }
 
     @Override
@@ -101,7 +97,13 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
             velocidadY = FUERZA_SALTO;
             enSuelo = false;
             GestorSonidos.getInstancia().reproducir("salto");
-            misSprites.setEstadoActual(2);
+
+
+            if(estadoDireccion.getDireccion() == -1)
+               misSprites.setEstadoActual(3);
+            else
+               misSprites.setEstadoActual(2);
+
             System.out.println("[DEBUG] ¡Saltando! VelocidadY: " + velocidadY);
         } else {
             System.out.println("[DEBUG] No puede saltar, está en el aire");

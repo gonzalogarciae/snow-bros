@@ -30,7 +30,6 @@ public class Plataforma extends Entidad implements Visitor{
 
     @Override
     public void visit(Jugador j) {
-       System.out.println("snow bro?");
        j.enElAire = false;
     }
 
