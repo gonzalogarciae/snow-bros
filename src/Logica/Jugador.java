@@ -25,6 +25,7 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     private static final int FUERZA_SALTO = +15;
     private static final int Y_SUELO = 310; 
     protected int posicionYAnterior = 0;
+    public Object setSprites;
 
 
     public Jugador(Sprites sprites, int posicionX, int posicionY){
@@ -64,6 +65,10 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
 
     public void setDanio(int danio, int tiempo){
         this.danioActual += danio;
+    }
+
+    public void setSprites(int clave){
+        this.misSprites.setEstadoActual(clave);
     }
 
     protected int getClaveRepresentandoEstado(){

@@ -33,8 +33,11 @@ public abstract class FabricaSprites {
         //mapeoEstadoImagen.put(30, rutaACarpeta + "/jugador_izquierda.gif");
         //mapeoEstadoImagen.put(60, rutaACarpeta + "/jugador_derecha.gif");
 
-        //neutral
-        mapeoEstadoImagen.put(0, rutaACarpeta + "/jugador_parado_derecha.png");
+        //neutral derecha
+        mapeoEstadoImagen.put(1, rutaACarpeta + "/jugador_parado_derecha.png");
+
+        //neutral izquierda
+        mapeoEstadoImagen.put(-1, rutaACarpeta + "/jugador_parado_izquierda.png");
 
         //izquierda 
         mapeoEstadoImagen.put(-1, rutaACarpeta + "/jugador_caminar_izquierda.gif");
