@@ -18,6 +18,7 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 	protected PanelPantallaPuntaje panelPantallaPuntaje;
 	protected PanelPantallaModo panelPantallaModo;
 	protected PanelPantallaCargarPartida panelPantallaCargarPartida;
+	protected PanelPantallaPuntaje panelPantallaPuntajes;
 	protected ControladorJuego controladorJuego;
 	protected ControladorGrafica controladorGrafica;
 	protected int nivel;
@@ -91,7 +92,7 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 	}
 	
 	public void accionarPantallaPuntajes() {
-		//TO DO
+		mostrarPantallaPuntajes();
 	}
 	
 	public void accionarPantallaModoJuego() {
@@ -125,8 +126,6 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 	public int getEstiloDeJuego() {
 		return this.estiloDeJuego;
 	}
-	
-	// De interfaz ControladorGrafica
 
 	public void registrarControladorJuego(ControladorJuego controladorJuego){
 		this.controladorJuego = controladorJuego;
@@ -167,6 +166,11 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 	
 	public void mostrarPantallaJuego() {
 		ventana.setContentPane(panelPantallaJuego);
+		refrescar();
+	}
+
+	public void mostrarPantallaPuntajes() {
+		ventana.setContentPane(panelPantallaPuntaje);
 		refrescar();
 	}
 

@@ -1,0 +1,5 @@
+Pedro:500
+Maria:300
+Ricardo:200
+Juan:100
+Sandra:80
