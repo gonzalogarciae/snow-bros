@@ -11,8 +11,6 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     protected int vidas;
     protected int puntaje;
     protected int velocidad;
-    public boolean enElAire = false;
-    public boolean cayendo = false;
     protected int danioActual;
     protected int danioPorDefecto;
     protected EstadoDireccion  estadoDireccion;
@@ -22,8 +20,8 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     public int velocidadY = 0;
     private static final int GRAVEDAD = -1;
     private static final int FUERZA_SALTO = 15;
-    protected int posicionYAnterior = 0;
     public int alto;
+    boolean ultimaDireccionDerecha = true;
 
 
     public Jugador(Sprites sprites, int posicionX, int posicionY){
@@ -34,26 +32,50 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         velocidad = 3;
         danioActual = 1;
         danioPorDefecto = 1;
+
+        //IMPORTANTE vamos a inicializarlo como si estuviera cayendo
         enSuelo = false;
+        estaCayendo = true;
 
         hitbox = new HitBox(posicionX, posicionY, 50, 100);
         alto = 100;
-        posicionYAnterior = getPosicionY();
     }
 
     public void setDireccion(int direccion){
-        estadoDireccion.cambiarDireccion(direccion);
-        this.misSprites.setEstadoActual(getClaveRepresentandoEstado());
-        notificarObservers();
+       estadoDireccion.cambiarDireccion(direccion);
+       System.out.println("estado actual es " + getClaveRepresentandoEstado() + " con direccion: " + estadoDireccion.getDireccion());
+       notificarObservers();
     }
 
-    protected int getClaveRepresentandoEstado(){
-        return getClaveEstadoSimplificada();
+    protected int getClaveRepresentandoEstado() {
+       int ret = 0;  // Initialize ret variable
+
+       int direccionHorizontal = estadoDireccion.getDireccion();
+
+       if(direccionHorizontal == 0)
+       {
+          if(ultimaDireccionDerecha)
+             ret = 1;
+          else
+             ret = -1;
+       }
+
+       if(direccionHorizontal == 1)
+          ret = 2;
+       if(direccionHorizontal == -1)
+          ret = -2;
+
+       if(ret == 2)
+          ultimaDireccionDerecha = true;
+       else if(ret == -2)
+          ultimaDireccionDerecha = false;
+
+       if(!enSuelo)
+          ret = ultimaDireccionDerecha? 3 : -3;
+
+       return ret;  // Return the final value of ret
     }
 
-    protected int getClaveEstadoSimplificada(){
-        return estadoDireccion.getDireccion();
-    }
 
     public void setVelocidad(int velocidad, int tiempo){
         this.velocidad += velocidad;
@@ -74,6 +96,11 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     @Override
     public Sprites getSprites() {
         return misSprites;
+    }
+
+    public void setSprites(int n)
+    {
+
     }
 
     @Override
@@ -102,8 +129,16 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         }
     }
 
+    public void aterrizoEnSuperficie()
+    {
+       enSuelo = true;
+       estaCayendo = false;
+       System.out.println("jugador deberia estar sobre el piso de una plataforma");
+    }
+
     public void actualizarFisica() {
         // 1. Aplicar gravedad
+       if(enSuelo) return;
         velocidadY += GRAVEDAD;
 
         // 2. Aplicar movimiento vertical
@@ -114,19 +149,17 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
 
         // 3. NO modificar enSuelo aquí - lo maneja JugadorEstaColisionando()
         // Solo actualizar estaCayendo
-        if(velocidad<0){
-            estaCayendo=true;
-        }
-        else {
-            estaCayendo=false;
-            velocidadY=0;
-        }
+        if(velocidadY<0) estaCayendo=true;
+        else 
+           estaCayendo=false;
     }
 
     public void mover(){
-        posicionYAnterior = getPosicionY();
         estadoDireccion.mover();
         actualizarFisica();
+
+       this.misSprites.setEstadoActual(getClaveRepresentandoEstado());
+
         hitbox.actualizar(getPosicionX(), getPosicionY());
         notificarObservers();
     }
@@ -138,10 +171,6 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
 
     public boolean muerto(){
         return vidas == 0;
-    }
-
-    public int getPosicionYAnterior() { 
-        return posicionYAnterior; 
     }
 
     public void setEnSuelo(boolean enSuelo) {

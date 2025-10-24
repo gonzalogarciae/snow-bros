@@ -21,7 +21,7 @@ public class Plataforma extends Entidad implements Visitor{
         super(sprites, posicionX, posicionY);
         
         // Por defecto, la distancia al piso es 0 (puede cambiarse según el sprite)
-        distanciaAlPiso = 0;
+        distanciaAlPiso = 60;
         
         // Dimensiones del hitbox de prueba
         // Ajustamos la Y del hitbox sumando el offset
@@ -43,12 +43,6 @@ public class Plataforma extends Entidad implements Visitor{
         return distanciaAlPiso;
     }
     
-    public void setDistanciaAlPiso(int distanciaAlPiso){
-        this.distanciaAlPiso = distanciaAlPiso;
-        // Actualizar el hitbox con el nuevo offset
-        hitbox = new HitBox(getPosicionX(), getPosicionY() + distanciaAlPiso, 
-                           hitbox.getAncho(), hitbox.getAlto());
-    }
     
     // Método para obtener la Y real donde el jugador debe aterrizar
     public int getYSuperficie(){
@@ -58,8 +52,8 @@ public class Plataforma extends Entidad implements Visitor{
 
     @Override
     public void visit(Jugador j) {
-       System.out.println("snow bro?");
-       j.enElAire = false;
+       if(j.estaCayendo)
+          j.aterrizoEnSuperficie();
     }
 
     @Override

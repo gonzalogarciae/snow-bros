@@ -76,36 +76,16 @@ public class Juego implements ControladorJuego{
    private void detectarColisionDesdeJugador() {
         Jugador jugador = nivelActual.getJugador();
       
-      // Activar estaCayendo si velocidadY es negativa
-      if (jugador.velocidadY < 0) {
-         jugador.estaCayendo = true;
-      }
       
-      // Resetear enSuelo antes de chequear colisiones
-      boolean hayColisionConPlataforma = false;
+      //for (Obstaculo obstaculo : nivelActual.getObstaculos()){
+         //if (jugador.getHitBox().colisionaCon(obstaculo.getHitBox())){
+            //jugador.accept(obstaculo);
+         //}
+      //}
       
-      for (Obstaculo obstaculo : nivelActual.getObstaculos()){
-         if (jugador.getHitBox().colisionaCon(obstaculo.getHitBox())){
-            jugador.accept(obstaculo);
-         }
-      }
-      
-      for (Plataforma plataforma : nivelActual.getPlataformas()){
-         if (jugador.getHitBox().colisionaCon(plataforma.getHitBox())){
-            boolean estabaCayendo = jugador.estaCayendo;
+      for (Plataforma plataforma : nivelActual.getPlataformas())
+         if (jugador.getHitBox().colisionaCon(plataforma.getHitBox()))
             jugador.accept(plataforma);
-            // Si estaba cayendo y ya no está, significa que aterrizó
-            if (estabaCayendo && !jugador.estaCayendo) {
-               hayColisionConPlataforma = true;
-               System.out.println("esta colicionando");
-            }
-         }
-      }
-      
-      // Si no hubo colisión con ninguna plataforma, no está en suelo
-      if (!hayColisionConPlataforma && jugador.velocidadY < 0) {
-         jugador.enSuelo = false;
-      }
       
       for (Enemigo enemigo: nivelActual.getEnemigos()){
          if (jugador.getHitBox().colisionaCon(enemigo.getHitBox())){
