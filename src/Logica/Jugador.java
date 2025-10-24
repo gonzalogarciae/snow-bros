@@ -22,6 +22,7 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     private static final int FUERZA_SALTO = 15;
     public int alto;
     boolean ultimaDireccionDerecha = true;
+    public boolean enSuperficieChequeo = true;
 
 
     public Jugador(Sprites sprites, int posicionX, int posicionY){
@@ -38,7 +39,7 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         estaCayendo = true;
 
         hitbox = new HitBox(posicionX, posicionY, 50, 100);
-        alto = 100;
+        alto = posicionY - 100/2;
     }
 
     public void setDireccion(int direccion){
@@ -136,10 +137,19 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
        System.out.println("jugador deberia estar sobre el piso de una plataforma");
     }
 
+    public int getPosicionjugadorPiesY()
+    {
+       return getPosicionY() - hitbox.getAlto() / 2;
+    }
+
     public void actualizarFisica() {
         // 1. Aplicar gravedad
        if(enSuelo) return;
         velocidadY += GRAVEDAD;
+
+        if(velocidadY < 0) estaCayendo=true;
+        else 
+           estaCayendo=false;
 
         // 2. Aplicar movimiento vertical
         int nuevaY = getPosicionY() + velocidadY;
@@ -149,9 +159,6 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
 
         // 3. NO modificar enSuelo aquí - lo maneja JugadorEstaColisionando()
         // Solo actualizar estaCayendo
-        if(velocidadY<0) estaCayendo=true;
-        else 
-           estaCayendo=false;
     }
 
     public void mover(){

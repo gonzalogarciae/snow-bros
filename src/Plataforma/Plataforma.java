@@ -25,14 +25,14 @@ public class Plataforma extends Entidad implements Visitor{
         
         // Dimensiones del hitbox de prueba
         // Ajustamos la Y del hitbox sumando el offset
-        hitbox = new HitBox(posicionX, posicionY + distanciaAlPiso, 20, 20);
+        hitbox = new HitBox(posicionX, posicionY + distanciaAlPiso, 25, 5);
     }
     
     // Constructor alternativo para especificar el offset
     public Plataforma(Sprites sprites, int posicionX, int posicionY, int distanciaAlPiso){
         super(sprites, posicionX, posicionY);
         this.distanciaAlPiso = distanciaAlPiso;
-        hitbox = new HitBox(posicionX, posicionY + distanciaAlPiso, 20, 20);
+        hitbox = new HitBox(posicionX, posicionY + distanciaAlPiso, 25, 5);
     }
 
     public int getPuntaje(){
@@ -46,14 +46,34 @@ public class Plataforma extends Entidad implements Visitor{
     
     // Método para obtener la Y real donde el jugador debe aterrizar
     public int getYSuperficie(){
-        return getPosicionY() + distanciaAlPiso + hitbox.getAlto();
+        return getPosicionY() + distanciaAlPiso;
     }
  
 
     @Override
     public void visit(Jugador j) {
        if(j.estaCayendo)
+       {
+          int jugadorPosY = j.getPosicionY();
+          //System.out.println("jugador aterrizo con pies en " + j.getPosicionY() + " con superficie de plataforma en " + getYSuperficie());
           j.aterrizoEnSuperficie();
+
+                j.enSuperficieChequeo = true;
+       }
+       else
+       {
+          //System.out.println("chequeando posicion del jugador de los pieces en " + j.getPosicionjugadorPiesY() + " con superficie de plataforma en " + getYSuperficie());
+          //int jugadorPosY = j.getPosicionjugadorPiesY();
+          int jugadorPosY = j.getPosicionY();
+          if(jugadorPosY <= getYSuperficie() + 20)
+             if(jugadorPosY >= getYSuperficie() - 20)
+             {
+                j.enSuperficieChequeo = true;
+                return;
+             }
+          //System.out.println("no entro en el rango de colision");
+       }
+
     }
 
     @Override

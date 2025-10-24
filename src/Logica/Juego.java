@@ -75,7 +75,10 @@ public class Juego implements ControladorJuego{
    
    private void detectarColisionDesdeJugador() {
         Jugador jugador = nivelActual.getJugador();
-      
+
+        //supongamos el peor de los casos SIEMPRE ESTA CAYENDO
+        //DEJO QUE LA COLISION CON LA PLATAFORMA SI ESTA ENCIMA DE ELLA LO PONGA DE VUELTA EN EL SUELO
+        jugador.enSuperficieChequeo = false;
       
       //for (Obstaculo obstaculo : nivelActual.getObstaculos()){
          //if (jugador.getHitBox().colisionaCon(obstaculo.getHitBox())){
@@ -86,6 +89,9 @@ public class Juego implements ControladorJuego{
       for (Plataforma plataforma : nivelActual.getPlataformas())
          if (jugador.getHitBox().colisionaCon(plataforma.getHitBox()))
             jugador.accept(plataforma);
+
+      if(!jugador.enSuperficieChequeo)
+         jugador.enSuelo = false;
       
       for (Enemigo enemigo: nivelActual.getEnemigos()){
          if (jugador.getHitBox().colisionaCon(enemigo.getHitBox())){
