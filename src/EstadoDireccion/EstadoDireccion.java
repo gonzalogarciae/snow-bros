@@ -28,8 +28,8 @@ public class EstadoDireccion {
         if (direccion != ConstantesTeclado.NEUTRAL) {
             if (nuevaX < 0) {
                 nuevaX = 0;
-            } else if (nuevaX > ConstantesVistas.PANEL_ANCHO - 50) {
-                       nuevaX = ConstantesVistas.PANEL_ANCHO - 50;
+            } else if (nuevaX > ConstantesVistas.PANEL_ANCHO - 100) {
+                       nuevaX = ConstantesVistas.PANEL_ANCHO - 100;
             }
              jugador.setPosicionX(nuevaX);
             

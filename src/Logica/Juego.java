@@ -115,10 +115,10 @@ public class Juego implements ControladorJuego{
 
    public void moverEnemigos(){
       for (Enemigo enemigo : nivelActual.getEnemigos()){
-         //enemigo.mover();
+         enemigo.mover();
       }
       for (Proyectil proyectil : nivelActual.getProyectiles()){
-         //proyectil.mover();
+         proyectil.mover();
       }
       detectarColisionDesdeEnemigo(); 
    }
