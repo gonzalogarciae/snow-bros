@@ -25,6 +25,7 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     private static final int FUERZA_SALTO = +15;
     private static final int Y_SUELO = 310; 
     protected int posicionYAnterior = 0;
+    boolean ultimaDireccionDerecha = true;
 
 
     public Jugador(Sprites sprites, int posicionX, int posicionY){
@@ -36,6 +37,7 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         danioActual = 1; //ver
         danioPorDefecto = 1;
         enSuelo=true;
+        ultimaDireccionDerecha = true;
 
         //dimensiones del hitbox de prueba
         hitbox = new HitBox(posicionX, posicionY, 50, 100);
@@ -44,7 +46,7 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     }
 
     public void setDireccion(int direccion){
-       System.out.println("direccion: " + direccion);
+       ultimaDireccionDerecha = direccion == 1? true : false;
 		estadoDireccion.cambiarDireccion(direccion);
 		this.misSprites.setEstadoActual(getClaveRepresentandoEstado());
 		notificarObservers();
@@ -67,7 +69,26 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     }
 
     protected int getClaveRepresentandoEstado(){
-       return estadoDireccion.getDireccion();
+
+       if(estadoDireccion.getDireccion() == 0)
+       {
+          if(ultimaDireccionDerecha)
+             return 1;
+          return -1;
+       }
+
+       if(estadoDireccion.getDireccion() == 1)
+          return 2;
+       if(estadoDireccion.getDireccion() == -1)
+          return -2;
+
+       if(!enSuelo)
+       {
+          if(ultimaDireccionDerecha)
+             return 3;
+          return -3;
+       }
+       return 0;
     }
 
     @Override
@@ -97,12 +118,6 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
             velocidadY = FUERZA_SALTO;
             enSuelo = false;
             GestorSonidos.getInstancia().reproducir("salto");
-
-
-            if(estadoDireccion.getDireccion() == -1)
-               misSprites.setEstadoActual(3);
-            else
-               misSprites.setEstadoActual(2);
 
             System.out.println("[DEBUG] ¡Saltando! VelocidadY: " + velocidadY);
         } else {
