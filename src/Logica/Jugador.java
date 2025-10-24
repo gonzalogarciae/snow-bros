@@ -68,6 +68,10 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         this.danioActual += danio;
     }
 
+    public void setSprites(int clave){
+        this.misSprites.setEstadoActual(clave);
+    }
+
     protected int getClaveRepresentandoEstado(){
 
        if(estadoDireccion.getDireccion() == 0)

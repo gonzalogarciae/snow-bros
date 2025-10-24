@@ -33,25 +33,28 @@ public abstract class FabricaSprites {
         //mapeoEstadoImagen.put(30, rutaACarpeta + "/jugador_izquierda.gif");
         //mapeoEstadoImagen.put(60, rutaACarpeta + "/jugador_derecha.gif");
 
-        //neutral
-        mapeoEstadoImagen.put(0, rutaACarpeta + "/jugador_parado_derecha.png");
+        //neutral derecha
+        mapeoEstadoImagen.put(1, rutaACarpeta + "/jugador_parado_derecha.png");
+
+        //neutral izquierda
+        mapeoEstadoImagen.put(-1, rutaACarpeta + "/jugador_parado_izquierda.png");
 
         //izquierda 
-        mapeoEstadoImagen.put(-1, rutaACarpeta + "/jugador_caminar_izquierda.gif");
+        mapeoEstadoImagen.put(-2, rutaACarpeta + "/jugador_caminar_izquierda.gif");
 
         //derecha 
-        mapeoEstadoImagen.put(1, rutaACarpeta + "/jugador_caminar_derecha.gif");
+        mapeoEstadoImagen.put(2, rutaACarpeta + "/jugador_caminar_derecha.gif");
 
         //saltar
-        mapeoEstadoImagen.put(2, rutaACarpeta + "/jugador_saltar_derecha.png");
-        mapeoEstadoImagen.put(3, rutaACarpeta + "/jugador_saltar_izquierda.png");
+        mapeoEstadoImagen.put(3, rutaACarpeta + "/jugador_saltar_derecha.png");
+        mapeoEstadoImagen.put(-3, rutaACarpeta + "/jugador_saltar_izquierda.png");
 
         mapeoEstadoImagen.put(91, rutaACarpeta + "/jugador_caido.png");
         mapeoEstadoImagen.put(89, rutaACarpeta + "/jugador_escalando.gif");
         mapeoEstadoImagen.put(31, rutaACarpeta + "/jugador_izquierda_invulnerable.gif");
         mapeoEstadoImagen.put(61, rutaACarpeta + "/jugador_derecha_invulnerable.gif");
 
-        return new Sprites(mapeoEstadoImagen, 0);
+        return new Sprites(mapeoEstadoImagen, 1);
     }
     
     
