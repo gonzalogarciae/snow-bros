@@ -46,8 +46,8 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     }
 
     public void setDireccion(int direccion){
-       ultimaDireccionDerecha = direccion == 1? true : false;
 		estadoDireccion.cambiarDireccion(direccion);
+      System.out.println("clave de estado: " + getClaveRepresentandoEstado());
 		this.misSprites.setEstadoActual(getClaveRepresentandoEstado());
 		notificarObservers();
 	}
@@ -72,28 +72,34 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         this.misSprites.setEstadoActual(clave);
     }
 
-    protected int getClaveRepresentandoEstado(){
+protected int getClaveRepresentandoEstado() {
+    int ret = 0;  // Initialize ret variable
 
-       if(estadoDireccion.getDireccion() == 0)
-       {
-          if(ultimaDireccionDerecha)
-             return 1;
-          return -1;
-       }
+    int direccionHorizontal = estadoDireccion.getDireccion();
 
-       if(estadoDireccion.getDireccion() == 1)
-          return 2;
-       if(estadoDireccion.getDireccion() == -1)
-          return -2;
-
-       if(!enSuelo)
-       {
-          if(ultimaDireccionDerecha)
-             return 3;
-          return -3;
-       }
-       return 0;
+    if(direccionHorizontal == 0)
+    {
+       if(ultimaDireccionDerecha)
+          ret = 1;
+       else
+          ret = -1;
     }
+
+    if(direccionHorizontal == 1)
+       ret = 2;
+    if(direccionHorizontal == -1)
+       ret = -2;
+
+    if(ret == 2)
+       ultimaDireccionDerecha = true;
+    else if(ret == -2)
+       ultimaDireccionDerecha = false;
+
+    if(velocidadY != 0)
+       ret = ultimaDireccionDerecha? 3 : -3;
+
+    return ret;  // Return the final value of ret
+}
 
     @Override
     public Sprites getSprites() {
