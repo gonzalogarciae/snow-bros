@@ -5,6 +5,7 @@ import javax.swing.JFrame;
 import Logica.ControladorJuego;
 import Logica.EntidadJugador;
 import Logica.EntidadLogica;
+import Sonido.GestorSonidos;
 
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
@@ -152,6 +153,7 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 
 	public void mostrarPantallaInicial() {
 		ventana.setContentPane(panelPantallaPrincipal);
+		GestorSonidos.getInstancia().loop("panelPantalla");
 		refrescar();
 	}
 
@@ -167,6 +169,7 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 	
 	public void mostrarPantallaJuego() {
 		ventana.setContentPane(panelPantallaJuego);
+		GestorSonidos.getInstancia().detener("panelPantalla");
 		refrescar();
 	}
 
