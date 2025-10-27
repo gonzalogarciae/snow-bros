@@ -10,11 +10,54 @@ public class Moghera extends Jefe {
         super(sprites, posicionX, posicionY, 5000, 1000, 0);
     }
 
-    public void visit(Jugador j){
-        //hacer
+    public void visit(Jugador jugador) {
+        jugador.decrementarVidas(3);
+        jugador.detenerPor(2000);
     }
 
     public void visit(BolaDeNieve b){
         //hacer
+    }
+
+    @Override
+    public void visit(RanaDeFuego r) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+    }
+
+    @Override
+    public void visit(TrollAmarillo t) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+    }
+
+    @Override
+    public void visit(DemonioRojo d) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+    }
+
+    @Override
+    public void visit(Fantasma f) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+    }
+
+    @Override
+    public void visit(Calabaza c) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+    }
+
+    @Override
+    public void visit(Moghera m) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+    }
+
+    @Override
+    public void visit(Kamakichi k) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'visit'");
     }
 }

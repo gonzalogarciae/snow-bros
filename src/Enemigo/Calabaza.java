@@ -13,16 +13,9 @@ public class Calabaza extends Congelable {
         hitbox = new HitBox(posicionX, posicionY, 50, 100); 
     }
 
-    public void lanzarHabilidad(){
-        //hacer
-    }
-
-    public void accept(Visitor c){
-        //hacer
-    }
-
-    public void visit(Jugador j){
-        //hacer
+    public void visit(Jugador jugador) {
+        jugador.decrementarVidas(1);
+        jugador.detenerPor(2000);
     }
 
     public void visit(RanaDeFuego r){
@@ -46,6 +39,22 @@ public class Calabaza extends Congelable {
     }
 
     public void visit(BolaDeNieve b){
+        //hacer
+    }
+
+    public void visit(Moghera m) {
+        // TODO 
+    }
+
+    public void visit(Kamakichi k) {
+        // TODO 
+    }
+
+    public void lanzarHabilidad(){
+        //hacer
+    }
+
+    public void accept(Visitor c){
         //hacer
     }
 }

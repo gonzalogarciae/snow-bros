@@ -12,15 +12,9 @@ public class DemonioRojo extends CongelableVisitable {
         hitbox = new HitBox(posicionX, posicionY, 50, 100); 
     }
 
-    @Override
-    public void accept(Visitor c){
-        //hacer
-    }
-
-    public void visit(Jugador j){
-        System.out.println("[COLISION] DemonioRojo golpea al Jugador");
-        j.setVidas(1);
-        j.detenerPor(2000);
+    public void visit(Jugador jugador){
+        jugador.decrementarVidas(1);
+        jugador.detenerPor(2000);
     }
 
     public void visit(RanaDeFuego r){
@@ -44,6 +38,23 @@ public class DemonioRojo extends CongelableVisitable {
     }
 
     public void visit(BolaDeNieve b){
+        //hacer
+    }
+
+    @Override
+    public void visit(Moghera m) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+    }
+
+    @Override
+    public void visit(Kamakichi k) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+    }
+
+    @Override
+    public void accept(Visitor c){
         //hacer
     }
 }

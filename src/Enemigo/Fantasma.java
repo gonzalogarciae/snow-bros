@@ -3,6 +3,7 @@ package Enemigo;
 import Fabricas.Sprites;
 import Logica.HitBox;
 import Logica.Jugador;
+import Proyectil.BolaDeNieve;
 
 public class Fantasma extends Enemigo {
 
@@ -11,8 +12,9 @@ public class Fantasma extends Enemigo {
         hitbox = new HitBox(posicionX, posicionY, 50, 100); 
     }
 
-    public void visit(Jugador j){
-        //hacer
+    public void visit(Jugador jugador){
+        jugador.decrementarVidas(3);
+        jugador.detenerPor(2000);
     }
 
     public void visit(RanaDeFuego r){
@@ -33,5 +35,17 @@ public class Fantasma extends Enemigo {
 
     public void visit(Calabaza c){
         //hacer
+    }
+
+    public void visit(Moghera m) {
+        // TODO 
+    }
+
+    public void visit(Kamakichi k) {
+        // TODO 
+    }
+
+    public void visit(BolaDeNieve b) {
+        // TODO 
     }
 }
