@@ -18,7 +18,9 @@ public class DemonioRojo extends CongelableVisitable {
     }
 
     public void visit(Jugador j){
-        //hacer
+        System.out.println("[COLISION] DemonioRojo golpea al Jugador");
+        j.setVidas(1);
+        j.detenerPor(2000);
     }
 
     public void visit(RanaDeFuego r){

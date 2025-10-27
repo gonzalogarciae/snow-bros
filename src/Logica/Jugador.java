@@ -28,6 +28,9 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     public boolean enSuperficieChequeo = true;
     public boolean enParedChequeo=false;
     protected Integer posicionBloqueadaX = null;
+    protected boolean detenido = false;
+    protected int tiempoDetenido = 0; 
+
 
 
     public Jugador(Sprites sprites, int posicionX, int posicionY){
@@ -96,8 +99,14 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         this.puntaje += puntaje;
     }
 
-    public void setVidas(int vidas){
+    /*public void setVidas(int vidas){
         this.vidas += vidas;
+    }*/
+
+    public void setVidas(int cantidad){
+        this.vidas -= cantidad;
+        if(this.vidas < 0) 
+            this.vidas = 0;
     }
 
     public void setDanio(int danio, int tiempo){
@@ -193,18 +202,26 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         // Solo actualizar estaCayendo
     }
 
+    
     public void mover(){
-        estadoDireccion.mover();
-        if (posicionBloqueadaX != null && enParedChequeo) {
-            setPosicionX(posicionBloqueadaX); // Mantener en la posición bloqueada
+        if(!detenido){
+            estadoDireccion.mover();
+            if (posicionBloqueadaX != null && enParedChequeo) {
+                setPosicionX(posicionBloqueadaX);
+            } else {
+                posicionBloqueadaX = null; 
+            }
         } else {
-            posicionBloqueadaX = null; // Limpiar si ya no está bloqueado
+            System.out.println("[DEBUG] Jugador detenido, no se mueve horizontalmente");
         }
+
         actualizarFisica();
+
         this.misSprites.setEstadoActual(getClaveRepresentandoEstado());
         hitbox.actualizar(getPosicionX(), getPosicionY());
         notificarObservers(); 
-    }
+}
+
 
     public void bloqueadoPorParedIzquierda() {
         enParedChequeo = true;
@@ -212,6 +229,22 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         //estadoDireccion.cambiarDireccion(0);
         velocidadX = 0;
         System.out.println("[JUGADOR] Bloqueado por pared izquierda");
+    }
+
+     public void detenerPor(int duracionMs){
+        detenido = true;
+        tiempoDetenido = duracionMs;
+    }
+
+    // Actualizar detención cada frame
+    public void actualizarDetencion(int deltaMs){
+        if(detenido){
+            tiempoDetenido -= deltaMs;
+            if(tiempoDetenido <= 0){
+                detenido = false;
+                tiempoDetenido = 0;
+            }
+        }
     }
 
     public void bloqueadoPorParedDerecha() {
