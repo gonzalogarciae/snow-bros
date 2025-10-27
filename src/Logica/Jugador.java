@@ -8,6 +8,8 @@ import Visitor.Visitor;
 
 public class Jugador extends Entidad implements EntidadJugador,Visitable{
 
+    protected int nivel;
+    protected int tiempoRestante;
     protected int vidas;
     protected int puntaje;
     protected int velocidad;
@@ -36,6 +38,8 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         velocidad = 3;
         danioActual = 1;
         danioPorDefecto = 1;
+        nivel = 1;              
+        tiempoRestante = 300;
 
         //IMPORTANTE vamos a inicializarlo como si estuviera cayendo
         enSuelo = false;
@@ -122,6 +126,26 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     public int getVelocidad() {
         return velocidad;
     }
+
+    public int getTiempoRestante() {
+    return tiempoRestante;
+}
+
+
+    public int getNivel() {
+        return nivel;
+    }
+
+    public void decrementarTiempo() {
+        if (tiempoRestante > 0) {
+            tiempoRestante--;
+        }
+    }
+
+    public void setNivel(int nivel) {
+        this.nivel = nivel;
+    }
+
     public void JugadorPared(){
 
     }

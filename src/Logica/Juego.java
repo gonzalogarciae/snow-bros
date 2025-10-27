@@ -65,6 +65,13 @@ public class Juego implements ControladorJuego{
 
    }
 
+   public void actualizarTiempo() {
+      if (nivelActual != null && nivelActual.getJugador() != null) {
+         nivelActual.getJugador().decrementarTiempo();
+         nivelActual.getJugador().notificarObservers();
+      }
+   }
+
    public void cambiarDireccionJugador(int direccion) {
       System.out.println("[DEBUG] Cambiando dirección del jugador a: " + direccion + "°");
       nivelActual.getJugador().setDireccion(direccion);
@@ -209,3 +216,4 @@ public class Juego implements ControladorJuego{
    //}
     	
 }
+

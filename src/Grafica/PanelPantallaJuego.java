@@ -22,6 +22,9 @@ public class PanelPantallaJuego extends PanelVista {
 	private JLabel imagenFondoPanelInformacion;
 	private JScrollPane panelScrollJuego;
 	private JLabel labelPuntaje;
+	private JLabel labelNivel;
+	private JLabel labelVidas;
+	private JLabel labelTiempo;
 
 	public PanelPantallaJuego(ControladorVistas controladorVistas) {
 		super(controladorVistas);
@@ -91,9 +94,10 @@ public class PanelPantallaJuego extends PanelVista {
 	}
 	
 	protected void actualizarLabelsInformacion(EntidadJugador jugador) {
-		//labelPuntaje.setText( textoConCantidadDigitos(jugador.getPuntaje(), 5) );
-		labelPuntaje.setText( textoConCantidadDigitos(0, 5) );
-		//faltaria nivel actual, tiempo disponible y vidas restantes como info disponible 
+		labelPuntaje.setText(textoConCantidadDigitos(jugador.getPuntaje(), 5));
+		labelNivel.setText(textoConCantidadDigitos(jugador.getNivel(), 5));
+		labelVidas.setText(textoConCantidadDigitos(jugador.getVidas(), 3));
+		labelTiempo.setText(textoConCantidadDigitos(jugador.getTiempoRestante(), 3));
 		
 	}
 	
@@ -179,9 +183,30 @@ public class PanelPantallaJuego extends PanelVista {
 	}
 	
 	protected void agregarLabelsEditablesInformacion() {
-    	labelPuntaje = new JLabel("00000"); 
-    	labelPuntaje.setBounds(20, 10, 100, 30); // adjust x, y, width, height
-    	panelInformacion.add(labelPuntaje);
+
+    	labelNivel = new JLabel("00001");
+		labelNivel.setBounds(110, 15, 80, 30);
+		labelNivel.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 20));
+		labelNivel.setForeground(java.awt.Color.WHITE);
+		imagenFondoPanelInformacion.add(labelNivel);
+
+		labelPuntaje = new JLabel("00000");
+		labelPuntaje.setBounds(330, 15, 100, 30);
+		labelPuntaje.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 20));
+		labelPuntaje.setForeground(java.awt.Color.WHITE);
+		imagenFondoPanelInformacion.add(labelPuntaje);
+
+		labelVidas = new JLabel("3");
+		labelVidas.setBounds(520, 15, 60, 30);
+		labelVidas.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 20));
+		labelVidas.setForeground(java.awt.Color.WHITE);
+		imagenFondoPanelInformacion.add(labelVidas);
+		
+		labelTiempo = new JLabel("300");
+		labelTiempo.setBounds(725, 15, 80, 30);
+		labelTiempo.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 20));
+		labelTiempo.setForeground(java.awt.Color.WHITE);
+		imagenFondoPanelInformacion.add(labelTiempo);
 
 	}
 	

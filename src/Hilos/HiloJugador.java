@@ -5,6 +5,7 @@ import Logica.Juego;
 public class HiloJugador extends Thread{
     
     protected Juego juego;
+    private int contadorFrames = 0;
 
     public HiloJugador(Juego juego){
         this.juego = juego;
@@ -13,6 +14,11 @@ public class HiloJugador extends Thread{
     public void run(){
         while(true){
             juego.moverJugador();
+             contadorFrames++;
+            if (contadorFrames >= 60) {
+                juego.actualizarTiempo();
+                contadorFrames = 0; // Reiniciar contador
+            }
             try {
                 sleep(16);
             } catch (InterruptedException e) {
