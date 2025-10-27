@@ -1,13 +1,12 @@
 package Enemigo;
 
-import java.util.Random;
-
 import Fabricas.Sprites;
+import Grafica.ConstantesVistas;
 import Logica.Entidad;
 import Logica.Jugador;
 import Proyectil.BolaDeNieve;
 import Visitor.Visitor;
-import Grafica.ConstantesVistas;
+import java.util.Random;
 
 public class Enemigo extends Entidad implements Visitor{
 
@@ -154,6 +153,7 @@ public class Enemigo extends Entidad implements Visitor{
             direccionAnterior = direccion;
         }
         
+        this.misSprites.setEstadoActual(direccion);
         hitbox.actualizar(getPosicionX(), getPosicionY());
         notificarObservers();
     }
@@ -174,5 +174,7 @@ public class Enemigo extends Entidad implements Visitor{
             direccion = 1;
             posicionX = limiteIzquierdo; 
         }
+        
+
     }
 }

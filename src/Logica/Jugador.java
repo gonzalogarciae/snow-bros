@@ -15,6 +15,7 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     protected int velocidad;
     protected int danioActual;
     protected int danioPorDefecto;
+    protected boolean estaCorriendo = false;
     public EstadoDireccion  estadoDireccion;
     protected ConstantesTeclado direccion;
     protected boolean enSuelo = true; 
@@ -82,10 +83,18 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
                 ultimaDireccionDerecha = false;
        }
 
+       if(estaCorriendo){
+            ret = ultimaDireccionDerecha? 4 : -4;
+       }
+
        if(!enSuelo)
           ret = ultimaDireccionDerecha? 3 : -3;
 
        return ret;  
+    }
+
+    public void setEstaCorriendo(boolean corriendo){
+        this.estaCorriendo = corriendo;
     }
     
     public void setVelocidad(int velocidad, int tiempo){
@@ -236,44 +245,44 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         return vidas == 0;
     }
 
-  public boolean isEnSuelo() {
-    return enSuelo;
-}
+    public boolean isEnSuelo() {
+        return enSuelo;
+    }
 
-public void setEnSuelo(boolean enSuelo) {
-    this.enSuelo = enSuelo;
-}
+    public void setEnSuelo(boolean enSuelo) {
+        this.enSuelo = enSuelo;
+    }
 
-public boolean isEstaCayendo() {
-    return estaCayendo;
-}
+    public boolean isEstaCayendo() {
+        return estaCayendo;
+    }
 
-public void setEstaCayendo(boolean estaCayendo) {
-    this.estaCayendo = estaCayendo;
-}
+    public void setEstaCayendo(boolean estaCayendo) {
+        this.estaCayendo = estaCayendo;
+    }
 
-public boolean isEnSuperficieChequeo() {
-    return enSuperficieChequeo;
-}
+    public boolean isEnSuperficieChequeo() {
+        return enSuperficieChequeo;
+    }
 
-public void setEnSuperficieChequeo(boolean enSuperficieChequeo) {
-    this.enSuperficieChequeo = enSuperficieChequeo;
-}
+    public void setEnSuperficieChequeo(boolean enSuperficieChequeo) {
+        this.enSuperficieChequeo = enSuperficieChequeo;
+    }
 
-public boolean isEnParedChequeo() {
-    return enParedChequeo;
-}
+    public boolean isEnParedChequeo() {
+        return enParedChequeo;
+    }
 
-public void setEnParedChequeo(boolean enParedChequeo) {
-    this.enParedChequeo = enParedChequeo;
-}
-public int getVelocidadY() {
-    return velocidadY;
-}
+    public void setEnParedChequeo(boolean enParedChequeo) {
+        this.enParedChequeo = enParedChequeo;
+    }
+    public int getVelocidadY() {
+        return velocidadY;
+    }
 
-public void setVelocidadY(int velocidadY) {
-    this.velocidadY = velocidadY;
-}
+    public void setVelocidadY(int velocidadY) {
+        this.velocidadY = velocidadY;
+    }
 
     public int getAlto() {
         return hitbox.getAlto();

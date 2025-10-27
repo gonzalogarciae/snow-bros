@@ -7,8 +7,8 @@ public class PocionVerde extends PowerUp {
 
 	protected int puntaje = 300;
 
-    public PocionVerde(Sprites sprites, int posicionX, int posicionY, int puntaje) {
-		super(sprites, posicionX, posicionY, 300);
+    public PocionVerde(Sprites sprites, int posicionX, int posicionY) {
+		super(sprites, posicionX, posicionY);
 	}
 
     @Override

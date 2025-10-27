@@ -1,11 +1,11 @@
 package Fabricas;
 
-import Logica.*;
 import Enemigo.*;
+import Logica.*;
 import Obstaculo.*;
+import Plataforma.*;
 import PowerUp.*;
 import Proyectil.*;
-import Plataforma.*;
 
 public class FabricaEntidades {
 
@@ -57,27 +57,27 @@ public class FabricaEntidades {
         return trampa;
     }
 
-    public PocionAzul getPocionAzul(int x, int y,int puntaje) {
+    public PocionAzul getPocionAzul(int x, int y) {
         Sprites spritesPocionAzul = fabricaSprites.getPocionAzul();
-        PocionAzul pocionAzul = new PocionAzul(spritesPocionAzul, x, y,puntaje);
+        PocionAzul pocionAzul = new PocionAzul(spritesPocionAzul, x, y);
         return pocionAzul;
     }
 
-    public PocionVerde getPocionVerde(int x, int y,int puntaje) {
+    public PocionVerde getPocionVerde(int x, int y) {
         Sprites spritesPocionVerde = fabricaSprites.getPocionVerde();
-        PocionVerde pocionVerde = new PocionVerde(spritesPocionVerde, x, y,puntaje);
+        PocionVerde pocionVerde = new PocionVerde(spritesPocionVerde, x, y);
         return pocionVerde;
     }
 
-    public PocionRoja getPocionRoja(int x, int y,int puntaje) {
+    public PocionRoja getPocionRoja(int x, int y) {
         Sprites spritesPocionRoja = fabricaSprites.getPocionRoja();
-        PocionRoja pocionRoja = new PocionRoja(spritesPocionRoja, x, y,puntaje);
+        PocionRoja pocionRoja = new PocionRoja(spritesPocionRoja, x, y);
         return pocionRoja;
     }
 
-    public VidaExtra getVidaExtra(int x, int y,int puntaje) {
+    public VidaExtra getVidaExtra(int x, int y) {
         Sprites spritesVidaExtra = fabricaSprites.getVidaExtra();
-        VidaExtra vidaExtra = new VidaExtra(spritesVidaExtra, x, y,puntaje);
+        VidaExtra vidaExtra = new VidaExtra(spritesVidaExtra, x, y);
         return vidaExtra;
     }
 
