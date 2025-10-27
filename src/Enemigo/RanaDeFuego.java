@@ -1,6 +1,7 @@
 package Enemigo;
 
 import Fabricas.Sprites;
+import Logica.HitBox;
 import Logica.Jugador;
 import Proyectil.BolaDeNieve;
 import Visitor.Visitor;
@@ -9,6 +10,7 @@ public class RanaDeFuego extends CongelableVisitable {
 
     public RanaDeFuego(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY, 150, 300, 0);
+        hitbox = new HitBox(posicionX, posicionY, 50, 100); 
     }
 
     public void lanzarHabilidad(){
