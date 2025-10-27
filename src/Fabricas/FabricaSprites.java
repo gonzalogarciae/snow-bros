@@ -39,11 +39,17 @@ public abstract class FabricaSprites {
         //neutral izquierda
         mapeoEstadoImagen.put(-1, rutaACarpeta + "/jugador_parado_izquierda.png");
 
-        //izquierda 
+        //izquierda caminando
         mapeoEstadoImagen.put(-2, rutaACarpeta + "/jugador_caminar_izquierda.gif");
 
-        //derecha 
+        //derecha caminando
         mapeoEstadoImagen.put(2, rutaACarpeta + "/jugador_caminar_derecha.gif");
+
+        //izquierda corriendo
+        mapeoEstadoImagen.put(-4, rutaACarpeta + "/jugador_correr_izquierda.gif");
+
+        //derecha corriendo
+        mapeoEstadoImagen.put(4, rutaACarpeta + "/jugador_correr_derecha.gif");
 
         //saltar
         mapeoEstadoImagen.put(3, rutaACarpeta + "/jugador_saltar_derecha.png");
@@ -91,11 +97,11 @@ public abstract class FabricaSprites {
     }
     
     public Sprites getVidaExtra() {
-        return new Sprites( getMapeoEstadoImagenHardcoding ("vida_extra.png"), 0);
+        return new Sprites( getMapeoEstadoImagenHardcoding ("vida_extra.gif"), 0);
     }
     
     public Sprites getFruta() {
-        return new Sprites( getMapeoEstadoImagenHardcoding ("fruta.png"), 0);
+        return new Sprites( getMapeoEstadoImagenHardcoding ("fruta.gif"), 0);
     }
     
     public Sprites getMoghera() {
@@ -108,34 +114,34 @@ public abstract class FabricaSprites {
     
     public Sprites getDemonioRojo() {
         Map<Integer,String> mapeoEstadoImagen = new HashMap<Integer,String>();
-        mapeoEstadoImagen.put(30, rutaACarpeta + "/demonio_rojo_derecha.gif");
-        mapeoEstadoImagen.put(60, rutaACarpeta + "/demonio_rojo_izquierda.gif");
+        mapeoEstadoImagen.put(1, rutaACarpeta + "/demonio_rojo_derecha.gif");
+        mapeoEstadoImagen.put(-1, rutaACarpeta + "/demonio_rojo_izquierda.gif");
        
         
-        return new Sprites(mapeoEstadoImagen, 60);
+        return new Sprites(mapeoEstadoImagen, 1);
     }
     
     public Sprites getTrollAmarillo() {
         Map<Integer,String> mapeoEstadoImagen = new HashMap<Integer,String>();
-        mapeoEstadoImagen.put(30, rutaACarpeta + "/troll_amarillo_izquierda.gif");
-        mapeoEstadoImagen.put(60, rutaACarpeta + "/troll_amarillo_derecha.gif");
+        mapeoEstadoImagen.put(-1, rutaACarpeta + "/troll_amarillo_izquierda.gif");
+        mapeoEstadoImagen.put(1, rutaACarpeta + "/troll_amarillo_derecha.gif");
        
         
-        return new Sprites(mapeoEstadoImagen, 90);
+        return new Sprites(mapeoEstadoImagen, 1);
     }
 
 	 public Sprites getRanaDeFuego() {
         Map<Integer,String> mapeoEstadoImagen = new HashMap<Integer,String>();
-        mapeoEstadoImagen.put(30, rutaACarpeta + "/rana_de_fuego_izquierda.gif");
-        mapeoEstadoImagen.put(60, rutaACarpeta + "/rana_de_fuego_derecha.gif");
+        mapeoEstadoImagen.put(-1, rutaACarpeta + "/rana_de_fuego_izquierda.gif");
+        mapeoEstadoImagen.put(1, rutaACarpeta + "/rana_de_fuego_derecha.gif");
        
-        return new Sprites(mapeoEstadoImagen, 90);
+        return new Sprites(mapeoEstadoImagen, 1);
      }
 
      public Sprites getCalabaza() {
         Map<Integer,String> mapeoEstadoImagen = new HashMap<Integer,String>();
-        mapeoEstadoImagen.put(30, rutaACarpeta + "/calabaza_izquierda.gif");
-        mapeoEstadoImagen.put(60, rutaACarpeta + "/calabaza_derecha.gif");
+        mapeoEstadoImagen.put(-1, rutaACarpeta + "/calabaza_izquierda.gif");
+        mapeoEstadoImagen.put(1, rutaACarpeta + "/calabaza_derecha.gif");
        
         
         return new Sprites(mapeoEstadoImagen, 90);
@@ -143,11 +149,11 @@ public abstract class FabricaSprites {
 
      public Sprites getFantasma() {
         Map<Integer,String> mapeoEstadoImagen = new HashMap<Integer,String>();
-        mapeoEstadoImagen.put(30, rutaACarpeta + "/fantasma_izquierda.gif");
-        mapeoEstadoImagen.put(60, rutaACarpeta + "/fantasma_derecha.gif");
+        mapeoEstadoImagen.put(-1, rutaACarpeta + "/fantasma_izquierda.gif");
+        mapeoEstadoImagen.put(1, rutaACarpeta + "/fantasma_derecha.gif");
        
         
-        return new Sprites(mapeoEstadoImagen, 90);
+        return new Sprites(mapeoEstadoImagen, 1);
     }
 
      public Sprites getPlataformaMovil() {

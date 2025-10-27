@@ -19,7 +19,7 @@ public class PowerUp extends Entidad implements Visitor{
     protected static final int TIEMPO_EFECTO = 5;
     protected static final int TIEMPO_A_RECOJER = 7;
 
-    protected PowerUp(Sprites sprites, int posicionX, int posicionY, int puntaje) {
+    protected PowerUp(Sprites sprites, int posicionX, int posicionY) {
 		super(sprites, posicionX, posicionY);
 		this.puntaje = puntaje;
         hitbox = new HitBox(posicionX, posicionY, 20, 20); 

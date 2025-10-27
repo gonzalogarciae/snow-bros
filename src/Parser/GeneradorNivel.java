@@ -116,11 +116,22 @@ public class GeneradorNivel {
                         nivel.agregarJugador(fabricaEntidades.getJugador(baseWorldX, worldY));
                         break;
                     case '1':
-                        {
+                        nivel.agregarPowerUp(fabricaEntidades.getPocionAzul(baseWorldX, worldY));
+                        break;
+                    case '2':
+                        nivel.agregarPowerUp(fabricaEntidades.getPocionVerde(baseWorldX, worldY));
+                        break;
+                    case '3':
+                        nivel.agregarPowerUp(fabricaEntidades.getPocionRoja(baseWorldX, worldY));
+                        break;
 
-          System.out.println("pocion azul agregada");
-                        nivel.agregarPowerUp(fabricaEntidades.getPocionAzul(baseWorldX, worldY, 20)); //ni idea si 20
-                        }
+                    //sólo de muestra, aparecen aleatoriamente
+                    case '4':
+                        nivel.agregarPowerUp(fabricaEntidades.getVidaExtra(baseWorldX, worldY));
+                        break;
+
+                    case '5':
+                        nivel.agregarPowerUp(fabricaEntidades.getFruta(baseWorldX, worldY));
                         break;
 
                     default:
