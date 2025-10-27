@@ -30,6 +30,11 @@ public class PanelPantallaJuego extends PanelVista {
 		setDoubleBuffered(true);
 		agregarPanelInformacion();
 		agregarPanelJuegoConFondoYScroll();
+
+		javax.swing.SwingUtilities.invokeLater(() -> {
+        int maxY = panelJuego.getPreferredSize().height - panelScrollJuego.getViewport().getHeight();
+        panelScrollJuego.getViewport().setViewPosition(new java.awt.Point(0, Math.max(0, maxY)));
+    	});
 	}
 	
 	public Observer incorporarEntidad(EntidadLogica entidadLogica) {
