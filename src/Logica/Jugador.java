@@ -13,16 +13,19 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     protected int velocidad;
     protected int danioActual;
     protected int danioPorDefecto;
-    protected EstadoDireccion  estadoDireccion;
+    public EstadoDireccion  estadoDireccion;
     protected ConstantesTeclado direccion;
     public boolean enSuelo = true; 
     public boolean estaCayendo = true; 
     public int velocidadY = 0;
+    public int velocidadX=0;
     private static final int GRAVEDAD = -1;
     private static final int FUERZA_SALTO = 15;
     public int alto;
-    boolean ultimaDireccionDerecha = true;
+    protected boolean ultimaDireccionDerecha = true;
     public boolean enSuperficieChequeo = true;
+    public boolean enParedChequeo=false;
+    protected Integer posicionBloqueadaX = null;
 
 
     public Jugador(Sprites sprites, int posicionX, int posicionY){
@@ -43,6 +46,11 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     }
 
     public void setDireccion(int direccion){
+         // Si cambia de dirección, limpiar bloqueo de pared
+    if (this.estadoDireccion.getDireccion() != direccion) {
+        posicionBloqueadaX = null;
+        enParedChequeo = false;
+    }
        estadoDireccion.cambiarDireccion(direccion);
        System.out.println("estado actual es " + getClaveRepresentandoEstado() + " con direccion: " + estadoDireccion.getDireccion());
        notificarObservers();
@@ -76,7 +84,7 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
 
        return ret;  // Return the final value of ret
     }
-
+    
 
     public void setVelocidad(int velocidad, int tiempo){
         this.velocidad += velocidad;
@@ -118,7 +126,9 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     public int getVelocidad() {
         return velocidad;
     }
+    public void JugadorPared(){
 
+    }
     public void saltar() {
         if (enSuelo) {
             velocidadY = FUERZA_SALTO;
@@ -141,6 +151,10 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     {
        return getPosicionY() - hitbox.getAlto() / 2;
     }
+    public int getPosicionjugadorParedX()
+    {
+       return getPosicionY() - hitbox.getAncho() / 2;
+    }
 
     public void actualizarFisica() {
         // 1. Aplicar gravedad
@@ -162,15 +176,36 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     }
 
     public void mover(){
+        
         estadoDireccion.mover();
+         if (posicionBloqueadaX != null && enParedChequeo) {
+        setPosicionX(posicionBloqueadaX); // Mantener en la posición bloqueada
+    } else {
+        posicionBloqueadaX = null; // Limpiar si ya no está bloqueado
+    }
         actualizarFisica();
 
        this.misSprites.setEstadoActual(getClaveRepresentandoEstado());
 
         hitbox.actualizar(getPosicionX(), getPosicionY());
         notificarObservers();
+           
     }
+    public void bloqueadoPorParedIzquierda() {
+    enParedChequeo = true;
+    posicionBloqueadaX = getPosicionX();
+    //estadoDireccion.cambiarDireccion(0);
+    velocidadX = 0;
+    System.out.println("[JUGADOR] Bloqueado por pared izquierda");
+}
 
+public void bloqueadoPorParedDerecha() {
+    enParedChequeo = true;
+     posicionBloqueadaX = getPosicionX();
+    //estadoDireccion.cambiarDireccion(0);
+    velocidadX = 0;
+    System.out.println("[JUGADOR] Bloqueado por pared derecha");
+}
     @Override
     public void accept(Visitor v){
        v.visit(this);
@@ -187,4 +222,9 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     public int getAlto() {
         return hitbox.getAlto();
     }
+    public int getAncho(){
+        return hitbox.getAncho();
+    }
+    
 }
+

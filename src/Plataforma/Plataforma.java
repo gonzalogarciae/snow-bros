@@ -1,5 +1,4 @@
 package Plataforma;
-
 import Enemigo.Calabaza;
 import Enemigo.DemonioRojo;
 import Enemigo.Fantasma;
@@ -17,11 +16,13 @@ public class Plataforma extends Entidad implements Visitor{
     protected int puntaje;
     protected int distanciaAlPiso;  // Offset desde la posición Y hasta donde realmente pisa el jugador
     protected Nivel nivelActual;
+    protected int distanciaPared;
     public Plataforma(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
         
         // Por defecto, la distancia al piso es 0 (puede cambiarse según el sprite)
         distanciaAlPiso = 60;
+        distanciaPared=10;
         
         // Dimensiones del hitbox de prueba
         // Ajustamos la Y del hitbox sumando el offset
@@ -48,34 +49,19 @@ public class Plataforma extends Entidad implements Visitor{
     public int getYSuperficie(){
         return getPosicionY() + distanciaAlPiso;
     }
- 
+   public int getXSuperficieParedIzquierda() {
+    return getPosicionX() - getHitBox().getAncho() / 2 - distanciaPared;
+  }
+
+  // Devuelve el borde derecho de la plataforma (pared derecha)
+   public int getXSuperficieParedDerecha() {
+     return getPosicionX() + getHitBox().getAncho() / 2 + distanciaPared;
+   }
 
     @Override
     public void visit(Jugador j) {
-       if(j.estaCayendo)
-       {
-          int jugadorPosY = j.getPosicionY();
-          //System.out.println("jugador aterrizo con pies en " + j.getPosicionY() + " con superficie de plataforma en " + getYSuperficie());
-          j.aterrizoEnSuperficie();
-
-                j.enSuperficieChequeo = true;
+  
        }
-       else
-       {
-          //System.out.println("chequeando posicion del jugador de los pieces en " + j.getPosicionjugadorPiesY() + " con superficie de plataforma en " + getYSuperficie());
-          //int jugadorPosY = j.getPosicionjugadorPiesY();
-          int jugadorPosY = j.getPosicionY();
-          if(jugadorPosY <= getYSuperficie() + 20)
-             if(jugadorPosY >= getYSuperficie() - 20)
-             {
-                j.enSuperficieChequeo = true;
-                return;
-             }
-          //System.out.println("no entro en el rango de colision");
-       }
-
-    }
-
     @Override
     public void visit(RanaDeFuego r) {
         throw new UnsupportedOperationException("Unimplemented method 'visit'");

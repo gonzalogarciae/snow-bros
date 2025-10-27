@@ -36,4 +36,11 @@ public class HitBox {
     public Rectangle getRectangulo() {
         return rect;
     }
+    public int getIzquierda() {
+        return rect.x - rect.width / 2;
+    }
+
+    public int getDerecha() {
+        return rect.x + rect.width / 2;
+    }
 }
