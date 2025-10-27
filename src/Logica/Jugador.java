@@ -17,16 +17,16 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     protected int danioPorDefecto;
     public EstadoDireccion  estadoDireccion;
     protected ConstantesTeclado direccion;
-    public boolean enSuelo = true; 
-    public boolean estaCayendo = true; 
-    public int velocidadY = 0;
-    public int velocidadX=0;
+    protected boolean enSuelo = true; 
+    protected boolean estaCayendo = true; 
+    protected int velocidadY = 0;
+    protected int velocidadX=0;
     private static final int GRAVEDAD = -1;
     private static final int FUERZA_SALTO = 15;
     public int alto;
     protected boolean ultimaDireccionDerecha = true;
-    public boolean enSuperficieChequeo = true;
-    public boolean enParedChequeo=false;
+    protected boolean enSuperficieChequeo = true;
+    protected boolean enParedChequeo=false;
     protected Integer posicionBloqueadaX = null;
 
 
@@ -149,7 +149,9 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     public void JugadorPared(){
 
     }
-
+    public boolean enSuperficieChequeo(){
+        return enParedChequeo;
+    }
     public void saltar() {
         if (enSuelo) {
             velocidadY = FUERZA_SALTO;
@@ -160,7 +162,11 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
             System.out.println("[SALTO] No puede saltar - enSuelo: " + enSuelo);
         }
     }
-
+    public void chocarCabeza(){
+        enSuelo=false;
+        estaCayendo=true;
+        System.out.println("jugador deberia estar chocando con el techo");
+    }
     public void aterrizoEnSuperficie(){
         enSuelo = true;
         estaCayendo = false;
@@ -230,9 +236,44 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         return vidas == 0;
     }
 
-    public void setEnSuelo(boolean enSuelo) {
-        this.enSuelo = enSuelo;
-    }
+  public boolean isEnSuelo() {
+    return enSuelo;
+}
+
+public void setEnSuelo(boolean enSuelo) {
+    this.enSuelo = enSuelo;
+}
+
+public boolean isEstaCayendo() {
+    return estaCayendo;
+}
+
+public void setEstaCayendo(boolean estaCayendo) {
+    this.estaCayendo = estaCayendo;
+}
+
+public boolean isEnSuperficieChequeo() {
+    return enSuperficieChequeo;
+}
+
+public void setEnSuperficieChequeo(boolean enSuperficieChequeo) {
+    this.enSuperficieChequeo = enSuperficieChequeo;
+}
+
+public boolean isEnParedChequeo() {
+    return enParedChequeo;
+}
+
+public void setEnParedChequeo(boolean enParedChequeo) {
+    this.enParedChequeo = enParedChequeo;
+}
+public int getVelocidadY() {
+    return velocidadY;
+}
+
+public void setVelocidadY(int velocidadY) {
+    this.velocidadY = velocidadY;
+}
 
     public int getAlto() {
         return hitbox.getAlto();

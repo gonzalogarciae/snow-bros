@@ -11,13 +11,15 @@ public class Plataforma extends Entidad implements Visitor{
     protected int distanciaAlPiso;  // Offset desde la posición Y hasta donde realmente pisa el jugador
     protected Nivel nivelActual;
     protected int distanciaPared;
+    protected int distanciaTecho;
 
     public Plataforma(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
         
         // Por defecto, la distancia al piso es 0 (puede cambiarse según el sprite)
-        distanciaAlPiso = 60;
-        distanciaPared=10;
+        distanciaAlPiso = 70;
+        distanciaPared=-1;
+        distanciaTecho=-1;
         
         // Dimensiones del hitbox de prueba
         // Ajustamos la Y del hitbox sumando el offset
@@ -36,16 +38,26 @@ public class Plataforma extends Entidad implements Visitor{
     }
     
     public int getDistanciaAlPiso(){
+
         return distanciaAlPiso;
     }
-    
+    public int getDistanciaPared(){
+        return distanciaPared;
+    }
+    public int getDistanciaTecho(){
+        return distanciaTecho;
+    }
     // Método para obtener la Y real donde el jugador debe aterrizar
     public int getYSuperficie(){
         return getPosicionY() + distanciaAlPiso;
     }
+     public int getYSuperficieTecho(){
+        return getPosicionY() - distanciaTecho;
+    }
+
 
     public int getXSuperficieParedIzquierda() {
-        return getPosicionX() - getHitBox().getAncho() / 2 - distanciaPared;
+        return getPosicionX() - getHitBox().getAncho() / 2 + distanciaPared;
     }
 
     // Devuelve el borde derecho de la plataforma (pared derecha)

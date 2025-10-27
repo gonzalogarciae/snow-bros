@@ -10,11 +10,12 @@ public class PlataformaEstatica extends Plataforma{;
     }
    
     public void visit(Jugador j){
-        if(j.estaCayendo){
+        if(j.isEstaCayendo()){
             int jugadorPosY = j.getPosicionY();
             //System.out.println("jugador aterrizo con pies en " + j.getPosicionY() + " con superficie de plataforma en " + getYSuperficie());
             j.aterrizoEnSuperficie();
-            j.enSuperficieChequeo = true;
+           
+          j.setEnSuperficieChequeo(true);
         }
        else
        {
@@ -23,11 +24,13 @@ public class PlataformaEstatica extends Plataforma{;
             int jugadorPosY = j.getPosicionY();
             if(jugadorPosY <= getYSuperficie() + 20 )
                 if(jugadorPosY >= getYSuperficie() - 20  ){
-                j.enSuperficieChequeo = true;
-                    if (j.velocidadY != 0) {  
+                //j.enSuperficieChequeo = true;
+                j.setEnSuperficieChequeo(true);
+                    if (j.getVelocidadY() != 0) {  
                         return;
                     }
                 }
+               
                 
             int jugadorPosX = j.getPosicionX();
             int mitadAnchoJugador = j.getHitBox().getAncho() / 2;
@@ -40,8 +43,10 @@ public class PlataformaEstatica extends Plataforma{;
             if (j.estadoDireccion.getDireccion() > 0) { // moviéndose a la derecha
                 int bordeDerechoJugador = jugadorPosX + mitadAnchoJugador;
                 if (bordeDerechoJugador >= paredIzquierda-margen &&
-                    jugadorPosX < paredIzquierda+margen) {
-
+                    jugadorPosX < paredIzquierda) {
+                    if (j.isEstaCayendo() && j.getVelocidadY() < 0) {
+                      j.setVelocidadY(0);
+                     }
                     j.setPosicionX(paredIzquierda - mitadAnchoJugador - 1);
                     j.hitbox.actualizar(j.getPosicionX(), j.getPosicionY());
                     j.bloqueadoPorParedIzquierda();
@@ -55,16 +60,36 @@ public class PlataformaEstatica extends Plataforma{;
             if (j.estadoDireccion.getDireccion() < 0) { // Moviéndose a la izquierda
                 int bordeIzquierdoJugador = jugadorPosX - mitadAnchoJugador;
 
-                if (bordeIzquierdoJugador < paredDerecha && jugadorPosX > paredIzquierda) { // Ya atravesó
+                if (bordeIzquierdoJugador < paredDerecha && jugadorPosX > paredDerecha) { // Ya atravesó
                     j.setPosicionX(paredDerecha + mitadAnchoJugador + 1);
                     j.hitbox.actualizar(j.getPosicionX(), j.getPosicionY());
                     j.bloqueadoPorParedDerecha();
                     return;
                 }
             }
-
+              //colicion con techo
+            if(j.getVelocidadY() > 0) {  // Si está subiendo
+       
+              int mitadAltoJugador = j.getHitBox().getAlto() / 2;
+              int jugadorCabezaY = jugadorPosY + mitadAltoJugador;
+              int techoY = getYSuperficieTecho(); 
+        
+              // Si la cabeza choca con el techo
+               if (jugadorCabezaY >= techoY - 5) {
+               j.setPosicionY(techoY - mitadAltoJugador - 1);
+               j.setVelocidadY(0); // Lo hacemos caer inmediatamente
+               j.setEnSuelo(false);
+               j.setEstaCayendo(true);
+               //j.estaCayendo = true;
+               j.setEnSuperficieChequeo(false);
+               System.out.println("[TECHO] Chocó con techo en Y=" + j.getPosicionY());
+                 return;
+               }
+           }
+           
         } 
      
     }
+
 }
     
