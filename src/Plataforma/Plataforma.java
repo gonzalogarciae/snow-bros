@@ -1,11 +1,5 @@
 package Plataforma;
-import Enemigo.Calabaza;
-import Enemigo.DemonioRojo;
-import Enemigo.Fantasma;
-import Enemigo.Kamakichi;
-import Enemigo.Moghera;
-import Enemigo.RanaDeFuego;
-import Enemigo.TrollAmarillo;
+import Enemigo.*;
 import Fabricas.Sprites;
 import Logica.*;
 import Proyectil.BolaDeNieve;
@@ -17,6 +11,7 @@ public class Plataforma extends Entidad implements Visitor{
     protected int distanciaAlPiso;  // Offset desde la posición Y hasta donde realmente pisa el jugador
     protected Nivel nivelActual;
     protected int distanciaPared;
+
     public Plataforma(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
         
@@ -44,24 +39,24 @@ public class Plataforma extends Entidad implements Visitor{
         return distanciaAlPiso;
     }
     
-    
     // Método para obtener la Y real donde el jugador debe aterrizar
     public int getYSuperficie(){
         return getPosicionY() + distanciaAlPiso;
     }
-   public int getXSuperficieParedIzquierda() {
-    return getPosicionX() - getHitBox().getAncho() / 2 - distanciaPared;
-  }
 
-  // Devuelve el borde derecho de la plataforma (pared derecha)
-   public int getXSuperficieParedDerecha() {
-     return getPosicionX() + getHitBox().getAncho() / 2 + distanciaPared;
-   }
+    public int getXSuperficieParedIzquierda() {
+        return getPosicionX() - getHitBox().getAncho() / 2 - distanciaPared;
+    }
+
+    // Devuelve el borde derecho de la plataforma (pared derecha)
+    public int getXSuperficieParedDerecha() {
+        return getPosicionX() + getHitBox().getAncho() / 2 + distanciaPared;
+    }
 
     @Override
     public void visit(Jugador j) {
-  
-       }
+    }
+    
     @Override
     public void visit(RanaDeFuego r) {
         throw new UnsupportedOperationException("Unimplemented method 'visit'");

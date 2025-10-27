@@ -46,46 +46,44 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     }
 
     public void setDireccion(int direccion){
-         // Si cambia de dirección, limpiar bloqueo de pared
-    if (this.estadoDireccion.getDireccion() != direccion) {
-        posicionBloqueadaX = null;
-        enParedChequeo = false;
-    }
+        if (this.estadoDireccion.getDireccion() != direccion) {
+            posicionBloqueadaX = null;
+            enParedChequeo = false;
+        }
        estadoDireccion.cambiarDireccion(direccion);
        System.out.println("estado actual es " + getClaveRepresentandoEstado() + " con direccion: " + estadoDireccion.getDireccion());
        notificarObservers();
     }
 
     protected int getClaveRepresentandoEstado() {
-       int ret = 0;  // Initialize ret variable
-
+       int ret = 0;  
        int direccionHorizontal = estadoDireccion.getDireccion();
-
-       if(direccionHorizontal == 0)
-       {
-          if(ultimaDireccionDerecha)
-             ret = 1;
-          else
-             ret = -1;
-       }
-
+       if(direccionHorizontal == 0){
+            if(ultimaDireccionDerecha)
+                ret = 1;
+            else
+                ret = -1;
+        }
+       
        if(direccionHorizontal == 1)
           ret = 2;
+
        if(direccionHorizontal == -1)
           ret = -2;
 
        if(ret == 2)
           ultimaDireccionDerecha = true;
-       else if(ret == -2)
-          ultimaDireccionDerecha = false;
+       else {
+            if(ret == -2)
+                ultimaDireccionDerecha = false;
+       }
 
        if(!enSuelo)
           ret = ultimaDireccionDerecha? 3 : -3;
 
-       return ret;  // Return the final value of ret
+       return ret;  
     }
     
-
     public void setVelocidad(int velocidad, int tiempo){
         this.velocidad += velocidad;
     }
@@ -107,9 +105,7 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         return misSprites;
     }
 
-    public void setSprites(int n)
-    {
-
+    public void setSprites(int n){
     }
 
     @Override
@@ -129,6 +125,7 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     public void JugadorPared(){
 
     }
+
     public void saltar() {
         if (enSuelo) {
             velocidadY = FUERZA_SALTO;
@@ -140,28 +137,27 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         }
     }
 
-    public void aterrizoEnSuperficie()
-    {
-       enSuelo = true;
-       estaCayendo = false;
-       System.out.println("jugador deberia estar sobre el piso de una plataforma");
+    public void aterrizoEnSuperficie(){
+        enSuelo = true;
+        estaCayendo = false;
+        System.out.println("jugador deberia estar sobre el piso de una plataforma");
     }
 
-    public int getPosicionjugadorPiesY()
-    {
-       return getPosicionY() - hitbox.getAlto() / 2;
+    public int getPosicionjugadorPiesY(){
+        return getPosicionY() - hitbox.getAlto() / 2;
     }
-    public int getPosicionjugadorParedX()
-    {
-       return getPosicionY() - hitbox.getAncho() / 2;
+    
+    public int getPosicionjugadorParedX(){
+        return getPosicionY() - hitbox.getAncho() / 2;
     }
-
+  
     public void actualizarFisica() {
         // 1. Aplicar gravedad
-       if(enSuelo) return;
-        velocidadY += GRAVEDAD;
+        if(enSuelo) return;
+            velocidadY += GRAVEDAD;
 
-        if(velocidadY < 0) estaCayendo=true;
+        if(velocidadY < 0) 
+            estaCayendo=true;
         else 
            estaCayendo=false;
 
@@ -170,43 +166,38 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         setPosicionY(nuevaY);
 
         System.out.println("[DEBUG] VelocidadY actual: " + velocidadY + " | PosY: " + getPosicionY());
-
-        // 3. NO modificar enSuelo aquí - lo maneja JugadorEstaColisionando()
         // Solo actualizar estaCayendo
     }
 
     public void mover(){
-        
         estadoDireccion.mover();
-         if (posicionBloqueadaX != null && enParedChequeo) {
-        setPosicionX(posicionBloqueadaX); // Mantener en la posición bloqueada
-    } else {
-        posicionBloqueadaX = null; // Limpiar si ya no está bloqueado
-    }
+        if (posicionBloqueadaX != null && enParedChequeo) {
+            setPosicionX(posicionBloqueadaX); // Mantener en la posición bloqueada
+        } else {
+            posicionBloqueadaX = null; // Limpiar si ya no está bloqueado
+        }
         actualizarFisica();
-
-       this.misSprites.setEstadoActual(getClaveRepresentandoEstado());
-
+        this.misSprites.setEstadoActual(getClaveRepresentandoEstado());
         hitbox.actualizar(getPosicionX(), getPosicionY());
-        notificarObservers();
-           
+        notificarObservers(); 
     }
-    public void bloqueadoPorParedIzquierda() {
-    enParedChequeo = true;
-    posicionBloqueadaX = getPosicionX();
-    //estadoDireccion.cambiarDireccion(0);
-    velocidadX = 0;
-    System.out.println("[JUGADOR] Bloqueado por pared izquierda");
-}
 
-public void bloqueadoPorParedDerecha() {
-    enParedChequeo = true;
-     posicionBloqueadaX = getPosicionX();
-    //estadoDireccion.cambiarDireccion(0);
-    velocidadX = 0;
-    System.out.println("[JUGADOR] Bloqueado por pared derecha");
-}
-    @Override
+    public void bloqueadoPorParedIzquierda() {
+        enParedChequeo = true;
+        posicionBloqueadaX = getPosicionX();
+        //estadoDireccion.cambiarDireccion(0);
+        velocidadX = 0;
+        System.out.println("[JUGADOR] Bloqueado por pared izquierda");
+    }
+
+    public void bloqueadoPorParedDerecha() {
+        enParedChequeo = true;
+        posicionBloqueadaX = getPosicionX();
+        //estadoDireccion.cambiarDireccion(0);
+        velocidadX = 0;
+        System.out.println("[JUGADOR] Bloqueado por pared derecha");
+    }
+
     public void accept(Visitor v){
        v.visit(this);
     }
@@ -222,6 +213,7 @@ public void bloqueadoPorParedDerecha() {
     public int getAlto() {
         return hitbox.getAlto();
     }
+
     public int getAncho(){
         return hitbox.getAncho();
     }

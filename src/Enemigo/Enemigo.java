@@ -3,7 +3,6 @@ package Enemigo;
 import java.util.Random;
 
 import Fabricas.Sprites;
-import Grafica.Observer;
 import Logica.Entidad;
 import Logica.Jugador;
 import Proyectil.BolaDeNieve;
@@ -155,7 +154,7 @@ public class Enemigo extends Entidad implements Visitor{
             direccionAnterior = direccion;
         }
         
-        hitbox.actualizar(posicionX, posicionY);
+        hitbox.actualizar(getPosicionX(), getPosicionY());
         notificarObservers();
     }
 

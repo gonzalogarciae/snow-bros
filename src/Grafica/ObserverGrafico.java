@@ -20,7 +20,6 @@ public class ObserverGrafico extends JLabel implements Observer{
             Thread.dumpStack(); // prints where this update is called from
             return;
         }
-
         actualizarImagen();
         actualizarPosicionTamano();
     }
@@ -44,7 +43,6 @@ public class ObserverGrafico extends JLabel implements Observer{
             return; // skip updating icon
         }
 
-    
         ImageIcon icono = new ImageIcon(resource);
         setIcon(icono);
     }
