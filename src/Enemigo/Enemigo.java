@@ -21,6 +21,8 @@ public class Enemigo extends Entidad implements Visitor{
     protected Random random;
     protected int contadorCambioDireccion;
     protected int intervaloAleatorio;
+    protected boolean detenido = false;
+    protected int tiempoDetenido = 0; 
     
     public Enemigo(Sprites sprites, int posicionX, int posicionY, int puntajeEmpujado, int puntajeCongelado, int disparosRecibidos){
        super(sprites, posicionX, posicionY);
@@ -132,30 +134,31 @@ public class Enemigo extends Entidad implements Visitor{
     }
     
     public void mover() {
-       
-        contadorCambioDireccion++;
-        
-        if (contadorCambioDireccion >= intervaloAleatorio) {
-            if (random.nextDouble() < 0.3) { 
-                cambiarDireccion();
+        if(!detenido){
+            contadorCambioDireccion++;
+            
+            if (contadorCambioDireccion >= intervaloAleatorio) {
+                if (random.nextDouble() < 0.3) { 
+                    cambiarDireccion();
+                }
+                contadorCambioDireccion = 0;
+                intervaloAleatorio = random.nextInt(200) + 100;
             }
-            contadorCambioDireccion = 0;
-            intervaloAleatorio = random.nextInt(200) + 100;
+            
+            if (direccion == -1) {
+                moverIzquierda();
+            } else {
+                moverDerecha();
+            }
+            
+            if (direccion != direccionAnterior) {
+                direccionAnterior = direccion;
+            }
+            
+            this.misSprites.setEstadoActual(direccion);
+            hitbox.actualizar(getPosicionX(), getPosicionY());
+            notificarObservers();
         }
-        
-        if (direccion == -1) {
-            moverIzquierda();
-        } else {
-            moverDerecha();
-        }
-        
-        if (direccion != direccionAnterior) {
-            direccionAnterior = direccion;
-        }
-        
-        this.misSprites.setEstadoActual(direccion);
-        hitbox.actualizar(getPosicionX(), getPosicionY());
-        notificarObservers();
     }
 
     public void moverDerecha(){
@@ -174,7 +177,20 @@ public class Enemigo extends Entidad implements Visitor{
             direccion = 1;
             posicionX = limiteIzquierdo; 
         }
-        
+    }
 
+    public void detenerPor(int duracionMs){
+        detenido = true;
+        tiempoDetenido = duracionMs;
+    }
+
+    public void actualizarDetencion(int deltaMs){
+        if(detenido){
+            tiempoDetenido -= deltaMs;
+            if(tiempoDetenido <= 0){
+                detenido = false;
+                tiempoDetenido = 0;
+            }
+        }
     }
 }

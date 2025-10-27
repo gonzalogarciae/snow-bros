@@ -30,7 +30,7 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     protected boolean enParedChequeo=false;
     protected Integer posicionBloqueadaX = null;
     protected boolean detenido = false;
-    protected int tiempoDetenido = 0; 
+    protected int tiempoDetenido = 0;
 
 
 
@@ -119,7 +119,7 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     }
 
     public void setDanio(int danio, int tiempo){
-        this.danioActual += danio;
+        this.danioActual = danio;
     }
 
     @Override
@@ -246,7 +246,7 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         System.out.println("[JUGADOR] Bloqueado por pared izquierda");
     }
 
-     public void detenerPor(int duracionMs){
+    public void detenerPor(int duracionMs){
         detenido = true;
         tiempoDetenido = duracionMs;
     }
