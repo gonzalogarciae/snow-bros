@@ -3,9 +3,8 @@ package Enemigo;
 import Fabricas.Sprites;
 import Logica.Jugador;
 import Proyectil.BolaDeNieve;
-import Visitor.Visitor;
 
-public class Jefe extends Enemigo implements Visitor{
+public class Jefe extends Congelable {
     
     public Jefe(Sprites sprites, int posicionX, int posicionY, int puntajeEmpujado, int puntajeCongelado, int disparosRecibidos){
         super(sprites, posicionX, posicionY, 5000, 1000, 0);

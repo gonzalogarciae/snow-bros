@@ -2,24 +2,24 @@ package Logica;
 
 import java.util.LinkedList;
 
-import Enemigo.Congelable;
-import Enemigo.Enemigo;
+import Enemigo.*;
 import Obstaculo.Obstaculo;
 import Plataforma.Plataforma;
 import PowerUp.PowerUp;
 import Proyectil.Proyectil;
+import Visitor.Visitable;
 
 public class Nivel {
 
-    private int numero;
-    private Jugador jugador;
-    private Silueta silueta;
-    private LinkedList<Obstaculo> obstaculos;
-    private LinkedList<Plataforma> plataformas;
-    private LinkedList<Enemigo> enemigos;
-    private LinkedList<PowerUp> powerUps;
-    private LinkedList<Proyectil> proyectiles;
-    private LinkedList<Congelable> congelables;
+    protected int numero;
+    protected Jugador jugador;
+    protected Silueta silueta;
+    protected LinkedList<Obstaculo> obstaculos;
+    protected LinkedList<Plataforma> plataformas;
+    protected LinkedList<Enemigo> enemigos;
+    protected LinkedList<PowerUp> powerUps;
+    protected LinkedList<Proyectil> proyectiles;
+    protected LinkedList<CongelableVisitable> congelablesVisitables;
 
     public Nivel(int n) {
         this.numero = n;
@@ -28,7 +28,7 @@ public class Nivel {
         this.enemigos = new LinkedList<>();
         this.powerUps = new LinkedList<>();
         this.proyectiles = new LinkedList<>();
-        this.congelables = new LinkedList<>();
+        this.congelablesVisitables = new LinkedList<>();
     }
 
     public int getNumero() {
@@ -63,8 +63,8 @@ public class Nivel {
         return silueta;
     }
 
-    public LinkedList<Congelable> getCongelables(){
-        return congelables;
+    public LinkedList<CongelableVisitable> getCongelablesVisitables(){
+        return congelablesVisitables;
     }
 
     public void agregarJugador(Jugador j) {
@@ -91,7 +91,8 @@ public class Nivel {
         proyectiles.add(proyectil);
     }
 
-    public void agregarCongelable(Congelable congelable){
-        congelables.add(congelable);
+    public void agregarCongelableVisitable(CongelableVisitable congelable){
+        congelablesVisitables.add(congelable);
+        enemigos.add(congelable);
     }
 }

@@ -1,10 +1,8 @@
 package Enemigo;
 
 import Fabricas.Sprites;
-import Visitor.Visitable;
-import Visitor.Visitor;
 
-public class Congelable extends Enemigo implements Visitable{
+public class Congelable extends Enemigo {
 
     protected int disparosRecibidos = 5;
 
@@ -12,8 +10,4 @@ public class Congelable extends Enemigo implements Visitable{
         super(sprites, posicionX, posicionY, puntajeEmpujado, puntajeCongelado, disparosRecibidos);
     }
 
-    @Override
-    public void accept(Visitor c){
-        //hacer
-    }
 }

@@ -1,9 +1,6 @@
 package Logica;
 
-import Fabricas.FabricaEntidades;
-import Fabricas.FabricaSprites;
-import Fabricas.SpritesOriginales;
-import Fabricas.SpritesAlternativos;
+import Fabricas.*;
 import Grafica.ControladorGrafica;
 import Grafica.Observer;
 import Hilos.HiloEnemigos;
@@ -17,7 +14,7 @@ import Sonido.GestorSonidos;
 
 import java.util.List;
 
-import Enemigo.Congelable;
+import Enemigo.CongelableVisitable;
 import Enemigo.Enemigo;
 
 public class Juego implements ControladorJuego{
@@ -134,7 +131,7 @@ public class Juego implements ControladorJuego{
    }
 
    private void detectarColisionDesdeEnemigo(){
-      for (Congelable congelable : nivelActual.getCongelables()){
+      for (CongelableVisitable congelable : nivelActual.getCongelablesVisitables()){
          for (Obstaculo obstaculo : nivelActual.getObstaculos()){
             if (congelable.getHitBox().colisionaCon(obstaculo.getHitBox())){
                congelable.accept(obstaculo);
@@ -171,6 +168,7 @@ public class Juego implements ControladorJuego{
       registrarObserverJugador(nivelActual.getJugador());
       //registrarObserverSilueta(nivelActual.getSilueta());
       registrarObserversParaEntidades(nivelActual.getEnemigos());
+      registrarObserversParaEntidades(nivelActual.getCongelablesVisitables());
 		//registrarObserversParaEntidades(nivelActual.getObstaculos());
 		registrarObserversParaEntidades(nivelActual.getPlataformas());
 		//registrarObserversParaEntidades(nivelActual.getPowerUps());

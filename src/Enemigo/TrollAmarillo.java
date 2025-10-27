@@ -5,7 +5,7 @@ import Logica.Jugador;
 import Proyectil.BolaDeNieve;
 import Visitor.Visitor;
 
-public class TrollAmarillo extends Congelable {
+public class TrollAmarillo extends CongelableVisitable {
 
     public TrollAmarillo(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY, 300, 500, 0);
