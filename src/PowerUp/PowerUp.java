@@ -8,8 +8,7 @@ import Enemigo.Moghera;
 import Enemigo.RanaDeFuego;
 import Enemigo.TrollAmarillo;
 import Fabricas.Sprites;
-import Logica.Entidad;
-import Logica.Jugador;
+import Logica.*;
 import Proyectil.BolaDeNieve;
 import Visitor.Visitor;
 
@@ -23,6 +22,7 @@ public class PowerUp extends Entidad implements Visitor{
     protected PowerUp(Sprites sprites, int posicionX, int posicionY, int puntaje) {
 		super(sprites, posicionX, posicionY);
 		this.puntaje = puntaje;
+        hitbox = new HitBox(posicionX, posicionY, 20, 20); 
 	}
 
     public int getPuntaje(){

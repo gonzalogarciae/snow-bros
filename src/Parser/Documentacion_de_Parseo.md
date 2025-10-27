@@ -20,8 +20,11 @@ Este documento describe cómo definir y leer niveles basados en un sistema de ma
 | `M`     | Moguera (jefe)                                 |
 | `K`     | Kamakichi (jefe)                               |
 | `J`     | Jugador (posición inicial)                     |
-| `-`     | Piso / plataforma                               |
-| `|`     | Pared vertical                                  |
+| `1`     | Pocion Azul                                    |
+| `2`     | Pocion Verde                                   |
+| `3`     | Pocion Roja                                    |
+| `-`     | Piso / plataforma                              |
+| `|`     | Pared vertical                                 |
 | Espacio | Aire / vacío                                   |
 
 ---

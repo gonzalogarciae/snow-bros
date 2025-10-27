@@ -115,6 +115,13 @@ public class GeneradorNivel {
                     case 'J':
                         nivel.agregarJugador(fabricaEntidades.getJugador(baseWorldX, worldY));
                         break;
+                    case '1':
+                        {
+
+          System.out.println("pocion azul agregada");
+                        nivel.agregarPowerUp(fabricaEntidades.getPocionAzul(baseWorldX, worldY, 20)); //ni idea si 20
+                        }
+                        break;
 
                     default:
                         break;

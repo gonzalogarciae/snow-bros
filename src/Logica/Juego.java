@@ -171,7 +171,7 @@ public class Juego implements ControladorJuego{
       registrarObserversParaEntidades(nivelActual.getCongelablesVisitables());
 		//registrarObserversParaEntidades(nivelActual.getObstaculos());
 		registrarObserversParaEntidades(nivelActual.getPlataformas());
-		//registrarObserversParaEntidades(nivelActual.getPowerUps());
+      registrarObserversParaEntidades(nivelActual.getPowerUps());
 	}
    
    protected void registrarObserverJugador(Jugador jugador) {

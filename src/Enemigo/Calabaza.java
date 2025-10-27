@@ -3,14 +3,19 @@ package Enemigo;
 import Fabricas.Sprites;
 import Logica.Jugador;
 import Proyectil.BolaDeNieve;
+import Visitor.Visitor;
 
-public class Calabaza extends Enemigo {
+public class Calabaza extends Congelable {
 
     public Calabaza(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY, 200, 400, 0);
     }
 
     public void lanzarHabilidad(){
+        //hacer
+    }
+
+    public void accept(Visitor c){
         //hacer
     }
 

@@ -79,15 +79,15 @@ public abstract class FabricaSprites {
     }
     
     public Sprites getPocionAzul() {
-        return new Sprites( getMapeoEstadoImagenHardcoding ("pocion_azul.png"), 0);
+        return new Sprites( getMapeoEstadoImagenHardcoding ("pocion_azul.gif"), 0);
     }
     
     public Sprites getPocionVerde() {
-        return new Sprites( getMapeoEstadoImagenHardcoding ("pocion_verde.png"), 0);
+        return new Sprites( getMapeoEstadoImagenHardcoding ("pocion_verde.gif"), 0);
     }
     
     public Sprites getPocionRoja() {
-        return new Sprites( getMapeoEstadoImagenHardcoding ("pocion_roja.png"), 0);
+        return new Sprites( getMapeoEstadoImagenHardcoding ("pocion_roja.gif"), 0);
     }
     
     public Sprites getVidaExtra() {
