@@ -85,7 +85,7 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     }
     
     public void setVelocidad(int velocidad, int tiempo){
-        this.velocidad += velocidad;
+        this.velocidad = velocidad;
     }
 
     public void setPuntaje(int puntaje){
