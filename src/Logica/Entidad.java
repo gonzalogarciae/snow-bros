@@ -12,7 +12,7 @@ public class Entidad implements EntidadLogica{
     protected int posicionY;
     protected Sprites misSprites;
     protected List<Observer> misObservers;
-    protected HitBox hitbox;
+    public HitBox hitbox;
 
     public Entidad(Sprites sprites, int posicionX, int posicionY){
         this.misSprites = sprites;
