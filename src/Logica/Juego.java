@@ -1,7 +1,9 @@
 package Logica;
 
 import Fabricas.FabricaEntidades;
+import Fabricas.FabricaSprites;
 import Fabricas.SpritesOriginales;
+import Fabricas.SpritesAlternativos;
 import Grafica.ControladorGrafica;
 import Grafica.Observer;
 import Hilos.HiloEnemigos;
@@ -54,8 +56,16 @@ public class Juego implements ControladorJuego{
    }
 
    public void cambiarModoJuego(int modo) {
-      // TODO Auto-generated method stub
-      throw new UnsupportedOperationException("Unimplemented method 'cambiarModoJuego'");
+      FabricaSprites fabricaSprites;
+      if (modo == 2) {
+         fabricaSprites = new SpritesAlternativos();
+         System.out.println("[DEBUG] Cambiando a sprites alternativos");
+      } else {
+         fabricaSprites = new SpritesOriginales();
+         System.out.println("[DEBUG] Cambiando a sprites originales");
+      }
+      fabricaEntidades = new FabricaEntidades(fabricaSprites);
+
    }
 
    public void cambiarDireccionJugador(int direccion) {

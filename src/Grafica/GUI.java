@@ -83,6 +83,7 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 	// De interfaz ControladorVistas
 	
 	public void accionarInicioJuego() { 
+		controladorJuego.cambiarModoJuego(this.modoDeJuego);
 		mostrarPantallaJuego();
 		controladorJuego.iniciar();
 	}
