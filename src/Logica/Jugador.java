@@ -109,6 +109,13 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         this.puntaje += puntaje;
     }
 
+    public void setVidas(int vidas){
+        this.vidas += vidas; 
+        if(vidas == 0){
+            pierdePartida();
+        }
+    }
+
     public void setDanio(int danio, int tiempo){
         this.danioActual = danio;
     }
@@ -177,7 +184,7 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         return velocidadY;
     }
     
-    
+
     public boolean enSuperficieChequeo(){
         return enParedChequeo;
     }
@@ -298,13 +305,6 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         if (tiempoRestante > 0) {
             tiempoRestante--;
         }
-    }
-
-    public void decrementarVidas(int cantidad){ 
-        this.vidas -= cantidad; 
-        if(this.vidas == 0){ 
-            pierdePartida(); 
-        } 
     }
 
     private void pierdePartida() {

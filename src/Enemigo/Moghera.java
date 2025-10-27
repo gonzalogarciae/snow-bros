@@ -11,7 +11,7 @@ public class Moghera extends Jefe {
     }
 
     public void visit(Jugador jugador) {
-        jugador.decrementarVidas(3);
+        jugador.setVidas(-1);
         jugador.detenerPor(2000);
     }
 

@@ -14,7 +14,7 @@ public class Calabaza extends Congelable {
     }
 
     public void visit(Jugador jugador) {
-        jugador.decrementarVidas(1);
+        jugador.setVidas(-1);
         jugador.detenerPor(2000);
     }
 

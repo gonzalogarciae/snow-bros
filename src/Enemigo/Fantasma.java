@@ -13,7 +13,7 @@ public class Fantasma extends Enemigo {
     }
 
     public void visit(Jugador jugador){
-        jugador.decrementarVidas(3);
+        jugador.setVidas(-3);
         jugador.detenerPor(2000);
     }
 
