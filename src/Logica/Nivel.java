@@ -7,7 +7,6 @@ import Obstaculo.Obstaculo;
 import Plataforma.Plataforma;
 import PowerUp.PowerUp;
 import Proyectil.Proyectil;
-import Visitor.Visitable;
 
 public class Nivel {
 

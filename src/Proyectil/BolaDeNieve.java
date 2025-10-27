@@ -2,7 +2,7 @@ package Proyectil;
 
 import Enemigo.*;
 import Fabricas.Sprites;
-import Visitor.Visitor;
+import Logica.Jugador;
 
 public class BolaDeNieve extends Proyectil{
 
@@ -32,5 +32,23 @@ public class BolaDeNieve extends Proyectil{
 
     public void visit(Kamakichi k){
 
+    }
+
+    @Override
+    public void visit(Jugador j) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+    }
+
+    @Override
+    public void visit(Fantasma f) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+    }
+
+    @Override
+    public void visit(BolaDeNieve b) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'visit'");
     }
 }
