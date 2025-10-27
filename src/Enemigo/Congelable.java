@@ -2,7 +2,7 @@ package Enemigo;
 
 import Fabricas.Sprites;
 
-public class Congelable extends Enemigo {
+public abstract class Congelable extends Enemigo {
 
     protected int disparosRecibidos = 5;
 
