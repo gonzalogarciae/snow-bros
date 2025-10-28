@@ -1,5 +1,10 @@
 package Grafica;
 
+import java.awt.Graphics;
+import java.awt.Color;
+import Logica.HitBox;
+
+
 import Logica.EntidadLogica;
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
@@ -57,4 +62,33 @@ public class ObserverGrafico extends JLabel implements Observer{
           ancho, alto);
 		setBounds(x, y, ancho, alto);
 	}
+
+   void hitboxOverlay(Graphics g)
+   {
+      // despues el overlay del hitbox si es Q tiene
+      if (entidadObservada != null && entidadObservada.getHitBox() != null) {
+         HitBox hb = entidadObservada.getHitBox();
+
+         // Hitbox relative to this JLabel
+         int relX = hb.getX() - entidadObservada.getPosicionX();
+         int relY = hb.getY() - entidadObservada.getPosicionY();
+         int width = hb.getAncho();
+         int height = hb.getAlto();
+
+         g.setColor(new Color(255, 0, 0, 100));
+         g.fillRect(relX, relY, width, height);
+
+         g.setColor(Color.RED); // red border
+         g.drawRect(relX, relY, width, height);
+         
+      }
+   }
+
+   @Override
+   protected void paintComponent(Graphics g) {
+      super.paintComponent(g); 
+      //dibujo primero el sprite dela entidad 
+
+      hitboxOverlay(g);
+   }
 }

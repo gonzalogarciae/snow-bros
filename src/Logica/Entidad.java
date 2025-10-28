@@ -37,9 +37,10 @@ public class Entidad implements EntidadLogica{
         return posicionY;
     }
 
-    public HitBox getHitBox() { 
-        return hitbox; 
-    }
+   //@Override
+   public HitBox getHitBox() {
+       return hitbox;
+   }
 
     public Sprites getSprites() {
         return misSprites;
