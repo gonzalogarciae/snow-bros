@@ -13,6 +13,10 @@ public class HitBox {
         rect.setLocation(x, y);
     }
 
+    public void eliminar(){
+        rect.setBounds(0, 0, 0, 0);
+    }
+
     public boolean colisionaCon(HitBox otra) {
         return rect.intersects(otra.rect);
     }

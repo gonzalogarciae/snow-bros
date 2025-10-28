@@ -1,5 +1,7 @@
 package Logica;
 
+import Enemigo.CongelableVisitable;
+import Enemigo.Enemigo;
 import Fabricas.*;
 import Grafica.ControladorGrafica;
 import Grafica.Observer;
@@ -11,11 +13,7 @@ import Plataforma.Plataforma;
 import PowerUp.PowerUp;
 import Proyectil.Proyectil;
 import Sonido.GestorSonidos;
-
 import java.util.List;
-
-import Enemigo.CongelableVisitable;
-import Enemigo.Enemigo;
 
 public class Juego implements ControladorJuego{
    
@@ -115,11 +113,20 @@ public class Juego implements ControladorJuego{
             jugador.accept(enemigo);
          }
       }
+
+      PowerUp powerUpAEliminar = null;
+
       for (PowerUp power : nivelActual.getPowerUps()){
          if (jugador.getHitBox().colisionaCon(power.getHitBox())){
             jugador.accept(power);
+            powerUpAEliminar = power;
          }
       }
+      
+      if(powerUpAEliminar != null){
+         nivelActual.eliminarPowerUp(powerUpAEliminar); 
+      }
+
       for (Proyectil proyectil : nivelActual.getProyectiles()){
          if (jugador.getHitBox().colisionaCon(proyectil.getHitBox())){
             jugador.accept(proyectil);
@@ -162,6 +169,7 @@ public class Juego implements ControladorJuego{
          for (Proyectil proyectil : nivelActual.getProyectiles()){
             if (congelable.getHitBox().colisionaCon(proyectil.getHitBox())){
                congelable.accept(proyectil);
+               
             }
          }
       } 

@@ -1,12 +1,11 @@
 package Logica;
 
-import java.util.LinkedList;
-
 import Enemigo.*;
 import Obstaculo.Obstaculo;
 import Plataforma.Plataforma;
 import PowerUp.PowerUp;
 import Proyectil.Proyectil;
+import java.util.LinkedList;
 
 public class Nivel {
 
@@ -93,5 +92,12 @@ public class Nivel {
     public void agregarCongelableVisitable(CongelableVisitable congelable){
         congelablesVisitables.add(congelable);
         enemigos.add(congelable);
+    }
+
+    public void eliminarPowerUp(PowerUp powerUp){
+        powerUp.getHitBox().eliminar();
+        //acá debería implementarse para eliminar el sprite también
+        powerUps.remove(powerUp);
+
     }
 }
