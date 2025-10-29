@@ -3,11 +3,10 @@ package Grafica;
 import java.awt.Graphics;
 import java.awt.Color;
 import Logica.HitBox;
-
-
 import Logica.EntidadLogica;
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
+
 public class ObserverGrafico extends JLabel implements Observer{
 	
 	private static final long serialVersionUID = 1L;
@@ -22,7 +21,7 @@ public class ObserverGrafico extends JLabel implements Observer{
     public void actualizar() {
         if (entidadObservada == null) {
             System.err.println("[WARN] entidadObservada is null in ObserverGrafico. Stacktrace follows:");
-            Thread.dumpStack(); // prints where this update is called from
+            Thread.dumpStack(); 
             return;
         }
         actualizarImagen();
@@ -32,7 +31,7 @@ public class ObserverGrafico extends JLabel implements Observer{
     protected void actualizarImagen() {
         if (entidadObservada == null) {
             System.err.println("[WARN] entidadObservada is null in ObserverGrafico");
-            return; // skip updating image
+            return; 
         }
 
         String rutaImagen = entidadObservada.getSprites().getRutaImagenActual();
@@ -45,7 +44,7 @@ public class ObserverGrafico extends JLabel implements Observer{
         if (resource == null) {
             System.err.println("[ERROR] No se encontró recurso: " + rutaImagen +
                             " para " + entidadObservada.getClass().getSimpleName());
-            return; // skip updating icon
+            return; 
         }
 
         ImageIcon icono = new ImageIcon(resource);
@@ -87,8 +86,13 @@ public class ObserverGrafico extends JLabel implements Observer{
    @Override
    protected void paintComponent(Graphics g) {
       super.paintComponent(g); 
-      //dibujo primero el sprite dela entidad 
-
       hitboxOverlay(g);
-   }
+    }
+
+   public void eliminarComponenteVisual(){
+        if (getParent() != null) {
+            getParent().remove(this);
+        }
+    }
+
 }

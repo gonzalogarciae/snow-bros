@@ -5,7 +5,7 @@ import Fabricas.Sprites;
 import Logica.Jugador;
 import Proyectil.BolaDeNieve;
 
-public class PlataformaEstatica extends Plataforma{;
+public class PlataformaEstatica extends Plataforma{
 
     public PlataformaEstatica(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
@@ -50,7 +50,7 @@ public class PlataformaEstatica extends Plataforma{;
                       j.setVelocidadY(0);
                      }
                     j.setPosicionX(paredIzquierda - mitadAnchoJugador - 1);
-                    j.hitbox.actualizar(j.getPosicionX(), j.getPosicionY());
+                    j.getHitBox().actualizar(j.getPosicionX(), j.getPosicionY());
                     j.bloqueadoPorParedIzquierda();
                     System.out.println(" BLOQUEADO izquierda | pared=" + paredIzquierda + " | jugadorX=" + j.getPosicionX());
                     //System.out.println("direcion +" + j.setDireccion(0));
@@ -64,12 +64,12 @@ public class PlataformaEstatica extends Plataforma{;
 
                 if (bordeIzquierdoJugador < paredDerecha && jugadorPosX > paredDerecha) { // Ya atravesó
                     j.setPosicionX(paredDerecha + mitadAnchoJugador + 1);
-                    j.hitbox.actualizar(j.getPosicionX(), j.getPosicionY());
+                    j.getHitBox().actualizar(j.getPosicionX(), j.getPosicionY());
                     j.bloqueadoPorParedDerecha();
                     return;
                 }
             }
-              //colicion con techo
+            //colision con techo
             if(j.getVelocidadY() > 0) {  // Si está subiendo
        
               int mitadAltoJugador = j.getHitBox().getAlto() / 2;

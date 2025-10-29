@@ -1,6 +1,8 @@
 package Logica;
 
 import Enemigo.*;
+import Grafica.Observer;
+import Grafica.ObserverGrafico;
 import Obstaculo.Obstaculo;
 import Plataforma.Plataforma;
 import PowerUp.PowerUp;
@@ -96,8 +98,11 @@ public class Nivel {
 
     public void eliminarPowerUp(PowerUp powerUp){
         powerUp.getHitBox().eliminar();
-        //acá debería implementarse para eliminar el sprite también
+        for (Observer observer : powerUp.getObservers()){
+            observer.eliminarComponenteVisual(); 
+            powerUp.removerObserver(observer);
+        }
         powerUps.remove(powerUp);
-
     }
+
 }

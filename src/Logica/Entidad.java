@@ -12,7 +12,8 @@ public class Entidad implements EntidadLogica{
     protected int posicionY;
     protected Sprites misSprites;
     protected List<Observer> misObservers;
-    public HitBox hitbox;
+    protected HitBox hitbox;
+    protected Juego miJuego; 
 
     public Entidad(Sprites sprites, int posicionX, int posicionY){
         this.misSprites = sprites;
@@ -37,13 +38,16 @@ public class Entidad implements EntidadLogica{
         return posicionY;
     }
 
-   //@Override
-   public HitBox getHitBox() {
+    public HitBox getHitBox() {
        return hitbox;
-   }
+    }
 
     public Sprites getSprites() {
         return misSprites;
+    }
+
+    public List<Observer> getObservers(){
+        return misObservers;
     }
     
     public void registrarObserver(Observer observer) {

@@ -172,6 +172,10 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         return nivel;
     }
 
+    public Juego getJuegoActual(){
+        return miJuego;
+    }
+
     public int getPosicionjugadorPiesY(){
         return getPosicionY() - hitbox.getAlto() / 2;
     }

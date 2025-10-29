@@ -223,10 +223,6 @@ public class Juego implements ControladorJuego{
    public Nivel getNivel(){
       return nivelActual;
    }
-
-
-   //public boolean gameOver(){
-   //}
     	
 }
 
