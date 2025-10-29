@@ -2,6 +2,7 @@ package PowerUp;
 
 import Enemigo.*;
 import Fabricas.Sprites;
+import Logica.HitBox;
 import Logica.Jugador;
 import Proyectil.BolaDeNieve;
 
@@ -11,6 +12,7 @@ public class VidaExtra extends PowerUp {
 
     public VidaExtra(Sprites sprites, int posicionX, int posicionY) {
 		super(sprites, posicionX, posicionY);
+		hitbox = new HitBox(posicionX, posicionY, 63, 53);
 	}
 
     @Override

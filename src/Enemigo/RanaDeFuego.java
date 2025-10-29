@@ -10,7 +10,7 @@ public class RanaDeFuego extends CongelableVisitable {
 
     public RanaDeFuego(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY, 150, 300, 0);
-        hitbox = new HitBox(posicionX, posicionY, 50, 100); 
+        hitbox = new HitBox(posicionX, posicionY, 71, 66); 
     }
 
     public void visit(Jugador jugador){

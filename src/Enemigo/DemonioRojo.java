@@ -9,7 +9,7 @@ public class DemonioRojo extends CongelableVisitable {
 
     public DemonioRojo(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY, 150, 300, 0);
-        hitbox = new HitBox(posicionX, posicionY, 50, 100); 
+        hitbox = new HitBox(posicionX, posicionY, 66, 59); 
     }
 
     public void visit(Jugador jugador){

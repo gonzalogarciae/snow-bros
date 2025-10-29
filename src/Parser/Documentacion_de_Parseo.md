@@ -23,6 +23,9 @@ Este documento describe cómo definir y leer niveles basados en un sistema de ma
 | `1`     | Pocion Azul                                    |
 | `2`     | Pocion Verde                                   |
 | `3`     | Pocion Roja                                    |
+| `4`     | Vida Extra                                     |
+| `5`     | Fruta                                          |
+| `E`     | Escalera                                       |
 | `-`     | Piso / plataforma                              |
 | `|`     | Pared vertical                                 |
 | Espacio | Aire / vacío                                   |

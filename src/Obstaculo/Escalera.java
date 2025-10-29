@@ -2,6 +2,7 @@ package Obstaculo;
 
 import Enemigo.*;
 import Fabricas.Sprites;
+import Logica.HitBox;
 import Logica.Jugador;
 import Proyectil.BolaDeNieve;
 
@@ -9,18 +10,17 @@ public class Escalera extends Obstaculo{
 
     public Escalera(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
+        hitbox = new HitBox(posicionX, posicionY, 62,135);
     }
 
     @Override
     public void visit(Jugador j) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        
     }
 
     @Override
     public void visit(RanaDeFuego r) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+    
     }
 
     @Override

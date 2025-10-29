@@ -134,6 +134,10 @@ public class GeneradorNivel {
                         nivel.agregarPowerUp(fabricaEntidades.getFruta(baseWorldX, worldY));
                         break;
 
+                    case 'E':
+                        nivel.agregarObstaculo(fabricaEntidades.getEscalera(baseWorldX, worldY));
+                        break;
+
                     default:
                         break;
                 }

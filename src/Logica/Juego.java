@@ -95,11 +95,11 @@ public class Juego implements ControladorJuego{
       //DEJO QUE LA COLISION CON LA PLATAFORMA SI ESTA ENCIMA DE ELLA LO PONGA DE VUELTA EN EL SUELO
       jugador.enSuperficieChequeo = false;
       
-      //for (Obstaculo obstaculo : nivelActual.getObstaculos()){
-         //if (jugador.getHitBox().colisionaCon(obstaculo.getHitBox())){
-            //jugador.accept(obstaculo);
-         //}
-      //}
+      for (Obstaculo obstaculo : nivelActual.getObstaculos()){
+         if (jugador.getHitBox().colisionaCon(obstaculo.getHitBox())){
+            jugador.accept(obstaculo);
+         }
+      }
       
       for (Plataforma plataforma : nivelActual.getPlataformas())
          if (jugador.getHitBox().colisionaCon(plataforma.getHitBox()))
@@ -118,7 +118,7 @@ public class Juego implements ControladorJuego{
 
       for (PowerUp power : nivelActual.getPowerUps()){
          if (jugador.getHitBox().colisionaCon(power.getHitBox())){
-            jugador.accept(power);
+            jugador.accept(power);  
             powerUpAEliminar = power;
          }
       }
@@ -184,7 +184,7 @@ public class Juego implements ControladorJuego{
       //registrarObserverSilueta(nivelActual.getSilueta());
       registrarObserversParaEntidades(nivelActual.getEnemigos());
       registrarObserversParaEntidades(nivelActual.getCongelablesVisitables());
-		//registrarObserversParaEntidades(nivelActual.getObstaculos());
+		registrarObserversParaEntidades(nivelActual.getObstaculos());
 		registrarObserversParaEntidades(nivelActual.getPlataformas());
       registrarObserversParaEntidades(nivelActual.getPowerUps());
 	}
