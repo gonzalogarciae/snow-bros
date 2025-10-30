@@ -7,12 +7,18 @@ import Proyectil.BolaDeNieve;
 import Visitor.Visitor;
 
 public class TrollAmarillo extends CongelableVisitable {
-
+    protected int distanciaAlPiso;
     public TrollAmarillo(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY, 300, 500, 0);
+        distanciaAlPiso=20;
         hitbox = new HitBox(posicionX, posicionY, 98, 71); 
     }
-
+    public int getDistanciaAlPiso(){
+        return distanciaAlPiso;
+    }
+    public int getPosicionY(){
+        return posicionY+distanciaAlPiso;
+    }
     public void visit(Jugador jugador){
         jugador.setVidas(-1);
         jugador.detenerPor(2000);

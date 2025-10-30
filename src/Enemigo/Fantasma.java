@@ -6,12 +6,18 @@ import Logica.Jugador;
 import Proyectil.BolaDeNieve;
 
 public class Fantasma extends Enemigo {
-
+    protected int distanciaAlPiso;
     public Fantasma(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY, 0, 0, 0);
+        distanciaAlPiso=15;
         hitbox = new HitBox(posicionX, posicionY, 50, 100); 
     }
-
+    public int getDistanciaAlPiso(){
+        return distanciaAlPiso;
+    }
+    public int getPosicionY(){
+        return posicionY+distanciaAlPiso;
+    }
     public void visit(Jugador jugador){
         jugador.setVidas(-3);
         jugador.detenerPor(2000);

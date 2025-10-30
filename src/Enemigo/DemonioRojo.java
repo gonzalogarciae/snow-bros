@@ -6,12 +6,18 @@ import Proyectil.BolaDeNieve;
 import Visitor.Visitor;
 
 public class DemonioRojo extends CongelableVisitable {
-
+    protected int distanciaAlPiso;
     public DemonioRojo(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY, 150, 300, 0);
+        distanciaAlPiso=12;
         hitbox = new HitBox(posicionX, posicionY, 66, 59); 
     }
-
+    public int getDistanciaAlPiso(){
+        return distanciaAlPiso;
+    }
+    public int getPosicionY(){
+        return posicionY+distanciaAlPiso;
+    }
     public void visit(Jugador jugador){
         jugador.setVidas(-1);
         jugador.detenerPor(2000);
