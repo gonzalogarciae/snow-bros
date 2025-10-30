@@ -1,7 +1,9 @@
 package Hilos;
 
 import Enemigo.Enemigo;
+import Proyectil.Proyectil;
 import Logica.Juego;
+import java.util.Iterator; 
 
 public class HiloEnemigos extends Thread{
     protected Juego juego;
@@ -15,6 +17,18 @@ public class HiloEnemigos extends Thread{
             for (Enemigo enemigo: juego.getNivel().getEnemigos()){
                 enemigo.actualizarDetencion(16);
             }
+
+            for (Proyectil proyectil : juego.getNivel().getProyectiles()) {
+            proyectil.prepararNuevoFrame();
+            }
+            
+            Iterator<Proyectil> iterador = juego.getNivel().getProyectiles().iterator();
+            while (iterador.hasNext()) {
+                Proyectil proyectil = iterador.next();
+                if (proyectil.debeEliminarse()) {
+                    iterador.remove(); 
+                }
+            }
             juego.moverEnemigos();
             try {
                 sleep(12);
@@ -22,5 +36,5 @@ public class HiloEnemigos extends Thread{
                 e.printStackTrace();
             }
         }   
-    }    
+    }
 }

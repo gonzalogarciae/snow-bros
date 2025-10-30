@@ -5,6 +5,7 @@ import java.util.Random;
 import Fabricas.Sprites;
 import Grafica.ConstantesVistas;
 import Logica.Entidad;
+import Logica.HitBox;
 import Visitor.Visitor;
 
 public abstract class Proyectil extends Entidad implements Visitor{
@@ -29,10 +30,15 @@ public abstract class Proyectil extends Entidad implements Visitor{
         this.direccionAnterior = this.direccion;
         this.contadorCambioDireccion = 0;
         this.intervaloAleatorio = random.nextInt(200) + 100;
+        hitbox = new HitBox(posicionX, posicionY, 34, 49); 
     }
 
     public void cambiarDireccion(){
         direccion = direccion * -1; 
+    }
+
+    public void prepararNuevoFrame() {
+    
     }
 
     public int getDireccion() {
@@ -41,6 +47,9 @@ public abstract class Proyectil extends Entidad implements Visitor{
 
     public void accept(Visitor c){
         
+    }
+    public boolean debeEliminarse() {
+        return false; 
     }
 
     public void mover() {

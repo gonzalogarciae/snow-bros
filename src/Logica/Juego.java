@@ -11,6 +11,7 @@ import Obstaculo.Obstaculo;
 import Parser.GeneradorNivel;
 import Plataforma.Plataforma;
 import PowerUp.PowerUp;
+import Proyectil.BolaDeNieve;
 import Proyectil.Proyectil;
 import Sonido.GestorSonidos;
 import java.util.List;
@@ -76,8 +77,25 @@ public class Juego implements ControladorJuego{
    }
 
    public void lanzarBolaDeNieve() {
-      // TODO Auto-generated method stub
-      throw new UnsupportedOperationException("Unimplemented method 'lanzarBolaDeNieve'");
+      System.out.println("[DEBUG] Intentando lanzar bola de nieve...");
+      
+      Jugador jugador = nivelActual.getJugador();
+      int direccionDisparo = jugador.ultimaDireccionDerecha ? 1 : -1;
+      
+      BolaDeNieve bola = fabricaEntidades.getBolaDeNieve(
+         jugador.getPosicionX() + (direccionDisparo * 30), 
+         jugador.getPosicionY()
+      );
+      
+      bola.setDireccion(direccionDisparo);  
+      bola.setNivel(nivelActual);           
+      
+      nivelActual.getProyectiles().add(bola);
+      
+      Observer observer = controladorGrafica.registrarEntidad(bola);
+      bola.registrarObserver(observer);
+
+      GestorSonidos.getInstancia().reproducir("disparo");
    }
 
    public void moverJugador(){
@@ -133,14 +151,16 @@ public class Juego implements ControladorJuego{
          }
       }
    }
-
+   
    public void moverEnemigos(){
       for (Enemigo enemigo : nivelActual.getEnemigos()){
          enemigo.mover();
       }
+      
       for (Proyectil proyectil : nivelActual.getProyectiles()){
          proyectil.mover();
       }
+      
       detectarColisionDesdeEnemigo(); 
    }
 
