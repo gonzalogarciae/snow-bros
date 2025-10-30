@@ -29,7 +29,7 @@ public class RanaDeFuego extends CongelableVisitable {
     }
 
     public void accept(Visitor c){
-        //hacer
+        c.visit(this);
     }
 
     public void visit(RanaDeFuego r){
@@ -66,5 +66,17 @@ public class RanaDeFuego extends CongelableVisitable {
     public void visit(Kamakichi k) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'visit'");
+    }
+
+    public void congelar(){
+        disparosRecibidos++;
+        detenerPor(2000);
+        if (disparosRecibidos > 3) {
+            System.out.println("[BOLA GRANDE] Congelando a: " + getClass().getSimpleName());
+            this.detenido = true;
+            this.misSprites.setEstadoActual(0);
+            disparosRecibidos = 0;
+            notificarObservers();
+        }
     }
 }

@@ -81,7 +81,7 @@ public class Juego implements ControladorJuego{
       
       Jugador jugador = nivelActual.getJugador();
       int direccionDisparo = jugador.ultimaDireccionDerecha ? 1 : -1;
-      
+
       BolaDeNieve bola = fabricaEntidades.getBolaDeNieve(
          jugador.getPosicionX() + (direccionDisparo * 30), 
          jugador.getPosicionY()
@@ -90,11 +90,12 @@ public class Juego implements ControladorJuego{
       bola.setDireccion(direccionDisparo);  
       bola.setNivel(nivelActual);           
       
-      nivelActual.getProyectiles().add(bola);
-      
+      nivelActual.getProyectiles().add(bola);      
+
       Observer observer = controladorGrafica.registrarEntidad(bola);
       bola.registrarObserver(observer);
 
+      detectarColisionDesdeEnemigo();
       GestorSonidos.getInstancia().reproducir("disparo");
    }
 
@@ -176,16 +177,16 @@ public class Juego implements ControladorJuego{
                congelable.accept(enemigo);
             }
          }
-         for (Plataforma plataforma : nivelActual.getPlataformas()){
+         /*for (Plataforma plataforma : nivelActual.getPlataformas()){
             if (congelable.getHitBox().colisionaCon(plataforma.getHitBox())){
                congelable.accept(plataforma);
             }
-         }
-         for (PowerUp power : nivelActual.getPowerUps()){
+         }*/
+         /*for (PowerUp power : nivelActual.getPowerUps()){
             if (congelable.getHitBox().colisionaCon(power.getHitBox())){
                congelable.accept(power);
             }
-         }
+         }*/
          for (Proyectil proyectil : nivelActual.getProyectiles()){
             if (congelable.getHitBox().colisionaCon(proyectil.getHitBox())){
                congelable.accept(proyectil);

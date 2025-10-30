@@ -36,8 +36,8 @@ public abstract class Enemigo extends Entidad implements Visitor{
         this.intervaloAleatorio = random.nextInt(200) + 100;
     }
 
-    public void setDisparosRecibidos(int n){
-        disparosRecibidos = n;
+    public void sumarDisparosRecibidos(int n){
+        disparosRecibidos += n;
     }
 
     public void setPosicionX(int p){
@@ -76,6 +76,8 @@ public abstract class Enemigo extends Entidad implements Visitor{
         return puntajeCongelado;
     }
     
+    public abstract void accept(Visitor c);
+
     public void mover() {
         if(!detenido){
             contadorCambioDireccion++;
@@ -136,4 +138,6 @@ public abstract class Enemigo extends Entidad implements Visitor{
             }
         }
     }
+
+    public abstract void congelar();
 }

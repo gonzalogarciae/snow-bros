@@ -3,6 +3,7 @@ package Enemigo;
 import Fabricas.Sprites;
 import Logica.Jugador;
 import Proyectil.BolaDeNieve;
+import Visitor.Visitor;
 
 public class Moghera extends Jefe {
 
@@ -59,5 +60,17 @@ public class Moghera extends Jefe {
     public void visit(Kamakichi k) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'visit'");
+    }
+
+    public void accept(Visitor c){
+        c.visit(this);
+    }
+
+    public void congelar(){
+        detenerPor(2000);
+        if (disparosRecibidos > 3) {
+            System.out.println("[BOLA GRANDE] Congelando a: " + getClass().getSimpleName());
+            misSprites.setEstadoActual(0);
+        }
     }
 }

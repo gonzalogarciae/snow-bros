@@ -65,36 +65,36 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     }
 
     protected int getClaveRepresentandoEstado() {
-       int ret = 0;  
-       int direccionHorizontal = estadoDireccion.getDireccion();
-       if(direccionHorizontal == 0){
+        int ret = 0;  
+        int direccionHorizontal = estadoDireccion.getDireccion();
+        if(direccionHorizontal == 0){
             if(ultimaDireccionDerecha)
                 ret = 1;
             else
                 ret = -1;
         }
        
-       if(direccionHorizontal == 1)
-          ret = 2;
+        if(direccionHorizontal == 1)
+            ret = 2;
 
-       if(direccionHorizontal == -1)
-          ret = -2;
+        if(direccionHorizontal == -1)
+            ret = -2;
 
-       if(ret == 2)
-          ultimaDireccionDerecha = true;
-       else {
+        if(ret == 2)
+            ultimaDireccionDerecha = true;
+        else {
             if(ret == -2)
                 ultimaDireccionDerecha = false;
-       }
+        }
 
-       if(estaCorriendo){
+        if(estaCorriendo){
             ret = ultimaDireccionDerecha? 4 : -4;
-       }
+        }
 
-       if(!enSuelo)
-          ret = ultimaDireccionDerecha? 3 : -3;
+        if(!enSuelo)
+            ret = ultimaDireccionDerecha? 3 : -3;
 
-       return ret;  
+        return ret;  
     }
 
     public void setEstaCorriendo(boolean corriendo){

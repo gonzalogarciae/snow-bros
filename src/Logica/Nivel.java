@@ -2,7 +2,6 @@ package Logica;
 
 import Enemigo.*;
 import Grafica.Observer;
-import Grafica.ObserverGrafico;
 import Obstaculo.Obstaculo;
 import Plataforma.Plataforma;
 import PowerUp.PowerUp;
@@ -103,6 +102,15 @@ public class Nivel {
             powerUp.removerObserver(observer);
         }
         powerUps.remove(powerUp);
+    }
+
+    public void eliminarProyectil(Proyectil proyectil){
+        proyectil.getHitBox().eliminar();
+        for (Observer observer : proyectil.getObservers()){
+            observer.eliminarComponenteVisual(); 
+            proyectil.removerObserver(observer);
+        }
+        proyectiles.remove(proyectil);
     }
 
 }

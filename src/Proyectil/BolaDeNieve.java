@@ -5,9 +5,8 @@ import Fabricas.Sprites;
 import Logica.HitBox;
 import Logica.Jugador;
 import Logica.Nivel;
-import Plataforma.Plataforma;
 import Obstaculo.Obstaculo;
-import Sonido.GestorSonidos;
+import Plataforma.Plataforma;
 
 public class BolaDeNieve extends Proyectil{
 
@@ -15,7 +14,6 @@ public class BolaDeNieve extends Proyectil{
     private static final int GRANDE = 1;
     
     private int estado;
-    private int cantImpactosTotales = 0; 
     private Nivel nivel;
     private boolean activa = true;
     private static final int VELOCIDAD_HORIZONTAL = 8;
@@ -30,7 +28,7 @@ public class BolaDeNieve extends Proyectil{
         this.velocidad = VELOCIDAD_HORIZONTAL;
         this.nivel = null; 
         
-        hitbox = new HitBox(posicionX, posicionY, 30, 30);
+        hitbox = new HitBox(posicionX, posicionY, 21, 30);
         
         System.out.println("[BOLA CREADA] Posición inicial: (" + posicionX + ", " + posicionY + ")");
     }
@@ -62,21 +60,12 @@ public class BolaDeNieve extends Proyectil{
             activa = false;
             System.out.println("[BOLA] Salió de pantalla en X=" + posicionX + ", ELIMINADA");
         }
-        
+
         notificarObservers();
     }
     
     public void impactarEnemigo(Enemigo enemigo) {
-        cantImpactosTotales++;
         
-        System.out.println("[BOLA] Estado: " + (estado == PEQUEÑA ? "PEQUEÑA" : "GRANDE") + " - Impacto #" + cantImpactosTotales);
-        
-        if (estado == PEQUEÑA && cantImpactosTotales >= 3) {
-            transformarEnBolaGrande();
-        } else if (estado == GRANDE) {
-            System.out.println("[BOLA GRANDE] Congelando a: " + enemigo.getClass().getSimpleName());
-             enemigo.detenerPor(5000);
-        }
     }
     
     public void setDireccion(int direccion) {
@@ -85,22 +74,6 @@ public class BolaDeNieve extends Proyectil{
     
     public void setNivel(Nivel nivel) {
         this.nivel = nivel;
-    }
-
-    private void transformarEnBolaGrande() {
-        System.out.println("[TRANSFORMACIÓN] ¡Bola pequeña → Bola grande! (después de " + cantImpactosTotales + " impactos)");
-        
-        estado = GRANDE;
-        velocidad = 10;
-        
-        misSprites.setEstadoActual(0);
-        hitbox = new HitBox(posicionX, posicionY, 60, 60);
-        
-        try {
-            GestorSonidos.getInstancia().reproducir("cambionv");
-        } catch (Exception e) {
-            System.out.println("[AUDIO] No se pudo reproducir sonido de transformación");
-        }
     }
     
     @Override
@@ -122,27 +95,33 @@ public class BolaDeNieve extends Proyectil{
     }
     
     public void visit(RanaDeFuego r){
-        impactarEnemigo(r);
+        r.congelar();
+        nivel.eliminarProyectil(this);
     }
 
     public void visit(TrollAmarillo t){
-        impactarEnemigo(t);
+        t.congelar();
+        nivel.eliminarProyectil(this);
     }
 
     public void visit(DemonioRojo d){
-        impactarEnemigo(d);
+        d.congelar();
+        nivel.eliminarProyectil(this);
     }
 
     public void visit(Calabaza c){
-        impactarEnemigo(c);
+        c.congelar();
+        nivel.eliminarProyectil(this);
     }
 
     public void visit(Moghera m){
-        impactarEnemigo(m);
+        m.congelar();;
+        nivel.eliminarProyectil(this);
     }
 
     public void visit(Kamakichi k){
-        impactarEnemigo(k);
+        k.congelar();
+        nivel.eliminarProyectil(this);
     }
 
     @Override
@@ -152,7 +131,8 @@ public class BolaDeNieve extends Proyectil{
 
     @Override
     public void visit(Fantasma f) {
-        impactarEnemigo(f);
+        f.congelar();
+        nivel.eliminarProyectil(this);
     }
 
     @Override

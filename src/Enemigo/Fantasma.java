@@ -4,6 +4,7 @@ import Fabricas.Sprites;
 import Logica.HitBox;
 import Logica.Jugador;
 import Proyectil.BolaDeNieve;
+import Visitor.Visitor;
 
 public class Fantasma extends Enemigo {
     protected int distanciaAlPiso;
@@ -53,5 +54,17 @@ public class Fantasma extends Enemigo {
 
     public void visit(BolaDeNieve b) {
         // TODO 
+    }
+
+    public void accept(Visitor c){
+        c.visit(this);
+    }
+
+    public void congelar(){
+        detenerPor(2000);
+        if (disparosRecibidos > 3) {
+            System.out.println("[BOLA GRANDE] Congelando a: " + getClass().getSimpleName());
+            misSprites.setEstadoActual(0);
+        }
     }
 }
