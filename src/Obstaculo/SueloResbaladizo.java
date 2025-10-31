@@ -7,13 +7,14 @@ import Proyectil.BolaDeNieve;
 
 public class SueloResbaladizo extends Obstaculo{
     //le da 5 de velocidad a jugador
-
+    protected int distanciaAlPiso;
     public SueloResbaladizo(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
     }
 
     public void visit(Jugador j){
-        //hacer
+       j.setVelocidad(1, 1);
+		
     }
 
     @Override

@@ -63,16 +63,4 @@ public class DemonioRojo extends CongelableVisitable {
     public void accept(Visitor c){
         c.visit(this);
     }
-
-    public void congelar(){
-        disparosRecibidos++;
-        detenerPor(2000);
-        if (disparosRecibidos > 3) {
-            System.out.println("[BOLA GRANDE] Congelando a: " + getClass().getSimpleName());
-            this.detenido = true;
-            this.misSprites.setEstadoActual(0);
-            disparosRecibidos = 0;
-            notificarObservers();
-        }
-    }
 }

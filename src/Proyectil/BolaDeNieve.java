@@ -48,16 +48,19 @@ public class BolaDeNieve extends Proyectil{
             return; 
         }
         posicionX += velocidad * direccion;
+
         if (estado == PEQUEÑA) {
             misSprites.setEstadoActual(direccion);
-        } else {
-            misSprites.setEstadoActual(0); 
+        }
+
+        if (estado == GRANDE) {
+            misSprites.setEstadoActual(direccion*2);
         }
         
         hitbox.actualizar(posicionX, posicionY);
         
-        if (posicionX < limiteIzquierdo - 50 || posicionX > limiteDerecho + 50) {
-            activa = false;
+        if (posicionX < limiteIzquierdo - 50 || posicionX > limiteDerecho + 100) {
+            nivel.eliminarProyectil(this);
             System.out.println("[BOLA] Salió de pantalla en X=" + posicionX + ", ELIMINADA");
         }
 
@@ -110,17 +113,17 @@ public class BolaDeNieve extends Proyectil{
     }
 
     public void visit(Calabaza c){
-        c.congelar();
+        
         nivel.eliminarProyectil(this);
     }
 
     public void visit(Moghera m){
-        m.congelar();;
+        
         nivel.eliminarProyectil(this);
     }
 
     public void visit(Kamakichi k){
-        k.congelar();
+        
         nivel.eliminarProyectil(this);
     }
 
@@ -131,7 +134,7 @@ public class BolaDeNieve extends Proyectil{
 
     @Override
     public void visit(Fantasma f) {
-        f.congelar();
+        
         nivel.eliminarProyectil(this);
     }
 

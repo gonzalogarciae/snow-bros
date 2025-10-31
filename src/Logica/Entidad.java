@@ -2,7 +2,6 @@ package Logica;
 
 import Fabricas.Sprites;
 import Grafica.Observer;
-
 import java.util.LinkedList;
 import java.util.List;
 
