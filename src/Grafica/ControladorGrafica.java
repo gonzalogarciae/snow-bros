@@ -8,7 +8,7 @@ public interface ControladorGrafica {
     public void registrarControladorJuego(ControladorJuego controladorJuego);
     public void mostrarPantallaInicial();
     public void mostrarPantallaJuego();
-	public void mostrarPantallaFinJuego();
+	public void mostrarPantallaGameOver();
 	public void mostrarPantallaCargarPartida();
 	public Observer registrarEntidad(EntidadLogica entidadLogica);
 	public Observer registrarJugador(EntidadJugador entidadJugador);

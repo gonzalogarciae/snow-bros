@@ -51,6 +51,10 @@ public class Juego implements ControladorJuego{
       hiloEnemigos.start();
    }
 
+   public void perder(){ //esta incompleto 
+      controladorGrafica.mostrarPantallaGameOver();
+   }
+
    public void cambiarModoJuego(int modo) {
       FabricaSprites fabricaSprites;
       if (modo == 2) {

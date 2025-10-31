@@ -104,6 +104,10 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 	public void accionarPantallaCargarPartida() {
 		mostrarPantallaCargarPartida();
 	}
+
+	public void accionarPantallaGameOver() {
+		mostrarPantallaGameOver();
+	}
 	
 	public void setNivel(int lvl){
         this.nivel = lvl;
@@ -178,8 +182,9 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 		refrescar();
 	}
 
-	public void mostrarPantallaFinJuego() {
-		//TO DO 
+	public void mostrarPantallaGameOver() {
+		ventana.setContentPane(panelPantallaPuntaje);
+		refrescar();
 	}
 	
 	protected void refrescar() {
