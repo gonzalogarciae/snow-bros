@@ -7,10 +7,10 @@ import Visitor.Visitable;
 import Visitor.Visitor;
 
 public class Jugador extends Entidad implements EntidadJugador,Visitable{
-
-    protected int nivel;
+ protected int nivel;
     protected int tiempoRestante;
     protected int vidas;
+    protected boolean vivo=true;
     protected int puntaje;
     protected int velocidad;
     protected int danioActual;
@@ -31,7 +31,20 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     protected Integer posicionBloqueadaX = null;
     protected boolean detenido = false;
     protected int tiempoDetenido = 0;
-
+    
+     protected boolean enEscalera = false;
+   // protected boolean quiereSubirEscalera = false;
+     //  protected boolean quereBajarEscalera = false;
+   // private static final int VELOCIDAD_ESCALERA = 4;
+   private boolean subiendo;
+private boolean bajando;
+    protected boolean intentandoSubir = false;
+    private boolean intentandoSubirEscalera = false;
+   private int millisIntentoSubir = 0;                    // contador para la "intención" de subir
+private static final int DURACION_INTENTO_SUBIR_MS = 180; 
+protected boolean invencible = false;
+    protected int tiempoInvencibilidad = 0;
+    private static final int DURACION_INVENCIBILIDAD_MS = 2000;
 
 
     public Jugador(Sprites sprites, int posicionX, int posicionY){
@@ -65,36 +78,36 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     }
 
     protected int getClaveRepresentandoEstado() {
-        int ret = 0;  
-        int direccionHorizontal = estadoDireccion.getDireccion();
-        if(direccionHorizontal == 0){
+       int ret = 0;  
+       int direccionHorizontal = estadoDireccion.getDireccion();
+       if(direccionHorizontal == 0){
             if(ultimaDireccionDerecha)
                 ret = 1;
             else
                 ret = -1;
         }
        
-        if(direccionHorizontal == 1)
-            ret = 2;
+       if(direccionHorizontal == 1)
+          ret = 2;
 
-        if(direccionHorizontal == -1)
-            ret = -2;
+       if(direccionHorizontal == -1)
+          ret = -2;
 
-        if(ret == 2)
-            ultimaDireccionDerecha = true;
-        else {
+       if(ret == 2)
+          ultimaDireccionDerecha = true;
+       else {
             if(ret == -2)
                 ultimaDireccionDerecha = false;
-        }
+       }
 
-        if(estaCorriendo){
+       if(estaCorriendo){
             ret = ultimaDireccionDerecha? 4 : -4;
-        }
+       }
 
-        if(!enSuelo)
-            ret = ultimaDireccionDerecha? 3 : -3;
+       if(!enSuelo)
+          ret = ultimaDireccionDerecha? 3 : -3;
 
-        return ret;  
+       return ret;  
     }
 
     public void setEstaCorriendo(boolean corriendo){
@@ -111,9 +124,10 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
 
     public void setVidas(int vidas){
         this.vidas += vidas; 
-        if(vidas == 0){
+        if(vidas <= 0){
             pierdePartida();
         }
+
     }
 
     public void setDanio(int danio, int tiempo){
@@ -172,10 +186,6 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         return nivel;
     }
 
-    public Juego getJuegoActual(){
-        return miJuego;
-    }
-
     public int getPosicionjugadorPiesY(){
         return getPosicionY() - hitbox.getAlto() / 2;
     }
@@ -194,6 +204,15 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     }
 
     public void saltar() {
+          // Si está en una escalera y presiona W, sube en lugar de saltar
+    // if (enEscalera) {
+         intentandoSubir = true;
+       // quiereSubirEscalera = true;
+        System.out.println("[SALTO] En escalera - activando flag de subir");
+        //return;
+    
+        
+    
         if (enSuelo) {
             velocidadY = FUERZA_SALTO;
             enSuelo = false;
@@ -203,6 +222,7 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
             System.out.println("[SALTO] No puede saltar - enSuelo: " + enSuelo);
         }
     }
+    
 
     public void chocarCabeza(){
         enSuelo=false;
@@ -217,6 +237,11 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     }
   
     public void actualizarFisica() {
+       /*    if (enEscalera) {
+        System.out.println("[FISICA] En escalera - física desactivada");
+        return;
+    }*/
+        
         // 1. Aplicar gravedad
         if(enSuelo) return;
             velocidadY += GRAVEDAD;
@@ -229,12 +254,16 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         // 2. Aplicar movimiento vertical
         int nuevaY = getPosicionY() + velocidadY;
         setPosicionY(nuevaY);
-
+        
         System.out.println("[DEBUG] VelocidadY actual: " + velocidadY + " | PosY: " + getPosicionY());
         // Solo actualizar estaCayendo
     }
 
     public void mover(){
+       // enEscalera = false;
+    //quiereSubirEscalera = false; // Reset del flag cada frame
+    
+         // intentandoSubir = false;
         if(!detenido){
             estadoDireccion.mover();
             if (posicionBloqueadaX != null && enParedChequeo) {
@@ -247,6 +276,9 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         }
 
         actualizarFisica();
+         actualizarDetencion(16); // Asumiendo ~60 FPS
+    actualizarInvencibilidad(16); // Actualizar invencibilidad
+    actualizarIntentoSubir(16);
         this.misSprites.setEstadoActual(getClaveRepresentandoEstado());
         hitbox.actualizar(getPosicionX(), getPosicionY());
         notificarObservers(); 
@@ -304,17 +336,108 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     public boolean isEnParedChequeo() {
         return enParedChequeo;
     }
+    
+  public void setIntentandoSubir(boolean intentando) {
+    this.intentandoSubir = intentando;
+}
+
+public boolean isIntentandoSubir() {
+    return intentandoSubir;
+}  
+
+public void setEnEscalera(boolean enEscalera) {
+    this.enEscalera = enEscalera;
+}
+
+public boolean isEnEscalera() {
+    return enEscalera;
+}
+public void setSubiendo(boolean s) { subiendo = s; }
+public void setBajando(boolean b) { bajando = b; }
+
+public boolean isSubiendo() { return subiendo; }
+public boolean isBajando() { return bajando; }
+public void intentarSubirEscalera(boolean presionadaW) {
+    intentandoSubirEscalera = presionadaW;
+}
+
+public boolean estaMoviendoseEnEscalera() {
+    return intentandoSubirEscalera && enEscalera;
+}
+/* 
+public void setQuiereSubirEscalera(boolean subir) {
+    this.quiereSubirEscalera = subir;
+}
+
+public boolean getQuiereSubirEscalera() {
+    return quiereSubirEscalera;
+}*/
 
     public void decrementarTiempo() {
         if (tiempoRestante > 0) {
             tiempoRestante--;
         }
     }
-
-    private void pierdePartida() {
-        // TODO 
-    }
-
+    public boolean estaVivo() {
+    return vivo;
+}
+    public void pierdePartida() {
+       if(vidas <= 0){
+        vivo = false;
+        this.misSprites.setEstadoActual(getClaveRepresentandoEstado());
+        // Aquí podrías añadir:
+        velocidadY = 0;
+        velocidadX = 0;
+        // Para que el jugador no siga moviéndose/cayendo después de morir
     
+       }
+    }
+  public void marcarIntentoSubir() {
+    this.millisIntentoSubir = DURACION_INTENTO_SUBIR_MS;
 }
 
+/** Devuelve true mientras el timer esté activo. */
+public boolean estaIntentandoSubir() {
+    return this.millisIntentoSubir > 0;
+}
+
+/** Decrementa el timer; llamar cada frame con deltaMs aprox. */
+public void actualizarIntentoSubir(int deltaMs) {
+    if (millisIntentoSubir > 0) {
+        millisIntentoSubir -= deltaMs;
+        if (millisIntentoSubir <= 0) {
+            millisIntentoSubir = 0;
+        }
+    }
+}
+public void recibirDanio(int cantidad) {
+    if (!invencible) {
+        setVidas(-cantidad); // Ahora usa la cantidad especificada
+        activarInvencibilidad();
+        detenerPor(300);
+        System.out.println("[JUGADOR] Recibió " + cantidad + " de daño. Vidas restantes: " + vidas);
+    }
+}
+
+public void activarInvencibilidad() {
+    invencible = true;
+    tiempoInvencibilidad = DURACION_INVENCIBILIDAD_MS;
+    System.out.println("[JUGADOR] Invencibilidad activada por " + DURACION_INVENCIBILIDAD_MS + "ms");
+}
+
+public void actualizarInvencibilidad(int deltaMs) {
+    if (invencible) {
+        tiempoInvencibilidad -= deltaMs;
+        if (tiempoInvencibilidad <= 0) {
+            invencible = false;
+            tiempoInvencibilidad = 0;
+            System.out.println("[JUGADOR] Invencibilidad desactivada");
+        }
+    }
+}
+
+public boolean isInvencible() {
+    return invencible;
+}
+    
+}
