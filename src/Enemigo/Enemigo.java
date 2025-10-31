@@ -76,8 +76,6 @@ public abstract class Enemigo extends Entidad implements Visitor{
         return puntajeCongelado;
     }
     
-    public abstract void accept(Visitor c);
-
     public void mover() {
         if(!detenido){
             contadorCambioDireccion++;
@@ -138,6 +136,4 @@ public abstract class Enemigo extends Entidad implements Visitor{
             }
         }
     }
-
-    public abstract void congelar();
 }

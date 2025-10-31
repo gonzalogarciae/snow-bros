@@ -4,7 +4,6 @@ import Fabricas.Sprites;
 import Logica.HitBox;
 import Logica.Jugador;
 import Proyectil.BolaDeNieve;
-import Visitor.Visitor;
 
 public class Calabaza extends Congelable {
 
@@ -52,17 +51,5 @@ public class Calabaza extends Congelable {
 
     public void lanzarHabilidad(){
         //hacer
-    }
-
-    public void accept(Visitor c){
-        //hacer
-    }
-
-    public void congelar(){
-        detenerPor(2000);
-        if (disparosRecibidos > 3) {
-            System.out.println("[BOLA GRANDE] Congelando a: " + getClass().getSimpleName());
-            misSprites.setEstadoActual(0);
-        }
     }
 }
