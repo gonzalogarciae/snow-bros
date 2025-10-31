@@ -60,7 +60,7 @@ public class BolaDeNieve extends Proyectil{
         hitbox.actualizar(posicionX, posicionY);
         
         if (posicionX < limiteIzquierdo - 50 || posicionX > limiteDerecho + 100) {
-            nivel.eliminarProyectil(this);
+            activa = false;
             System.out.println("[BOLA] Salió de pantalla en X=" + posicionX + ", ELIMINADA");
         }
 
