@@ -18,7 +18,7 @@ public class HiloJugador extends Thread{
              contadorFrames++;
             if (contadorFrames >= 60) {
                 juego.actualizarTiempo();
-                contadorFrames = 0; // Reiniciar contador
+                contadorFrames = 0; 
             }
             try {
                 sleep(16);

@@ -81,7 +81,6 @@ public class PanelPantallaPrincipal extends PanelVista {
 			public void actionPerformed(ActionEvent e) {
 				controladorVistas.setModoJuego(1);
                 controladorVistas.accionarPantallaModoJuego();
-                controladorVistas.setNivel(1);
 
 			}
 		});
@@ -95,13 +94,11 @@ public class PanelPantallaPrincipal extends PanelVista {
         });
     }
 
-	
 	protected void registrarOyenteBotonModoAlternativo() {
 		botonAlternativo.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				controladorVistas.setModoJuego(2);
                 controladorVistas.accionarPantallaModoJuego();
-                controladorVistas.setNivel(1);
 
 			}
 		});

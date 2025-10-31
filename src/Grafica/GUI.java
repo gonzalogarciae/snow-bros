@@ -1,18 +1,16 @@
 package Grafica;
 
 import javax.swing.JFrame;
-
 import Logica.ControladorJuego;
 import Logica.EntidadJugador;
 import Logica.EntidadLogica;
 import Sonido.GestorSonidos;
-
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
-import javax.swing.JPanel;
 
 
 public class GUI implements ControladorVistas, ControladorGrafica{
+
 	protected JFrame ventana;
 	protected PanelPantallaPrincipal panelPantallaPrincipal;
 	protected PanelPantallaJuego panelPantallaJuego;
@@ -20,9 +18,10 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 	protected PanelPantallaModo panelPantallaModo;
 	protected PanelPantallaCargarPartida panelPantallaCargarPartida;
 	protected PanelPantallaPuntaje panelPantallaPuntajes;
+	protected PanelPantallaRegistrarUsuario panelPantallaRegistrarUsuario;
 	protected ControladorJuego controladorJuego;
 	protected ControladorGrafica controladorGrafica;
-	protected int nivel;
+	protected String nombreUsuario;
 	protected int modoDeJuego;
 	protected int estiloDeJuego;
 	
@@ -32,6 +31,7 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 		panelPantallaJuego = new PanelPantallaJuego(this);
 		panelPantallaCargarPartida = new PanelPantallaCargarPartida(this);
 		panelPantallaModo = new PanelPantallaModo(this);
+		panelPantallaRegistrarUsuario = new PanelPantallaRegistrarUsuario(this);
 		configurarVentana();
 		registrarOyenteVentana();
 		mostrarPantallaInicial();
@@ -62,8 +62,6 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 						controladorJuego.cambiarDireccionJugador(ConstantesTeclado.DERECHA);
 						break;
 					case KeyEvent.VK_W:
-						//controladorJuego.cambiarDireccionJugador(ConstantesTeclado.ARRIBA);
-						
 						controladorJuego.saltarJugador();
 						break;
 					case KeyEvent.VK_SPACE:
@@ -108,14 +106,10 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 	public void accionarPantallaGameOver() {
 		mostrarPantallaGameOver();
 	}
-	
-	public void setNivel(int lvl){
-        this.nivel = lvl;
-    }
 
-    public int getNivel(){
-        return nivel;
-    }
+	public void accionarPantallaRegistrarUsuario(){
+		mostrarPantallaRegistrarUsuario();
+	}
 
 	public void setModoJuego(int modo) {
         this.modoDeJuego = modo;
@@ -127,11 +121,17 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 
 	public void setEstiloDeJuego(int estilo) {
     	this.estiloDeJuego = estilo;
-	}	
+	}
+	
+	public void setNombreUsuario(String nombre){
+		nombreUsuario = nombre;
+	}
 
 	public int getEstiloDeJuego() {
 		return this.estiloDeJuego;
 	}
+
+	// De interfaz ControladorGrafica
 
 	public void registrarControladorJuego(ControladorJuego controladorJuego){
 		this.controladorJuego = controladorJuego;
@@ -184,6 +184,11 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 
 	public void mostrarPantallaGameOver() {
 		ventana.setContentPane(panelPantallaPuntaje);
+		refrescar();
+	}
+
+	public void mostrarPantallaRegistrarUsuario(){
+		ventana.setContentPane(panelPantallaRegistrarUsuario);
 		refrescar();
 	}
 	

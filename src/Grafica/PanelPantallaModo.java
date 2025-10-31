@@ -97,7 +97,7 @@ public class PanelPantallaModo extends PanelVista{
 			public void actionPerformed(ActionEvent e) {
                 estiloDeJuego = 1;
 				controladorVistas.setEstiloDeJuego(estiloDeJuego);
-				controladorVistas.accionarPantallaCargarPartida();
+				controladorVistas.accionarPantallaRegistrarUsuario();;
 			}
         });
     }
@@ -107,7 +107,7 @@ public class PanelPantallaModo extends PanelVista{
 			public void actionPerformed(ActionEvent e) {
                 estiloDeJuego = 2;
 				controladorVistas.setEstiloDeJuego(estiloDeJuego);
-				controladorVistas.accionarPantallaCargarPartida();
+				controladorVistas.accionarPantallaRegistrarUsuario();;
 			}
             
 		});
@@ -118,7 +118,7 @@ public class PanelPantallaModo extends PanelVista{
 			public void actionPerformed(ActionEvent e) {
                 estiloDeJuego = 3;
 				controladorVistas.setEstiloDeJuego(estiloDeJuego);
-				controladorVistas.accionarPantallaCargarPartida();
+				controladorVistas.accionarPantallaRegistrarUsuario();;
 			}
             
 		});

@@ -44,10 +44,7 @@ public class PanelPantallaGameOver extends PanelVista {
         imagenFondo = new JLabel();
         ImageIcon iconoImagen = new ImageIcon(this.getClass().getResource("/Imagenes/Pantallas/pantalla_game_over.png"));
         Image imagenEscalada = iconoImagen.getImage().getScaledInstance(
-        ConstantesVistas.PANEL_ANCHO,
-        ConstantesVistas.PANEL_ALTO,
-         Image.SCALE_SMOOTH
-        );
+        ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO, Image.SCALE_SMOOTH);
 
         Icon iconoImagenEscalado = new ImageIcon(imagenEscalada);
         imagenFondo.setIcon(iconoImagenEscalado);
