@@ -149,7 +149,7 @@ public abstract class FabricaSprites {
         mapeoEstadoImagen.put(1, rutaACarpeta + "/calabaza_derecha.gif");
         mapeoEstadoImagen.put(0, rutaACarpeta + "/bola_de_nieve.png");
         
-        return new Sprites(mapeoEstadoImagen, 90);
+        return new Sprites(mapeoEstadoImagen, 1);
     }
 
      public Sprites getFantasma() {
