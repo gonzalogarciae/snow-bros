@@ -1,6 +1,6 @@
 package Logica;
 
-public class Usuario implements Comparable<Usuario>{
+public class Usuario {
 
     private String nombreUsuario;
     private int puntaje;
@@ -10,6 +10,10 @@ public class Usuario implements Comparable<Usuario>{
         this.puntaje = puntaje;
     }
 
+    public void setPuntaje(int puntaje) {
+        this.puntaje = puntaje;
+    }
+    
     public String getUsuario() {
         return nombreUsuario;
     }
@@ -18,11 +22,4 @@ public class Usuario implements Comparable<Usuario>{
         return puntaje;
     }
 
-    public int compareTo(Usuario otro) {
-        return Integer.compare(otro.getPuntaje(), this.puntaje);
-    }
-
-    public String toString() {
-        return nombreUsuario + ":" + puntaje;
-    }
 }
