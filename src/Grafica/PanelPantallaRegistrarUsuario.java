@@ -66,7 +66,7 @@ public class PanelPantallaRegistrarUsuario extends PanelVista {
 
     protected void decorarBotonVolver() {
         transparentarBoton(botonVolver);
-        botonVolver.setBounds(270, 570, 260, 90);
+        botonVolver.setBounds(270, 540, 260, 90);
     }
 
     protected void decorarBotonConfirmar() {

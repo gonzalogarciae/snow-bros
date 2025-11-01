@@ -4,11 +4,13 @@ import java.awt.Font;
 import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 
 import Logica.Top5Usuarios;
+import Logica.Usuario;
 
 public class PanelPantallaPuntaje extends PanelVista{
     protected PanelPantallaPuntaje panelPuntaje;
@@ -38,16 +40,14 @@ public class PanelPantallaPuntaje extends PanelVista{
 
     
     public void actualizar(){
-        puntajes.cargarPuntajes();
         actualizarLabelsUsuarios();
         
         this.revalidate();
         this.repaint();
         System.out.println("=== DEBUG: Actualizando pantalla de puntajes ===");
-        for (int i = 1; i <= 5; i++) {
-            String nombre = puntajes.getNombreUsuario(i);
-            int puntaje = puntajes.getPuntajeUsuario(i);
-            System.out.println("Puesto " + i + ": " + nombre + " - " + puntaje);
+        ArrayList<Usuario> top5 = puntajes.mostrarTop5();
+        for (int i = 0; i < top5.size(); i++) {
+            System.out.println("Puesto " + (i+1) + ": " + top5.get(i).getUsuario() + " - " + top5.get(i).getPuntaje());
         }
     }
 
@@ -66,13 +66,14 @@ public class PanelPantallaPuntaje extends PanelVista{
     }
 
     private String obtenerTextoUsuario(int puesto) {
-        String nombre = puntajes.getNombreUsuario(puesto);
-        int puntaje = puntajes.getPuntajeUsuario(puesto);
+        ArrayList<Usuario> top5 = puntajes.mostrarTop5();
+        int indice = puesto - 1; 
         
-        if (nombre.isEmpty()) {
-            return "---";
+        if (indice < top5.size()) {
+            Usuario usuario = top5.get(indice);
+            return usuario.getUsuario() + " : " + usuario.getPuntaje();
         } else {
-            return nombre + " : " + puntaje;
+            return "---";
         }
     }
 
