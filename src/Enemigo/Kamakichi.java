@@ -7,7 +7,7 @@ import Proyectil.BolaDeNieve;
 public class Kamakichi extends Jefe {
 
     public Kamakichi(Sprites sprites, int posicionX, int posicionY){
-        super(sprites, posicionX, posicionY, 5000, 1000, 0);
+        super(sprites, posicionX, posicionY);
     }
 
     @Override

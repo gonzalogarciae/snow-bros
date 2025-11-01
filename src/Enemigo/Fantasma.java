@@ -6,18 +6,25 @@ import Logica.Jugador;
 import Proyectil.BolaDeNieve;
 
 public class Fantasma extends Enemigo {
+
     protected int distanciaAlPiso;
+    protected int puntajeEmpujado = 0;
+    protected int puntajeCongelado = 0;
+
     public Fantasma(Sprites sprites, int posicionX, int posicionY){
-        super(sprites, posicionX, posicionY, 0, 0, 0);
+        super(sprites, posicionX, posicionY);
         distanciaAlPiso=15;
-        hitbox = new HitBox(posicionX, posicionY, 50, 100); 
+        hitbox = new HitBox(posicionX, posicionY, 110, 74); 
     }
+    
     public int getDistanciaAlPiso(){
         return distanciaAlPiso;
     }
+
     public int getPosicionY(){
         return posicionY+distanciaAlPiso;
     }
+
     public void visit(Jugador jugador){
         jugador.setVidas(-3);
         jugador.detenerPor(2000);
@@ -54,4 +61,5 @@ public class Fantasma extends Enemigo {
     public void visit(BolaDeNieve b) {
         // TODO 
     }
+
 }

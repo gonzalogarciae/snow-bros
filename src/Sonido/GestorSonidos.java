@@ -39,6 +39,7 @@ public class GestorSonidos {
         sonidos.put("powerUp", new SonidoGenerico(RUTA_BASE + "SnowBros_powerUp.wav"));
         sonidos.put("panelPantalla", new SonidoGenerico(RUTA_BASE + "SnowBros_SonidoPanelPantalla.wav"));
         sonidos.put("disparo", new SonidoGenerico(RUTA_BASE + "SnowBros_disparo.wav"));
+        sonidos.put("vidaExtra", new SonidoGenerico(RUTA_BASE + "SnowBros_vidaExtra.wav"));
     }
 
     public void reproducir(String clave) {

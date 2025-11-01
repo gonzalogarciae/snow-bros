@@ -7,21 +7,38 @@ import Proyectil.BolaDeNieve;
 import Visitor.Visitor;
 
 public class RanaDeFuego extends CongelableVisitable {
+
     protected int distanciaAlPiso;
+    protected int puntajeEmpujado = 150;
+    protected int puntajeCongelado = 300;
+
     public RanaDeFuego(Sprites sprites, int posicionX, int posicionY){
-        super(sprites, posicionX, posicionY, 150, 300, 0);
+        super(sprites, posicionX, posicionY);
         distanciaAlPiso=20;
         hitbox = new HitBox(posicionX, posicionY, 71, 66); 
     }
+
     public int getDistanciaAlPiso(){
         return distanciaAlPiso;
     }
+
     public int getPosicionY(){
         return posicionY+distanciaAlPiso;
     }
+
+    public int getPuntajeCongelado(){
+        return puntajeCongelado;
+    }
+
+    public int getPuntajeEmpujado(){
+        return puntajeEmpujado;
+    }
+
     public void visit(Jugador jugador){
-        jugador.setVidas(-1);
-        jugador.detenerPor(2000);
+        if(!detenido){
+            jugador.setVidas(-1);
+            jugador.detenerPor(2000);
+        }
     }
      
     public void lanzarHabilidad(){

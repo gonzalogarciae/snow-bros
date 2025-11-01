@@ -5,6 +5,7 @@ import Fabricas.Sprites;
 import Logica.HitBox;
 import Logica.Jugador;
 import Proyectil.BolaDeNieve;
+import Sonido.GestorSonidos;
 
 public class VidaExtra extends PowerUp {
 
@@ -20,6 +21,7 @@ public class VidaExtra extends PowerUp {
 		if (jugador.getVidas() < 3){
 			jugador.setVidas(1);
 		}
+		GestorSonidos.getInstancia().reproducir("vidaExtra");
 	}
 
 	@Override

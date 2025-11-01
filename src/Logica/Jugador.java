@@ -31,7 +31,7 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     protected Integer posicionBloqueadaX = null;
     protected boolean detenido = false;
     protected int tiempoDetenido = 0;
-
+    protected int danio = 1;
 
 
     public Jugador(Sprites sprites, int posicionX, int posicionY){
@@ -49,7 +49,7 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         enSuelo = false;
         estaCayendo = true;
 
-        hitbox = new HitBox(posicionX, posicionY, 50, 100);
+        hitbox = new HitBox(posicionX, posicionY, 66, 84);
         alto = posicionY - 100/2;
     }
 
@@ -147,6 +147,10 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         this.velocidadY = velocidadY;
     }
 
+    public void setDanio(int danio) {
+        this.danio = danio;
+    }
+    
     //Getters
     public Sprites getSprites() {
         return misSprites;
@@ -174,6 +178,10 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
 
     public Juego getJuegoActual(){
         return miJuego;
+    }
+
+    public int getDanio() {
+        return danio;
     }
 
     public int getPosicionjugadorPiesY(){

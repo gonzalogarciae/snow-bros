@@ -31,7 +31,7 @@ public class Juego implements ControladorJuego{
       fabricaEntidades= new FabricaEntidades( new SpritesOriginales());
       generadorNivel = new GeneradorNivel();
    }
-  
+
    // Operaciones para Launcher
 
    public void configurar(){
@@ -92,7 +92,8 @@ public class Juego implements ControladorJuego{
       );
       
       bola.setDireccion(direccionDisparo);  
-      bola.setNivel(nivelActual);           
+      bola.setNivel(nivelActual);
+      bola.setEstado(nivelActual.getJugador().getDanio());           
       
       nivelActual.getProyectiles().add(bola);      
 

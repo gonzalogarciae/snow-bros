@@ -16,10 +16,14 @@ public class PocionRoja extends PowerUp {
 
     @Override
 	public void visit(Jugador jugador){
-		jugador.setDanio(2,10);
-		//ver tiempo
+		jugador.setDanio(2);
 		jugador.setPuntaje(puntaje);
 		GestorSonidos.getInstancia().reproducir("powerUp");
+	}
+
+	public void visit(BolaDeNieve b) {
+		// TODO Auto-generated method stub
+		throw new UnsupportedOperationException("Unimplemented method 'visit'");
 	}
 
 	@Override
@@ -64,9 +68,4 @@ public class PocionRoja extends PowerUp {
 		throw new UnsupportedOperationException("Unimplemented method 'visit'");
 	}
 
-	@Override
-	public void visit(BolaDeNieve b) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'visit'");
-	}
 }

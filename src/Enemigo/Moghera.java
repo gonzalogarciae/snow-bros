@@ -7,7 +7,7 @@ import Proyectil.BolaDeNieve;
 public class Moghera extends Jefe {
 
     public Moghera(Sprites sprites, int posicionX, int posicionY){
-        super(sprites, posicionX, posicionY, 5000, 1000, 0);
+        super(sprites, posicionX, posicionY);
     }
 
     public void visit(Jugador jugador) {

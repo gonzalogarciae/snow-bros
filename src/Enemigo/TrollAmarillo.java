@@ -7,21 +7,38 @@ import Proyectil.BolaDeNieve;
 import Visitor.Visitor;
 
 public class TrollAmarillo extends CongelableVisitable {
+
     protected int distanciaAlPiso;
+    protected int puntajeEmpujado = 300;
+    protected int puntajeCongelado = 500;
+
     public TrollAmarillo(Sprites sprites, int posicionX, int posicionY){
-        super(sprites, posicionX, posicionY, 300, 500, 0);
+        super(sprites, posicionX, posicionY);
         distanciaAlPiso=20;
         hitbox = new HitBox(posicionX, posicionY, 98, 71); 
     }
+
     public int getDistanciaAlPiso(){
         return distanciaAlPiso;
     }
+
     public int getPosicionY(){
         return posicionY+distanciaAlPiso;
     }
+
+    public int getPuntajeCongelado(){
+        return puntajeCongelado;
+    }
+
+    public int getPuntajeEmpujado(){
+        return puntajeEmpujado;
+    }
+
     public void visit(Jugador jugador){
-        jugador.setVidas(-1);
-        jugador.detenerPor(2000);
+        if(!detenido){
+            jugador.setVidas(-1);
+            jugador.detenerPor(2000);
+        }
     }
 
     public void accept(Visitor c){
@@ -62,17 +79,5 @@ public class TrollAmarillo extends CongelableVisitable {
     public void visit(Kamakichi k) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'visit'");
-    }
-
-    public void congelar(){
-        disparosRecibidos++;
-        detenerPor(2000);
-        if (disparosRecibidos > 3) {
-            System.out.println("[BOLA GRANDE] Congelando a: " + getClass().getSimpleName());
-            this.detenido = true;
-            this.misSprites.setEstadoActual(0);
-            disparosRecibidos = 0;
-            notificarObservers();
-        }
     }
 }

@@ -10,7 +10,7 @@ public abstract class Enemigo extends Entidad implements Visitor{
 
     protected int puntajeEmpujado;
     protected int puntajeCongelado;
-    protected int disparosRecibidos;
+    protected int disparosRecibidos = 0;
     protected int velocidad;
     protected int limiteDerecho;
     protected int limiteIzquierdo;
@@ -22,10 +22,8 @@ public abstract class Enemigo extends Entidad implements Visitor{
     protected boolean detenido = false;
     protected int tiempoDetenido = 0; 
     
-    public Enemigo(Sprites sprites, int posicionX, int posicionY, int puntajeEmpujado, int puntajeCongelado, int disparosRecibidos){
+    public Enemigo(Sprites sprites, int posicionX, int posicionY){
        super(sprites, posicionX, posicionY);
-        this.puntajeEmpujado = puntajeEmpujado;
-        this.puntajeCongelado = puntajeCongelado;
         this.limiteIzquierdo = 0;
         this.limiteDerecho = ConstantesVistas.PANEL_ANCHO - 120; 
         this.velocidad = 1;
@@ -37,7 +35,9 @@ public abstract class Enemigo extends Entidad implements Visitor{
     }
 
     public void sumarDisparosRecibidos(int n){
-        disparosRecibidos += n;
+        if(disparosRecibidos<4){
+            disparosRecibidos += n;
+        }
     }
 
     public void setPosicionX(int p){

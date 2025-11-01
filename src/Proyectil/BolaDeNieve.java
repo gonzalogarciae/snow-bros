@@ -10,8 +10,8 @@ import Plataforma.Plataforma;
 
 public class BolaDeNieve extends Proyectil{
 
-    private static final int PEQUEÑA = 0;
-    private static final int GRANDE = 1;
+    private static final int PEQUEÑA = 1;
+    private static final int GRANDE = 2;
     
     private int estado;
     private Nivel nivel;
@@ -67,16 +67,16 @@ public class BolaDeNieve extends Proyectil{
         notificarObservers();
     }
     
-    public void impactarEnemigo(Enemigo enemigo) {
-        
-    }
-    
     public void setDireccion(int direccion) {
         this.direccion = direccion;
     }
     
     public void setNivel(Nivel nivel) {
         this.nivel = nivel;
+    }
+
+    public void setEstado(int estado) {
+        this.estado = estado;
     }
     
     @Override
@@ -98,17 +98,28 @@ public class BolaDeNieve extends Proyectil{
     }
     
     public void visit(RanaDeFuego r){
-        r.congelar();
+        r.congelar(estado);
+        if(r.getDisparosRecibidos() == 4){
+            nivel.getJugador().setPuntaje(r.getPuntajeCongelado());
+        }
         nivel.eliminarProyectil(this);
     }
 
     public void visit(TrollAmarillo t){
-        t.congelar();
+        t.congelar(estado);
+        if(t.getDisparosRecibidos() == 4){
+            nivel.getJugador().setPuntaje(t.getPuntajeCongelado());
+        }
         nivel.eliminarProyectil(this);
     }
 
     public void visit(DemonioRojo d){
-        d.congelar();
+        d.congelar(estado);
+        if(d.getDisparosRecibidos() == 4){
+            System.out.println("PUNTAJE ANTES: " + nivel.getJugador().getPuntaje());
+            nivel.getJugador().setPuntaje(d.getPuntajeCongelado());
+            System.out.println("PUNTAJE AHORA: " + nivel.getJugador().getPuntaje());
+        }
         nivel.eliminarProyectil(this);
     }
 
