@@ -17,7 +17,6 @@ public abstract class CongelableVisitable extends Congelable implements Visitabl
         sumarDisparosRecibidos(danio);
         detenerPor(4000);
         this.misSprites.setEstadoActual(10 + disparosRecibidos);
-        this.detenido = true;
         notificarObservers();
     }
 
