@@ -137,7 +137,12 @@ public class GeneradorNivel {
                     case 'E':
                         nivel.agregarObstaculo(fabricaEntidades.getEscalera(baseWorldX, worldY));
                         break;
-
+                     case 'S':
+                        nivel.agregarObstaculo(fabricaEntidades.getSueloResbaladizo(baseWorldX, worldY));
+                        break;
+                          case 'A':
+                        nivel.agregarObstaculo(fabricaEntidades.getTrampa(baseWorldX, worldY));
+                        break;
                     default:
                         break;
                 }

@@ -7,11 +7,13 @@ import java.util.Iterator;
 
 public class HiloEnemigos extends Thread{
     protected Juego juego;
-
+    protected volatile boolean running = true;
     public HiloEnemigos(Juego juego){
         this.juego = juego;
     }
-
+  public void detener() {
+        running = false;
+    }
     public void run(){
         while(true){
             for (Enemigo enemigo: juego.getNivel().getEnemigos()){

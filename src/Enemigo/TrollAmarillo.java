@@ -36,8 +36,7 @@ public class TrollAmarillo extends CongelableVisitable {
 
     public void visit(Jugador jugador){
         if(!detenido){
-            jugador.setVidas(-1);
-            jugador.detenerPor(2000);
+             jugador.recibirDanio(1);
         }
     }
 
