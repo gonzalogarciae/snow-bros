@@ -6,6 +6,7 @@ import Fabricas.Sprites;
 import Grafica.ConstantesVistas;
 import Logica.Entidad;
 import Logica.HitBox;
+import Logica.Nivel;
 import Visitor.Visitor;
 
 public abstract class Proyectil extends Entidad implements Visitor{
@@ -19,6 +20,8 @@ public abstract class Proyectil extends Entidad implements Visitor{
     protected Random random;
     protected int contadorCambioDireccion;
     protected int intervaloAleatorio;
+    protected boolean eliminado; 
+    protected Nivel nivel; 
 
     public Proyectil(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
@@ -30,6 +33,7 @@ public abstract class Proyectil extends Entidad implements Visitor{
         this.direccionAnterior = this.direccion;
         this.contadorCambioDireccion = 0;
         this.intervaloAleatorio = random.nextInt(200) + 100;
+        this.eliminado = false; 
         hitbox = new HitBox(posicionX, posicionY, 34, 49); 
     }
 
@@ -45,11 +49,28 @@ public abstract class Proyectil extends Entidad implements Visitor{
         return direccion;
     }
 
+    
+    public void setDireccion(int direccion) {
+        this.direccion = direccion;
+        this.direccionAnterior = direccion;
+    }
+
+    
+    public void setNivel(Nivel nivel) {
+        this.nivel = nivel;
+    }
+
+    
+    public void marcarParaEliminacion() {
+        this.eliminado = true;
+    }
+
     public void accept(Visitor c){
         
     }
+    
     public boolean debeEliminarse() {
-        return false; 
+        return eliminado; 
     }
 
     public void mover() {
@@ -82,8 +103,7 @@ public abstract class Proyectil extends Entidad implements Visitor{
         if (posicionX < limiteDerecho) {
             posicionX += velocidad;
         } else {
-            direccion = -1;
-            posicionX = limiteDerecho; 
+            marcarParaEliminacion(); 
         }
     }
 
@@ -91,8 +111,7 @@ public abstract class Proyectil extends Entidad implements Visitor{
         if (posicionX > limiteIzquierdo) {
             posicionX -= velocidad;
         } else {
-            direccion = 1;
-            posicionX = limiteIzquierdo; 
+            marcarParaEliminacion(); 
         }
     }
 }
