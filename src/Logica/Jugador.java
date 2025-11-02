@@ -7,7 +7,7 @@ import Visitor.Visitable;
 import Visitor.Visitor;
 
 public class Jugador extends Entidad implements EntidadJugador,Visitable{
-   //
+   
     protected int nivel;
     protected int tiempoRestante;
     protected int vidas;
@@ -31,6 +31,7 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     protected int tiempoInvencibilidad = 0;
     private static final int DURACION_INVENCIBILIDAD_MS = 2000;
     protected boolean vivo=true;
+    
     public Jugador(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
         estadoDireccion = new EstadoDireccion(this);
@@ -39,14 +40,12 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         velocidad = 3;
         nivel = 1;              
         tiempoRestante = 300;
-        //IMPORTANTE vamos a inicializarlo como si estuviera cayendo
         enSuelo = false;
         estaCayendo = true;
         hitbox = new HitBox(posicionX, posicionY, 66, 84);
         alto = posicionY - 100/2;
     }
 
-    //Setters
     public void setDireccion(int direccion){
         if (this.estadoDireccion.getDireccion() != direccion) {
             posicionBloqueadaX = null;
@@ -146,7 +145,6 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         this.danio = danio;
     }
     
-    //Getters
     public Sprites getSprites() {
         return misSprites;
     }
@@ -219,7 +217,6 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     }
   
     public void actualizarFisica() {
-        // 1. Aplicar gravedad
         if(enSuelo) return;
             velocidadY += ConstantesJugador.GRAVEDAD;
 
@@ -228,7 +225,6 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         else 
            estaCayendo=false;
 
-        // 2. Aplicar movimiento vertical
         int nuevaY = getPosicionY() + velocidadY;
         setPosicionY(nuevaY);
     }
@@ -267,7 +263,6 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         tiempoDetenido = duracionMs;
     }
 
-    // Actualizar detención cada frame
     public void actualizarDetencion(int deltaMs){
         if(detenido){
             tiempoDetenido -= deltaMs;
@@ -316,90 +311,78 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
 
 
     public boolean estaVivo() {
-    return vivo;
-   }
-    public void pierdePartida() {
-          if (!vivo) {
-        return; // Ya ejecutado
+        return vivo;
     }
+
+    public void pierdePartida() {
+        if (!vivo) {
+          return; 
+        }
     
     vivo = false;
     velocidadY = 0;
     velocidadX = 0;
     
     System.out.println("[JUGADOR] ☠️ HA MUERTO - GAME OVER ☠️");
-    
-    // Notificar que murió
+
     notificarObservers();
     }
  
-public void recibirDanio(int cantidad) {
-   
-    if (!vivo) {
-        return; // Ya está muerto
-    }
+    public void recibirDanio(int cantidad) {
     
-    if (invencible) {
-        System.out.println("[JUGADOR] Es invencible, no recibe daño");
-        return; // Es invencible
-    }
-    
-    // Restar vidas
-    vidas -= cantidad;
-    System.out.println("[JUGADOR] Recibió " + cantidad + " de daño. Vidas restantes: " + vidas);
-    
-    if (vidas <= 0) {
-        // MUERE - Game Over
-        pierdePartida();
-    } else {
-        // AÚN TIENE VIDAS - Respawn
-        respawn();
-    }
-  }
-  public void respawn() {
-    System.out.println("[JUGADOR] Respawneando...");
-    
-    // Posición inicial (ajusta según tu nivel)
-    setPosicionX(264);
-    setPosicionY(200); 
-    
-    // Reiniciar física
-    velocidadY = 0;
-    velocidadX = 0;
-    enSuelo = false;
-    estaCayendo = true;
-    
-    // Activar invencibilidad temporal
-    activarInvencibilidad();
-    
-    // Actualizar hitbox
-    hitbox.actualizar(getPosicionX(), getPosicionY());
-    
-    System.out.println("[JUGADOR] Respawneado en (" + getPosicionX() + ", " + getPosicionY() + ")");
-}
-
-public void activarInvencibilidad() {
-    invencible = true;
-    tiempoInvencibilidad = DURACION_INVENCIBILIDAD_MS;
-    System.out.println("[JUGADOR] Invencibilidad activada por " + DURACION_INVENCIBILIDAD_MS + "ms");
-}
-
-public void actualizarInvencibilidad(int deltaMs) {
-    if (invencible) {
-        tiempoInvencibilidad -= deltaMs;
-        if (tiempoInvencibilidad <= 0) {
-            invencible = false;
-            tiempoInvencibilidad = 0;
-            System.out.println("[JUGADOR] Invencibilidad desactivada");
+        if (!vivo) {
+            return; 
+        }
+        
+        if (invencible) {
+            System.out.println("[JUGADOR] Es invencible, no recibe daño");
+            return; 
+        }
+        
+        vidas -= cantidad;
+        System.out.println("[JUGADOR] Recibió " + cantidad + " de daño. Vidas restantes: " + vidas);
+        
+        if (vidas <= 0) {
+            pierdePartida();
+        } else {
+            respawn();
         }
     }
-}
+    public void respawn() {
+        System.out.println("[JUGADOR] Respawneando...");
+        
+        setPosicionX(264);
+        setPosicionY(200); 
+        velocidadY = 0;
+        velocidadX = 0;
+        enSuelo = false;
+        estaCayendo = true;
+        activarInvencibilidad();
+        hitbox.actualizar(getPosicionX(), getPosicionY());
+        
+        System.out.println("[JUGADOR] Respawneado en (" + getPosicionX() + ", " + getPosicionY() + ")");
+    }
 
-public boolean isInvencible() {
-    return invencible;
-}
+    public void activarInvencibilidad() {
+        invencible = true;
+        tiempoInvencibilidad = DURACION_INVENCIBILIDAD_MS;
+        System.out.println("[JUGADOR] Invencibilidad activada por " + DURACION_INVENCIBILIDAD_MS + "ms");
+    }
 
+    public void actualizarInvencibilidad(int deltaMs) {
+        if (invencible) {
+            tiempoInvencibilidad -= deltaMs;
+            if (tiempoInvencibilidad <= 0) {
+                invencible = false;
+                tiempoInvencibilidad = 0;
+                System.out.println("[JUGADOR] Invencibilidad desactivada");
+            }
+        }
+    }
 
+    public boolean isInvencible() {
+        return invencible;
+    }
 
 }
 

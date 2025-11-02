@@ -298,28 +298,65 @@ public void iniciar(){
          entidad.registrarObserver(observer);
       }
    }
+      
+   
+   public void reiniciar() {
+      System.out.println("[REINICIO] ==================");
+      System.out.println("[REINICIO] Iniciando reinicio del nivel...");
+      
+   
+      juegoTerminado = false;
+      
 
-public void reiniciar() {
-    // 1️⃣ Detener hilos viejos
-    if (hiloJugador != null) hiloJugador.detener();
-    if (hiloEnemigos != null) hiloEnemigos.detener();
+      if (hiloJugador != null) {
+         hiloJugador.detener();
+         System.out.println("[REINICIO] Hilo jugador detenido");
+      }
+      if (hiloEnemigos != null) {
+         hiloEnemigos.detener();
+         System.out.println("[REINICIO] Hilo enemigos detenido");
+      }
+      
+      try { 
+         Thread.sleep(150); 
+      } catch (InterruptedException e) { 
+         e.printStackTrace(); 
+      }
 
-    // 2️⃣ Generar un nuevo nivel
-    nivelActual = generadorNivel.generarNivel(nivelActual.getNumero(), fabricaEntidades);
-
-    // 3️⃣ Registrar observers de todas las entidades
-    registrarObservers();
-
-    // 4️⃣ Reiniciar hilos
-    hiloJugador = new HiloJugador(this);
-    hiloEnemigos = new HiloEnemigos(this);
-    hiloJugador.start();
-    hiloEnemigos.start();
-
-    // 5️⃣ Reiniciar música y mostrar pantalla de juego
-    GestorSonidos.getInstancia().loop("nivel");
-    controladorGrafica.mostrarPantallaJuego();
-}
+      int numeroNivelActual = nivelActual.getNumero();
+      System.out.println("[REINICIO] Regenerando nivel " + numeroNivelActual);
+      
+      nivelActual = generadorNivel.generarNivel(numeroNivelActual, fabricaEntidades);
+      
+      if (nivelActual == null) {
+         System.err.println("[ERROR] No se pudo regenerar el nivel");
+         return;
+      }
+      
+      registrarObservers();
+      System.out.println("[REINICIO] Observers registrados");
+      
+      
+      hiloJugador = new HiloJugador(this);
+      hiloEnemigos = new HiloEnemigos(this);
+      hiloJugador.start();
+      hiloEnemigos.start();
+      System.out.println("[REINICIO] Hilos reiniciados");
+      
+      
+      try {
+         GestorSonidos.getInstancia().detener("nivel");
+         GestorSonidos.getInstancia().loop("nivel");
+      } catch (Exception e) {
+         System.out.println("[WARN] Error con música: " + e.getMessage());
+      }
+      
+      
+      controladorGrafica.mostrarPantallaJuego();
+      
+      System.out.println("[REINICIO] Nivel regenerado exitosamente");
+      System.out.println("[REINICIO] ==================");
+   }
 
    public void superarNivel(){
       //
@@ -328,46 +365,30 @@ public void reiniciar() {
    public Nivel getNivel(){
       return nivelActual;
    }
-  public void GameOver(Jugador j){
-       if (juegoTerminado) {
-        return; // Ya se procesó
-    }
-    
-    if (j.getVidas() <= 0 && !j.estaVivo()) {
-        juegoTerminado = true;
+   public void GameOver(Jugador j){
+      if (juegoTerminado) {
+         return; 
+      }
+      
         
-        System.out.println("[GAME OVER] ==================");
-        
-        // Detener hilos
         if (hiloJugador != null) {
             hiloJugador.detener();
         }
         if (hiloEnemigos != null) {
             hiloEnemigos.detener();
         }
-        
-        // Esperar un poco
         try {
             Thread.sleep(100);
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
-        
-        // Detener música
         try {
             GestorSonidos.getInstancia().detener("nivel");
         } catch (Exception e) {
             System.out.println("[ERROR] No se pudo detener música");
         }
-        
-        // Mostrar pantalla
         controladorGrafica.mostrarPantallaGameOver();
         
         System.out.println("[GAME OVER] ==================");
-    }
+      }
    }
-   
-
-
-    	
-}

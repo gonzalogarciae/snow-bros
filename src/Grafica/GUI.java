@@ -19,7 +19,7 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 	protected PanelPantallaCargarPartida panelPantallaCargarPartida;
 	protected PanelPantallaPuntaje panelPantallaPuntajes;
 	protected PanelPantallaRegistrarUsuario panelPantallaRegistrarUsuario;
-	protected PanelPantallaGameOver pantallaGameOver;
+	protected PanelPantallaGameOver panelPantallaGameOver;
 	protected ControladorJuego controladorJuego;
 	protected ControladorGrafica controladorGrafica;
 	protected String nombreUsuario;
@@ -33,6 +33,7 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 		panelPantallaCargarPartida = new PanelPantallaCargarPartida(this);
 		panelPantallaModo = new PanelPantallaModo(this);
 		panelPantallaRegistrarUsuario = new PanelPantallaRegistrarUsuario(this);
+		panelPantallaGameOver = new PanelPantallaGameOver(this);
 		configurarVentana();
 		registrarOyenteVentana();
 		mostrarPantallaInicial();
@@ -66,10 +67,10 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 						controladorJuego.saltarJugador();
 						//controladorJuego.subirEscalera();
 						break;
-					case KeyEvent.VK_S:
-						System.out.println("Bajando escalera");
+					//case KeyEvent.VK_S:
+						//System.out.println("Bajando escalera");
 						//controladorJuego.bajarEscalera();
-						break;
+						//break;
 					case KeyEvent.VK_SPACE:
 						controladorJuego.lanzarBolaDeNieve();
 						break;
@@ -190,7 +191,7 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 	}
 
 	public void mostrarPantallaGameOver() {
-		ventana.setContentPane(pantallaGameOver);
+		ventana.setContentPane(panelPantallaGameOver);
 		refrescar();
 	}
 

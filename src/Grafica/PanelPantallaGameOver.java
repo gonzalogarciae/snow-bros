@@ -68,7 +68,7 @@ public class PanelPantallaGameOver extends PanelVista {
 
     private void decorarBotonPuntaje() {
         transparentarBoton(botonPuntaje);
-        botonPuntaje.setBounds(430, 490, 200, 60);
+        botonPuntaje.setBounds(450, 540, 200, 60);
     }
 
     private void agregarOyenteBotonVerPuntajes() {
@@ -81,7 +81,7 @@ public class PanelPantallaGameOver extends PanelVista {
 
     private void decorarBotonVolver() {
         transparentarBoton(botonVolver);
-        botonVolver.setBounds(170, 490, 200, 60);
+        botonVolver.setBounds(150, 540, 200, 60);
     }
 
     private void agregarOyenteBotonVolver() {
