@@ -1,8 +1,9 @@
 package Enemigo;
 
-import Fabricas.Sprites;
+import Fabricas.*;
 import Logica.HitBox;
 import Logica.Jugador;
+import Logica.Juego;
 import Proyectil.BolaDeNieve;
 import Visitor.Visitor;
 
@@ -11,11 +12,14 @@ public class RanaDeFuego extends CongelableVisitable {
     protected int distanciaAlPiso;
     protected int puntajeEmpujado = 150;
     protected int puntajeCongelado = 300;
+    protected int contadorDisparo = 0;
+    protected int frecuenciaDisparo = 60; 
 
     public RanaDeFuego(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
         distanciaAlPiso=20;
         hitbox = new HitBox(posicionX, posicionY, 71, 66); 
+        System.out.println("[RANA] Creada en posición: (" + posicionX + ", " + posicionY + ")");
     }
 
     public int getDistanciaAlPiso(){
@@ -40,9 +44,27 @@ public class RanaDeFuego extends CongelableVisitable {
             jugador.detenerPor(2000);
         }
     }
-     
-    public void lanzarHabilidad(){
-        //hacer
+    
+    @Override
+    public void verificarDisparo(Juego juego) {
+        if (contadorDisparo >= frecuenciaDisparo && !detenido) {
+            contadorDisparo = 0;
+            System.out.println("[RANA] ¡Intentando disparar! Dirección: " + direccion);
+            juego.lanzarBolaDeFuego(this, this.direccion);
+        }
+    }
+
+    @Override
+    public void mover() {
+        super.mover();
+        
+        if (!detenido) {
+            contadorDisparo++;
+            // Debug cada 60 frames
+            if (contadorDisparo % 60 == 0) {
+                System.out.println("[RANA] Contador: " + contadorDisparo + " / " + frecuenciaDisparo);
+            }
+        }
     }
 
     public void accept(Visitor c){
@@ -50,39 +72,36 @@ public class RanaDeFuego extends CongelableVisitable {
     }
 
     public void visit(RanaDeFuego r){
-        //hacer
+        
     }
 
     public void visit(TrollAmarillo t){
-        //hacer
+        
     }
 
     public void visit(DemonioRojo d){
-        //hacer
+        
     }
 
     public void visit(Fantasma f){
-        //hacer
+        
     }
 
     public void visit(Calabaza c){
-        //hacer
+        
     }
 
     public void visit(BolaDeNieve b){
-        //hacer
+        
     }
 
     @Override
     public void visit(Moghera m) {
-        // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'visit'");
     }
 
     @Override
     public void visit(Kamakichi k) {
-        // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'visit'");
     }
-
 }

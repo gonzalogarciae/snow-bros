@@ -3,6 +3,7 @@ package Enemigo;
 import Fabricas.Sprites;
 import Grafica.ConstantesVistas;
 import Logica.Entidad;
+import Logica.Juego;
 import Visitor.Visitor;
 import java.util.Random;
 
@@ -74,6 +75,10 @@ public abstract class Enemigo extends Entidad implements Visitor{
 
     public int getPuntajeCongelado(){
         return puntajeCongelado;
+    }
+
+    public void verificarDisparo(Juego juego) {
+    
     }
     
     public void mover() {

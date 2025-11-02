@@ -11,6 +11,7 @@ import Obstaculo.Obstaculo;
 import Parser.GeneradorNivel;
 import Plataforma.Plataforma;
 import PowerUp.PowerUp;
+import Proyectil.BolaDeFuego;
 import Proyectil.BolaDeNieve;
 import Proyectil.Proyectil;
 import Sonido.GestorSonidos;
@@ -104,6 +105,28 @@ public class Juego implements ControladorJuego{
       GestorSonidos.getInstancia().reproducir("disparo");
    }
 
+   public void lanzarBolaDeFuego(Enemigo enemigo, int direccion) {
+      System.out.println("[JUEGO] lanzarBolaDeFuego llamado - Enemigo: " + enemigo.getClass().getSimpleName() + " Dirección: " + direccion);
+      
+      BolaDeFuego bola = fabricaEntidades.getBolaDeFuego(
+         enemigo.getPosicionX() + (direccion * 30), 
+         enemigo.getPosicionY()
+      );
+      
+      bola.setDireccion(direccion);  
+      bola.setNivel(nivelActual);
+      
+      nivelActual.getProyectiles().add(bola);      
+
+      Observer observer = controladorGrafica.registrarEntidad(bola);
+      bola.registrarObserver(observer);
+
+      detectarColisionDesdeEnemigo();
+      GestorSonidos.getInstancia().reproducir("disparo");
+      
+      System.out.println("[JUEGO] BolaDeFuego creada en: (" + bola.getPosicionX() + ", " + bola.getPosicionY() + ")");
+   }
+
    public void moverJugador(){
       if (nivelActual != null && nivelActual.getJugador() != null) {
         nivelActual.getJugador().mover();
@@ -161,6 +184,7 @@ public class Juego implements ControladorJuego{
    public void moverEnemigos(){
       for (Enemigo enemigo : nivelActual.getEnemigos()){
          enemigo.mover();
+         enemigo.verificarDisparo(this);
       }
       
       for (Proyectil proyectil : nivelActual.getProyectiles()){
