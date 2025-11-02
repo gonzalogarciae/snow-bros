@@ -7,6 +7,7 @@ import Plataforma.Plataforma;
 import PowerUp.PowerUp;
 import Proyectil.Proyectil;
 import java.util.LinkedList;
+import java.util.List;
 
 public class Nivel {
 
@@ -112,5 +113,39 @@ public class Nivel {
         }
         proyectiles.remove(proyectil);
     }
+    public void reiniciar() {
+    // 1️⃣ Eliminar gráficamente y lógicamente todas las entidades existentes
+    limpiarLista(obstaculos);
+    //limpiarLista(plataformas);
+    limpiarLista(enemigos);
+    limpiarLista(powerUps);
+    limpiarLista(proyectiles);
+    limpiarLista(congelablesVisitables);
+
+    // 2️⃣ Reiniciar jugador (vidas, posición, etc.)
+   /* */ if (jugador != null) {
+        jugador.setVidas(3); 
+        jugador.setPuntaje(0);
+        jugador.setPosicionX(264);
+        jugador.setPosicionY(200);
+        jugador.setVelocidadY(0);
+        jugador.setVelocidadY(0);
+        jugador.setEnSuelo(false);
+        jugador.setEstaCayendo(true);
+       // jugador.respawn(); // si querés usar el respawn propio
+        jugador.notificarObservers();
+    }
+}
+    
+private void limpiarLista(List<? extends Entidad> lista) {
+    for (Entidad e : lista) {
+        for (Observer o : e.getObservers()) {
+            o.eliminarComponenteVisual();
+            e.removerObserver(o);
+        }
+        e.getHitBox().eliminar();
+    }
+    lista.clear();
+}
 
 }
