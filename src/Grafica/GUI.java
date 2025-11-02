@@ -19,6 +19,7 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 	protected PanelPantallaCargarPartida panelPantallaCargarPartida;
 	protected PanelPantallaPuntaje panelPantallaPuntajes;
 	protected PanelPantallaRegistrarUsuario panelPantallaRegistrarUsuario;
+	protected PanelPantallaGameOver pantallaGameOver;
 	protected ControladorJuego controladorJuego;
 	protected ControladorGrafica controladorGrafica;
 	protected String nombreUsuario;
@@ -63,6 +64,11 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 						break;
 					case KeyEvent.VK_W:
 						controladorJuego.saltarJugador();
+						//controladorJuego.subirEscalera();
+						break;
+					case KeyEvent.VK_S:
+						System.out.println("Bajando escalera");
+						//controladorJuego.bajarEscalera();
 						break;
 					case KeyEvent.VK_SPACE:
 						controladorJuego.lanzarBolaDeNieve();
@@ -73,13 +79,14 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 			@Override
 			public void keyReleased(KeyEvent e) {
 				if (e.getKeyCode() == KeyEvent.VK_A || e.getKeyCode() == KeyEvent.VK_D) {
-					controladorJuego.cambiarDireccionJugador(ConstantesTeclado.NEUTRAL); // define NEUTRAL = 90
+					controladorJuego.cambiarDireccionJugador(ConstantesTeclado.NEUTRAL); 
+				}
+				if (e.getKeyCode() == KeyEvent.VK_W || e.getKeyCode() == KeyEvent.VK_S){
+					//controladorJuego.detenerMovimientoVertical();
 				}
 			}
 		});
 	}
-		
-	// De interfaz ControladorVistas
 	
 	public void accionarInicioJuego() { 
 		controladorJuego.cambiarModoJuego(this.modoDeJuego);
@@ -183,7 +190,7 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 	}
 
 	public void mostrarPantallaGameOver() {
-		ventana.setContentPane(panelPantallaPuntaje);
+		ventana.setContentPane(pantallaGameOver);
 		refrescar();
 	}
 

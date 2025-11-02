@@ -13,7 +13,7 @@ public class RanaDeFuego extends CongelableVisitable {
     protected int puntajeEmpujado = 150;
     protected int puntajeCongelado = 300;
     protected int contadorDisparo = 0;
-    protected int frecuenciaDisparo = 60; 
+    protected int frecuenciaDisparo = 180; 
 
     public RanaDeFuego(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);

@@ -6,6 +6,9 @@ public interface ControladorJuego {
     public void cambiarDireccionJugador(int direccion);
     public void lanzarBolaDeNieve();
     public void saltarJugador();
+    //public void subirEscalera();
+    //public void bajarEscalera();
+    //public void detenerMovimientoVertical();
 
 }
 
