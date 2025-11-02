@@ -20,7 +20,6 @@ public class PanelPantallaRegistrarUsuario extends PanelVista {
     protected JTextField campoNombre;
     protected JButton botonConfirmarNombre;
     protected JButton botonVolver;
-    protected String VALIDACION_USUARIO = "[a-zA-ZáéíóúÁÉÍÓÚñÑ ]+";
 
     public PanelPantallaRegistrarUsuario(ControladorVistas controladorVistas) {
         super(controladorVistas);
@@ -92,7 +91,7 @@ public class PanelPantallaRegistrarUsuario extends PanelVista {
     protected void confirmarNombre() {
         String nombreUsuario = campoNombre.getText().trim();
 
-        if (!nombreUsuario.isEmpty() && nombreUsuario.matches(VALIDACION_USUARIO)) {
+        if (!nombreUsuario.isEmpty() && nombreUsuario.matches(ConstantesValidacion.VALIDACION_USUARIO)) {
             controladorVistas.setNombreUsuario(nombreUsuario);
             controladorVistas.accionarPantallaCargarPartida();
         } else {

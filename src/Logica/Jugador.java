@@ -13,18 +13,13 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     protected int vidas;
     protected int puntaje;
     protected int velocidad;
-    protected int danioActual;
-    protected int danioPorDefecto;
     protected boolean estaCorriendo = false;
     public EstadoDireccion  estadoDireccion;
-    protected ConstantesTeclado direccion;
     protected boolean enSuelo = true; 
     protected boolean estaCayendo = true; 
     protected int velocidadY = 0;
     protected int velocidadX=0;
-    private static final int GRAVEDAD = -1;
-    private static final int FUERZA_SALTO = 15;
-    public int alto;
+    protected int alto;
     protected boolean ultimaDireccionDerecha = true;
     protected boolean enSuperficieChequeo = true;
     protected boolean enParedChequeo=false;
@@ -33,22 +28,17 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     protected int tiempoDetenido = 0;
     protected int danio = 1;
 
-
     public Jugador(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
         estadoDireccion = new EstadoDireccion(this);
         vidas = 3;
         puntaje = 0;
         velocidad = 3;
-        danioActual = 1;
-        danioPorDefecto = 1;
         nivel = 1;              
         tiempoRestante = 300;
-
         //IMPORTANTE vamos a inicializarlo como si estuviera cayendo
         enSuelo = false;
         estaCayendo = true;
-
         hitbox = new HitBox(posicionX, posicionY, 66, 84);
         alto = posicionY - 100/2;
     }
@@ -67,32 +57,32 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     protected int getClaveRepresentandoEstado() {
         int ret = 0;  
         int direccionHorizontal = estadoDireccion.getDireccion();
-        if(direccionHorizontal == 0){
+        if(direccionHorizontal == ConstantesTeclado.NEUTRAL){
             if(ultimaDireccionDerecha)
-                ret = 1;
+                ret = ConstantesJugador.JUGADOR_PARADO_DERECHA;
             else
-                ret = -1;
+                ret = ConstantesJugador.JUGADOR_PARADO_IZQUIERDA;
         }
        
-        if(direccionHorizontal == 1)
-            ret = 2;
+        if(direccionHorizontal == ConstantesTeclado.DERECHA)
+            ret = ConstantesJugador.JUGADOR_CAMINAR_DERECHA;
 
-        if(direccionHorizontal == -1)
-            ret = -2;
+        if(direccionHorizontal == ConstantesTeclado.IZQUIERDA)
+            ret = ConstantesJugador.JUGADOR_CAMINAR_IZQUIERDA;
 
-        if(ret == 2)
+        if(ret == ConstantesJugador.JUGADOR_CAMINAR_DERECHA)
             ultimaDireccionDerecha = true;
         else {
-            if(ret == -2)
+            if(ret == ConstantesJugador.JUGADOR_CAMINAR_IZQUIERDA )
                 ultimaDireccionDerecha = false;
         }
 
         if(estaCorriendo){
-            ret = ultimaDireccionDerecha? 4 : -4;
+            ret = ultimaDireccionDerecha? ConstantesJugador.JUGADOR_CORRER_DERECHA : ConstantesJugador.JUGADOR_CORRER_IZQUIERDA;
         }
 
         if(!enSuelo)
-            ret = ultimaDireccionDerecha? 3 : -3;
+            ret = ultimaDireccionDerecha? ConstantesJugador.JUGADOR_SALTAR_DERECHA : ConstantesJugador.JUGADOR_SALTAR_IZQUIERDA;
 
         return ret;  
     }
@@ -114,10 +104,6 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         if(vidas == 0){
             pierdePartida();
         }
-    }
-
-    public void setDanio(int danio, int tiempo){
-        this.danioActual = danio;
     }
 
     public void setSprites(int n){
@@ -195,7 +181,6 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     public int getVelocidadY() {
         return velocidadY;
     }
-    
 
     public boolean enSuperficieChequeo(){
         return enParedChequeo;
@@ -203,7 +188,7 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
 
     public void saltar() {
         if (enSuelo) {
-            velocidadY = FUERZA_SALTO;
+            velocidadY = ConstantesJugador.FUERZA_SALTO;
             enSuelo = false;
             GestorSonidos.getInstancia().reproducir("salto");
             System.out.println("[SALTO] VelocidadY: " + velocidadY + " | Y: " + getPosicionY());
@@ -227,7 +212,7 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     public void actualizarFisica() {
         // 1. Aplicar gravedad
         if(enSuelo) return;
-            velocidadY += GRAVEDAD;
+            velocidadY += ConstantesJugador.GRAVEDAD;
 
         if(velocidadY < 0) 
             estaCayendo=true;
@@ -237,9 +222,6 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         // 2. Aplicar movimiento vertical
         int nuevaY = getPosicionY() + velocidadY;
         setPosicionY(nuevaY);
-
-        System.out.println("[DEBUG] VelocidadY actual: " + velocidadY + " | PosY: " + getPosicionY());
-        // Solo actualizar estaCayendo
     }
 
     public void mover(){
@@ -259,7 +241,6 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         hitbox.actualizar(getPosicionX(), getPosicionY());
         notificarObservers(); 
     }
-
 
     public void bloqueadoPorParedIzquierda() {
         enParedChequeo = true;
@@ -313,16 +294,15 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         return enParedChequeo;
     }
 
+    private void pierdePartida() {
+        
+    }
+
     public void decrementarTiempo() {
         if (tiempoRestante > 0) {
             tiempoRestante--;
         }
     }
 
-    private void pierdePartida() {
-        // TODO 
-    }
-
-    
 }
 
