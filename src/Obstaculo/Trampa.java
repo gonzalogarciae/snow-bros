@@ -14,8 +14,8 @@ public class Trampa extends Obstaculo{
     }
     
    public void visit(Jugador jugador){
-    jugador.recibirDanio(1); // Usar el nuevo método en lugar de setVidas directamente
-}
+     jugador.setVidas(1);
+   }
     public void visit(BolaDeNieve b){
         //hacer
     }

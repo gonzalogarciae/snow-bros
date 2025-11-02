@@ -101,13 +101,24 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         this.puntaje += puntaje;
     }
 
-    public void setVidas(int cambio){
-        if (!vivo && cambio < 0) {
-        return; // No seguir restando vidas si ya está muerto
-    }
-    
-    this.vidas += cambio;
-    System.out.println("[DEBUG] setVidas llamado con: " + cambio + ", vidas actuales: " + vidas);
+    public void setVidas(int cantidad){
+      if (!vivo) {
+            return; 
+        }
+        
+        if (invencible) {
+            System.out.println("[JUGADOR] Es invencible, no recibe daño");
+            return; 
+        }
+        
+        vidas -= cantidad;
+        System.out.println("[JUGADOR] Recibió " + cantidad + " de daño. Vidas restantes: " + vidas);
+        
+        if (vidas <= 0) {
+            pierdePartida();
+        } else {
+            respawn();
+        }
     
     notificarObservers();
 
@@ -328,9 +339,9 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     notificarObservers();
     }
  
-    public void recibirDanio(int cantidad) {
+  //  public void recibirDanio(int cantidad) {
     
-        if (!vivo) {
+      /* * if (!vivo) {
             return; 
         }
         
@@ -346,8 +357,8 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
             pierdePartida();
         } else {
             respawn();
-        }
-    }
+        }*/
+   // }
     public void respawn() {
         System.out.println("[JUGADOR] Respawneando...");
         

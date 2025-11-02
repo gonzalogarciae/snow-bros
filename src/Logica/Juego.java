@@ -28,7 +28,7 @@ public class Juego implements ControladorJuego{
    protected GeneradorNivel generadorNivel;
     protected Jugador jugador;
     private boolean juegoTerminado = false; 
-
+   private boolean activo = true;
 
    public Juego(ControladorGrafica controladorGrafica){
       this.controladorGrafica = controladorGrafica;
@@ -369,7 +369,9 @@ public void iniciar(){
       if (juegoTerminado) {
          return; 
       }
-      
+        if (j.getVidas() <= 0 && !j.estaVivo()) {
+        juegoTerminado = true;
+        activo = false;
         
         if (hiloJugador != null) {
             hiloJugador.detener();
@@ -391,4 +393,13 @@ public void iniciar(){
         
         System.out.println("[GAME OVER] ==================");
       }
+    } 
+
+    public boolean estaActivo() {
+         return activo;
    }
+
+   public void detenerJuego() {
+         activo = false;
+   }
+}

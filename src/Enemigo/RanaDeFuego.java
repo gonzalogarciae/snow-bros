@@ -47,6 +47,7 @@ public class RanaDeFuego extends CongelableVisitable {
     
     @Override
     public void verificarDisparo(Juego juego) {
+        if (!juego.estaActivo()) return;
         if (contadorDisparo >= frecuenciaDisparo && !detenido) {
             contadorDisparo = 0;
             System.out.println("[RANA] ¡Intentando disparar! Dirección: " + direccion);
