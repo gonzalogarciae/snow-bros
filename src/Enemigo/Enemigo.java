@@ -21,6 +21,7 @@ public abstract class Enemigo extends Entidad implements Visitor{
     protected int intervaloAleatorio;
     protected boolean detenido = false;
     protected int tiempoDetenido = 0; 
+    protected boolean congelado = false;
     
     public Enemigo(Sprites sprites, int posicionX, int posicionY){
        super(sprites, posicionX, posicionY);
@@ -76,6 +77,10 @@ public abstract class Enemigo extends Entidad implements Visitor{
         return puntajeCongelado;
     }
     
+    public boolean estaDetenido(){
+        return detenido;
+    }   
+
     public void mover() {
         if(!detenido){
             contadorCambioDireccion++;
@@ -133,6 +138,11 @@ public abstract class Enemigo extends Entidad implements Visitor{
             if(tiempoDetenido <= 0){
                 detenido = false;
                 tiempoDetenido = 0;
+                if(disparosRecibidos >= 4){
+                    congelado = false;
+                    System.out.println("[DEBUG] Enemigo descongelado. Cantidad de disparos: " + disparosRecibidos + "Congelado: " + congelado);
+                }
+                disparosRecibidos = 0;   
             }
         }
     }

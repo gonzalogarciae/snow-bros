@@ -99,26 +99,27 @@ public class BolaDeNieve extends Proyectil{
     
     public void visit(RanaDeFuego r){
         r.congelar(estado);
-        if(r.getDisparosRecibidos() == 4){
+        if(r.getDisparosRecibidos() == 4 && !r.getCongelado()){
             nivel.getJugador().setPuntaje(r.getPuntajeCongelado());
+            r.setCongelado(true);
         }
         nivel.eliminarProyectil(this);
     }
 
     public void visit(TrollAmarillo t){
         t.congelar(estado);
-        if(t.getDisparosRecibidos() == 4){
+        if(t.getDisparosRecibidos() == 4 && !t.getCongelado()){
             nivel.getJugador().setPuntaje(t.getPuntajeCongelado());
+            t.setCongelado(true);
         }
         nivel.eliminarProyectil(this);
     }
 
     public void visit(DemonioRojo d){
         d.congelar(estado);
-        if(d.getDisparosRecibidos() == 4){
-            System.out.println("PUNTAJE ANTES: " + nivel.getJugador().getPuntaje());
+        if(d.getDisparosRecibidos() >= 4 && !d.getCongelado()){
             nivel.getJugador().setPuntaje(d.getPuntajeCongelado());
-            System.out.println("PUNTAJE AHORA: " + nivel.getJugador().getPuntaje());
+            d.setCongelado(true);
         }
         nivel.eliminarProyectil(this);
     }
