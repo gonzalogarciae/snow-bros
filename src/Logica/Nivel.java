@@ -10,7 +10,7 @@ import java.util.LinkedList;
 import java.util.List;
 
 public class Nivel {
-
+   ///
     protected int numero;
     protected Jugador jugador;
     protected Silueta silueta;

@@ -26,8 +26,7 @@ public class Fantasma extends Enemigo {
     }
 
     public void visit(Jugador jugador){
-        jugador.setVidas(-3);
-        jugador.detenerPor(2000);
+        // jugador.recibirDanio(1);
     }
 
     public void visit(RanaDeFuego r){

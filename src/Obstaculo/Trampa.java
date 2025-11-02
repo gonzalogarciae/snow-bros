@@ -2,6 +2,7 @@ package Obstaculo;
 
 import Enemigo.*;
 import Fabricas.Sprites;
+import Logica.HitBox;
 import Logica.Jugador;
 import Proyectil.BolaDeNieve;
 
@@ -9,12 +10,12 @@ public class Trampa extends Obstaculo{
 
     public Trampa(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
+   hitbox = new HitBox(posicionX, posicionY, 66, 59); 
     }
-
-    public void visit(Jugador j){
-        //hacer
-    }
-
+    
+   public void visit(Jugador jugador){
+    jugador.recibirDanio(1); // Usar el nuevo método en lugar de setVidas directamente
+}
     public void visit(BolaDeNieve b){
         //hacer
     }

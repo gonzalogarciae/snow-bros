@@ -7,7 +7,7 @@ import Visitor.Visitable;
 import Visitor.Visitor;
 
 public class Jugador extends Entidad implements EntidadJugador,Visitable{
-
+   //
     protected int nivel;
     protected int tiempoRestante;
     protected int vidas;
