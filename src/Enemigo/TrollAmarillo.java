@@ -55,7 +55,7 @@ public class TrollAmarillo extends CongelableVisitable {
                 this.misSprites.setEstadoActual(10 + disparosRecibidos); 
                 hitbox.actualizar(getPosicionX(), getPosicionY());
                 notificarObservers();
-                System.out.println("[TROLL AMARILLO] Empujada por jugador en dirección: " + direccionJugador);
+                System.out.println("[TROLL AMARILLO] Empujado por jugador en dirección: " + direccionJugador);
             }
         }
     }

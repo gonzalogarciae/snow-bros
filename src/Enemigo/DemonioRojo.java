@@ -75,7 +75,7 @@ public class DemonioRojo extends CongelableVisitable {
                 this.misSprites.setEstadoActual(10 + disparosRecibidos); 
                 hitbox.actualizar(getPosicionX(), getPosicionY());
                 notificarObservers();
-                System.out.println("[DEMONIO] Empujada por jugador en dirección: " + direccionJugador);
+                System.out.println("[DEMONIO] Empujad0 por jugador en dirección: " + direccionJugador);
             }
         }
     }
