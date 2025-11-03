@@ -1,0 +1,34 @@
+package Hilos;
+
+import Logica.Juego;
+
+public class HiloDios extends Thread {
+
+    private final Juego juego;
+    private long lastTime;
+
+    public HiloDios(Juego juego) {
+        this.juego = juego;
+    }
+
+    @Override
+    public void run() {
+        lastTime = System.nanoTime();
+
+        while (true) {
+            long now = System.nanoTime();
+            int deltaMs = (int) ((now - lastTime) / 1_000_000);
+            lastTime = now;
+
+            juego.moverJugador();
+            juego.moverEnemigos();
+            juego.actualizarTiempo(deltaMs);
+
+            try {
+                Thread.sleep(16); // ~60 FPS
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+}
