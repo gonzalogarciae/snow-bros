@@ -27,6 +27,7 @@ public class HiloDios extends Thread {
 
             juego.moverJugador();
             juego.moverEnemigos();
+            juego.detectarColisiones();
             juego.actualizarTiempo(deltaMs);
 
             try {
