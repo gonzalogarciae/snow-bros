@@ -19,27 +19,27 @@ public class HiloEnemigos extends Thread{
     
     public void run(){
         while(true){
-            for (Enemigo enemigo: juego.getNivel().getEnemigos()){
-                enemigo.actualizarDetencion(16);
-            }
+/*            for (Enemigo enemigo: juego.getNivel().getEnemigos()){*/
+                /*enemigo.actualizarDetencion(16);*/
+            /*}*/
 
-            for (Proyectil proyectil : juego.getNivel().getProyectiles()) {
-            proyectil.prepararNuevoFrame();
-            }
+            /*for (Proyectil proyectil : juego.getNivel().getProyectiles()) {*/
+            /*proyectil.prepararNuevoFrame();*/
+            /*}*/
             
-            Iterator<Proyectil> iterador = juego.getNivel().getProyectiles().iterator();
-            while (iterador.hasNext()) {
-                Proyectil proyectil = iterador.next();
-                if (proyectil.debeEliminarse()) {
-                    iterador.remove(); 
-                }
-            }
-            juego.moverEnemigos();
-            try {
-                sleep(12);
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
+            /*Iterator<Proyectil> iterador = juego.getNivel().getProyectiles().iterator();*/
+            /*while (iterador.hasNext()) {*/
+                /*Proyectil proyectil = iterador.next();*/
+                /*if (proyectil.debeEliminarse()) {*/
+                    /*iterador.remove(); */
+                /*}*/
+            /*}*/
+            /*juego.moverEnemigos();*/
+            /*try {*/
+                /*sleep(12);*/
+            /*} catch (InterruptedException e) {*/
+                /*e.printStackTrace();*/
+            /*}*/
         }   
     }
 }

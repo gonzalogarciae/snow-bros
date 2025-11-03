@@ -26,6 +26,10 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     protected Integer posicionBloqueadaX = null;
     protected boolean detenido = false;
     protected int tiempoDetenido = 0;
+
+    protected int timerGeneral = 0;
+    //estos timers son temporales calculo, se podria usar un timer para todo los
+    //powerups o incluso colisiones con enemigos - Brian.
     protected int danio = 1;
     protected boolean invencible = false;
     protected int tiempoInvencibilidad = 0;
@@ -97,27 +101,51 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         return invencible;
     }
 
+    public void corriendo(int velocidad, int tiempo)
+    {
+       setVelocidad(velocidad, tiempo);
+       estaCorriendo = true;
+       timerGeneral  = tiempo;
+    }
+
     public void setEstaCorriendo(boolean corriendo){
         this.estaCorriendo = corriendo;
     }
     
-     public void setVelocidad(int velocidad, int tiempoSegundos){
+    public void setVelocidad(int velocidad, int tiempo) {
         this.velocidad = velocidad;
-        this.tiempoEfectoVelocidad = tiempoSegundos * 1000; // Convertir a ms
-        System.out.println("[JUGADOR] Velocidad modificada a " + velocidad + " por " + tiempoSegundos + " segundos");
+       timerGeneral  = tiempo;
     }
-     public void actualizarEfectoVelocidad(int deltaMs) {
-      if (tiempoEfectoVelocidad > 0) {
-        tiempoEfectoVelocidad -= deltaMs;
-        if (tiempoEfectoVelocidad <= 0) {
-            velocidad = 3; 
-            estaCorriendo = false;
-            tiempoEfectoVelocidad = 0;
-            System.out.println("[JUGADOR] Velocidad restaurada a 3");
-        }
-    
+
+    public void decrementarTimerGeneral(int deltaMs) {
+        if (timerGeneral > 0)
+            timerGeneral -= deltaMs;
+        else if (timerGeneral + 10 > 0) {
+            resetEstados();
+            // corte - brian.
+            timerGeneral = -100;
         }
     }
+
+    public void actualizarTimerGeneral(int nuevoTiempoGeneral)
+    {
+       resetEstados();
+       timerGeneral = nuevoTiempoGeneral;
+    }
+
+    void resetEstados() {
+        System.out.println("estado especial reseteado");
+        detenido = false;
+        estaCorriendo = false;
+        invencible = false;
+    }
+
+    public void setVelocidadResbaladiza(int velocidad, int tiempo)
+    {
+       setVelocidad(velocidad, tiempo);
+       timerGeneral = tiempo;
+    }
+
 
     public void setPuntaje(int puntaje){
         this.puntaje += puntaje;
@@ -175,10 +203,6 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
 
     public int getVelocidad() {
         return velocidad;
-    }
-
-    public int getTiempoRestante() {
-        return tiempoRestante;
     }
 
     public int getNivel() {
@@ -247,9 +271,8 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         } else {
             posicionBloqueadaX = null; 
         }
+
         actualizarFisica();
-        actualizarInvencibilidad(16);
-        actualizarEfectoVelocidad(16);
 
         this.misSprites.setEstadoActual(getClaveRepresentandoEstado());
         hitbox.actualizar(getPosicionX(), getPosicionY());
@@ -325,21 +348,11 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     }
 
     public void activarInvencibilidad() {
-        invencible = true;
-        tiempoInvencibilidad = DURACION_INVENCIBILIDAD_MS;
-        System.out.println("[JUGADOR] Invencibilidad activada por " + DURACION_INVENCIBILIDAD_MS + "ms");
+       invencible = true;
+       tiempoInvencibilidad = DURACION_INVENCIBILIDAD_MS;
+       System.out.println("[JUGADOR] Invencibilidad activada por " + DURACION_INVENCIBILIDAD_MS + "ms");
     }
 
-    public void actualizarInvencibilidad(int deltaMs) {
-        if (invencible) {
-            tiempoInvencibilidad -= deltaMs;
-            if (tiempoInvencibilidad <= 0) {
-                invencible = false;
-                tiempoInvencibilidad = 0;
-                System.out.println("[JUGADOR] Invencibilidad desactivada");
-            }
-        }
-    }
 
     public boolean isInvencible() {
         return invencible;

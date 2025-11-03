@@ -97,7 +97,7 @@ public class PanelPantallaJuego extends PanelVista {
 		labelPuntaje.setText(textoConCantidadDigitos(jugador.getPuntaje(), 5));
 		labelNivel.setText(textoConCantidadDigitos(jugador.getNivel(), 5));
 		labelVidas.setText(textoConCantidadDigitos(jugador.getVidas(), 3));
-		labelTiempo.setText(textoConCantidadDigitos(jugador.getTiempoRestante(), 3));
+		//labelTiempo.setText(textoConCantidadDigitos(jugador.getTiempoRestante(), 3));
 		
 	}
 	
