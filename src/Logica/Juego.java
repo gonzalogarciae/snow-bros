@@ -240,7 +240,7 @@ public void moverEnemigos() {
         enemigo.verificarDisparo(this);
     }
 
-    for (Proyectil proyectil : new ArrayList<>(nivelActual.getProyectiles())) {
+    for (Proyectil proyectil : (nivelActual.getProyectiles())) {
         proyectil.mover();
     }
 }

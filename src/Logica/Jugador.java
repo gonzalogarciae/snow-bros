@@ -207,6 +207,10 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         return miJuego;
     }
 
+    public int getDireccionDerecha(){
+        return ultimaDireccionDerecha ? 1 : 0 ;
+    }
+
     public int getDanio() {
         return danio;
     }

@@ -17,6 +17,7 @@ public class BolaDeNieve extends Proyectil{
     private Nivel nivel;
     private boolean activa = true;
     private static final int VELOCIDAD_HORIZONTAL = 8;
+    private boolean empujado= false;
 
     private Enemigo ultimoEnemigoGolpeado = null;
     
@@ -82,6 +83,7 @@ public class BolaDeNieve extends Proyectil{
     @Override
     public void prepararNuevoFrame() {
         ultimoEnemigoGolpeado = null;
+        empujado = false;
     }
 
     public void visit(Obstaculo o) {
@@ -139,8 +141,21 @@ public class BolaDeNieve extends Proyectil{
         nivel.eliminarProyectil(this);
     }
 
+    /*@Override
+    public void visit(Jugador j) {
+        if (!empujado)
+            this.empujar(j.getDireccionDerecha());
+
+    }*/
+
     @Override
     public void visit(Jugador j) {
+        int direccionJugador = j.getDireccionDerecha();
+        int distancia = this.posicionX - j.getPosicionX();
+
+        boolean tocandoPorIzquierda = direccionJugador == -1 && distancia > -40 && distancia < 0;
+        boolean tocandoPorDerecha = direccionJugador == 1 && distancia < 40 && distancia > 0;
+        empujar(direccionJugador);
         
     }
 
@@ -153,5 +168,11 @@ public class BolaDeNieve extends Proyectil{
     @Override
     public void visit(BolaDeNieve b) {
         
+    }
+    
+    public void empujar(int direccion) {
+        System.out.println("[BOLA] Empujada por jugador en dirección: " + direccion);
+        this.direccion = direccion;
+        this.velocidad = VELOCIDAD_HORIZONTAL;
     }
 }
