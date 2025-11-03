@@ -18,7 +18,7 @@ import Sonido.GestorSonidos;
 import java.util.List;
 
 public class Juego implements ControladorJuego{
-   //
+   
    protected Nivel nivelActual;
    protected boolean reinicialNivel;
    protected ControladorGrafica controladorGrafica;
@@ -29,6 +29,8 @@ public class Juego implements ControladorJuego{
     protected Jugador jugador;
     private boolean juegoTerminado = false; 
    private boolean activo = true;
+   protected String nombreJugador;
+   protected Top5Usuarios ranking;
 
    public Juego(ControladorGrafica controladorGrafica){
       this.controladorGrafica = controladorGrafica;
@@ -78,6 +80,12 @@ public class Juego implements ControladorJuego{
 
    public void cambiarDireccionJugador(int direccion) {
       nivelActual.getJugador().setDireccion(direccion);
+   }
+
+   @Override
+   public void setDatosJugador(String nombre, Top5Usuarios ranking) {
+      this.nombreJugador = nombre;
+      this.ranking = ranking;
    }
 
    public void lanzarBolaDeNieve() {      
@@ -291,7 +299,10 @@ public class Juego implements ControladorJuego{
         
         System.out.println("[GAME OVER] ==================");
       }
-    } 
+      if (ranking != null && nombreJugador != null) {
+         ranking.agregarAlTop5(nombreJugador, j.getPuntaje());
+      }
+   } 
 
     public boolean estaActivo() {
          return activo;

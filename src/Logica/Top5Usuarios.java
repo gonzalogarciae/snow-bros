@@ -11,9 +11,15 @@ public class Top5Usuarios {
     protected Usuario jugador;
     protected Usuario jugadorMenor;
 
-    public Top5Usuarios() {
+   public Top5Usuarios() {
         jugadores = cargarDesdeArchivo();
+        System.out.println("[TOP5] Jugadores después de cargar: " + jugadores.size());
+        for (Usuario u : jugadores) {
+            System.out.println("[TOP5]   - " + u.getUsuario() + ": " + u.getPuntaje());
+        }
         ordenarYLimitarJugadores();
+        System.out.println("[TOP5] Jugadores después de ordenar: " + jugadores.size());
+        System.out.println("[TOP5] ====================================");
     }
 
     public void agregarAlTop5(String nombre, int puntuacion) {
@@ -74,23 +80,36 @@ public class Top5Usuarios {
     }
 
     private ArrayList<Usuario> cargarDesdeArchivo() {
-        ArrayList<Usuario> lista = new ArrayList<>();
-        try (BufferedReader br = new BufferedReader(new FileReader(archivo))) {
-            String linea;
-            while ((linea = br.readLine()) != null) {
-                String[] datos = linea.split(",");
-                if (datos.length == 2) {
-                    lista.add(new Usuario(datos[0].trim(), Integer.parseInt(datos[1].trim())));
-                }
+    ArrayList<Usuario> lista = new ArrayList<>();
+    System.out.println("[TOP5] Intentando leer archivo: " + archivo);
+    
+    try (BufferedReader br = new BufferedReader(new FileReader(archivo))) {
+        String linea;
+        int numeroLinea = 0;
+        while ((linea = br.readLine()) != null) {
+            numeroLinea++;
+            System.out.println("[TOP5] Línea " + numeroLinea + ": '" + linea + "'");
+            String[] datos = linea.split(","); 
+            System.out.println("[TOP5] Split en " + datos.length + " partes");
+            if (datos.length == 2) {
+                String nombre = datos[0].trim();
+                int puntaje = Integer.parseInt(datos[1].trim());
+                lista.add(new Usuario(nombre, puntaje));
+                System.out.println("[TOP5] Usuario agregado: " + nombre + " - " + puntaje);
             }
-        } catch (Exception e) {}
-        return lista;
+        }
+        System.out.println("[TOP5] Total usuarios cargados: " + lista.size());
+    } catch (Exception e) {
+        System.err.println("[ERROR] " + e.getMessage());
+        e.printStackTrace();
     }
+    return lista;
+}
 
     private void guardarEnArchivo() {
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(archivo))) {
             for (Usuario u : jugadores) {
-                bw.write(u.getUsuario() + "," + u.getPuntaje() + "\n");
+                bw.write(u.getUsuario() + "," + u.getPuntaje() + "\n"); // ⭐ USAR COMA
             }
         } catch (Exception e) {
             e.printStackTrace();

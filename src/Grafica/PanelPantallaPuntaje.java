@@ -40,31 +40,25 @@ public class PanelPantallaPuntaje extends PanelVista{
 
     
     public void actualizar(){
+        puntajes = new Top5Usuarios(); 
+        
         actualizarLabelsUsuarios();
         
         this.revalidate();
         this.repaint();
-        System.out.println("=== DEBUG: Actualizando pantalla de puntajes ===");
-        ArrayList<Usuario> top5 = puntajes.mostrarTop5();
-        for (int i = 0; i < top5.size(); i++) {
-            System.out.println("Puesto " + (i+1) + ": " + top5.get(i).getUsuario() + " - " + top5.get(i).getPuntaje());
-        }
+       
     }
 
     private void actualizarLabelsUsuarios() {
+        ArrayList<Usuario> top5 = puntajes.mostrarTop5();
+        
         Usuario1.setText(obtenerTextoUsuario(1));
         Usuario2.setText(obtenerTextoUsuario(2));
         Usuario3.setText(obtenerTextoUsuario(3));
         Usuario4.setText(obtenerTextoUsuario(4));
         Usuario5.setText(obtenerTextoUsuario(5));
         
-        Usuario1.repaint();
-        Usuario2.repaint();
-        Usuario3.repaint();
-        Usuario4.repaint();
-        Usuario5.repaint();
     }
-
     private String obtenerTextoUsuario(int puesto) {
         ArrayList<Usuario> top5 = puntajes.mostrarTop5();
         int indice = puesto - 1; 

@@ -91,6 +91,7 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 	
 	public void accionarInicioJuego() { 
 		controladorJuego.cambiarModoJuego(this.modoDeJuego);
+		controladorJuego.setDatosJugador(nombreUsuario, panelPantallaPuntaje.getPuntajes());
 		mostrarPantallaJuego();
 		controladorJuego.iniciar();
 	}
@@ -139,8 +140,6 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 		return this.estiloDeJuego;
 	}
 
-	// De interfaz ControladorGrafica
-
 	public void registrarControladorJuego(ControladorJuego controladorJuego){
 		this.controladorJuego = controladorJuego;
 	}
@@ -186,6 +185,8 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 	}
 
 	public void mostrarPantallaPuntajes() {
+		System.out.println("[GUI] Mostrando pantalla de puntajes...");
+		panelPantallaPuntaje.actualizar();
 		ventana.setContentPane(panelPantallaPuntaje);
 		refrescar();
 	}
