@@ -27,7 +27,7 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     protected boolean detenido = false;
     protected int tiempoDetenido = 0;
     protected int danio = 1;
-     protected boolean invencible = false;
+    protected boolean invencible = false;
     protected int tiempoInvencibilidad = 0;
     private static final int DURACION_INVENCIBILIDAD_MS = 2000;
     protected boolean vivo=true;
@@ -52,7 +52,6 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
             enParedChequeo = false;
         }
        estadoDireccion.cambiarDireccion(direccion);
-       System.out.println("estado actual es " + getClaveRepresentandoEstado() + " con direccion: " + estadoDireccion.getDireccion());
        notificarObservers();
     }
 
@@ -105,12 +104,10 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
       if (!vivo) {
             return; 
         }
-        
         if (invencible) {
             System.out.println("[JUGADOR] Es invencible, no recibe daño");
             return; 
         }
-        
         vidas -= cantidad;
         System.out.println("[JUGADOR] Recibió " + cantidad + " de daño. Vidas restantes: " + vidas);
         
@@ -119,10 +116,8 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         } else {
             respawn();
         }
-    
-    notificarObservers();
 
-
+        notificarObservers();
     }
 
     public void setSprites(int n){
@@ -209,22 +204,17 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
             velocidadY = ConstantesJugador.FUERZA_SALTO;
             enSuelo = false;
             GestorSonidos.getInstancia().reproducir("salto");
-            System.out.println("[SALTO] VelocidadY: " + velocidadY + " | Y: " + getPosicionY());
-        } else {
-            System.out.println("[SALTO] No puede saltar - enSuelo: " + enSuelo);
-        }
+        } 
     }
 
     public void chocarCabeza(){
         enSuelo=false;
         estaCayendo=true;
-        System.out.println("jugador deberia estar chocando con el techo");
     }
 
     public void aterrizoEnSuperficie(){
         enSuelo = true;
         estaCayendo = false;
-        System.out.println("jugador deberia estar sobre el piso de una plataforma");
     }
   
     public void actualizarFisica() {
@@ -241,20 +231,14 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     }
 
     public void mover(){
-        if(!detenido){
-            estadoDireccion.mover();
-            if (posicionBloqueadaX != null && enParedChequeo) {
-                setPosicionX(posicionBloqueadaX);
-            } else {
-                posicionBloqueadaX = null; 
-            }
+        estadoDireccion.mover();
+        if (posicionBloqueadaX != null && enParedChequeo) {
+            setPosicionX(posicionBloqueadaX);
         } else {
-            System.out.println("[DEBUG] Jugador detenido, no se mueve horizontalmente");
+            posicionBloqueadaX = null; 
         }
-
         actualizarFisica();
-         actualizarDetencion(16); // Asumiendo ~60 FPS
-    actualizarInvencibilidad(16);
+        actualizarInvencibilidad(16);
 
         this.misSprites.setEstadoActual(getClaveRepresentandoEstado());
         hitbox.actualizar(getPosicionX(), getPosicionY());
@@ -264,32 +248,13 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     public void bloqueadoPorParedIzquierda() {
         enParedChequeo = true;
         posicionBloqueadaX = getPosicionX();
-        //estadoDireccion.cambiarDireccion(0);
         velocidadX = 0;
-        System.out.println("[JUGADOR] Bloqueado por pared izquierda");
-    }
-
-    public void detenerPor(int duracionMs){
-        detenido = true;
-        tiempoDetenido = duracionMs;
-    }
-
-    public void actualizarDetencion(int deltaMs){
-        if(detenido){
-            tiempoDetenido -= deltaMs;
-            if(tiempoDetenido <= 0){
-                detenido = false;
-                tiempoDetenido = 0;
-            }
-        }
     }
 
     public void bloqueadoPorParedDerecha() {
         enParedChequeo = true;
         posicionBloqueadaX = getPosicionX();
-        //estadoDireccion.cambiarDireccion(0);
         velocidadX = 0;
-        System.out.println("[JUGADOR] Bloqueado por pared derecha");
     }
 
     public void accept(Visitor v){
@@ -312,14 +277,11 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         return enParedChequeo;
     }
 
-     
-
     public void decrementarTiempo() {
         if (tiempoRestante > 0) {
             tiempoRestante--;
         }
     }
-
 
     public boolean estaVivo() {
         return vivo;
@@ -329,39 +291,15 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         if (!vivo) {
           return; 
         }
-    
-    vivo = false;
-    velocidadY = 0;
-    velocidadX = 0;
-    
-    System.out.println("[JUGADOR] ☠️ HA MUERTO - GAME OVER ☠️");
-
-    notificarObservers();
+        vivo = false;
+        velocidadY = 0;
+        velocidadX = 0;
+        System.out.println("[JUGADOR] ☠️ HA MUERTO - GAME OVER ☠️");
+        notificarObservers();
     }
  
-  //  public void recibirDanio(int cantidad) {
-    
-      /* * if (!vivo) {
-            return; 
-        }
-        
-        if (invencible) {
-            System.out.println("[JUGADOR] Es invencible, no recibe daño");
-            return; 
-        }
-        
-        vidas -= cantidad;
-        System.out.println("[JUGADOR] Recibió " + cantidad + " de daño. Vidas restantes: " + vidas);
-        
-        if (vidas <= 0) {
-            pierdePartida();
-        } else {
-            respawn();
-        }*/
-   // }
     public void respawn() {
         System.out.println("[JUGADOR] Respawneando...");
-        
         setPosicionX(264);
         setPosicionY(200); 
         velocidadY = 0;
@@ -370,7 +308,6 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         estaCayendo = true;
         activarInvencibilidad();
         hitbox.actualizar(getPosicionX(), getPosicionY());
-        
         System.out.println("[JUGADOR] Respawneado en (" + getPosicionX() + ", " + getPosicionY() + ")");
     }
 

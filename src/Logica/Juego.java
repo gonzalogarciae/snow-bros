@@ -43,38 +43,16 @@ public class Juego implements ControladorJuego{
    } 
 
    // Operaciones para ControladorGrafica
-public void iniciar(){
-    System.out.println("[INICIO] Iniciando juego...");
-
-    juegoTerminado = false;
-
-    if (hiloJugador != null) hiloJugador.detener();
-    if (hiloEnemigos != null) hiloEnemigos.detener();
-
-    try { Thread.sleep(100); } catch (InterruptedException e) { e.printStackTrace(); }
-
-    if (nivelActual == null) {
-        // Primer inicio: generar nivel
-        nivelActual = generadorNivel.generarNivel(0, fabricaEntidades);
-    } else {
-        // Reinicio: limpiar nivel actual
-        nivelActual.reiniciar();
-    }
-
-    // Registrar observers solo para nuevas entidades
-    registrarObservers();
-
-    GestorSonidos.getInstancia().loop("nivel");
-
-    controladorGrafica.mostrarPantallaJuego();
-
-    hiloJugador = new HiloJugador(this);
-    hiloEnemigos = new HiloEnemigos(this);
-    hiloJugador.start();
-    hiloEnemigos.start();
-
-    System.out.println("[INICIO] Juego iniciado");
-}
+   public void iniciar(){
+      nivelActual = generadorNivel.generarNivel(0,fabricaEntidades);
+      registrarObservers();
+      GestorSonidos.getInstancia().loop("nivel");
+      controladorGrafica.mostrarPantallaJuego();
+      hiloJugador = new HiloJugador(this);
+      hiloEnemigos = new HiloEnemigos(this);
+      hiloJugador.start();
+      hiloEnemigos.start();
+   }
 
    public void perder(){ //esta incompleto 
       controladorGrafica.mostrarPantallaGameOver();
@@ -84,10 +62,8 @@ public void iniciar(){
       FabricaSprites fabricaSprites;
       if (modo == 2) {
          fabricaSprites = new SpritesAlternativos();
-         System.out.println("[DEBUG] Cambiando a sprites alternativos");
       } else {
          fabricaSprites = new SpritesOriginales();
-         System.out.println("[DEBUG] Cambiando a sprites originales");
       }
       fabricaEntidades = new FabricaEntidades(fabricaSprites);
 
@@ -101,16 +77,12 @@ public void iniciar(){
    }
 
    public void cambiarDireccionJugador(int direccion) {
-      System.out.println("[DEBUG] Cambiando dirección del jugador a: " + direccion + "°");
       nivelActual.getJugador().setDireccion(direccion);
    }
 
-   public void lanzarBolaDeNieve() {
-      System.out.println("[DEBUG] Intentando lanzar bola de nieve...");
-      
+   public void lanzarBolaDeNieve() {      
       Jugador jugador = nivelActual.getJugador();
       int direccionDisparo = jugador.ultimaDireccionDerecha ? 1 : -1;
-
       BolaDeNieve bola = fabricaEntidades.getBolaDeNieve(
          jugador.getPosicionX() + (direccionDisparo * 30), 
          jugador.getPosicionY()
@@ -119,19 +91,15 @@ public void iniciar(){
       bola.setDireccion(direccionDisparo);  
       bola.setNivel(nivelActual);
       bola.setEstado(nivelActual.getJugador().getDanio());           
-      
       nivelActual.getProyectiles().add(bola);      
-
       Observer observer = controladorGrafica.registrarEntidad(bola);
       bola.registrarObserver(observer);
-
       detectarColisionDesdeEnemigo();
       GestorSonidos.getInstancia().reproducir("disparo");
    }
 
    public void lanzarBolaDeFuego(Enemigo enemigo, int direccion) {
       System.out.println("[JUEGO] lanzarBolaDeFuego llamado - Enemigo: " + enemigo.getClass().getSimpleName() + " Dirección: " + direccion);
-      
       BolaDeFuego bola = fabricaEntidades.getBolaDeFuego(
          enemigo.getPosicionX() + (direccion * 30), 
          enemigo.getPosicionY()
@@ -139,46 +107,36 @@ public void iniciar(){
       
       bola.setDireccion(direccion);  
       bola.setNivel(nivelActual);
-      
       nivelActual.getProyectiles().add(bola);      
-
       Observer observer = controladorGrafica.registrarEntidad(bola);
       bola.registrarObserver(observer);
-
       detectarColisionDesdeEnemigo();
       GestorSonidos.getInstancia().reproducir("disparo");
-      
       System.out.println("[JUEGO] BolaDeFuego creada en: (" + bola.getPosicionX() + ", " + bola.getPosicionY() + ")");
    }
 
    public void moverJugador(){
       if (nivelActual == null || nivelActual.getJugador() == null) {
         return;
-    }
-    
-    Jugador jugador = nivelActual.getJugador();
-    
-    // Si está muerto, no mover más
-   if (!jugador.estaVivo()) {
+      }
+      Jugador jugador = nivelActual.getJugador();
+      if (!jugador.estaVivo()) {
         return;
-    }
-    
-    jugador.mover();
-    detectarColisionDesdeJugador();
+      }
+      jugador.mover();
+      detectarColisionDesdeJugador();
     
     // Verificar si ACABA de morir
-   if (!jugador.estaVivo()) {
-        GameOver(jugador);
-    }
+      if (!jugador.estaVivo()) {
+        gameOver(jugador);
+      }
    }
    
    private void detectarColisionDesdeJugador() {
       Jugador jugador = nivelActual.getJugador();
-
       //supongamos el peor de los casos SIEMPRE ESTA CAYENDO
       //DEJO QUE LA COLISION CON LA PLATAFORMA SI ESTA ENCIMA DE ELLA LO PONGA DE VUELTA EN EL SUELO
       jugador.enSuperficieChequeo = false;
-      
       for (Obstaculo obstaculo : nivelActual.getObstaculos()){
          if (jugador.getHitBox().colisionaCon(obstaculo.getHitBox())){
             jugador.accept(obstaculo);
@@ -223,11 +181,9 @@ public void iniciar(){
          enemigo.mover();
          enemigo.verificarDisparo(this);
       }
-      
       for (Proyectil proyectil : nivelActual.getProyectiles()){
          proyectil.mover();
       }
-      
       detectarColisionDesdeEnemigo(); 
    }
 
@@ -298,65 +254,6 @@ public void iniciar(){
          entidad.registrarObserver(observer);
       }
    }
-      
-   
-   public void reiniciar() {
-      System.out.println("[REINICIO] ==================");
-      System.out.println("[REINICIO] Iniciando reinicio del nivel...");
-      
-   
-      juegoTerminado = false;
-      
-
-      if (hiloJugador != null) {
-         hiloJugador.detener();
-         System.out.println("[REINICIO] Hilo jugador detenido");
-      }
-      if (hiloEnemigos != null) {
-         hiloEnemigos.detener();
-         System.out.println("[REINICIO] Hilo enemigos detenido");
-      }
-      
-      try { 
-         Thread.sleep(150); 
-      } catch (InterruptedException e) { 
-         e.printStackTrace(); 
-      }
-
-      int numeroNivelActual = nivelActual.getNumero();
-      System.out.println("[REINICIO] Regenerando nivel " + numeroNivelActual);
-      
-      nivelActual = generadorNivel.generarNivel(numeroNivelActual, fabricaEntidades);
-      
-      if (nivelActual == null) {
-         System.err.println("[ERROR] No se pudo regenerar el nivel");
-         return;
-      }
-      
-      registrarObservers();
-      System.out.println("[REINICIO] Observers registrados");
-      
-      
-      hiloJugador = new HiloJugador(this);
-      hiloEnemigos = new HiloEnemigos(this);
-      hiloJugador.start();
-      hiloEnemigos.start();
-      System.out.println("[REINICIO] Hilos reiniciados");
-      
-      
-      try {
-         GestorSonidos.getInstancia().detener("nivel");
-         GestorSonidos.getInstancia().loop("nivel");
-      } catch (Exception e) {
-         System.out.println("[WARN] Error con música: " + e.getMessage());
-      }
-      
-      
-      controladorGrafica.mostrarPantallaJuego();
-      
-      System.out.println("[REINICIO] Nivel regenerado exitosamente");
-      System.out.println("[REINICIO] ==================");
-   }
 
    public void superarNivel(){
       //
@@ -365,7 +262,8 @@ public void iniciar(){
    public Nivel getNivel(){
       return nivelActual;
    }
-   public void GameOver(Jugador j){
+
+   public void gameOver(Jugador j){
       if (juegoTerminado) {
          return; 
       }

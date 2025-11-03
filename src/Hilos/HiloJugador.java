@@ -17,7 +17,6 @@ public class HiloJugador extends Thread{
 
     public void run(){
         while(true){
-            juego.getNivel().getJugador().actualizarDetencion(16);
             juego.moverJugador();
             contadorFrames++;
             if (contadorFrames >= 60) {

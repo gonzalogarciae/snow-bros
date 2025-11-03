@@ -26,10 +26,7 @@ public class Fantasma extends Enemigo {
     }
 
     public void visit(Jugador jugador){
-        if(!detenido){
-            jugador.setVidas(1);
-           jugador.detenerPor(300);
-        }
+        jugador.setVidas(1);
     }
 
     public void visit(RanaDeFuego r){

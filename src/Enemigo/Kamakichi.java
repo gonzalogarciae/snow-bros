@@ -13,7 +13,6 @@ public class Kamakichi extends Jefe {
     @Override
     public void visit(Jugador jugador) {
         jugador.setVidas(-1);
-        jugador.detenerPor(2000);
     }
 
     public void visit(BolaDeNieve b){
