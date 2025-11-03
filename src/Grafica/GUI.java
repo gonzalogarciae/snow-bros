@@ -56,11 +56,11 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 			public void keyPressed(KeyEvent e) {
 				switch (e.getKeyCode()) {
 					case KeyEvent.VK_A:
-						System.out.println("Moviendo izquierda");
+						//System.out.println("Moviendo izquierda");
 						controladorJuego.cambiarDireccionJugador(ConstantesTeclado.IZQUIERDA);
 						break;
 					case KeyEvent.VK_D:
-						System.out.println("Moviendo derecha");
+						//System.out.println("Moviendo derecha");
 						controladorJuego.cambiarDireccionJugador(ConstantesTeclado.DERECHA);
 						break;
 					case KeyEvent.VK_W:
