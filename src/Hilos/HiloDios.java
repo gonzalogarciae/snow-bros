@@ -12,7 +12,6 @@ public class HiloDios extends Thread {
     public HiloDios(Juego juego) {
         this.juego = juego;
     }
-
     public void detener()
     {
        running  = false;
