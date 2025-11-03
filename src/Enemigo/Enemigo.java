@@ -125,21 +125,24 @@ public abstract class Enemigo extends Entidad implements Visitor{
     }
 
     protected void moverArriba(){
-        int limiteSuperior = 5;
-        if (posicionY > limiteSuperior) {
-            posicionY -= velocidad;
+        int limiteSuperior = ConstantesVistas.PANEL_JUEGO_ALTO - 100;
+        if (posicionY < limiteSuperior) {
+            posicionY += velocidad;
         } else {
+            System.out.println("deberia estar subiendo");
             direccionEnY = -1;
+            posicionY = limiteSuperior;
         }
     }
 
     public void moverAbajo() {
-        int limiteInferior = ConstantesVistas.PANEL_ALTO - 120;
-        if (posicionY < limiteInferior) {
-            posicionY += velocidad;
+        int limiteInferior = 100;
+        if (posicionY > limiteInferior) {
+            posicionY -= velocidad;
         } else {
-            direccionEnY = 1;
-            posicionY = limiteInferior;
+                System.out.println("deberia esrtar bajando");
+                direccionEnY = 1;
+                posicionY = limiteInferior;
         }
     }
 

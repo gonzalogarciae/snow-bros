@@ -14,8 +14,9 @@ public class RanaDeFuego extends CongelableVisitable {
     protected int puntajeCongelado = 300;
     protected int contadorDisparo = 0;
     protected int frecuenciaDisparo = 180; 
-      protected long tiempoUltimaColisionEnemigo = 0;
+    protected long tiempoUltimaColisionEnemigo = 0;
     protected long tiempoEntreColisionesEnemigos = 500;
+    
     public RanaDeFuego(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
         distanciaAlPiso=20;
@@ -103,7 +104,6 @@ public class RanaDeFuego extends CongelableVisitable {
     protected void contarDisparosLanzados(){
         if (!detenido) {
             contadorDisparo++;
-            // Debug cada 60 frames
             if (contadorDisparo % 60 == 0) {
                 System.out.println("[RANA] Contador: " + contadorDisparo + " / " + frecuenciaDisparo);
             }
