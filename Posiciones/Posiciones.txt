@@ -1,5 +1,5 @@
-Pedro:500
-Maria:300
-Ricardo:200
-Juan:100
-Sandra:80
+tri,1800
+cele,1200
+celeste crack,600
+gggwww,600
+Pedro,500
