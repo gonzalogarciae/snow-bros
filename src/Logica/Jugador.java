@@ -122,6 +122,8 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
             // corte - brian.
             timerGeneral = -100;
         }
+
+        actualizarInvencibilidad(deltaMs);
     }
 
     public void actualizarTimerGeneral(int nuevoTiempoGeneral){
@@ -272,6 +274,8 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
 
         actualizarFisica();
 
+        System.out.println("Jugador invencible " + invencible + " tiempo restante: " + tiempoInvencibilidad);
+
         this.misSprites.setEstadoActual(getClaveRepresentandoEstado());
         hitbox.actualizar(getPosicionX(), getPosicionY());
         notificarObservers(); 
@@ -354,6 +358,17 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
 
     public boolean isInvencible() {
         return invencible;
+    }
+
+    public void actualizarInvencibilidad(int deltaMs) {
+        if (invencible) {
+            tiempoInvencibilidad -= deltaMs;
+            if (tiempoInvencibilidad <= 0) {
+                invencible = false;
+                tiempoInvencibilidad = 0;
+                System.out.println("[JUGADOR] Invencibilidad desactivada");
+            }
+        }
     }
    
 }
