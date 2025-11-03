@@ -1,5 +1,6 @@
 package Hilos;
 
+import Enemigo.Enemigo;
 import Logica.Juego;
 
 public class HiloDios extends Thread {
@@ -30,6 +31,9 @@ public class HiloDios extends Thread {
             juego.detectarColisiones();
             juego.actualizarTiempo(deltaMs);
 
+            for (Enemigo enemigo: juego.getNivel().getEnemigos()){
+                enemigo.actualizarDetencion(16);
+            }
             try {
                 Thread.sleep(16); // ~60 FPS
             } catch (InterruptedException e) {

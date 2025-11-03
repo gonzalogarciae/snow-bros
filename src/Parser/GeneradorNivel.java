@@ -141,6 +141,9 @@ public class GeneradorNivel {
                     case 'A':
                         nivel.agregarObstaculo(fabricaEntidades.getTrampa(baseWorldX, worldY));
                         break;
+                    case 'X':
+                        nivel.agregarObstaculo(fabricaEntidades.getParedDestructible(baseWorldX, worldY));
+                        break;
 
                     default:
                         break;

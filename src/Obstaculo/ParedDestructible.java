@@ -6,10 +6,24 @@ import Logica.Jugador;
 import Proyectil.BolaDeNieve;
 
 public class ParedDestructible extends Obstaculo{
-    //tiene puntaje 150 al jugador
+    
+    protected int puntaje = 150;
+    protected int disparosRecibidos = 0;
 
     public ParedDestructible(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
+    }
+
+    public void setDisparosRecibidos(int disparos){
+        this.disparosRecibidos += disparos;
+    }
+
+    public int getDisparosRecibidos(){
+        return disparosRecibidos;
+    }
+
+    public int getPuntaje(){
+        return puntaje;
     }
 
     public void visit(Jugador j){
@@ -60,5 +74,10 @@ public class ParedDestructible extends Obstaculo{
     public void visit(Kamakichi k) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'visit'");
+    }
+
+    @Override
+    public void visit(Obstaculo obstaculo) {
+        throw new UnsupportedOperationException("Not supported yet.");
     }
 }

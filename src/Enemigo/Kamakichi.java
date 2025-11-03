@@ -9,7 +9,7 @@ public class Kamakichi extends Jefe {
 
     public Kamakichi(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
-        hitbox = new HitBox(posicionX, posicionY, 461, 257);
+        hitbox = new HitBox(posicionX, posicionY, 350, 195);
     }
 
     public void mover(){
