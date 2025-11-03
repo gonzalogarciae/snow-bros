@@ -18,9 +18,9 @@ public class VidaExtra extends PowerUp {
 
     @Override
 	public void visit(Jugador jugador){
-		if (jugador.getVidas() < 3){
+		//if (jugador.getVidas() < 3){
 			jugador.setVidas(1);
-		}
+		//}
 		GestorSonidos.getInstancia().reproducir("vidaExtra");
 	}
 

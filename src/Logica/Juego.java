@@ -26,8 +26,8 @@ public class Juego implements ControladorJuego{
    protected HiloJugador hiloJugador;
    protected HiloEnemigos hiloEnemigos;
    protected GeneradorNivel generadorNivel;
-    protected Jugador jugador;
-    private boolean juegoTerminado = false; 
+   protected Jugador jugador;
+   private boolean juegoTerminado = false; 
    private boolean activo = true;
    protected String nombreJugador;
    protected Top5Usuarios ranking;
@@ -119,7 +119,7 @@ public class Juego implements ControladorJuego{
       Observer observer = controladorGrafica.registrarEntidad(bola);
       bola.registrarObserver(observer);
       detectarColisionDesdeEnemigo();
-      GestorSonidos.getInstancia().reproducir("disparo");
+      GestorSonidos.getInstancia().reproducir("bolaDeFuego");
       System.out.println("[JUEGO] BolaDeFuego creada en: (" + bola.getPosicionX() + ", " + bola.getPosicionY() + ")");
    }
 
@@ -286,7 +286,7 @@ public class Juego implements ControladorJuego{
             hiloEnemigos.detener();
         }
         try {
-            Thread.sleep(100);
+            Thread.sleep(800);
         } catch (InterruptedException e) {
             e.printStackTrace();
         }

@@ -10,8 +10,8 @@ Este documento describe cómo definir y leer niveles basados en un sistema de ma
 - Cada carácter se interpreta como un tipo de entidad u objeto en el nivel.
 - Símbolos principales:
 
-| Símbolo | Significado                                     |
-|---------|-----------------------------------------------|
+| Símbolo | Significado                                    |
+|---------|------------------------------------------------|
 | `D`     | Demonio                                        |
 | `T`     | Trol amarillo                                  |
 | `R`     | Rana de fuego                                  |
@@ -26,6 +26,8 @@ Este documento describe cómo definir y leer niveles basados en un sistema de ma
 | `4`     | Vida Extra                                     |
 | `5`     | Fruta                                          |
 | `E`     | Escalera                                       |
+| `S`     | Suelo Resbaladizo                              |
+| `A`     | Trampa                                         |
 | `-`     | Piso / plataforma                              |
 | `|`     | Pared vertical                                 |
 | Espacio | Aire / vacío                                   |

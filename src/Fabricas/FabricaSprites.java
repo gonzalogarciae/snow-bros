@@ -42,6 +42,8 @@ public abstract class FabricaSprites {
 
         mapeoEstadoImagen.put(3, rutaACarpeta + "/jugador_saltar_derecha.png");
         mapeoEstadoImagen.put(-3, rutaACarpeta + "/jugador_saltar_izquierda.png");
+        
+        mapeoEstadoImagen.put(0,rutaACarpeta+"/jugador_morir.gif");
 
         mapeoEstadoImagen.put(10, rutaACarpeta + "/jugador_disparo_derecha.gif");
         mapeoEstadoImagen.put(-10, rutaACarpeta + "/jugador_disparo_izquierda.gif");
@@ -181,8 +183,8 @@ public abstract class FabricaSprites {
 
      public Sprites getBolaDeFuego() {
         Map<Integer,String> mapeoEstadoImagen = new HashMap<Integer,String>();
-        mapeoEstadoImagen.put(-1, rutaACarpeta + "/disparo_grande_izquierda.gif");
-        mapeoEstadoImagen.put(1, rutaACarpeta + "/disparo_grande_derecha.gif");
+        mapeoEstadoImagen.put(-1, rutaACarpeta + "/bola_de_fuego_izquierda.gif");
+        mapeoEstadoImagen.put(1, rutaACarpeta + "/bola_de_fuego_derecha.gif");
         
         return new Sprites(mapeoEstadoImagen, 1);
      }

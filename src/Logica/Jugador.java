@@ -30,7 +30,9 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     protected boolean invencible = false;
     protected int tiempoInvencibilidad = 0;
     private static final int DURACION_INVENCIBILIDAD_MS = 2000;
-    protected boolean vivo=true;
+    protected boolean vivo = true;
+    protected int tiempoEfectoVelocidad = 0;
+    protected static final int DURACION_EFECTO_VELOCIDAD_MS = 3000;
     
     public Jugador(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
@@ -58,6 +60,9 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     protected int getClaveRepresentandoEstado() {
         int ret = 0;  
         int direccionHorizontal = estadoDireccion.getDireccion();
+         if (vidas==0) {
+        return ConstantesJugador.JUGADOR_MUERTO;
+    }
         if(direccionHorizontal == ConstantesTeclado.NEUTRAL){
             if(ultimaDireccionDerecha)
                 ret = ConstantesJugador.JUGADOR_PARADO_DERECHA;
@@ -81,19 +86,37 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         if(estaCorriendo){
             ret = ultimaDireccionDerecha? ConstantesJugador.JUGADOR_CORRER_DERECHA : ConstantesJugador.JUGADOR_CORRER_IZQUIERDA;
         }
-
+        
         if(!enSuelo)
             ret = ultimaDireccionDerecha? ConstantesJugador.JUGADOR_SALTAR_DERECHA : ConstantesJugador.JUGADOR_SALTAR_IZQUIERDA;
 
         return ret;  
     }
 
+    public boolean esInvencible() {
+        return invencible;
+    }
+
     public void setEstaCorriendo(boolean corriendo){
         this.estaCorriendo = corriendo;
     }
     
-    public void setVelocidad(int velocidad, int tiempo){
+     public void setVelocidad(int velocidad, int tiempoSegundos){
         this.velocidad = velocidad;
+        this.tiempoEfectoVelocidad = tiempoSegundos * 1000; // Convertir a ms
+        System.out.println("[JUGADOR] Velocidad modificada a " + velocidad + " por " + tiempoSegundos + " segundos");
+    }
+     public void actualizarEfectoVelocidad(int deltaMs) {
+      if (tiempoEfectoVelocidad > 0) {
+        tiempoEfectoVelocidad -= deltaMs;
+        if (tiempoEfectoVelocidad <= 0) {
+            velocidad = 3; 
+            estaCorriendo = false;
+            tiempoEfectoVelocidad = 0;
+            System.out.println("[JUGADOR] Velocidad restaurada a 3");
+        }
+    
+        }
     }
 
     public void setPuntaje(int puntaje){
@@ -101,26 +124,13 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     }
 
     public void setVidas(int cantidad){
-      if (!vivo) {
-            return; 
-        }
-        if (invencible) {
-            System.out.println("[JUGADOR] Es invencible, no recibe daño");
-            return; 
-        }
-        vidas -= cantidad;
-        System.out.println("[JUGADOR] Recibió " + cantidad + " de daño. Vidas restantes: " + vidas);
+        vidas += cantidad; 
         
         if (vidas <= 0) {
             pierdePartida();
-        } else {
-            respawn();
         }
 
         notificarObservers();
-    }
-
-    public void setSprites(int n){
     }
 
     public void setNivel(int nivel) {
@@ -239,6 +249,7 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         }
         actualizarFisica();
         actualizarInvencibilidad(16);
+        actualizarEfectoVelocidad(16);
 
         this.misSprites.setEstadoActual(getClaveRepresentandoEstado());
         hitbox.actualizar(getPosicionX(), getPosicionY());
@@ -294,6 +305,8 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         vivo = false;
         velocidadY = 0;
         velocidadX = 0;
+        this.misSprites.setEstadoActual(ConstantesJugador.JUGADOR_MUERTO);
+    
         System.out.println("[JUGADOR] ☠️ HA MUERTO - GAME OVER ☠️");
         notificarObservers();
     }
@@ -331,6 +344,6 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     public boolean isInvencible() {
         return invencible;
     }
-
+   
 }
 
