@@ -12,6 +12,7 @@ public class ParedDestructible extends Obstaculo{
 
     public ParedDestructible(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
+        hitbox = new Logica.HitBox(posicionX, posicionY, 70, 76);
     }
 
     public void setDisparosRecibidos(int disparos){
