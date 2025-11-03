@@ -75,9 +75,4 @@ public class ParedDestructible extends Obstaculo{
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'visit'");
     }
-
-    @Override
-    public void visit(Obstaculo obstaculo) {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
 }

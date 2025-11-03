@@ -52,9 +52,4 @@ public class SueloResbaladizo extends Obstaculo{
 
     @Override
     public void visit(BolaDeNieve b) {}
-
-    @Override
-    public void visit(Obstaculo obstaculo) {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
 }
