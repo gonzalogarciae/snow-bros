@@ -150,8 +150,6 @@ public class BolaDeNieve extends Proyectil{
 
     @Override
     public void visit(Jugador j) {
-        int direccionJugador = j.getDireccionDerecha();
-        empujar(direccionJugador);
         
     }
 
@@ -166,9 +164,4 @@ public class BolaDeNieve extends Proyectil{
         
     }
     
-    public void empujar(int direccion) {
-        System.out.println("[BOLA] Empujada por jugador en dirección: " + direccion);
-        this.direccion = direccion;
-        this.velocidad = VELOCIDAD_HORIZONTAL;
-    }
 }
