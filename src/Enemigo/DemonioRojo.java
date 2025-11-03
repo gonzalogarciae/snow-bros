@@ -34,8 +34,10 @@ public class DemonioRojo extends CongelableVisitable {
     
     public void visit(Jugador jugador){
         if(!detenido){
-            jugador.setVidas(-1);
-            jugador.respawn();
+            if(!jugador.esInvencible()){
+                jugador.setVidas(-1);
+                jugador.respawn();
+            }
         }
     }
 

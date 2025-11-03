@@ -35,6 +35,7 @@ public class BolaDeFuego extends Proyectil{
     public void visit(Jugador jugador) {
         if (!eliminado) {
             jugador.setVidas(-1);
+            jugador.respawn();
             marcarParaEliminacion();
         }
     }

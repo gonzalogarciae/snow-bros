@@ -30,7 +30,7 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     protected boolean invencible = false;
     protected int tiempoInvencibilidad = 0;
     private static final int DURACION_INVENCIBILIDAD_MS = 2000;
-    protected boolean vivo=true;
+    protected boolean vivo = true;
     protected int tiempoEfectoVelocidad = 0;
     protected static final int DURACION_EFECTO_VELOCIDAD_MS = 3000;
     
@@ -93,6 +93,10 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         return ret;  
     }
 
+    public boolean esInvencible() {
+        return invencible;
+    }
+
     public void setEstaCorriendo(boolean corriendo){
         this.estaCorriendo = corriendo;
     }
@@ -120,11 +124,6 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     }
 
     public void setVidas(int cantidad){
-        /*if (invencible) {
-            System.out.println("[JUGADOR] Es invencible, no recibe daño");
-            return; 
-        }*/
-        
         vidas += cantidad; 
         
         if (vidas <= 0) {

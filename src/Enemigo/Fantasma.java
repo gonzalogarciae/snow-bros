@@ -26,8 +26,10 @@ public class Fantasma extends Enemigo {
     }
 
     public void visit(Jugador jugador){
-        jugador.setVidas(-1);
-        jugador.respawn();
+        if(!jugador.esInvencible()){
+            jugador.setVidas(-1);
+            jugador.respawn();
+        }
     }
 
     public void visit(RanaDeFuego r){
