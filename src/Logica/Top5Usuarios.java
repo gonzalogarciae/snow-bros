@@ -109,7 +109,7 @@ public class Top5Usuarios {
     private void guardarEnArchivo() {
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(archivo))) {
             for (Usuario u : jugadores) {
-                bw.write(u.getUsuario() + "," + u.getPuntaje() + "\n"); // ⭐ USAR COMA
+                bw.write(u.getUsuario() + "," + u.getPuntaje() + "\n"); 
             }
         } catch (Exception e) {
             e.printStackTrace();

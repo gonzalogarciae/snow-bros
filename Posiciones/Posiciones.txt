@@ -1,5 +1,5 @@
-tri,1800
-cele,1200
-celeste crack,600
-gggwww,600
-Pedro,500
+Charly,600
+lucrecia,500
+Maria,300
+Roberto,200
+Pedro,100
