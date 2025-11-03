@@ -6,7 +6,7 @@ public class HiloDios extends Thread {
 
     private final Juego juego;
     private long lastTime;
-
+    protected boolean running=false;
     public HiloDios(Juego juego) {
         this.juego = juego;
     }

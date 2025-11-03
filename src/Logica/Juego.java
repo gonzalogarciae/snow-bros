@@ -43,7 +43,36 @@ public class Juego implements ControladorJuego{
    } 
 
    public void iniciar(){
-      nivelActual = generadorNivel.generarNivel(0,fabricaEntidades);
+      try {
+        Thread.sleep(100);
+    } catch (InterruptedException e) {
+        e.printStackTrace();
+    }
+  juegoTerminado = false;
+    activo = true;
+
+    if (nivelActual == null) {
+        nivelActual = generadorNivel.generarNivel(0, fabricaEntidades);
+    } else {
+        nivelActual.reiniciar();
+    }
+    jugador = nivelActual.getJugador();
+    
+    if (jugador != null) {
+        int vidasActuales = jugador.getVidas();
+        if (vidasActuales != 3) {
+            jugador.setVidas(3 - vidasActuales); 
+        }
+        jugador.vivo = true; // Revivir al jugador
+        jugador.setPuntaje(-jugador.getPuntaje()); // Resetear puntaje a 0
+        jugador.respawn(); // Respawnea al jugador en su posición inicial
+        jugador.enSuelo = true; // Asegurar que está en el suelo
+        jugador.velocidadY = 0; // Sin velocidad vertical
+        jugador.estaCayendo = false; // No está cayendo
+
+        System.out.println("[REINICIAR] Jugador reiniciado con " + jugador.getVidas() + " vidas");
+    }
+
       registrarObservers();
       GestorSonidos.getInstancia().loop("nivel");
       controladorGrafica.mostrarPantallaJuego();
@@ -301,6 +330,13 @@ public class Juego implements ControladorJuego{
         juegoTerminado = true;
         activo = false;
         hiloDios.detener();
+        
+          try {
+            Thread.sleep(750);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
         try {
             GestorSonidos.getInstancia().detener("nivel");
         } catch (Exception e) {
@@ -322,4 +358,17 @@ public class Juego implements ControladorJuego{
    public void detenerJuego() {
          activo = false;
    }
+      public void reiniciar() {
+    if (hiloDios != null) hiloDios.detener();
+       nivelActual = generadorNivel.generarNivel(nivelActual.getNumero(), fabricaEntidades);
+      registrarObservers();
+      controladorGrafica.mostrarPantallaJuego();
+      System.out.println("[DEBUG] Respawn jugador en: X=" + jugador.getPosicionX() + " Y=" + jugador.getPosicionY());
+      System.out.println("[DEBUG] En suelo: " + jugador.enSuelo + "  Está cayendo: " + jugador.estaCayendo);
+
+   detectarColisionDesdeJugador();
+
+   System.out.println("[DEBUG] Tras colisión inicial -> En suelo: " + jugador.enSuelo + "  Está cayendo: " + jugador.estaCayendo);
+  }
+
 }
