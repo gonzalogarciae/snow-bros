@@ -33,10 +33,8 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     protected int danio = 1;
     protected boolean invencible = false;
     protected int tiempoInvencibilidad = 0;
-    private static final int DURACION_INVENCIBILIDAD_MS = 2000;
     protected boolean vivo = true;
     protected int tiempoEfectoVelocidad = 0;
-    protected static final int DURACION_EFECTO_VELOCIDAD_MS = 3000;
     
     public Jugador(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
@@ -101,11 +99,10 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         return invencible;
     }
 
-    public void corriendo(int velocidad, int tiempo)
-    {
-       setVelocidad(velocidad, tiempo);
-       estaCorriendo = true;
-       timerGeneral  = tiempo;
+    public void corriendo(int velocidad, int tiempo){
+        setVelocidad(velocidad, tiempo);
+        estaCorriendo = true;
+        timerGeneral  = tiempo;
     }
 
     public void setEstaCorriendo(boolean corriendo){
@@ -127,25 +124,22 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         }
     }
 
-    public void actualizarTimerGeneral(int nuevoTiempoGeneral)
-    {
-       resetEstados();
-       timerGeneral = nuevoTiempoGeneral;
+    public void actualizarTimerGeneral(int nuevoTiempoGeneral){
+        resetEstados();
+        timerGeneral = nuevoTiempoGeneral;
     }
 
-    void resetEstados() {
+    protected void resetEstados() {
         System.out.println("estado especial reseteado");
         detenido = false;
         estaCorriendo = false;
         invencible = false;
     }
 
-    public void setVelocidadResbaladiza(int velocidad, int tiempo)
-    {
-       setVelocidad(velocidad, tiempo);
-       timerGeneral = tiempo;
+    public void setVelocidadResbaladiza(int velocidad, int tiempo){
+        setVelocidad(velocidad, tiempo);
+        timerGeneral = tiempo;
     }
-
 
     public void setPuntaje(int puntaje){
         this.puntaje += puntaje;
@@ -349,8 +343,8 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
 
     public void activarInvencibilidad() {
        invencible = true;
-       tiempoInvencibilidad = DURACION_INVENCIBILIDAD_MS;
-       System.out.println("[JUGADOR] Invencibilidad activada por " + DURACION_INVENCIBILIDAD_MS + "ms");
+       tiempoInvencibilidad = ConstantesJugador.DURACION_INVENCIBILIDAD_MS;
+       System.out.println("[JUGADOR] Invencibilidad activada por " + ConstantesJugador.DURACION_INVENCIBILIDAD_MS + "ms");
     }
 
 

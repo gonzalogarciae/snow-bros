@@ -131,7 +131,7 @@ public class FabricaEntidades {
 
     public PlataformaMovil getPlataformaMovil(int x, int y, int puntaje) {
         Sprites spritesPlataformaMovil = fabricaSprites.getPlataformaMovil();
-        PlataformaMovil plataformaMovil = new PlataformaMovil(spritesPlataformaMovil, x, y, puntaje);
+        PlataformaMovil plataformaMovil = new PlataformaMovil(spritesPlataformaMovil, x, y);
         return plataformaMovil;
     }
 
@@ -151,7 +151,7 @@ public class FabricaEntidades {
 
     public PlataformaQuebradiza getPlataformaQuebradiza(int x, int y, int puntaje) {
         Sprites spritesPlataformaQuebradiza = fabricaSprites.getPlataformaQuebradiza();
-        PlataformaQuebradiza plataformaQuebradiza = new PlataformaQuebradiza(spritesPlataformaQuebradiza, x, y,puntaje);
+        PlataformaQuebradiza plataformaQuebradiza = new PlataformaQuebradiza(spritesPlataformaQuebradiza, x, y);
         return plataformaQuebradiza;
     }
 

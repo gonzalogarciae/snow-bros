@@ -19,4 +19,6 @@ public class ConstantesJugador {
     public static final int JUGADOR_CAIDO = 91;
     public static final int JUGADOR_ESCALANDO = 89;
 
+    public static final int DURACION_INVENCIBILIDAD_MS = 2000;
+
 }
