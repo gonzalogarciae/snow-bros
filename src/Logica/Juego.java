@@ -31,20 +31,19 @@ public class Juego implements ControladorJuego{
    private boolean activo = true;
    protected String nombreJugador;
    protected Top5Usuarios ranking;
+   protected ModoJuego modoJuegoActual;
 
    public Juego(ControladorGrafica controladorGrafica){
       this.controladorGrafica = controladorGrafica;
       fabricaEntidades= new FabricaEntidades( new SpritesOriginales());
       generadorNivel = new GeneradorNivel();
+      modoJuegoActual = new Clasica(); 
    }
-
-   // Operaciones para Launcher
 
    public void configurar(){
       controladorGrafica.mostrarPantallaInicial();
    } 
 
-   // Operaciones para ControladorGrafica
    public void iniciar(){
       nivelActual = generadorNivel.generarNivel(0,fabricaEntidades);
       registrarObservers();
@@ -69,6 +68,25 @@ public class Juego implements ControladorJuego{
       }
       fabricaEntidades = new FabricaEntidades(fabricaSprites);
 
+   }
+
+    public void cambiarEstiloJuego(int estilo) {
+      switch(estilo) {
+         case 1:
+            modoJuegoActual = new Clasica();
+            System.out.println("[JUEGO] Estilo: Clásico");
+            break;
+         case 2:
+            modoJuegoActual = new Contrareloj();
+            System.out.println("[JUEGO] Estilo: Contrareloj");
+            break;
+         case 3:
+            modoJuegoActual = new Supervivencia();
+            System.out.println("[JUEGO] Estilo: Contrareloj");
+            break;
+         default:
+            modoJuegoActual = new Clasica();
+      }
    }
 
    public void actualizarTiempo() {
