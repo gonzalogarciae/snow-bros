@@ -9,6 +9,9 @@ public class DemonioRojo extends CongelableVisitable {
     protected int distanciaAlPiso;
     protected int puntajeEmpujado = 150;
     protected int puntajeCongelado = 300;
+     protected long tiempoUltimaColisionEnemigo = 0;
+    protected long tiempoEntreColisionesEnemigos = 500;
+
     
     public DemonioRojo(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
@@ -62,24 +65,38 @@ public class DemonioRojo extends CongelableVisitable {
             }
         }
     }
-
-    public void visit(RanaDeFuego r){
-        cambiarDireccion();
-        r.cambiarDireccion();
+ public void visit(RanaDeFuego r){
+   
     }
 
     public void visit(TrollAmarillo t){
+         if (puedeColisionarConEnemigo()) {
         cambiarDireccion();
         t.cambiarDireccion();
+        tiempoUltimaColisionEnemigo = System.currentTimeMillis();
+    }
     }
 
     public void visit(DemonioRojo d){
+          System.out.println("DemonioRojo colisionó con RanaDeFuego");
+    if (this == d) return; // evita colisión consigo mismo
+
+    // Solo el Demonio con menor posición X procesa la colisión
+    if (this.posicionX <= d.posicionX && puedeColisionarConEnemigo()) {
         cambiarDireccion();
         d.cambiarDireccion();
+        posicionX -= 3;
+        d.posicionX += 3;
+        tiempoUltimaColisionEnemigo = System.currentTimeMillis();
     }
+}
 
     public void visit(Fantasma f){
-        //hacer
+     if (puedeColisionarConEnemigo()) {
+        cambiarDireccion();
+        f.cambiarDireccion();
+        tiempoUltimaColisionEnemigo = System.currentTimeMillis();
+    }
     }
 
     public void visit(Calabaza c){
@@ -106,4 +123,10 @@ public class DemonioRojo extends CongelableVisitable {
     public void accept(Visitor c){
         c.visit(this);
     }
+
+    protected boolean puedeColisionarConEnemigo() {
+      long ahora = System.currentTimeMillis();
+      return (ahora - tiempoUltimaColisionEnemigo) >= tiempoEntreColisionesEnemigos;
+   }
+    
 }

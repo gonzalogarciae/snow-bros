@@ -1,5 +1,4 @@
 package Enemigo;
-
 import Fabricas.*;
 import Logica.HitBox;
 import Logica.Juego;
@@ -14,7 +13,8 @@ public class RanaDeFuego extends CongelableVisitable {
     protected int puntajeCongelado = 300;
     protected int contadorDisparo = 0;
     protected int frecuenciaDisparo = 180; 
-
+      protected long tiempoUltimaColisionEnemigo = 0;
+    protected long tiempoEntreColisionesEnemigos = 500;
     public RanaDeFuego(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
         distanciaAlPiso=20;
@@ -96,18 +96,30 @@ public class RanaDeFuego extends CongelableVisitable {
     }
 
     public void visit(RanaDeFuego r){
+          System.out.println("DemonioRojo colisionó con RanaDeFuego");
+        if (this == r) return; 
+        if (this.posicionX <= r.posicionX && puedeColisionarConEnemigo()) {
         cambiarDireccion();
         r.cambiarDireccion();
+        posicionX -= 3;
+        r.posicionX += 3;
+        tiempoUltimaColisionEnemigo = System.currentTimeMillis();
+     }
     }
 
     public void visit(TrollAmarillo t){
-        cambiarDireccion();
-        t.cambiarDireccion();
+       
     }
 
     public void visit(DemonioRojo d){
+          System.out.println("DemonioRojo colisionó con RanaDeFuego");
+     
+    if (puedeColisionarConEnemigo()) {
         cambiarDireccion();
         d.cambiarDireccion();
+        posicionX += 5;
+        tiempoUltimaColisionEnemigo = System.currentTimeMillis();
+    }
     }
 
     public void visit(Fantasma f){
@@ -115,7 +127,13 @@ public class RanaDeFuego extends CongelableVisitable {
     }
 
     public void visit(Calabaza c){
-        
+           
+    if (puedeColisionarConEnemigo()) {
+        cambiarDireccion();
+        c.cambiarDireccion();
+        posicionX += 5;
+        tiempoUltimaColisionEnemigo = System.currentTimeMillis();
+    }
     }
 
     public void visit(BolaDeNieve b){
@@ -131,4 +149,10 @@ public class RanaDeFuego extends CongelableVisitable {
     public void visit(Kamakichi k) {
         throw new UnsupportedOperationException("Unimplemented method 'visit'");
     }
+
+     protected boolean puedeColisionarConEnemigo() {
+      long ahora = System.currentTimeMillis();
+      return (ahora - tiempoUltimaColisionEnemigo) >= tiempoEntreColisionesEnemigos;
+   }
+
 }

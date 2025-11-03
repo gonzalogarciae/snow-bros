@@ -10,6 +10,9 @@ public class Fantasma extends Enemigo {
     protected int distanciaAlPiso;
     protected int puntajeEmpujado = 0;
     protected int puntajeCongelado = 0;
+     protected long tiempoUltimaColisionEnemigo = 0;
+    protected long tiempoEntreColisionesEnemigos = 500;
+
 
     public Fantasma(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
@@ -55,9 +58,12 @@ public class Fantasma extends Enemigo {
             jugador.respawn();
         }
     }
-
-    public void visit(RanaDeFuego r){
-        //hacer
+  public void visit(RanaDeFuego r){
+       if (puedeColisionarConEnemigo()) {
+        cambiarDireccion();
+        r.cambiarDireccion();
+        tiempoUltimaColisionEnemigo = System.currentTimeMillis();
+    }
     }
 
     public void visit(TrollAmarillo t){
@@ -69,11 +75,25 @@ public class Fantasma extends Enemigo {
     }
 
     public void visit(Fantasma f){
-        //hacer
+         System.out.println("DemonioRojo colisionó con RanaDeFuego");
+    if (this == f) return; // evita colisión consigo mismo
+
+    // Solo el Demonio con menor posición X procesa la colisión
+    if (this.posicionX <= f.posicionX && puedeColisionarConEnemigo()) {
+        cambiarDireccion();
+        f.cambiarDireccion();
+        posicionX -= 3;
+        f.posicionX += 3;
+        tiempoUltimaColisionEnemigo = System.currentTimeMillis();
+    }
     }
 
     public void visit(Calabaza c){
-        //hacer
+      if (puedeColisionarConEnemigo()) {
+        cambiarDireccion();
+        c.cambiarDireccion();
+        tiempoUltimaColisionEnemigo = System.currentTimeMillis();
+      }
     }
 
     public void visit(Moghera m) {
@@ -87,5 +107,10 @@ public class Fantasma extends Enemigo {
     public void visit(BolaDeNieve b) {
         // TODO 
     }
+     protected boolean puedeColisionarConEnemigo() {
+      long ahora = System.currentTimeMillis();
+      return (ahora - tiempoUltimaColisionEnemigo) >= tiempoEntreColisionesEnemigos;
+   }
+
 
 }
