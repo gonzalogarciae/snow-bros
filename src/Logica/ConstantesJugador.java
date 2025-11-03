@@ -15,7 +15,7 @@ public class ConstantesJugador {
     public static final int JUGADOR_SALTAR_IZQUIERDA = -3;
     public static final int JUGADOR_DISPARO_DERECHA = 10;
     public static final int JUGADOR_DISPARO_IZQUIERDA = -10;
-
+    public static final int JUGADOR_MUERTO=0;
     public static final int JUGADOR_CAIDO = 91;
     public static final int JUGADOR_ESCALANDO = 89;
 

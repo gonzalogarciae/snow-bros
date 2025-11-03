@@ -11,7 +11,7 @@ public class SueloResbaladizo extends Obstaculo{
       protected int distanciaAlPiso;
     public SueloResbaladizo(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
-         distanciaAlPiso=-31;
+        // distanciaAlPiso=-31;
           hitbox = new HitBox(posicionX, posicionY, 250, 60); 
     }
      public int getDistanciaAlPiso(){
@@ -22,7 +22,9 @@ public class SueloResbaladizo extends Obstaculo{
         return posicionY+distanciaAlPiso;
     }
     public void visit(Jugador j){
-        //hacer
+      j.setVelocidad(1, 2);
+		j.setEstaCorriendo(true);  
+    
     }
 
     @Override

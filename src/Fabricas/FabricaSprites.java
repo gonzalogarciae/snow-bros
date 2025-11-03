@@ -42,6 +42,8 @@ public abstract class FabricaSprites {
 
         mapeoEstadoImagen.put(3, rutaACarpeta + "/jugador_saltar_derecha.png");
         mapeoEstadoImagen.put(-3, rutaACarpeta + "/jugador_saltar_izquierda.png");
+        
+        mapeoEstadoImagen.put(0,rutaACarpeta+"/jugador_morir.gif");
 
         mapeoEstadoImagen.put(10, rutaACarpeta + "/jugador_disparo_derecha.gif");
         mapeoEstadoImagen.put(-10, rutaACarpeta + "/jugador_disparo_izquierda.gif");
