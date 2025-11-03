@@ -151,10 +151,6 @@ public class BolaDeNieve extends Proyectil{
     @Override
     public void visit(Jugador j) {
         int direccionJugador = j.getDireccionDerecha();
-        int distancia = this.posicionX - j.getPosicionX();
-
-        boolean tocandoPorIzquierda = direccionJugador == -1 && distancia > -40 && distancia < 0;
-        boolean tocandoPorDerecha = direccionJugador == 1 && distancia < 40 && distancia > 0;
         empujar(direccionJugador);
         
     }
