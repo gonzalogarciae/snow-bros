@@ -1,6 +1,7 @@
 package Enemigo;
 
 import Fabricas.Sprites;
+import Grafica.ConstantesTeclado;
 import Logica.*;
 import Proyectil.BolaDeNieve;
 import Visitor.Visitor;
@@ -54,11 +55,27 @@ public class DemonioRojo extends CongelableVisitable {
         }
     }
     
-    public void visit(Jugador jugador){
-        if(!detenido){
-            if(!jugador.esInvencible()){
+    @Override
+    public void visit(Jugador jugador) {
+        if (!detenido) {
+            if (!jugador.esInvencible()) {
                 jugador.setVidas(-1);
                 jugador.respawn();
+            }
+        } else {
+            int direccionJugador = jugador.getDireccionDerecha() == 1 ? ConstantesTeclado.DERECHA : ConstantesTeclado.IZQUIERDA;
+            int distancia = this.posicionX - jugador.getPosicionX();
+
+            boolean puedeEmpujarDerecha = direccionJugador == ConstantesTeclado.DERECHA && distancia < 40 && distancia > 0;
+            boolean puedeEmpujarIzquierda = direccionJugador == ConstantesTeclado.IZQUIERDA && distancia > -40 && distancia < 0;
+
+            if (puedeEmpujarDerecha || puedeEmpujarIzquierda) {
+                this.direccionEnX = direccionJugador;
+                moverEmpujado(); 
+                this.misSprites.setEstadoActual(10 + disparosRecibidos); 
+                hitbox.actualizar(getPosicionX(), getPosicionY());
+                notificarObservers();
+                System.out.println("[DEMONIO] Empujada por jugador en dirección: " + direccionJugador);
             }
         }
     }
