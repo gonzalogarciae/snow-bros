@@ -31,7 +31,7 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     protected int tiempoInvencibilidad = 0;
     private static final int DURACION_INVENCIBILIDAD_MS = 2000;
     protected boolean vivo=true;
-     protected int tiempoEfectoVelocidad = 0;
+    protected int tiempoEfectoVelocidad = 0;
     protected static final int DURACION_EFECTO_VELOCIDAD_MS = 3000;
     
     public Jugador(Sprites sprites, int posicionX, int posicionY){
@@ -120,31 +120,18 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     }
 
     public void setVidas(int cantidad){
-    if (cantidad > 0) {
-        vidas += cantidad;
-        System.out.println("[JUGADOR] Ganó " + cantidad + " vida(s). Vidas totales: " + vidas);
+        /*if (invencible) {
+            System.out.println("[JUGADOR] Es invencible, no recibe daño");
+            return; 
+        }*/
+        
+        vidas += cantidad; 
+        
+        if (vidas <= 0) {
+            pierdePartida();
+        }
+
         notificarObservers();
-        return;
-    }
-   
-    if (invencible) {
-        System.out.println("[JUGADOR] Es invencible, no recibe daño");
-        return; 
-    }
-    
-    vidas += cantidad; 
-    System.out.println("[JUGADOR] Recibió " + Math.abs(cantidad) + " de daño. Vidas restantes: " + vidas);
-    
-         if (vidas <= 0) {
-        pierdePartida();
-    } else {
-        respawn();
-    }
-
-    notificarObservers();
-    }
-
-    public void setSprites(int n){
     }
 
     public void setNivel(int nivel) {
@@ -263,7 +250,7 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         }
         actualizarFisica();
         actualizarInvencibilidad(16);
-         actualizarEfectoVelocidad(16);
+        actualizarEfectoVelocidad(16);
 
         this.misSprites.setEstadoActual(getClaveRepresentandoEstado());
         hitbox.actualizar(getPosicionX(), getPosicionY());

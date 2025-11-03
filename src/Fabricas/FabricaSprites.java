@@ -183,8 +183,8 @@ public abstract class FabricaSprites {
 
      public Sprites getBolaDeFuego() {
         Map<Integer,String> mapeoEstadoImagen = new HashMap<Integer,String>();
-        mapeoEstadoImagen.put(-1, rutaACarpeta + "/disparo_grande_izquierda.gif");
-        mapeoEstadoImagen.put(1, rutaACarpeta + "/disparo_grande_derecha.gif");
+        mapeoEstadoImagen.put(-1, rutaACarpeta + "/bola_de_fuego_izquierda.gif");
+        mapeoEstadoImagen.put(1, rutaACarpeta + "/bola_de_fuego_derecha.gif");
         
         return new Sprites(mapeoEstadoImagen, 1);
      }

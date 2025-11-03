@@ -12,6 +12,7 @@ public class Moghera extends Jefe {
 
     public void visit(Jugador jugador) {
         jugador.setVidas(-1);
+        jugador.respawn();
     }
 
     public void visit(BolaDeNieve b){

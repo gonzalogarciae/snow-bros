@@ -16,7 +16,8 @@ public class Calabaza extends Congelable {
     }
 
     public void visit(Jugador jugador) {
-        jugador.setVidas(1);
+        jugador.setVidas(-1);
+        jugador.respawn();
     }
 
     public int getPuntajeCongelado(){

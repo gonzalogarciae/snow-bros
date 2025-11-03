@@ -7,24 +7,26 @@ import Logica.Jugador;
 import Proyectil.BolaDeNieve;
 
 public class SueloResbaladizo extends Obstaculo{
-    //le da 5 de velocidad a jugador
-      protected int distanciaAlPiso;
+
+    protected int distanciaAlPiso;
+
     public SueloResbaladizo(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
         // distanciaAlPiso=-31;
           hitbox = new HitBox(posicionX, posicionY, 250, 60); 
     }
-     public int getDistanciaAlPiso(){
+
+    public int getDistanciaAlPiso(){
         return distanciaAlPiso;
     }
 
     public int getPosicionY(){
         return posicionY+distanciaAlPiso;
     }
+
     public void visit(Jugador j){
-      j.setVelocidad(1, 2);
+        j.setVelocidad(1, 2);
 		j.setEstaCorriendo(true);  
-    
     }
 
     @Override

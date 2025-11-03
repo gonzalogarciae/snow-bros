@@ -2,8 +2,8 @@ package Enemigo;
 
 import Fabricas.*;
 import Logica.HitBox;
-import Logica.Jugador;
 import Logica.Juego;
+import Logica.Jugador;
 import Proyectil.BolaDeNieve;
 import Visitor.Visitor;
 
@@ -39,7 +39,10 @@ public class RanaDeFuego extends CongelableVisitable {
     }
 
     public void visit(Jugador jugador){
-        jugador.setVidas(-1);
+        if(!detenido){
+            jugador.setVidas(-1);
+            jugador.respawn();
+        }
     }
     
     @Override
