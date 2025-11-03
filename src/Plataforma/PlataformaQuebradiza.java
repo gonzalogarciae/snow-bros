@@ -7,16 +7,18 @@ import Proyectil.BolaDeNieve;
 
 public class PlataformaQuebradiza extends Plataforma{
 
-    public PlataformaQuebradiza(Sprites sprites, int posicionX, int posicionY, int puntaje) {
+    protected int puntaje = 300;
+
+    public PlataformaQuebradiza(Sprites sprites, int posicionX, int posicionY) {
         super(sprites, posicionX, posicionY);
-        puntaje = 300;
-        //TODO Auto-generated constructor stub
     }
 
     @Override
     public void visit(Jugador j) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        if(!estaUsada){
+            j.setPuntaje(puntaje);
+            estaUsada = true;
+        }
     }
 
     @Override

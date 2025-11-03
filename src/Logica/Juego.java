@@ -206,7 +206,9 @@ public class Juego implements ControladorJuego{
          }
          for (Enemigo enemigo : nivelActual.getEnemigos()){
             if (congelable.getHitBox().colisionaCon(enemigo.getHitBox())){
-               congelable.accept(enemigo);
+               if(congelable != enemigo){
+                  congelable.accept(enemigo);
+               }
             }
          }
          /*for (Plataforma plataforma : nivelActual.getPlataformas()){

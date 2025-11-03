@@ -75,15 +75,18 @@ public class RanaDeFuego extends CongelableVisitable {
     }
 
     public void visit(RanaDeFuego r){
-        
+        cambiarDireccion();
+        r.cambiarDireccion();
     }
 
     public void visit(TrollAmarillo t){
-        
+        cambiarDireccion();
+        t.cambiarDireccion();
     }
 
     public void visit(DemonioRojo d){
-        
+        cambiarDireccion();
+        d.cambiarDireccion();
     }
 
     public void visit(Fantasma f){
