@@ -16,8 +16,8 @@ public class PocionAzul extends PowerUp {
 
     @Override
 	public void visit(Jugador jugador){
-		jugador.setVelocidad(5, 7);
-		jugador.setEstaCorriendo(true);
+		jugador.corriendo(5,4);
+
 		jugador.setPuntaje(puntaje);
 		GestorSonidos.getInstancia().reproducir("powerUp");
 	}

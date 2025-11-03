@@ -11,6 +11,11 @@ public class HiloDios extends Thread {
         this.juego = juego;
     }
 
+    public void detener()
+    {
+       running  = false;
+    }
+
     @Override
     public void run() {
         lastTime = System.nanoTime();

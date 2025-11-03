@@ -10,7 +10,8 @@ public abstract class Plataforma extends Entidad implements Visitor{
     protected Nivel nivelActual;
     protected int distanciaPared;
     protected int distanciaTecho;
-
+    protected boolean estaUsada = false;
+    
     public Plataforma(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
         // Por defecto, la distancia al piso es 0 (puede cambiarse según el sprite)

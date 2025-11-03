@@ -5,8 +5,7 @@ import Enemigo.Enemigo;
 import Fabricas.*;
 import Grafica.ControladorGrafica;
 import Grafica.Observer;
-import Hilos.HiloEnemigos;
-import Hilos.HiloJugador;
+import Hilos.*;
 import Obstaculo.Obstaculo;
 import Parser.GeneradorNivel;
 import Plataforma.Plataforma;
@@ -23,8 +22,7 @@ public class Juego implements ControladorJuego{
    protected boolean reinicialNivel;
    protected ControladorGrafica controladorGrafica;
    protected FabricaEntidades fabricaEntidades;
-   protected HiloJugador hiloJugador;
-   protected HiloEnemigos hiloEnemigos;
+   protected HiloDios hiloDios;
    protected GeneradorNivel generadorNivel;
    protected Jugador jugador;
    private boolean juegoTerminado = false; 
@@ -49,10 +47,8 @@ public class Juego implements ControladorJuego{
       registrarObservers();
       GestorSonidos.getInstancia().loop("nivel");
       controladorGrafica.mostrarPantallaJuego();
-      hiloJugador = new HiloJugador(this);
-      hiloEnemigos = new HiloEnemigos(this);
-      hiloJugador.start();
-      hiloEnemigos.start();
+      hiloDios = new HiloDios(this);
+      hiloDios.start();
    }
 
    public void perder(){ //esta incompleto 
@@ -89,13 +85,19 @@ public class Juego implements ControladorJuego{
       }
    }
 
-   public void actualizarTiempo() {
+   public void actualizarTiempo(int deltaMs) {
       if (nivelActual != null && nivelActual.getJugador() != null) {
-         nivelActual.getJugador().decrementarTiempo();
-         nivelActual.getJugador().notificarObservers();
+          Jugador j = nivelActual.getJugador();
+          if(j == null)
+          {
+              System.out.println("ERRROR NO HAY JUGADOR AAAAAAAAA");
+              return;
+          }
+
+
+        j.decrementarTimerGeneral(deltaMs);
       }
    }
-
    public void cambiarDireccionJugador(int direccion) {
       nivelActual.getJugador().setDireccion(direccion);
    }
@@ -222,7 +224,9 @@ public class Juego implements ControladorJuego{
          }
          for (Enemigo enemigo : nivelActual.getEnemigos()){
             if (congelable.getHitBox().colisionaCon(enemigo.getHitBox())){
-               congelable.accept(enemigo);
+               if(congelable != enemigo){
+                  congelable.accept(enemigo);
+               }
             }
          }
          /*for (Plataforma plataforma : nivelActual.getPlataformas()){
@@ -296,18 +300,7 @@ public class Juego implements ControladorJuego{
         if (j.getVidas() <= 0 && !j.estaVivo()) {
         juegoTerminado = true;
         activo = false;
-        
-        if (hiloJugador != null) {
-            hiloJugador.detener();
-        }
-        if (hiloEnemigos != null) {
-            hiloEnemigos.detener();
-        }
-        try {
-            Thread.sleep(800);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
+        hiloDios.detener();
         try {
             GestorSonidos.getInstancia().detener("nivel");
         } catch (Exception e) {
