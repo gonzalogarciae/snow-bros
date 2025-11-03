@@ -13,9 +13,6 @@ public abstract class Enemigo extends Entidad implements Visitor{
     protected int puntajeCongelado;
     protected int disparosRecibidos = 0;
     protected int velocidad;
-    protected int limiteDerecho;
-    protected int limiteIzquierdo;
-    protected int direccion;
     protected int direccionAnterior;
     protected Random random;
     protected int contadorCambioDireccion;
@@ -23,17 +20,18 @@ public abstract class Enemigo extends Entidad implements Visitor{
     protected boolean detenido = false;
     protected int tiempoDetenido = 0; 
     protected boolean congelado = false;
+    protected int direccionEnY;
+    protected int direccionEnX;
     
     public Enemigo(Sprites sprites, int posicionX, int posicionY){
        super(sprites, posicionX, posicionY);
-        this.limiteIzquierdo = 0;
-        this.limiteDerecho = ConstantesVistas.PANEL_ANCHO - 120; 
         this.velocidad = 1;
         this.random = new Random();
-        this.direccion = random.nextBoolean() ? 1 : -1;
-        this.direccionAnterior = this.direccion;
+        this.direccionEnX = random.nextBoolean() ? 1 : -1;
+        this.direccionAnterior = this.direccionEnX;
         this.contadorCambioDireccion = 0;
         this.intervaloAleatorio = random.nextInt(200) + 100;
+        direccionEnY = 1;
     }
 
     public void sumarDisparosRecibidos(int n){
@@ -59,11 +57,12 @@ public abstract class Enemigo extends Entidad implements Visitor{
     }
 
     public void cambiarDireccion(){
-        direccion = direccion * -1; 
+        direccionEnX = direccionEnX * -1; 
+        direccionEnY = direccionEnY * -1;
     }
 
     public int getDireccion() {
-        return direccion;
+        return direccionEnX;
     }
 
     public int getDisparosRecibidos(){
@@ -87,48 +86,60 @@ public abstract class Enemigo extends Entidad implements Visitor{
     }   
 
     public void mover() {
-        if(!detenido){
-            contadorCambioDireccion++;
-            
-            if (contadorCambioDireccion >= intervaloAleatorio) {
-                if (random.nextDouble() < 0.3) { 
-                    cambiarDireccion();
-                }
-                contadorCambioDireccion = 0;
-                intervaloAleatorio = random.nextInt(200) + 100;
-            }
-            
-            if (direccion == -1) {
-                moverIzquierda();
-            } else {
-                moverDerecha();
-            }
-            
-            if (direccion != direccionAnterior) {
-                direccionAnterior = direccion;
-            }
-            
-            this.misSprites.setEstadoActual(direccion);
-            hitbox.actualizar(getPosicionX(), getPosicionY());
-            notificarObservers();
+    }
+
+    public void moverHorizontalmente(){
+        if (direccionEnX == -1) {
+            moverIzquierda();
+        } else {
+            moverDerecha();
         }
     }
 
-    public void moverDerecha(){
+    protected void moverDerecha(){
+        int limiteDerecho = ConstantesVistas.PANEL_ANCHO - 120;
         if (posicionX < limiteDerecho) {
             posicionX += velocidad;
         } else {
-            direccion = -1;
+            direccionEnX = -1;
             posicionX = limiteDerecho; 
         }
     }
 
-    public void moverIzquierda() {
+    protected void moverIzquierda() {
+        int limiteIzquierdo = 0;
         if (posicionX > limiteIzquierdo) {
             posicionX -= velocidad;
         } else {
-            direccion = 1;
+            direccionEnX = 1;
             posicionX = limiteIzquierdo; 
+        }
+    }
+
+    public void moverVerticalmente(){
+        if (direccionEnY == 1) {
+            moverArriba();
+        } else {
+            moverAbajo();
+        }
+    }
+
+    protected void moverArriba(){
+        int limiteSuperior = 5;
+        if (posicionY > limiteSuperior) {
+            posicionY -= velocidad;
+        } else {
+            direccionEnY = -1;
+        }
+    }
+
+    public void moverAbajo() {
+        int limiteInferior = ConstantesVistas.PANEL_ALTO - 120;
+        if (posicionY < limiteInferior) {
+            posicionY += velocidad;
+        } else {
+            direccionEnY = 1;
+            posicionY = limiteInferior;
         }
     }
 

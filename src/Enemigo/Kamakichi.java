@@ -1,6 +1,7 @@
 package Enemigo;
 
 import Fabricas.Sprites;
+import Logica.HitBox;
 import Logica.Jugador;
 import Proyectil.BolaDeNieve;
 
@@ -8,6 +9,30 @@ public class Kamakichi extends Jefe {
 
     public Kamakichi(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
+        hitbox = new HitBox(posicionX, posicionY, 461, 257);
+    }
+
+    public void mover(){
+        if (!detenido) {
+        contadorCambioDireccion++;
+
+        if (contadorCambioDireccion >= intervaloAleatorio) {
+            if (random.nextDouble() < 0.3) {
+                cambiarDireccion(); 
+            }
+            contadorCambioDireccion = 0;
+            intervaloAleatorio = random.nextInt(200) + 100;
+        }
+        moverVerticalmente();
+
+        if (direccionEnX != direccionAnterior) {
+            direccionAnterior = direccionEnX;
+        }
+
+        this.misSprites.setEstadoActual(direccionEnX);
+        hitbox.actualizar(getPosicionX(), getPosicionY());
+        notificarObservers();
+        }
     }
 
     @Override
@@ -24,14 +49,12 @@ public class Kamakichi extends Jefe {
 
     @Override
     public void visit(RanaDeFuego r) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        
     }
 
     @Override
     public void visit(TrollAmarillo t) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        
     }
 
     @Override

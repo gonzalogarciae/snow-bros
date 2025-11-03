@@ -19,7 +19,6 @@ public class RanaDeFuego extends CongelableVisitable {
         super(sprites, posicionX, posicionY);
         distanciaAlPiso=20;
         hitbox = new HitBox(posicionX, posicionY, 71, 66); 
-        System.out.println("[RANA] Creada en posición: (" + posicionX + ", " + posicionY + ")");
     }
 
     public int getDistanciaAlPiso(){
@@ -52,15 +51,37 @@ public class RanaDeFuego extends CongelableVisitable {
         if (!juego.estaActivo()) return;
         if (contadorDisparo >= frecuenciaDisparo && !detenido) {
             contadorDisparo = 0;
-            System.out.println("[RANA] ¡Intentando disparar! Dirección: " + direccion);
-            juego.lanzarBolaDeFuego(this, this.direccion);
+            System.out.println("[RANA] ¡Intentando disparar! Dirección: " + direccionEnX);
+            juego.lanzarBolaDeFuego(this, this.direccionEnX);
         }
     }
 
     @Override
     public void mover() {
-        super.mover();
+        if(!detenido){
+            contadorCambioDireccion++;
+            if (contadorCambioDireccion >= intervaloAleatorio) {
+                if (random.nextDouble() < 0.3) { 
+                    cambiarDireccion();
+                }
+                contadorCambioDireccion = 0;
+                intervaloAleatorio = random.nextInt(100) + 100;
+            }
+            moverHorizontalmente();
+            
+            if (direccionEnX != direccionAnterior) {
+                direccionAnterior = direccionEnX;
+            }
+            
+            this.misSprites.setEstadoActual(direccionEnX);
+            hitbox.actualizar(getPosicionX(), getPosicionY());
+            notificarObservers();
+            contarDisparosLanzados();
+        }
         
+    }
+
+    protected void contarDisparosLanzados(){
         if (!detenido) {
             contadorDisparo++;
             // Debug cada 60 frames

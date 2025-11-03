@@ -31,6 +31,28 @@ public class DemonioRojo extends CongelableVisitable {
     public int getPuntajeEmpujado(){
         return puntajeEmpujado;
     }
+
+    public void mover(){
+        if(!detenido){
+            contadorCambioDireccion++;
+            if (contadorCambioDireccion >= intervaloAleatorio) {
+                if (random.nextDouble() < 0.3) { 
+                    cambiarDireccion();
+                }
+                contadorCambioDireccion = 0;
+                intervaloAleatorio = random.nextInt(200) + 100;
+            }
+            moverHorizontalmente();
+            
+            if (direccionEnX != direccionAnterior) {
+                direccionAnterior = direccionEnX;
+            }
+            
+            this.misSprites.setEstadoActual(direccionEnX);
+            hitbox.actualizar(getPosicionX(), getPosicionY());
+            notificarObservers();
+        }
+    }
     
     public void visit(Jugador jugador){
         if(!detenido){
