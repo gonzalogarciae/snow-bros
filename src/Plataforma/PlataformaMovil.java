@@ -7,15 +7,19 @@ import Proyectil.BolaDeNieve;
 
 public class PlataformaMovil extends Plataforma{
 
-    public PlataformaMovil(Sprites sprites, int posicionX, int posicionY, int puntaje){
+    protected int puntaje = 200;
+
+    public PlataformaMovil(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
-        puntaje = 200;
     }
 
     @Override
     public void visit(Jugador j) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        if(!estaUsada){
+            j.setPuntaje(puntaje);
+            estaUsada = true;
+        }
+        
     }
 
     @Override

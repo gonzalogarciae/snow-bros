@@ -48,15 +48,18 @@ public class TrollAmarillo extends CongelableVisitable {
     }
 
     public void visit(RanaDeFuego r){
-        //hacer
+        cambiarDireccion();
+        r.cambiarDireccion();
     }
 
     public void visit(TrollAmarillo t){
-        //hacer
+        cambiarDireccion();
+        t.cambiarDireccion();
     }
 
     public void visit(DemonioRojo d){
-        //hacer
+        cambiarDireccion();
+        d.cambiarDireccion();
     }
 
     public void visit(Fantasma f){

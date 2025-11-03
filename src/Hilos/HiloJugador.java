@@ -17,17 +17,17 @@ public class HiloJugador extends Thread{
 
     public void run(){
         while(true){
-            juego.moverJugador();
-            contadorFrames++;
-            if (contadorFrames >= 60) {
-                juego.actualizarTiempo();
-                contadorFrames = 0; 
-            }
-            try {
-                sleep(16);
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
+/*            juego.moverJugador();*/
+            /*contadorFrames++;*/
+            /*if (contadorFrames >= 60) {*/
+                /*juego.actualizarTiempo();*/
+                /*contadorFrames = 0; */
+            /*}*/
+            /*try {*/
+                /*sleep(16);*/
+            /*} catch (InterruptedException e) {*/
+                /*e.printStackTrace();*/
+            /*}*/
         }   
     }    
 }
