@@ -4,7 +4,7 @@ import Enemigo.*;
 import Fabricas.Sprites;
 import Logica.HitBox;
 import Logica.Jugador;
-import Proyectil.BolaDeNieve;
+import Proyectil.ProyectilDeNieve;
 import Sonido.GestorSonidos;
 
 public class VidaExtra extends PowerUp {
@@ -67,7 +67,7 @@ public class VidaExtra extends PowerUp {
 	}
 
 	@Override
-	public void visit(BolaDeNieve b) {
+	public void visit(ProyectilDeNieve b) {
 		// TODO Auto-generated method stub
 		throw new UnsupportedOperationException("Unimplemented method 'visit'");
 	}

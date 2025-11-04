@@ -1,12 +1,12 @@
 package Grafica;
 
-import javax.swing.JFrame;
 import Logica.ControladorJuego;
 import Logica.EntidadJugador;
 import Logica.EntidadLogica;
 import Sonido.GestorSonidos;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+import javax.swing.JFrame;
 
 
 public class GUI implements ControladorVistas, ControladorGrafica{
@@ -70,7 +70,7 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 						//controladorJuego.bajarEscalera();
 						//break;
 					case KeyEvent.VK_SPACE:
-						controladorJuego.lanzarBolaDeNieve();
+						controladorJuego.lanzarProyectilDeNieve();
 						break;
 				}
 			}

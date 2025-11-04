@@ -4,7 +4,7 @@ import Enemigo.*;
 import Fabricas.Sprites;
 import Logica.HitBox;
 import Logica.Jugador;
-import Proyectil.BolaDeNieve;
+import Proyectil.ProyectilDeNieve;
 
 public class Escalera extends Obstaculo{
 
@@ -60,7 +60,7 @@ public class Escalera extends Obstaculo{
     }
 
     @Override
-    public void visit(BolaDeNieve b) {
+    public void visit(ProyectilDeNieve b) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'visit'");
     }

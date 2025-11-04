@@ -4,7 +4,7 @@ import Enemigo.*;
 import Fabricas.Sprites;
 import Logica.HitBox;
 import Logica.Jugador;
-import Proyectil.BolaDeNieve;
+import Proyectil.ProyectilDeNieve;
 
 public class Trampa extends Obstaculo{
 
@@ -16,7 +16,7 @@ public class Trampa extends Obstaculo{
    public void visit(Jugador jugador){
      jugador.setVidas(1);
    }
-    public void visit(BolaDeNieve b){
+    public void visit(ProyectilDeNieve b){
         //hacer
     }
 

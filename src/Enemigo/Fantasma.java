@@ -3,14 +3,14 @@ package Enemigo;
 import Fabricas.Sprites;
 import Logica.HitBox;
 import Logica.Jugador;
-import Proyectil.BolaDeNieve;
+import Proyectil.ProyectilDeNieve;
 
 public class Fantasma extends Enemigo {
 
     protected int distanciaAlPiso;
     protected int puntajeEmpujado = 0;
     protected int puntajeCongelado = 0;
-     protected long tiempoUltimaColisionEnemigo = 0;
+    protected long tiempoUltimaColisionEnemigo = 0;
     protected long tiempoEntreColisionesEnemigos = 500;
 
 
@@ -106,7 +106,7 @@ public class Fantasma extends Enemigo {
         // TODO 
     }
 
-    public void visit(BolaDeNieve b) {
+    public void visit(ProyectilDeNieve b) {
         // TODO 
     }
 

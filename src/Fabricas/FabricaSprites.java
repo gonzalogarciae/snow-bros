@@ -183,13 +183,22 @@ public abstract class FabricaSprites {
         return new Sprites( getMapeoEstadoImagenHardcoding ("plataforma_quebradiza.png"), 0);
     }
 
-     public Sprites getBolaDeNieve() {
+     public Sprites getProyectilDeNieve() {
         Map<Integer,String> mapeoEstadoImagen = new HashMap<Integer,String>();
         mapeoEstadoImagen.put(-1, rutaACarpeta + "/disparo_normal_izquierda.gif");
         mapeoEstadoImagen.put(1, rutaACarpeta + "/disparo_normal_derecha.gif");
 
         mapeoEstadoImagen.put(-2, rutaACarpeta + "/disparo_grande_izquierda.gif");
         mapeoEstadoImagen.put(2, rutaACarpeta + "/disparo_grande_derecha.gif");
+        
+        return new Sprites(mapeoEstadoImagen, 1);
+
+    }
+
+    public Sprites getBolaDeNieve() {
+        Map<Integer,String> mapeoEstadoImagen = new HashMap<Integer,String>();
+        mapeoEstadoImagen.put(0, rutaACarpeta + "/bola_de_nieve.png");
+        mapeoEstadoImagen.put(1, rutaACarpeta + "/bola_de_nieve_girar.gif");
         
         return new Sprites(mapeoEstadoImagen, 1);
 

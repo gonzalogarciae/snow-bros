@@ -4,7 +4,7 @@ import Enemigo.*;
 import Fabricas.Sprites;
 import Logica.HitBox;
 import Logica.Jugador;
-import Proyectil.BolaDeNieve;
+import Proyectil.ProyectilDeNieve;
 
 public class SueloResbaladizo extends Obstaculo{
 
@@ -51,5 +51,5 @@ public class SueloResbaladizo extends Obstaculo{
     public void visit(Kamakichi k) {}
 
     @Override
-    public void visit(BolaDeNieve b) {}
+    public void visit(ProyectilDeNieve b) {}
 }

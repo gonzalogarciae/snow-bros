@@ -264,8 +264,6 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
 
         actualizarFisica();
 
-        System.out.println("Jugador invencible " + invencible + " tiempo restante: " + tiempoInvencibilidad);
-
         this.misSprites.setEstadoActual(getClaveRepresentandoEstado());
         hitbox.actualizar(getPosicionX(), getPosicionY());
         notificarObservers(); 

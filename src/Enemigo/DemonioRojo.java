@@ -3,7 +3,7 @@ package Enemigo;
 import Fabricas.Sprites;
 import Grafica.ConstantesTeclado;
 import Logica.*;
-import Proyectil.BolaDeNieve;
+import Proyectil.ProyectilDeNieve;
 import Visitor.Visitor;
 
 public class DemonioRojo extends CongelableVisitable {
@@ -120,7 +120,7 @@ public class DemonioRojo extends CongelableVisitable {
         //hacer
     }
 
-    public void visit(BolaDeNieve b){
+    public void visit(ProyectilDeNieve b){
         //hacer
     }
 

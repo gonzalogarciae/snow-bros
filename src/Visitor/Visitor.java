@@ -2,7 +2,7 @@ package Visitor;
 
 import Enemigo.*;
 import Logica.Jugador;
-import Proyectil.BolaDeNieve;
+import Proyectil.ProyectilDeNieve;
 
 public interface Visitor{
     public void visit(Jugador j);
@@ -13,5 +13,5 @@ public interface Visitor{
     public void visit(Calabaza c);
     public void visit(Moghera m);
     public void visit(Kamakichi k);
-    public void visit(BolaDeNieve b);
+    public void visit(ProyectilDeNieve b);
 }

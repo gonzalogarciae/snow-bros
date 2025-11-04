@@ -3,7 +3,7 @@ package Obstaculo;
 import Enemigo.*;
 import Fabricas.Sprites;
 import Logica.Jugador;
-import Proyectil.BolaDeNieve;
+import Proyectil.ProyectilDeNieve;
 
 public class Pared extends Obstaculo{
 
@@ -15,7 +15,7 @@ public class Pared extends Obstaculo{
         //hacer
     }
 
-    public void visit(BolaDeNieve b){
+    public void visit(ProyectilDeNieve b){
         //hacer
     }
 

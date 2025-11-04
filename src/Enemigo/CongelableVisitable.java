@@ -34,4 +34,8 @@ public abstract class CongelableVisitable extends Congelable implements Visitabl
         hitbox.actualizar(getPosicionX(), getPosicionY());
         notificarObservers();
     }
+
+    public void convertirABolaDeNieve(){
+        
+    }
 }

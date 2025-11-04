@@ -76,7 +76,7 @@ public class BolaDeFuego extends Proyectil{
     }
 
     @Override
-    public void visit(BolaDeNieve b) {
+    public void visit(ProyectilDeNieve b) {
         if (!eliminado) {
             marcarParaEliminacion();
             b.marcarParaEliminacion();

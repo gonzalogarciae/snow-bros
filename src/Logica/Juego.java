@@ -1,6 +1,4 @@
 package Logica;
-import java.util.ArrayList;
-
 import Enemigo.CongelableVisitable;
 import Enemigo.Enemigo;
 import Fabricas.*;
@@ -13,6 +11,7 @@ import Plataforma.Plataforma;
 import PowerUp.PowerUp;
 import Proyectil.*;
 import Sonido.GestorSonidos;
+import java.util.ArrayList;
 import java.util.List;
 
 public class Juego implements ControladorJuego{
@@ -135,20 +134,20 @@ public class Juego implements ControladorJuego{
       this.ranking = ranking;
    }
 
-   public void lanzarBolaDeNieve() {      
+   public void lanzarProyectilDeNieve() {      
       Jugador jugador = nivelActual.getJugador();
       int direccionDisparo = jugador.ultimaDireccionDerecha ? 1 : -1;
-      BolaDeNieve bola = fabricaEntidades.getBolaDeNieve(
+      ProyectilDeNieve proyectilDeNieve = fabricaEntidades.getProyectilDeNieve(
          jugador.getPosicionX() + (direccionDisparo * 30), 
          jugador.getPosicionY()
       );
       
-      bola.setDireccion(direccionDisparo);  
-      bola.setNivel(nivelActual);
-      bola.setEstado(nivelActual.getJugador().getDanio());           
-      nivelActual.getProyectiles().add(bola);      
-      Observer observer = controladorGrafica.registrarEntidad(bola);
-      bola.registrarObserver(observer);
+      proyectilDeNieve.setDireccion(direccionDisparo);  
+      proyectilDeNieve.setNivel(nivelActual);
+      proyectilDeNieve.setEstado(nivelActual.getJugador().getDanio());           
+      nivelActual.getProyectiles().add(proyectilDeNieve);      
+      Observer observer = controladorGrafica.registrarEntidad(proyectilDeNieve);
+      proyectilDeNieve.registrarObserver(observer);
       GestorSonidos.getInstancia().reproducir("disparo");
    }
 

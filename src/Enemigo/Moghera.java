@@ -2,7 +2,7 @@ package Enemigo;
 
 import Fabricas.Sprites;
 import Logica.Jugador;
-import Proyectil.BolaDeNieve;
+import Proyectil.ProyectilDeNieve;
 
 public class Moghera extends Jefe {
 
@@ -17,7 +17,7 @@ public class Moghera extends Jefe {
         }
     }
 
-    public void visit(BolaDeNieve b){
+    public void visit(ProyectilDeNieve b){
         //hacer
     }
 

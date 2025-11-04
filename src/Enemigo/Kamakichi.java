@@ -3,7 +3,7 @@ package Enemigo;
 import Fabricas.Sprites;
 import Logica.HitBox;
 import Logica.Jugador;
-import Proyectil.BolaDeNieve;
+import Proyectil.ProyectilDeNieve;
 
 public class Kamakichi extends Jefe {
 
@@ -43,7 +43,7 @@ public class Kamakichi extends Jefe {
         }
     }
 
-    public void visit(BolaDeNieve b){
+    public void visit(ProyectilDeNieve b){
         //hacer
     }
 

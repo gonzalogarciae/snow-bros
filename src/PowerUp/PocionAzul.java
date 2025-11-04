@@ -3,7 +3,7 @@ package PowerUp;
 import Enemigo.*;
 import Fabricas.Sprites;
 import Logica.Jugador;
-import Proyectil.BolaDeNieve;
+import Proyectil.ProyectilDeNieve;
 import Sonido.GestorSonidos;
 
 public class PocionAzul extends PowerUp {
@@ -64,7 +64,7 @@ public class PocionAzul extends PowerUp {
 	}
 
 	@Override
-	public void visit(BolaDeNieve b) {
+	public void visit(ProyectilDeNieve b) {
 		// TODO Auto-generated method stub
 		throw new UnsupportedOperationException("Unimplemented method 'visit'");
 	}

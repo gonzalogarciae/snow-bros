@@ -155,9 +155,15 @@ public PlataformaEstatica getPlataformaEstatica(int x, int y, String tipo) {
         return plataformaQuebradiza;
     }
 
-    public BolaDeNieve getBolaDeNieve(int x, int y) {
+    public ProyectilDeNieve getProyectilDeNieve(int x, int y) {
+        Sprites spritesProyectilDeNieve = fabricaSprites.getProyectilDeNieve();
+        ProyectilDeNieve proyectilDeNieve = new ProyectilDeNieve(spritesProyectilDeNieve, x, y);
+        return proyectilDeNieve;
+    }
+
+    public ProyectilDeNieve getBolaDeNieve(int x, int y) {
         Sprites spritesBolaDeNieve = fabricaSprites.getBolaDeNieve();
-        BolaDeNieve bolaDeNieve = new BolaDeNieve(spritesBolaDeNieve, x, y);
+        ProyectilDeNieve bolaDeNieve = new ProyectilDeNieve(spritesBolaDeNieve, x, y);
         return bolaDeNieve;
     }
 

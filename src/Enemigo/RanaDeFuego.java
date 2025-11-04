@@ -4,7 +4,7 @@ import Grafica.ConstantesTeclado;
 import Logica.HitBox;
 import Logica.Juego;
 import Logica.Jugador;
-import Proyectil.BolaDeNieve;
+import Proyectil.ProyectilDeNieve;
 import Visitor.Visitor;
 
 public class RanaDeFuego extends CongelableVisitable {
@@ -154,7 +154,7 @@ public class RanaDeFuego extends CongelableVisitable {
         }
     }
 
-    public void visit(BolaDeNieve b){
+    public void visit(ProyectilDeNieve b){
         
     }
 

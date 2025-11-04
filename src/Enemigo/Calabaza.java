@@ -3,7 +3,7 @@ package Enemigo;
 import Fabricas.Sprites;
 import Logica.HitBox;
 import Logica.Jugador;
-import Proyectil.BolaDeNieve;
+import Proyectil.ProyectilDeNieve;
 import Visitor.Visitor;
 
 public class Calabaza extends Congelable {
@@ -92,7 +92,7 @@ public class Calabaza extends Congelable {
         }
     }
 
-    public void visit(BolaDeNieve b){
+    public void visit(ProyectilDeNieve b){
         //hacer
     }
 

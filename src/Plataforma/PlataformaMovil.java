@@ -3,7 +3,7 @@ package Plataforma;
 import Enemigo.*;
 import Fabricas.Sprites;
 import Logica.Jugador;
-import Proyectil.BolaDeNieve;
+import Proyectil.ProyectilDeNieve;
 
 public class PlataformaMovil extends Plataforma{
 
@@ -65,7 +65,7 @@ public class PlataformaMovil extends Plataforma{
     }
 
     @Override
-    public void visit(BolaDeNieve b) {
+    public void visit(ProyectilDeNieve b) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'visit'");
     }    

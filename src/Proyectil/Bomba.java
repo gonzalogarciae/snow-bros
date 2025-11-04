@@ -64,7 +64,7 @@ public class Bomba extends Proyectil{
     }
 
     @Override
-    public void visit(BolaDeNieve b) {
+    public void visit(ProyectilDeNieve b) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'visit'");
     }
