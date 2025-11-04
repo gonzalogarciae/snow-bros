@@ -165,6 +165,29 @@ public abstract class FabricaSprites {
         return new Sprites(mapeoEstadoImagen, 0);
     }
 
+public Sprites getPlataformaEstaticaTipo(String tipo) {
+
+        Map<Integer, String> mapeoEstadoImagen = new HashMap<>();
+        String ruta = rutaACarpeta + "/Plataformas/";
+
+        switch (tipo) {
+            case "start":
+                ruta += "plat_start.png";
+                break;
+            case "unit":
+                ruta += "plat_unit.png";
+                break;
+            case "end":
+                ruta += "plat_end.png";
+                break;
+            default:
+                ruta += "plat_unit.png"; // fallback
+        }
+
+        mapeoEstadoImagen.put(0, ruta);
+        return new Sprites(mapeoEstadoImagen, 0);
+    }
+
      public Sprites getPlataformaQuebradiza() {
         return new Sprites( getMapeoEstadoImagenHardcoding ("plataforma_quebradiza.png"), 0);
     }

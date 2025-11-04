@@ -75,14 +75,25 @@ public class GeneradorNivel {
 
                 switch (c) {
                     case '-': {
-                        int SPACING = 15; // espacio entre plataforma. hay q mejorar la precision de esto
-                        int platformWorldX = baseWorldX + (x - 1) * SPACING;
+boolean prevIsPlat = (x > 1) && (linea.charAt(x - 1) == '-' || linea.charAt(x - 1) == 'S');
+boolean nextIsPlat = (x < linea.length() - 2) && (linea.charAt(x + 1) == '-' || linea.charAt(x + 1) == 'S');
+
+                        String tipoPlat;
+                        if (!prevIsPlat && nextIsPlat) {
+                            tipoPlat = "start";
+                        } else if (prevIsPlat && nextIsPlat) {
+                            tipoPlat = "unit";
+                        } else if (prevIsPlat && !nextIsPlat) {
+                            tipoPlat = "end";
+                        } else {
+                            tipoPlat = "unit"; 
+                        }
 
                         nivel.agregarPlataforma(
-                            fabricaEntidades.getPlataformaEstatica(platformWorldX, worldY)
-                        );
+                                fabricaEntidades.getPlataformaEstatica(baseWorldX, worldY, tipoPlat));
 
-                        System.out.println("[DEBUG] Plataforma generada en: (" + platformWorldX + ", " + worldY + ")");
+                        System.out.println("[DEBUG] Plataforma " + tipoPlat +
+                                " generada en " + baseWorldX + ", " + worldY + ")");
                         break;
                     }
 
