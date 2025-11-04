@@ -269,6 +269,13 @@ public class Juego implements ControladorJuego{
          }
       }
    }
+
+   public void moverPlataformas() {
+      for (Plataforma plataforma : nivelActual.getPlataformas()) {
+         plataforma.mover();
+      }
+   }
+
    
    public void saltarJugador() {
       nivelActual.getJugador().saltar();

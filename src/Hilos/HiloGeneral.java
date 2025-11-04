@@ -28,6 +28,7 @@ public class HiloGeneral extends Thread {
 
             juego.moverJugador();
             juego.moverEnemigos();
+            juego.moverPlataformas();
             juego.detectarColisiones();
             juego.actualizarTiempo(deltaMs);
 

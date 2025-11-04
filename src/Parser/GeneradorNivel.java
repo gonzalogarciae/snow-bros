@@ -75,8 +75,8 @@ public class GeneradorNivel {
 
                 switch (c) {
                     case '-': {
-boolean prevIsPlat = (x > 1) && (linea.charAt(x - 1) == '-' || linea.charAt(x - 1) == 'S');
-boolean nextIsPlat = (x < linea.length() - 2) && (linea.charAt(x + 1) == '-' || linea.charAt(x + 1) == 'S');
+                        boolean prevIsPlat = (x > 1) && (linea.charAt(x - 1) == '-' || linea.charAt(x - 1) == 'S');
+                        boolean nextIsPlat = (x < linea.length() - 2) && (linea.charAt(x + 1) == '-' || linea.charAt(x + 1) == 'S');
 
                         String tipoPlat;
                         if (!prevIsPlat && nextIsPlat) {
@@ -89,8 +89,7 @@ boolean nextIsPlat = (x < linea.length() - 2) && (linea.charAt(x + 1) == '-' || 
                             tipoPlat = "unit"; 
                         }
 
-                        nivel.agregarPlataforma(
-                                fabricaEntidades.getPlataformaEstatica(baseWorldX, worldY, tipoPlat));
+                        nivel.agregarPlataforma(fabricaEntidades.getPlataformaEstatica(baseWorldX, worldY, tipoPlat));
 
                         System.out.println("[DEBUG] Plataforma " + tipoPlat +
                                 " generada en " + baseWorldX + ", " + worldY + ")");
@@ -126,6 +125,8 @@ boolean nextIsPlat = (x < linea.length() - 2) && (linea.charAt(x + 1) == '-' || 
                     case 'J':
                         nivel.agregarJugador(fabricaEntidades.getJugador(baseWorldX, worldY));
                         break;
+                    case 'Z':
+                        nivel.agregarPlataforma(fabricaEntidades.getPlataformaMovil(baseWorldX, worldY));
                     case '1':
                         nivel.agregarPowerUp(fabricaEntidades.getPocionAzul(baseWorldX, worldY));
                         break;
@@ -155,9 +156,9 @@ boolean nextIsPlat = (x < linea.length() - 2) && (linea.charAt(x + 1) == '-' || 
                     case 'X':
                         nivel.agregarObstaculo(fabricaEntidades.getParedDestructible(baseWorldX, worldY));
                         break;
-
+                        
                     default:
-                        break;
+                    break;
                 }
             }
         }

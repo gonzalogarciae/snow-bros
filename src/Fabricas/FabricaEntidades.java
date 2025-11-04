@@ -129,7 +129,7 @@ public class FabricaEntidades {
         return fantasma;
     }
 
-    public PlataformaMovil getPlataformaMovil(int x, int y, int puntaje) {
+    public PlataformaMovil getPlataformaMovil(int x, int y) {
         Sprites spritesPlataformaMovil = fabricaSprites.getPlataformaMovil();
         PlataformaMovil plataformaMovil = new PlataformaMovil(spritesPlataformaMovil, x, y);
         return plataformaMovil;
