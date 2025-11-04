@@ -4,6 +4,7 @@ import Fabricas.Sprites;
 import Logica.HitBox;
 import Logica.Jugador;
 import Proyectil.ProyectilDeNieve;
+import Visitor.Visitor;
 
 public class Kamakichi extends Jefe {
 
@@ -29,7 +30,7 @@ public class Kamakichi extends Jefe {
             direccionAnterior = direccionEnX;
         }
 
-        this.misSprites.setEstadoActual(direccionEnX);
+        this.misSprites.setEstadoActual(0);
         hitbox.actualizar(getPosicionX(), getPosicionY());
         notificarObservers();
         }
@@ -59,31 +60,30 @@ public class Kamakichi extends Jefe {
 
     @Override
     public void visit(DemonioRojo d) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        
     }
 
     @Override
     public void visit(Fantasma f) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        
     }
 
     @Override
     public void visit(Calabaza c) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+
     }
 
     @Override
     public void visit(Moghera m) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        
     }
 
     @Override
     public void visit(Kamakichi k) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        
+    }
+
+    public void accept(Visitor c) {
+        c.visit(this);
     }
 }

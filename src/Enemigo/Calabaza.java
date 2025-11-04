@@ -6,7 +6,7 @@ import Logica.Jugador;
 import Proyectil.ProyectilDeNieve;
 import Visitor.Visitor;
 
-public class Calabaza extends Congelable {
+public class Calabaza extends CongelableVisitable {
 
     protected int puntajeEmpujado = 200;
     protected int puntajeCongelado = 400;

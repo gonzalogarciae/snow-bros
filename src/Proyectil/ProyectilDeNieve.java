@@ -141,12 +141,24 @@ public class ProyectilDeNieve extends Proyectil{
     }
 
     public void visit(Moghera m){
-        
+        m.congelar(estado);
+        if(m.getDisparosRecibidos() == 7 && !m.getCongelado()){
+            nivel.getJugador().setPuntaje(m.getPuntajeCongelado());
+            m.setCongelado(true);
+
+            nivel.eliminarEnemigo(m);
+        }
         nivel.eliminarProyectil(this);
     }
 
     public void visit(Kamakichi k){
-        
+        k.congelar(estado);
+        if(k.getDisparosRecibidos() == 7 && !k.getCongelado()){
+            nivel.getJugador().setPuntaje(k.getPuntajeCongelado());
+            k.setCongelado(true);
+
+            nivel.eliminarEnemigo(k);
+        }
         nivel.eliminarProyectil(this);
     }
 

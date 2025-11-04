@@ -111,16 +111,16 @@ public class GeneradorNivel {
                         nivel.agregarCongelableVisitable(fabricaEntidades.getRanaDeFuego(baseWorldX, worldY));
                         break;
                     case 'C':
-                        nivel.agregarEnemigo(fabricaEntidades.getCalabaza(baseWorldX, worldY));
+                        nivel.agregarCongelableVisitable(fabricaEntidades.getCalabaza(baseWorldX, worldY));
                         break;
                     case 'F':
                         nivel.agregarEnemigo(fabricaEntidades.getFantasma(baseWorldX, worldY));
                         break;
                     case 'M':
-                        nivel.agregarEnemigo(fabricaEntidades.getMoghera(baseWorldX, worldY));
+                        nivel.agregarCongelableVisitable(fabricaEntidades.getMoghera(baseWorldX, worldY));
                         break;
                     case 'K':
-                        nivel.agregarEnemigo(fabricaEntidades.getKamakichi(baseWorldX, worldY));
+                        nivel.agregarCongelableVisitable(fabricaEntidades.getKamakichi(baseWorldX, worldY));
                         break;
                     case 'J':
                         nivel.agregarJugador(fabricaEntidades.getJugador(baseWorldX, worldY));

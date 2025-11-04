@@ -34,12 +34,6 @@ public abstract class Enemigo extends Entidad implements Visitor{
         direccionEnY = 1;
     }
 
-    public void sumarDisparosRecibidos(int n){
-        if(disparosRecibidos<4){
-            disparosRecibidos += n;
-        }
-    }
-
     public void setPosicionX(int p){
         posicionX = p;
     }
