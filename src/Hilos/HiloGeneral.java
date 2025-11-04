@@ -3,20 +3,20 @@ package Hilos;
 import Enemigo.Enemigo;
 import Logica.Juego;
 
-public class HiloDios extends Thread {
+public class HiloGeneral extends Thread {
 
-    private final Juego juego;
-    private long lastTime;
+    protected final Juego juego;
+    protected long lastTime;
     protected boolean running=false;
-    public HiloDios(Juego juego) {
+
+    public HiloGeneral(Juego juego) {
         this.juego = juego;
     }
 
-    public void detener()
-    {
-       running  = false;
+    public void detener(){
+        running  = false;
     }
-
+   
     @Override
     public void run() {
         lastTime = System.nanoTime();

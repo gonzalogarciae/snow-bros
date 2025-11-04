@@ -30,26 +30,26 @@ public class Fantasma extends Enemigo {
 
     public void mover(){
         if (!detenido) {
-        contadorCambioDireccion++;
+            contadorCambioDireccion++;
 
-        if (contadorCambioDireccion >= intervaloAleatorio) {
-            if (random.nextDouble() < 0.3) {
-                cambiarDireccion(); 
+            if (contadorCambioDireccion >= intervaloAleatorio) {
+                if (random.nextDouble() < 0.3) {
+                    cambiarDireccion(); 
+                }
+                contadorCambioDireccion = 0;
+                intervaloAleatorio = random.nextInt(200) + 100;
             }
-            contadorCambioDireccion = 0;
-            intervaloAleatorio = random.nextInt(200) + 100;
-        }
-        moverHorizontalmente();
-        moverVerticalmente();
+            moverHorizontalmente();
+            moverVerticalmente();
 
-        if (direccionEnX != direccionAnterior) {
-            direccionAnterior = direccionEnX;
-        }
+            if (direccionEnX != direccionAnterior) {
+                direccionAnterior = direccionEnX;
+            }
 
-        this.misSprites.setEstadoActual(direccionEnX);
-        hitbox.actualizar(getPosicionX(), getPosicionY());
-        notificarObservers();
-    }
+            this.misSprites.setEstadoActual(direccionEnX);
+            hitbox.actualizar(getPosicionX(), getPosicionY());
+            notificarObservers();
+        }
     }
 
     public void visit(Jugador jugador){
@@ -58,12 +58,13 @@ public class Fantasma extends Enemigo {
             jugador.respawn();
         }
     }
-  public void visit(RanaDeFuego r){
+
+    public void visit(RanaDeFuego r){
        if (puedeColisionarConEnemigo()) {
-        cambiarDireccion();
-        r.cambiarDireccion();
-        tiempoUltimaColisionEnemigo = System.currentTimeMillis();
-    }
+            cambiarDireccion();
+            r.cambiarDireccion();
+            tiempoUltimaColisionEnemigo = System.currentTimeMillis();
+        }
     }
 
     public void visit(TrollAmarillo t){
@@ -75,25 +76,26 @@ public class Fantasma extends Enemigo {
     }
 
     public void visit(Fantasma f){
-         System.out.println("DemonioRojo colisionó con RanaDeFuego");
-    if (this == f) return; // evita colisión consigo mismo
+        System.out.println("DemonioRojo colisionó con RanaDeFuego");
+        if (this == f) 
+            return; // evita colisión consigo mismo
 
-    // Solo el Demonio con menor posición X procesa la colisión
-    if (this.posicionX <= f.posicionX && puedeColisionarConEnemigo()) {
-        cambiarDireccion();
-        f.cambiarDireccion();
-        posicionX -= 3;
-        f.posicionX += 3;
-        tiempoUltimaColisionEnemigo = System.currentTimeMillis();
-    }
+        // Solo el Demonio con menor posición X procesa la colisión
+        if (this.posicionX <= f.posicionX && puedeColisionarConEnemigo()) {
+            cambiarDireccion();
+            f.cambiarDireccion();
+            posicionX -= 3;
+            f.posicionX += 3;
+            tiempoUltimaColisionEnemigo = System.currentTimeMillis();
+        }
     }
 
     public void visit(Calabaza c){
-      if (puedeColisionarConEnemigo()) {
-        cambiarDireccion();
-        c.cambiarDireccion();
-        tiempoUltimaColisionEnemigo = System.currentTimeMillis();
-      }
+        if (puedeColisionarConEnemigo()) {
+            cambiarDireccion();
+            c.cambiarDireccion();
+            tiempoUltimaColisionEnemigo = System.currentTimeMillis();
+        }
     }
 
     public void visit(Moghera m) {
@@ -107,10 +109,11 @@ public class Fantasma extends Enemigo {
     public void visit(BolaDeNieve b) {
         // TODO 
     }
-     protected boolean puedeColisionarConEnemigo() {
-      long ahora = System.currentTimeMillis();
-      return (ahora - tiempoUltimaColisionEnemigo) >= tiempoEntreColisionesEnemigos;
-   }
+
+    protected boolean puedeColisionarConEnemigo() {
+        long ahora = System.currentTimeMillis();
+        return (ahora - tiempoUltimaColisionEnemigo) >= tiempoEntreColisionesEnemigos;
+    }
 
 
 }

@@ -62,9 +62,9 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     protected int getClaveRepresentandoEstado() {
         int ret = 0;  
         int direccionHorizontal = estadoDireccion.getDireccion();
-         if (vidas==0) {
-        return ConstantesJugador.JUGADOR_MUERTO;
-    }
+        if (vidas==0) {
+            return ConstantesJugador.JUGADOR_MUERTO;
+        }
         if(direccionHorizontal == ConstantesTeclado.NEUTRAL){
             if(ultimaDireccionDerecha)
                 ret = ConstantesJugador.JUGADOR_PARADO_DERECHA;
@@ -119,10 +119,8 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
             timerGeneral -= deltaMs;
         else if (timerGeneral + 10 > 0) {
             resetEstados();
-            // corte - brian.
             timerGeneral = -100;
         }
-
         actualizarInvencibilidad(deltaMs);
     }
 
@@ -185,10 +183,6 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         this.danio = danio;
     }
     
-    public Sprites getSprites() {
-        return misSprites;
-    }
-
     public int getVidas() {
         return vidas;
     }
@@ -203,10 +197,6 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
 
     public int getNivel() {
         return nivel;
-    }
-
-    public Juego getJuegoActual(){
-        return miJuego;
     }
 
     public int getDireccionDerecha(){

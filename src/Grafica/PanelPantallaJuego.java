@@ -12,7 +12,6 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 
 
-
 public class PanelPantallaJuego extends PanelVista {
 
 	private static final long serialVersionUID = -1366756178696496543L;

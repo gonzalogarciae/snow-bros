@@ -11,12 +11,6 @@ public abstract class FabricaSprites {
         this.rutaACarpeta = rutaACarpeta;
     }
 
-    // Operación de HARCODING
-    // To DO: especificar el mapeo estado-imagen para cada entidad, en cada uno de los métodos getXxx
-    // Por ejemplo, getSilueta deberá genera un mapeo de un único estado-imagen
-    // Por ejemplo, getVehiculoJugador generará un mapeo con un estado-imagen por cada posible imagen
-    // que represente un sprite diferente para dicha entidad.
-
     private Map<Integer,String> getMapeoEstadoImagenHardcoding(String imagenUnica){
         Map<Integer,String> mapeoEstadoImagen = new HashMap<Integer,String>();
         String rutaAImagenUnica = rutaACarpeta + "/" + imagenUnica;
@@ -55,7 +49,6 @@ public abstract class FabricaSprites {
 
         return new Sprites(mapeoEstadoImagen, 1);
     }
-    
     
     public Sprites getEscalera() {
         return new Sprites( getMapeoEstadoImagenHardcoding ("escalera.png"), 0);
@@ -165,11 +158,9 @@ public abstract class FabricaSprites {
         return new Sprites(mapeoEstadoImagen, 0);
     }
 
-public Sprites getPlataformaEstaticaTipo(String tipo) {
-
+    public Sprites getPlataformaEstaticaTipo(String tipo) {
         Map<Integer, String> mapeoEstadoImagen = new HashMap<>();
         String ruta = rutaACarpeta + "/Plataformas/";
-
         switch (tipo) {
             case "start":
                 ruta += "plat_start.png";
@@ -181,7 +172,7 @@ public Sprites getPlataformaEstaticaTipo(String tipo) {
                 ruta += "plat_end.png";
                 break;
             default:
-                ruta += "plat_unit.png"; // fallback
+                ruta += "plat_unit.png"; 
         }
 
         mapeoEstadoImagen.put(0, ruta);

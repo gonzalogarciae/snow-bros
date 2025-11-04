@@ -129,7 +129,6 @@ public abstract class Enemigo extends Entidad implements Visitor{
         if (posicionY < limiteSuperior) {
             posicionY += velocidad;
         } else {
-            System.out.println("deberia estar subiendo");
             direccionEnY = -1;
             posicionY = limiteSuperior;
         }
@@ -140,7 +139,6 @@ public abstract class Enemigo extends Entidad implements Visitor{
         if (posicionY > limiteInferior) {
             posicionY -= velocidad;
         } else {
-                System.out.println("deberia esrtar bajando");
                 direccionEnY = 1;
                 posicionY = limiteInferior;
         }

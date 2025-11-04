@@ -25,7 +25,6 @@ public class PanelPantallaGameOver extends PanelVista {
         super(controladorVistas);
         setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
         setLayout(null);
-
         setPreferredSize(new Dimension(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO));
         setLayout(null);
 

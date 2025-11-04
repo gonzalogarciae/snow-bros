@@ -10,7 +10,6 @@ public class Calabaza extends Congelable {
 
     protected int puntajeEmpujado = 200;
     protected int puntajeCongelado = 400;
-
     protected long tiempoUltimaColisionEnemigo = 0;
     protected long tiempoEntreColisionesEnemigos = 500;
 
@@ -59,24 +58,22 @@ public class Calabaza extends Congelable {
         }
     }
 
-     public void visit(TrollAmarillo t){
-          
-    if (puedeColisionarConEnemigo()) {
-        cambiarDireccion();
-        t.cambiarDireccion();
-        posicionX += 5;
-        tiempoUltimaColisionEnemigo = System.currentTimeMillis();
-    }
+    public void visit(TrollAmarillo t){
+        if (puedeColisionarConEnemigo()) {
+            cambiarDireccion();
+            t.cambiarDireccion();
+            posicionX += 5;
+            tiempoUltimaColisionEnemigo = System.currentTimeMillis();
+        }
     }
 
     public void visit(DemonioRojo d){
-          
-    if (puedeColisionarConEnemigo()) {
-        cambiarDireccion();
-        d.cambiarDireccion();
-        posicionX += 5;
-        tiempoUltimaColisionEnemigo = System.currentTimeMillis();
-    }
+        if (puedeColisionarConEnemigo()) {
+            cambiarDireccion();
+            d.cambiarDireccion();
+            posicionX += 5;
+            tiempoUltimaColisionEnemigo = System.currentTimeMillis();
+        }
     }
 
     public void visit(Fantasma f){
@@ -84,15 +81,15 @@ public class Calabaza extends Congelable {
     }
 
     public void visit(Calabaza c){
-          System.out.println("DemonioRojo colisionó con RanaDeFuego");
+        System.out.println("DemonioRojo colisionó con RanaDeFuego");
         if (this == c) return; 
         if (this.posicionX <= c.posicionX && puedeColisionarConEnemigo()) {
-        cambiarDireccion();
-        c.cambiarDireccion();
-        posicionX -= 3;
-        c.posicionX += 3;
-        tiempoUltimaColisionEnemigo = System.currentTimeMillis();
-     }
+            cambiarDireccion();
+            c.cambiarDireccion();
+            posicionX -= 3;
+            c.posicionX += 3;
+            tiempoUltimaColisionEnemigo = System.currentTimeMillis();
+        }
     }
 
     public void visit(BolaDeNieve b){
@@ -110,16 +107,17 @@ public class Calabaza extends Congelable {
     public void lanzarHabilidad(){
         //hacer
     }
-      protected boolean puedeColisionarConEnemigo() {
+    
+    protected boolean puedeColisionarConEnemigo() {
       long ahora = System.currentTimeMillis();
       return (ahora - tiempoUltimaColisionEnemigo) >= tiempoEntreColisionesEnemigos;
-   }
+    }
 
-      @Override
-      public void visit(RanaDeFuego r) {
-       
-      }
-      public void accept(Visitor c){
+    @Override
+    public void visit(RanaDeFuego r) {  
+    }
+
+    public void accept(Visitor c){
         c.visit(this);
     }
 

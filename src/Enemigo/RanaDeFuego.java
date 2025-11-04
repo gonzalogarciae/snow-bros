@@ -115,15 +115,16 @@ public class RanaDeFuego extends CongelableVisitable {
     }
 
     public void visit(RanaDeFuego r){
-          System.out.println("DemonioRojo colisionó con RanaDeFuego");
-        if (this == r) return; 
+        System.out.println("DemonioRojo colisionó con RanaDeFuego");
+        if (this == r) 
+        return; 
         if (this.posicionX <= r.posicionX && puedeColisionarConEnemigo()) {
-        cambiarDireccion();
-        r.cambiarDireccion();
-        posicionX -= 3;
-        r.posicionX += 3;
-        tiempoUltimaColisionEnemigo = System.currentTimeMillis();
-     }
+            cambiarDireccion();
+            r.cambiarDireccion();
+            posicionX -= 3;
+            r.posicionX += 3;
+            tiempoUltimaColisionEnemigo = System.currentTimeMillis();
+        }
     }
 
     public void visit(TrollAmarillo t){
@@ -131,14 +132,13 @@ public class RanaDeFuego extends CongelableVisitable {
     }
 
     public void visit(DemonioRojo d){
-          System.out.println("DemonioRojo colisionó con RanaDeFuego");
-     
-    if (puedeColisionarConEnemigo()) {
-        cambiarDireccion();
-        d.cambiarDireccion();
-        posicionX += 5;
-        tiempoUltimaColisionEnemigo = System.currentTimeMillis();
-    }
+        System.out.println("DemonioRojo colisionó con RanaDeFuego");
+        if (puedeColisionarConEnemigo()) {
+            cambiarDireccion();
+            d.cambiarDireccion();
+            posicionX += 5;
+            tiempoUltimaColisionEnemigo = System.currentTimeMillis();
+        }
     }
 
     public void visit(Fantasma f){
@@ -146,13 +146,12 @@ public class RanaDeFuego extends CongelableVisitable {
     }
 
     public void visit(Calabaza c){
-           
-    if (puedeColisionarConEnemigo()) {
-        cambiarDireccion();
-        c.cambiarDireccion();
-        posicionX += 5;
-        tiempoUltimaColisionEnemigo = System.currentTimeMillis();
-    }
+        if (puedeColisionarConEnemigo()) {
+            cambiarDireccion();
+            c.cambiarDireccion();
+            posicionX += 5;
+            tiempoUltimaColisionEnemigo = System.currentTimeMillis();
+        }
     }
 
     public void visit(BolaDeNieve b){
@@ -169,9 +168,9 @@ public class RanaDeFuego extends CongelableVisitable {
         throw new UnsupportedOperationException("Unimplemented method 'visit'");
     }
 
-     protected boolean puedeColisionarConEnemigo() {
-      long ahora = System.currentTimeMillis();
-      return (ahora - tiempoUltimaColisionEnemigo) >= tiempoEntreColisionesEnemigos;
-   }
+    protected boolean puedeColisionarConEnemigo() {
+        long ahora = System.currentTimeMillis();
+        return (ahora - tiempoUltimaColisionEnemigo) >= tiempoEntreColisionesEnemigos;
+    }
 
 }

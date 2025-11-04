@@ -41,9 +41,7 @@ public class PanelPantallaPuntaje extends PanelVista{
     
     public void actualizar(){
         puntajes = new Top5Usuarios(); 
-        
         actualizarLabelsUsuarios();
-        
         this.revalidate();
         this.repaint();
        
@@ -59,6 +57,7 @@ public class PanelPantallaPuntaje extends PanelVista{
         Usuario5.setText(obtenerTextoUsuario(5));
         
     }
+    
     private String obtenerTextoUsuario(int puesto) {
         ArrayList<Usuario> top5 = puntajes.mostrarTop5();
         int indice = puesto - 1; 
