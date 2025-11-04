@@ -78,11 +78,9 @@ public class PlataformaEstatica extends Plataforma{
         
               // Si la cabeza choca con el techo
                if (jugadorCabezaY >= techoY - 5) {
-               j.setPosicionY(techoY - mitadAltoJugador - 1);
+               j.setPosicionY(techoY );
+               //j.setPosicionY(techoY - mitadAltoJugador - 1);
                j.setVelocidadY(0); // Lo hacemos caer inmediatamente
-               j.setEnSuelo(false);
-               j.setEstaCayendo(true);
-               //j.estaCayendo = true;
                j.setEnSuperficieChequeo(false);
                System.out.println("[TECHO] Chocó con techo en Y=" + j.getPosicionY());
                  return;
