@@ -223,6 +223,14 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         return enParedChequeo;
     }
 
+    public void arriba()
+    {
+       if(!enEscalera)
+          saltar();
+       else
+          subirEscalera();
+    }
+
     public void saltar() {
         if (enSuelo) {
             velocidadY = ConstantesJugador.FUERZA_SALTO;
