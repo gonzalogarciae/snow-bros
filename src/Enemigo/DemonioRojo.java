@@ -60,45 +60,29 @@ public class DemonioRojo extends CongelableVisitable {
     
     @Override
     public void visit(Jugador jugador) {
-        if (!detenido) {
-            if (!jugador.esInvencible()) {
-                jugador.setVidas(-1);
-                jugador.respawn();
-            }
-        } else {
-            int direccionJugador = jugador.getDireccionDerecha() == 1 ? ConstantesTeclado.DERECHA : ConstantesTeclado.IZQUIERDA;
-            int distancia = this.posicionX - jugador.getPosicionX();
-
-            boolean puedeEmpujarDerecha = direccionJugador == ConstantesTeclado.DERECHA && distancia < 40 && distancia > 0;
-            boolean puedeEmpujarIzquierda = direccionJugador == ConstantesTeclado.IZQUIERDA && distancia > -40 && distancia < 0;
-
-            if (puedeEmpujarDerecha || puedeEmpujarIzquierda) {
-                this.direccionEnX = direccionJugador;
-                moverEmpujado(); 
-                this.misSprites.setEstadoActual(10 + disparosRecibidos); 
-                hitbox.actualizar(getPosicionX(), getPosicionY());
-                notificarObservers();
-                System.out.println("[DEMONIO] Empujad0 por jugador en dirección: " + direccionJugador);
-            }
-        }
+        if (!detenido && jugador.esInvencible()) {
+            jugador.setVidas(-1);
+            jugador.respawn();
+            
+        } 
     }
+
  public void visit(RanaDeFuego r){
    
     }
 
     public void visit(TrollAmarillo t){
          if (puedeColisionarConEnemigo()) {
-        cambiarDireccion();
-        t.cambiarDireccion();
-        tiempoUltimaColisionEnemigo = System.currentTimeMillis();
-    }
+            cambiarDireccion();
+            t.cambiarDireccion();
+            tiempoUltimaColisionEnemigo = System.currentTimeMillis();
+        }
     }
 
     public void visit(DemonioRojo d){
           System.out.println("DemonioRojo colisionó con RanaDeFuego");
-    if (this == d) return; // evita colisión consigo mismo
-
-    // Solo el Demonio con menor posición X procesa la colisión
+    if (this == d) 
+        return; 
     if (this.posicionX <= d.posicionX && puedeColisionarConEnemigo()) {
         cambiarDireccion();
         d.cambiarDireccion();

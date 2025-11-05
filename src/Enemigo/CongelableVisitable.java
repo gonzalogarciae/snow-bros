@@ -3,13 +3,15 @@ package Enemigo;
 import Fabricas.Sprites;
 import Logica.Juego;
 import Logica.Nivel;
+import Proyectil.BolaDeNieve;
 import Visitor.Visitable;
 
 public abstract class CongelableVisitable extends Enemigo implements Visitable {
 
     protected Nivel nivel;
     protected int velocidadEmpuje = 6; 
-
+    protected boolean eliminado = false;
+    
     public CongelableVisitable(Sprites sprites, int posicionX, int posicionY) {
         super(sprites, posicionX, posicionY);
     }
@@ -20,10 +22,22 @@ public abstract class CongelableVisitable extends Enemigo implements Visitable {
         }
     }
     
+    public void marcarParaEliminacion() {
+        this.eliminado = true;
+    }
+
+    public boolean debeEliminarse() {
+        return eliminado;
+    }
+
     public void congelar(int danio){
         sumarDisparosRecibidos(danio);
-        detenerPor(4000);
+        detenerPor(6000);
         this.misSprites.setEstadoActual(10 + disparosRecibidos);
+         if (disparosRecibidos >= 4) {
+            System.out.println("Transformando en bola de nieve...");
+            convertirABolaDeNieve();
+        }
         notificarObservers();
     }
 
@@ -35,15 +49,20 @@ public abstract class CongelableVisitable extends Enemigo implements Visitable {
       
     }
 
-    public void moverEmpujado() {
-        setPosicionX(getPosicionX() + direccionEnX * velocidadEmpuje);
-        hitbox.actualizar(getPosicionX(), getPosicionY());
-        notificarObservers();
-    }
+   
+    public void convertirABolaDeNieve() {
+        if (nivel == null) {
+            System.out.println("Nivel es null, no se puede agregar bola");
+            return;
+        }
 
-    public void convertirABolaDeNieve(){
-        
+        BolaDeNieve bola = new BolaDeNieve(this.misSprites, this.posicionX, this.posicionY);
+        bola.setEmpujable(true);
+        bola.setNivel(nivel);
+        nivel.agregarProyectil(bola);
+        this.marcarParaEliminacion();
     }
+    
 
     public boolean getCongelado(){
         return congelado;

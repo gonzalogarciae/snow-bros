@@ -22,6 +22,9 @@ public abstract class Proyectil extends Entidad implements Visitor{
     protected int intervaloAleatorio;
     protected boolean eliminado; 
     protected Nivel nivel; 
+    protected boolean esEmpujable = false;
+    protected int velocidadEmpuje = 6;
+    protected int direccionEmpuje = 0;
 
     public Proyectil(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
@@ -60,6 +63,23 @@ public abstract class Proyectil extends Entidad implements Visitor{
         this.nivel = nivel;
     }
 
+    public void setEmpujable(boolean empujable) {
+        this.esEmpujable = empujable;
+    }
+
+    public void empujar(int direccion) {
+        if (esEmpujable) {
+            this.direccionEmpuje = direccion;
+            setPosicionX(getPosicionX() + direccion * velocidadEmpuje);
+            hitbox.actualizar(getPosicionX(), getPosicionY());
+            notificarObservers();
+        }
+    }
+
+    public int getDireccionEmpuje() {
+        return direccionEmpuje;
+    }
+
     
     public void marcarParaEliminacion() {
         this.eliminado = true;
@@ -73,30 +93,45 @@ public abstract class Proyectil extends Entidad implements Visitor{
         return eliminado; 
     }
 
-    public void mover() {
+    // [public void mover() {
        
-        contadorCambioDireccion++;
+    //     contadorCambioDireccion++;
         
-        if (contadorCambioDireccion >= intervaloAleatorio) {
-            if (random.nextDouble() < 0.3) {
-                cambiarDireccion();
+    //     if (contadorCambioDireccion >= intervaloAleatorio) {
+    //         if (random.nextDouble() < 0.3) {
+    //             cambiarDireccion();
+    //         }
+    //         contadorCambioDireccion = 0;
+    //         intervaloAleatorio = random.nextInt(200) + 100;
+    //     }
+        
+    //     if (direccion == -1) {
+    //         moverIzquierda();
+    //     } else {
+    //         moverDerecha();
+    //     }
+        
+    //     if (direccion != direccionAnterior) {
+    //         direccionAnterior = direccion;
+    //     }
+        
+    //     hitbox.actualizar(posicionX, posicionY);
+    //     notificarObservers();
+    // }
+
+    
+    public void mover() {
+        if (esEmpujable && direccionEmpuje != 0) {
+            if (direccionEmpuje == 1) {
+                moverDerecha();
+            } else {
+                moverIzquierda();
             }
-            contadorCambioDireccion = 0;
-            intervaloAleatorio = random.nextInt(200) + 100;
+        } else if (!esEmpujable) {
+            setPosicionX(getPosicionX() + direccion * velocidad);
         }
-        
-        if (direccion == -1) {
-            moverIzquierda();
-        } else {
-            moverDerecha();
-        }
-        
-        if (direccion != direccionAnterior) {
-            direccionAnterior = direccion;
-        }
-        
-        hitbox.actualizar(posicionX, posicionY);
-        notificarObservers();
+       hitbox.actualizar(getPosicionX(), getPosicionY());
+       notificarObservers();
     }
 
     public void moverDerecha(){

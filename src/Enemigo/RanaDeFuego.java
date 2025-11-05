@@ -41,29 +41,11 @@ public class RanaDeFuego extends CongelableVisitable {
 
     @Override
     public void visit(Jugador jugador) {
-        if (!detenido) {
-            // Rana activa: daña al jugador si no es invencible
-            if (!jugador.esInvencible()) {
-                jugador.setVidas(-1);
-                jugador.respawn();
-            }
-        } else {
-            // Rana congelada: puede ser empujada
-            int direccionJugador = jugador.getDireccionDerecha() == 1 ? ConstantesTeclado.DERECHA : ConstantesTeclado.IZQUIERDA;
-            int distancia = this.posicionX - jugador.getPosicionX();
-
-            boolean puedeEmpujarDerecha = direccionJugador == ConstantesTeclado.DERECHA && distancia < 40 && distancia > 0;
-            boolean puedeEmpujarIzquierda = direccionJugador == ConstantesTeclado.IZQUIERDA && distancia > -40 && distancia < 0;
-
-            if (puedeEmpujarDerecha || puedeEmpujarIzquierda) {
-                this.direccionEnX = direccionJugador;
-                moverEmpujado(); // usa velocidad de empuje
-                this.misSprites.setEstadoActual(10 + disparosRecibidos); // mantiene sprite congelado
-                hitbox.actualizar(getPosicionX(), getPosicionY());
-                notificarObservers();
-                System.out.println("[RANA] Empujada por jugador en dirección: " + direccionJugador);
-            }
-        }
+        if (!detenido && jugador.esInvencible()) {
+            jugador.setVidas(-1);
+            jugador.respawn();
+            
+        } 
     }
     
     @Override

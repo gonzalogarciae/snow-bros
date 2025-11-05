@@ -19,8 +19,23 @@ public class BolaDeNieve extends Proyectil {
 
     @Override
     public void visit(Jugador j) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        if (!esEmpujable) return;
+
+        int direccionJugador = j.getDireccionDerecha() == 1 ? 1 : -1;
+        int distancia = this.posicionX - j.getPosicionX();
+
+        boolean puedeEmpujarDerecha = direccionJugador == 1 && distancia < 40 && distancia > 0;
+        boolean puedeEmpujarIzquierda = direccionJugador == -1 && distancia > -40 && distancia < 0;
+
+        if (puedeEmpujarDerecha) {
+            empujar(1);
+            j.setPuntaje(150); 
+            System.out.println("[BOLA DE NIEVE] Empujada a la DERECHA");
+        } else if (puedeEmpujarIzquierda) {
+            empujar(-1);
+            j.setPuntaje(150);
+            System.out.println("[BOLA DE NIEVE] Empujada a la IZQUIERDA");
+        }
     }
 
     @Override

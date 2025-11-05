@@ -40,27 +40,11 @@ public class TrollAmarillo extends CongelableVisitable {
 
     @Override
     public void visit(Jugador jugador) {
-        if (!detenido) {
-            if (!jugador.esInvencible()) {
-                jugador.setVidas(-1);
-                jugador.respawn();
-            }
-        } else {
-            int direccionJugador = jugador.getDireccionDerecha() == 1 ? ConstantesTeclado.DERECHA : ConstantesTeclado.IZQUIERDA;
-            int distancia = this.posicionX - jugador.getPosicionX();
-
-            boolean puedeEmpujarDerecha = direccionJugador == ConstantesTeclado.DERECHA && distancia < 40 && distancia > 0;
-            boolean puedeEmpujarIzquierda = direccionJugador == ConstantesTeclado.IZQUIERDA && distancia > -40 && distancia < 0;
-
-            if (puedeEmpujarDerecha || puedeEmpujarIzquierda) {
-                this.direccionEnX = direccionJugador;
-                moverEmpujado(); 
-                this.misSprites.setEstadoActual(10 + disparosRecibidos); 
-                hitbox.actualizar(getPosicionX(), getPosicionY());
-                notificarObservers();
-                System.out.println("[TROLL AMARILLO] Empujado por jugador en dirección: " + direccionJugador);
-            }
-        }
+         if (!detenido && jugador.esInvencible()) {
+            jugador.setVidas(-1);
+            jugador.respawn();
+            
+        } 
     }
 
     public void accept(Visitor c){
