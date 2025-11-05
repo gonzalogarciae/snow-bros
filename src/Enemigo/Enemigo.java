@@ -4,6 +4,7 @@ import Fabricas.Sprites;
 import Grafica.ConstantesVistas;
 import Logica.Entidad;
 import Logica.Juego;
+import Logica.Nivel;
 import Visitor.Visitor;
 import java.util.Random;
 
@@ -24,6 +25,7 @@ public abstract class Enemigo extends Entidad implements Visitor{
     protected int direccionEnX;
     protected long tiempoUltimaColisionEnemigo;
     protected long tiempoEntreColisionesEnemigos;
+    protected Nivel nivel;
     
     public Enemigo(Sprites sprites, int posicionX, int posicionY){
        super(sprites, posicionX, posicionY);
@@ -44,6 +46,10 @@ public abstract class Enemigo extends Entidad implements Visitor{
 
     public void setPosicionY(int p){
         posicionY = p;
+    }
+
+    public void setNivel(Nivel nivel) {
+        this.nivel = nivel;
     }
 
     public int getPosicionX(){

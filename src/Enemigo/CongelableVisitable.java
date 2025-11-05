@@ -1,9 +1,10 @@
 package Enemigo;
 
 import Fabricas.Sprites;
+import Grafica.ConstantesTeclado;
 import Logica.Juego;
+import Logica.Jugador;
 import Logica.Nivel;
-import Proyectil.BolaDeNieve;
 import Visitor.Visitable;
 
 public abstract class CongelableVisitable extends Enemigo implements Visitable {
@@ -35,34 +36,40 @@ public abstract class CongelableVisitable extends Enemigo implements Visitable {
         detenerPor(6000);
         this.misSprites.setEstadoActual(10 + disparosRecibidos);
         if (disparosRecibidos >= 4) {
+            detenido = true;
             System.out.println("Transformando en bola de nieve...");
-            convertirABolaDeNieve();
         }
         notificarObservers();
     }
 
-     public void setNivel(Nivel nivel) {
+    public void setNivel(Nivel nivel) {
         this.nivel = nivel;
     }
 
     public void verificarDisparo(Juego juego) {
       
     }
-
-   
-    public void convertirABolaDeNieve() {
-        if (nivel == null) {
-            System.out.println("Nivel es null, no se puede agregar bola");
-            return;
-        }
-
-        BolaDeNieve bola = new BolaDeNieve(this.misSprites, this.posicionX, this.posicionY);
-        bola.setEmpujable(true);
-        bola.setNivel(nivel);
-        nivel.agregarProyectil(bola);
-        this.marcarParaEliminacion();
-    }
     
+    public void empujarBolaDeNieve(Jugador jugador){
+        int direccionJugador = jugador.getDireccionDerecha() == 1 ? ConstantesTeclado.DERECHA : ConstantesTeclado.IZQUIERDA;
+        int distancia = this.posicionX - jugador.getPosicionX();
+
+        boolean puedeEmpujarDerecha = direccionJugador == ConstantesTeclado.DERECHA && distancia < 40 && distancia > 0;
+        boolean puedeEmpujarIzquierda = direccionJugador == ConstantesTeclado.IZQUIERDA && distancia > -40 && distancia < 0;
+
+        if (puedeEmpujarDerecha || puedeEmpujarIzquierda) {
+            this.direccionEnX = direccionJugador;
+
+            setPosicionX(getPosicionX() + direccionEnX * velocidadEmpuje);
+            hitbox.actualizar(getPosicionX(), getPosicionY());
+            this.misSprites.setEstadoActual(15); 
+            notificarObservers();
+
+
+            System.out.println("[DEMONIO] Empujada por jugador en dirección: " + direccionJugador);
+        }
+    }
+
 
     public boolean getCongelado(){
         return congelado;

@@ -34,11 +34,16 @@ public class RanaDeFuego extends CongelableVisitable {
 
     @Override
     public void visit(Jugador jugador) {
-        if (!detenido && jugador.esInvencible()) {
-            jugador.setVidas(-1);
-            jugador.respawn();
-            
-        } 
+        if (!detenido) {
+            if (!jugador.esInvencible()) {
+                jugador.setVidas(-1);
+                jugador.respawn();
+            }
+        }
+
+        if(congelado){
+            empujarBolaDeNieve(jugador);
+        }
     }
     
     @Override
@@ -90,29 +95,47 @@ public class RanaDeFuego extends CongelableVisitable {
     }
 
     public void visit(RanaDeFuego r){
-        System.out.println("DemonioRojo colisionó con RanaDeFuego");
-        if (this == r) 
-        return; 
-        if (this.posicionX <= r.posicionX && puedeColisionarConEnemigo()) {
-            cambiarDireccion();
-            r.cambiarDireccion();
-            posicionX -= 3;
-            r.posicionX += 3;
-            tiempoUltimaColisionEnemigo = System.currentTimeMillis();
+        if(congelado){
+            nivel.eliminarEnemigo(r);
+            nivel.eliminarEnemigo(this);
+        } else {
+            if (this == r) return;
+
+            if (this.posicionX <= r.posicionX && puedeColisionarConEnemigo()) {
+                cambiarDireccion();
+                r.cambiarDireccion();
+                posicionX -= 3;
+                r.posicionX += 3;
+                tiempoUltimaColisionEnemigo = System.currentTimeMillis();
+            }
         }
     }
 
     public void visit(TrollAmarillo t){
-       
+        if(congelado){
+            nivel.eliminarEnemigo(t);
+            nivel.eliminarEnemigo(this);
+        } else {
+            if (puedeColisionarConEnemigo()) {
+                cambiarDireccion();
+                t.cambiarDireccion();
+                posicionX += 5;
+                tiempoUltimaColisionEnemigo = System.currentTimeMillis();
+            }
+        }
     }
 
     public void visit(DemonioRojo d){
-        System.out.println("DemonioRojo colisionó con RanaDeFuego");
-        if (puedeColisionarConEnemigo()) {
-            cambiarDireccion();
-            d.cambiarDireccion();
-            posicionX += 5;
-            tiempoUltimaColisionEnemigo = System.currentTimeMillis();
+        if(congelado){
+            nivel.eliminarEnemigo(d);
+            nivel.eliminarEnemigo(this);
+        } else {
+            if (puedeColisionarConEnemigo()) {
+                cambiarDireccion();
+                d.cambiarDireccion();
+                posicionX += 5;
+                tiempoUltimaColisionEnemigo = System.currentTimeMillis();
+            }
         }
     }
 

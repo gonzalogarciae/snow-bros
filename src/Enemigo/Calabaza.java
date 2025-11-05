@@ -51,11 +51,22 @@ public class Calabaza extends CongelableVisitable {
         }
     }
 
+    public void congelar(int estado){
+        if(estado == 1){
+            detenerPor(2000);
+        }else{
+            detenerPor(4000);
+        }
+    }
+
     public void visit(Jugador jugador) {
-        if(!jugador.esInvencible()){
+        if(!detenido){
+            if(!jugador.esInvencible()){
             jugador.setVidas(-1);
             jugador.respawn();
+            }   
         }
+        
     }
 
     public void visit(TrollAmarillo t){

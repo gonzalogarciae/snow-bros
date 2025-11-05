@@ -87,6 +87,7 @@ public class Nivel {
     }
 
     public void agregarCongelableVisitable(CongelableVisitable congelable){
+        congelable.setNivel(this);
         congelablesVisitables.add(congelable);
         enemigos.add(congelable);
     }

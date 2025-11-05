@@ -161,12 +161,6 @@ public class FabricaEntidades {
         return proyectilDeNieve;
     }
 
-    public ProyectilDeNieve getBolaDeNieve(int x, int y) {
-        Sprites spritesBolaDeNieve = fabricaSprites.getBolaDeNieve();
-        ProyectilDeNieve bolaDeNieve = new ProyectilDeNieve(spritesBolaDeNieve, x, y);
-        return bolaDeNieve;
-    }
-
     public BolaDeFuego getBolaDeFuego(int x, int y) {
         Sprites spritesBolaDeFuego = fabricaSprites.getBolaDeFuego();
         BolaDeFuego bolaDeFuego = new BolaDeFuego(spritesBolaDeFuego, x, y);

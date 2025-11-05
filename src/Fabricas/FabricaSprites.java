@@ -42,6 +42,9 @@ public abstract class FabricaSprites {
         mapeoEstadoImagen.put(10, rutaACarpeta + "/jugador_disparo_derecha.gif");
         mapeoEstadoImagen.put(-10, rutaACarpeta + "/jugador_disparo_izquierda.gif");
 
+        mapeoEstadoImagen.put(-20, rutaACarpeta + "/jugador_empujando_izquierda.gif");
+        mapeoEstadoImagen.put(20, rutaACarpeta + "/jugador_empujando_derecha.gif");
+
         mapeoEstadoImagen.put(91, rutaACarpeta + "/jugador_caido.png");
         mapeoEstadoImagen.put(89, rutaACarpeta + "/jugador_escalando.gif");
         mapeoEstadoImagen.put(31, rutaACarpeta + "/jugador_izquierda_invulnerable.gif");
@@ -106,6 +109,7 @@ public abstract class FabricaSprites {
         mapeoEstadoImagen.put(12, rutaACarpeta + "/demonio_rojo_atrapado2.gif");
         mapeoEstadoImagen.put(13, rutaACarpeta + "/demonio_rojo_atrapado3.gif");
         mapeoEstadoImagen.put(14, rutaACarpeta + "/bola_de_nieve.png");
+        mapeoEstadoImagen.put(15, rutaACarpeta + "/bola_de_nieve_girar.gif");
         
         return new Sprites(mapeoEstadoImagen, 1);
     }
@@ -190,15 +194,6 @@ public abstract class FabricaSprites {
 
         mapeoEstadoImagen.put(-2, rutaACarpeta + "/disparo_grande_izquierda.gif");
         mapeoEstadoImagen.put(2, rutaACarpeta + "/disparo_grande_derecha.gif");
-        
-        return new Sprites(mapeoEstadoImagen, 1);
-
-    }
-
-    public Sprites getBolaDeNieve() {
-        Map<Integer,String> mapeoEstadoImagen = new HashMap<Integer,String>();
-        mapeoEstadoImagen.put(0, rutaACarpeta + "/bola_de_nieve.png");
-        mapeoEstadoImagen.put(1, rutaACarpeta + "/bola_de_nieve_girar.gif");
         
         return new Sprites(mapeoEstadoImagen, 1);
 

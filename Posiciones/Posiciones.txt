@@ -1,5 +1,5 @@
 Charly,600
 lucrecia,500
 Maria,300
+asd,300
 Roberto,200
-Pedro,100

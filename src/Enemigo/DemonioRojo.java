@@ -59,33 +59,60 @@ public class DemonioRojo extends CongelableVisitable {
     
     @Override
     public void visit(Jugador jugador) {
-        if(!jugador.esInvencible()){
-            jugador.setVidas(-1);
-            jugador.respawn();
-            
-        } 
-    }
+        if (!detenido) {
+            if (!jugador.esInvencible()) {
+                jugador.setVidas(-1);
+                jugador.respawn();
+            }
+        }
 
-    public void visit(RanaDeFuego r){
-    }
-
-    public void visit(TrollAmarillo t){
-         if (puedeColisionarConEnemigo()) {
-            cambiarDireccion();
-            t.cambiarDireccion();
-            tiempoUltimaColisionEnemigo = System.currentTimeMillis();
+        if(congelado){
+            empujarBolaDeNieve(jugador);
         }
     }
 
+    public void visit(RanaDeFuego r){
+        if(congelado){
+            nivel.eliminarEnemigo(r);
+            nivel.eliminarEnemigo(this);
+        } else {
+            if (puedeColisionarConEnemigo()) {
+                cambiarDireccion();
+                r.cambiarDireccion();
+                posicionX += 5;
+                tiempoUltimaColisionEnemigo = System.currentTimeMillis();
+            }
+        }
+    }
+
+    public void visit(TrollAmarillo t){
+        if(congelado){
+            nivel.eliminarEnemigo(t);
+            nivel.eliminarEnemigo(this);
+        } else {
+            if (puedeColisionarConEnemigo()) {
+                cambiarDireccion();
+                t.cambiarDireccion();
+                tiempoUltimaColisionEnemigo = System.currentTimeMillis();
+            }
+        }   
+    }
+
     public void visit(DemonioRojo d){
-        if (this == d) 
-            return; 
-        if (this.posicionX <= d.posicionX && puedeColisionarConEnemigo()) {
-            cambiarDireccion();
-            d.cambiarDireccion();
-            posicionX -= 3;
-            d.posicionX += 3;
-            tiempoUltimaColisionEnemigo = System.currentTimeMillis();
+        if(congelado){
+            nivel.eliminarEnemigo(d);
+            nivel.eliminarEnemigo(this);
+        } else {
+            if (this == d) 
+                return;
+
+            if (this.posicionX <= d.posicionX && puedeColisionarConEnemigo()) {
+                cambiarDireccion();
+                d.cambiarDireccion();
+                posicionX -= 3;
+                d.posicionX += 3;
+                tiempoUltimaColisionEnemigo = System.currentTimeMillis();
+            }
         }
     }
 
