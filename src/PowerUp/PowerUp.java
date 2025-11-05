@@ -22,6 +22,9 @@ public abstract class PowerUp extends Entidad implements Visitor{
         return puntaje;
     }
     public Nivel getNivel() {
-    return nivel;
-}
+       return nivel;
+   }
+   public void setNivel(Nivel nivel) {
+    this.nivel = nivel;
+   }
 }
