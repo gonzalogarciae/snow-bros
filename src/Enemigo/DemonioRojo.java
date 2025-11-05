@@ -104,14 +104,10 @@ public class DemonioRojo extends CongelableVisitable {
 
     @Override
     public void visit(Moghera m) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
     }
 
     @Override
     public void visit(Kamakichi k) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
     }
 
     @Override

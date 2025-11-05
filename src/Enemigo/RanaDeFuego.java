@@ -24,10 +24,6 @@ public class RanaDeFuego extends CongelableVisitable {
         return distanciaAlPiso;
     }
 
-    public int getPosicionY(){
-        return posicionY+distanciaAlPiso;
-    }
-
     public int getPuntajeCongelado(){
         return puntajeCongelado;
     }

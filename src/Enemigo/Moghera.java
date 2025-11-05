@@ -2,6 +2,7 @@ package Enemigo;
 
 import Fabricas.Sprites;
 import Logica.HitBox;
+import Logica.Juego;
 import Logica.Jugador;
 import Proyectil.ProyectilDeNieve;
 import Visitor.Visitor;
@@ -11,6 +12,38 @@ public class Moghera extends Jefe {
     public Moghera(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
         hitbox = new HitBox(posicionX, posicionY, 142, 100);
+    }
+
+    public void mover(){
+        if(!detenido){
+            contadorCambioDireccion++;
+            if (contadorCambioDireccion >= intervaloAleatorio) {
+                if (random.nextDouble() < 0.3) { 
+                    cambiarDireccion();
+                }
+                contadorCambioDireccion = 0;
+                intervaloAleatorio = random.nextInt(200) + 100;
+            }
+            moverVerticalmente();;
+            
+            if (direccionEnX != direccionAnterior) {
+                direccionAnterior = direccionEnX;
+            }
+            
+            this.misSprites.setEstadoActual(direccionEnX);
+            hitbox.actualizar(getPosicionX(), getPosicionY());
+            notificarObservers();
+            contarDisparosLanzados();
+        }
+    }
+
+    public void verificarDisparo(Juego juego) {
+        if (!juego.estaActivo()) return;
+        if (contadorDisparo >= frecuenciaDisparo && !detenido) {
+            contadorDisparo = 0;
+            System.out.println("[RANA] ¡Intentando disparar! Dirección: " + direccionEnX);
+            juego.lanzarBolaDeFuego(this, -1);
+        }
     }
 
     public void visit(Jugador jugador) {
