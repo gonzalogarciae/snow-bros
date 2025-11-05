@@ -56,7 +56,7 @@ public class DemonioRojo extends CongelableVisitable {
     
     @Override
     public void visit(Jugador jugador) {
-        if (!detenido && jugador.esInvencible()) {
+        if(!jugador.esInvencible()){
             jugador.setVidas(-1);
             jugador.respawn();
             

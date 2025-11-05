@@ -37,6 +37,8 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     protected int tiempoEfectoVelocidad = 0;
     protected boolean subiendoEscalera=false;
     protected boolean enEscalera=false;
+    private int topeEscaleraY = Integer.MIN_VALUE;
+
     
     public Jugador(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
@@ -224,7 +226,17 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     public boolean enSuperficieChequeo(){
         return enParedChequeo;
     }
+    public void setTopeEscaleraY(int y) {
+    this.topeEscaleraY = y;
+}
 
+     public void abajo()
+    {
+       if(!enEscalera)
+          saltar();
+       else
+          bajarEscalera();
+    }
     public void arriba()
     {
        if(!enEscalera)
@@ -240,14 +252,35 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     public boolean isEscalera(){
         return enEscalera;
     }
+public void subirEscalera() {
+    System.out.println("subiendo escalera");
+    subiendoEscalera = true;
 
-    public void subirEscalera(){
+    int pasoEscalera = 4; // movimiento vertical constante
+    int nuevaY = getPosicionY() + pasoEscalera;
 
-       System.out.println("subiendo escalera");
-        subiendoEscalera = true;
-        int nuevaY = getPosicionY() - velocidadY;
-        setPosicionY(nuevaY);
+    if (nuevaY >= topeEscaleraY) {
+        nuevaY = topeEscaleraY;
+        subiendoEscalera = false;
     }
+
+    setPosicionY(nuevaY);
+}
+public void bajarEscalera() {
+    System.out.println("subiendo escalera");
+    subiendoEscalera = true;
+
+    int pasoEscalera = 6; // movimiento vertical constante
+    int nuevaY = getPosicionY() - pasoEscalera;
+
+    if (nuevaY <= topeEscaleraY) {
+        nuevaY = topeEscaleraY;
+        subiendoEscalera = false;
+    }
+
+    setPosicionY(nuevaY);
+}
+
 
     public void saltar() {
         if (enSuelo) {
@@ -291,7 +324,7 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         }
 
         actualizarFisica();
-
+        actualizarInvencibilidad(16);
         this.misSprites.setEstadoActual(getClaveRepresentandoEstado());
         hitbox.actualizar(getPosicionX(), getPosicionY());
         notificarObservers(); 

@@ -7,7 +7,7 @@ import Logica.Jugador;
 import Proyectil.ProyectilDeNieve;
 
 public class Escalera extends Obstaculo{
-
+     protected int MERGEN_TOPE=90;
     public Escalera(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
         hitbox = new HitBox(posicionX, posicionY, 62,135);
@@ -17,6 +17,8 @@ public class Escalera extends Obstaculo{
     public void visit(Jugador j) {
        //j.enEscalera = true;
        j.setEnEscalera(true);
+      j.setTopeEscaleraY(this.getPosicionY() + MERGEN_TOPE);
+
     }
 
     @Override

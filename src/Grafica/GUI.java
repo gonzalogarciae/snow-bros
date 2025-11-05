@@ -64,10 +64,11 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 					case KeyEvent.VK_W:
 						controladorJuego.jugadorArriba();
 						break;
-					//case KeyEvent.VK_S:
+					case KeyEvent.VK_S:
 						//System.out.println("Bajando escalera");
 						//controladorJuego.bajarEscalera();
-						//break;
+						controladorJuego.jugadorAbajo();
+						break;
 					case KeyEvent.VK_SPACE:
 						controladorJuego.lanzarProyectilDeNieve();
 						break;
