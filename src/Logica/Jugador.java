@@ -15,8 +15,8 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     protected int velocidad;
     protected boolean estaCorriendo = false;
     public EstadoDireccion  estadoDireccion;
-    protected boolean enSuelo = true; 
-    protected boolean estaCayendo = true; 
+    protected boolean enSuelo;
+    protected boolean estaCayendo;
     protected int velocidadY = 0;
     protected int velocidadX=0;
     protected int alto;
@@ -295,10 +295,6 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
 
     public boolean isEnSuperficieChequeo() {
         return enSuperficieChequeo;
-    }
-
-    public boolean isEnParedChequeo() {
-        return enParedChequeo;
     }
 
     public void decrementarTiempo() {
