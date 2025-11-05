@@ -11,7 +11,6 @@ import java.util.List;
 
 public class Nivel {
    
-    protected int numero;
     protected Jugador jugador;
     protected Silueta silueta;
     protected LinkedList<Obstaculo> obstaculos;
@@ -21,18 +20,13 @@ public class Nivel {
     protected LinkedList<Proyectil> proyectiles;
     protected LinkedList<CongelableVisitable> congelablesVisitables;
 
-    public Nivel(int n) {
-        this.numero = n;
+    public Nivel() {
         this.obstaculos = new LinkedList<>();
         this.plataformas = new LinkedList<>();
         this.enemigos = new LinkedList<>();
         this.powerUps = new LinkedList<>();
         this.proyectiles = new LinkedList<>();
         this.congelablesVisitables = new LinkedList<>();
-    }
-
-    public int getNumero() {
-        return numero;
     }
 
     public Jugador getJugador() {

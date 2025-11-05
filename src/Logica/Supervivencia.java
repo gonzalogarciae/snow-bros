@@ -3,6 +3,9 @@ package Logica;
 public class Supervivencia implements ModoJuego {
     
     private static final int PUNTAJE_OBJETIVO = 4500;
+
+    private int nivel = 0;
+    private String ruta = "src/Parser/SUPERVIVENCIA/";
     
     @Override
     public void inicializar(Jugador jugador) {
@@ -30,4 +33,15 @@ public class Supervivencia implements ModoJuego {
     public String getNombre() {
         return "Supervivencia";
     }
+
+    @Override
+    public String obtenerNivelActual() {
+        return ruta + "FLOOR_" + nivel + ".txt";
+    }
+
+    @Override
+    public String obtenerSiguienteNivel() {
+        return ruta + "FLOOR_" + ++nivel + ".txt";
+    }
+
 }

@@ -12,9 +12,9 @@ public class GeneradorNivel {
    protected boolean[][] procesado;
    protected static final int TILE_SIZE = 44;
 
-   public Nivel generarNivel(int nivelNumero, FabricaEntidades fabricaEntidades) {
-        String nombreArchivo = "src/Parser/FLOOR_" + nivelNumero + ".txt";
-        Path rutaNivel = Paths.get(nombreArchivo);
+   public Nivel generarNivel(String rutaANivel, FabricaEntidades fabricaEntidades) {
+        Path rutaNivel = Paths.get(rutaANivel);
+        System.out.println("ruta a nivel es:" + rutaNivel);
 
         try {
             lineas = Files.readAllLines(rutaNivel);
@@ -27,7 +27,7 @@ public class GeneradorNivel {
         int ancho = lineas.get(0).length();
         procesado = new boolean[altura][ancho];
 
-        Nivel nivel = new Nivel(nivelNumero);
+        Nivel nivel = new Nivel();
         procesarLineas(fabricaEntidades, nivel);
 
         return nivel;
@@ -91,8 +91,8 @@ public class GeneradorNivel {
 
                         nivel.agregarPlataforma(fabricaEntidades.getPlataformaEstatica(baseWorldX, worldY, tipoPlat));
 
-                        System.out.println("[DEBUG] Plataforma " + tipoPlat +
-                                " generada en " + baseWorldX + ", " + worldY + ")");
+                        //System.out.println("[DEBUG] Plataforma " + tipoPlat +
+                                //" generada en " + baseWorldX + ", " + worldY + ")");
                         break;
                     }
 

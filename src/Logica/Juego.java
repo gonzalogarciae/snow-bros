@@ -50,7 +50,7 @@ public class Juego implements ControladorJuego{
       activo = true;
 
       if (nivelActual == null) {
-         nivelActual = generadorNivel.generarNivel(0, fabricaEntidades);
+         nivelActual = generadorNivel.generarNivel(modoJuegoActual.obtenerNivelActual(), fabricaEntidades);
       } else {
          nivelActual.reiniciar();
       }
@@ -82,9 +82,9 @@ public class Juego implements ControladorJuego{
       controladorGrafica.mostrarPantallaGameOver();
    }
 
-   public void cambiarModoJuego(int modo) {
+   public void cabiarEstiloJuego(int estilo) {
       FabricaSprites fabricaSprites;
-      if (modo == 2) {
+      if (estilo == 2) {
          fabricaSprites = new SpritesAlternativos();
       } else {
          fabricaSprites = new SpritesOriginales();
@@ -93,21 +93,22 @@ public class Juego implements ControladorJuego{
 
    }
 
-    public void cambiarEstiloJuego(int estilo) {
-      switch(estilo) {
+    public void cambiarModoJuego(int modo) {
+      switch(modo) {
          case 1:
             modoJuegoActual = new Clasica();
-            System.out.println("[JUEGO] Estilo: Clásico");
+            System.out.println("[JUEGO] modo: Clásico");
             break;
          case 2:
             modoJuegoActual = new Contrareloj();
-            System.out.println("[JUEGO] Estilo: Contrareloj");
+            System.out.println("[JUEGO] modo: Contrareloj");
             break;
          case 3:
             modoJuegoActual = new Supervivencia();
-            System.out.println("[JUEGO] Estilo: Contrareloj");
+            System.out.println("[JUEGO] modo: Contrareloj");
             break;
          default:
+            System.out.println("[JUEGO] hmm se ha defaulteado a modo clasica");
             modoJuegoActual = new Clasica();
       }
    }
@@ -365,7 +366,7 @@ public class Juego implements ControladorJuego{
    
    public void reiniciar() {
       if (hiloGeneral != null) hiloGeneral.detener();
-         nivelActual = generadorNivel.generarNivel(nivelActual.getNumero(), fabricaEntidades);
+         nivelActual = generadorNivel.generarNivel(modoJuegoActual.obtenerNivelActual(), fabricaEntidades);
          registrarObservers();
          controladorGrafica.mostrarPantallaJuego();
          System.out.println("[DEBUG] Respawn jugador en: X=" + jugador.getPosicionX() + " Y=" + jugador.getPosicionY());

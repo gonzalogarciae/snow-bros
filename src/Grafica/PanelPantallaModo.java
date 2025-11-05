@@ -11,7 +11,7 @@ public class PanelPantallaModo extends PanelVista{
     protected JButton botonModoContrareloj;
     protected JButton botonModoSupervivencia;
     protected JButton botonVolver;
-    protected int estiloDeJuego;
+    protected int modoDeJuego;
     protected JLabel imagenFondo;
 
     public PanelPantallaModo(ControladorVistas controladorVistas){
@@ -95,29 +95,29 @@ public class PanelPantallaModo extends PanelVista{
     protected void agregarOyenteBotonModoClasica() {
         botonModoClasica.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-                estiloDeJuego = 1;
-				controladorVistas.setEstiloDeJuego(estiloDeJuego);
+                modoDeJuego = 1;
+				controladorVistas.setModoJuego(modoDeJuego);
 				controladorVistas.accionarPantallaRegistrarUsuario();;
 			}
         });
     }
 
-    protected void agregarOyenteBotonModoSupervivencia() {
-        botonModoSupervivencia.addActionListener(new ActionListener() {
+    protected void agregarOyenteBotonModoContrareloj() {
+        botonModoContrareloj.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-                estiloDeJuego = 2;
-				controladorVistas.setEstiloDeJuego(estiloDeJuego);
+                modoDeJuego = 2;
+				controladorVistas.setModoJuego(modoDeJuego);
 				controladorVistas.accionarPantallaRegistrarUsuario();;
 			}
             
 		});
     }
 
-    protected void agregarOyenteBotonModoContrareloj() {
-        botonModoContrareloj.addActionListener(new ActionListener() {
+    protected void agregarOyenteBotonModoSupervivencia() {
+        botonModoSupervivencia.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-                estiloDeJuego = 3;
-				controladorVistas.setEstiloDeJuego(estiloDeJuego);
+                modoDeJuego = 3;
+				controladorVistas.setModoJuego(modoDeJuego);
 				controladorVistas.accionarPantallaRegistrarUsuario();;
 			}
             

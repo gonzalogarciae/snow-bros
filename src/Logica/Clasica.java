@@ -1,6 +1,9 @@
 package Logica;
 
 public class Clasica implements ModoJuego {
+
+    private int nivel = 0;
+    private String ruta = "src/Parser/CLASICA/";
     
     @Override
     public void inicializar(Jugador jugador) {
@@ -27,5 +30,15 @@ public class Clasica implements ModoJuego {
     @Override
     public String getNombre() {
         return "Clásico";
+    }
+
+    @Override
+    public String obtenerNivelActual() {
+        return ruta + "FLOOR_" + nivel + ".txt";
+    }
+
+    @Override
+    public String obtenerSiguienteNivel() {
+        return ruta + "FLOOR_" + ++nivel + ".txt";
     }
 }

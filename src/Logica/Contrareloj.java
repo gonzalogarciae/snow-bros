@@ -4,6 +4,10 @@ public class Contrareloj implements ModoJuego {
     
     private static final int TIEMPO_INICIAL = 180; // 3 minutos en segundos
     private int tiempoRestante; // EL TIEMPO PERTENECE AL MODO, NO AL JUGADOR
+
+
+    private int nivel = 0;
+    private String ruta = "src/Parser/CONTRARELOJ/";
     
     @Override
     public void inicializar(Jugador jugador) {
@@ -40,5 +44,16 @@ public class Contrareloj implements ModoJuego {
     @Override
     public String getNombre() {
         return "Contrareloj";
+    }
+
+
+    @Override
+    public String obtenerNivelActual() {
+        return ruta + "FLOOR_" + nivel + ".txt";
+    }
+
+    @Override
+    public String obtenerSiguienteNivel() {
+        return ruta + "FLOOR_" + ++nivel + ".txt";
     }
 }
