@@ -287,6 +287,13 @@ public class Juego implements ControladorJuego{
       }
    }
 
+   public void jugadorParaArriba() {
+      nivelActual.getJugador().arriba();
+      //if(nivelActual.getJugador().estaEnEscalera())
+         //subirEscalera
+      //nivelActual.getJugador().saltar();
+   }
+
    
    public void saltarJugador() {
       nivelActual.getJugador().saltar();
