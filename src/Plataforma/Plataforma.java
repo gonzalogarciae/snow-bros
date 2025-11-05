@@ -29,8 +29,9 @@ public abstract class Plataforma extends Entidad implements Visitor{
         this.distanciaAlPiso = distanciaAlPiso;
         hitbox = new HitBox(posicionX, posicionY + distanciaAlPiso, 25, 5);
     }
-     public boolean debeSerEliminada() {
-        return false; // Por defecto, las plataformas no se eliminan
+    
+    public boolean debeSerEliminada() {
+        return false; 
     }
 
     public void mover() {

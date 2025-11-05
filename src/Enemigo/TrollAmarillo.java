@@ -1,7 +1,6 @@
 package Enemigo;
 
 import Fabricas.Sprites;
-import Grafica.ConstantesTeclado;
 import Logica.HitBox;
 import Logica.Jugador;
 import Proyectil.ProyectilDeNieve;
@@ -12,9 +11,6 @@ public class TrollAmarillo extends CongelableVisitable {
     protected int distanciaAlPiso;
     protected int puntajeEmpujado = 300;
     protected int puntajeCongelado = 500;
-     protected long tiempoUltimaColisionEnemigo = 0;
-    protected long tiempoEntreColisionesEnemigos = 500;
-
 
     public TrollAmarillo(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
@@ -50,27 +46,25 @@ public class TrollAmarillo extends CongelableVisitable {
     public void accept(Visitor c){
         c.visit(this);
     }
-  public void visit(RanaDeFuego r){
-           System.out.println("DemonioRojo colisionó con RanaDeFuego");
-     
-    if (puedeColisionarConEnemigo()) {
-        cambiarDireccion();
-        r.cambiarDireccion();
-        posicionX += 5;
-        tiempoUltimaColisionEnemigo = System.currentTimeMillis();
-    }
+        
+    public void visit(RanaDeFuego r){
+        if (puedeColisionarConEnemigo()) {
+            cambiarDireccion();
+            r.cambiarDireccion();
+            posicionX += 5;
+            tiempoUltimaColisionEnemigo = System.currentTimeMillis();
+        }
     }
 
     public void visit(TrollAmarillo t){
-           System.out.println("DemonioRojo colisionó con RanaDeFuego");
         if (this == t) return; 
         if (this.posicionX <= t.posicionX && puedeColisionarConEnemigo()) {
-        cambiarDireccion();
-        t.cambiarDireccion();
-        posicionX -= 3;
-        t.posicionX += 3;
-        tiempoUltimaColisionEnemigo = System.currentTimeMillis();
-     }
+            cambiarDireccion();
+            t.cambiarDireccion();
+            posicionX -= 3;
+            t.posicionX += 3;
+            tiempoUltimaColisionEnemigo = System.currentTimeMillis();
+        }
     }
 
     public void visit(DemonioRojo d){
@@ -100,9 +94,6 @@ public class TrollAmarillo extends CongelableVisitable {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'visit'");
     }
-     protected boolean puedeColisionarConEnemigo() {
-      long ahora = System.currentTimeMillis();
-      return (ahora - tiempoUltimaColisionEnemigo) >= tiempoEntreColisionesEnemigos;
-   }
+
 
 }

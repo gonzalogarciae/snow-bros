@@ -22,6 +22,8 @@ public abstract class Enemigo extends Entidad implements Visitor{
     protected boolean congelado = false;
     protected int direccionEnY;
     protected int direccionEnX;
+    protected long tiempoUltimaColisionEnemigo;
+    protected long tiempoEntreColisionesEnemigos;
     
     public Enemigo(Sprites sprites, int posicionX, int posicionY){
        super(sprites, posicionX, posicionY);
@@ -32,6 +34,8 @@ public abstract class Enemigo extends Entidad implements Visitor{
         this.contadorCambioDireccion = 0;
         this.intervaloAleatorio = random.nextInt(200) + 100;
         direccionEnY = 1;
+        this.tiempoEntreColisionesEnemigos = 500;
+        this.tiempoUltimaColisionEnemigo = 0;
     }
 
     public void setPosicionX(int p){
@@ -156,5 +160,10 @@ public abstract class Enemigo extends Entidad implements Visitor{
                 disparosRecibidos = 0;   
             }
         }
+    }
+
+    protected boolean puedeColisionarConEnemigo() {
+        long ahora = System.currentTimeMillis();
+        return (ahora - tiempoUltimaColisionEnemigo) >= tiempoEntreColisionesEnemigos;
     }
 }

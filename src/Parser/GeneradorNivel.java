@@ -92,8 +92,6 @@ public class GeneradorNivel {
 
                         nivel.agregarPlataforma(fabricaEntidades.getPlataformaEstatica(baseWorldX, worldY, tipoPlat));
 
-                        //System.out.println("[DEBUG] Plataforma " + tipoPlat +
-                                //" generada en " + baseWorldX + ", " + worldY + ")");
                         break;
                     }
 

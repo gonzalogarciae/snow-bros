@@ -19,13 +19,6 @@ public class Calabaza extends CongelableVisitable {
         hitbox = new HitBox(posicionX, posicionY, 50, 100); 
     }
 
-    public void visit(Jugador jugador) {
-        if(!jugador.esInvencible()){
-            jugador.setVidas(-1);
-            jugador.respawn();
-        }
-    }
-
     public int getPuntajeCongelado(){
         return puntajeCongelado;
     }
@@ -55,6 +48,13 @@ public class Calabaza extends CongelableVisitable {
         this.misSprites.setEstadoActual(direccionEnX);
         hitbox.actualizar(getPosicionX(), getPosicionY());
         notificarObservers();
+        }
+    }
+
+    public void visit(Jugador jugador) {
+        if(!jugador.esInvencible()){
+            jugador.setVidas(-1);
+            jugador.respawn();
         }
     }
 
@@ -108,11 +108,6 @@ public class Calabaza extends CongelableVisitable {
         //hacer
     }
     
-    protected boolean puedeColisionarConEnemigo() {
-      long ahora = System.currentTimeMillis();
-      return (ahora - tiempoUltimaColisionEnemigo) >= tiempoEntreColisionesEnemigos;
-    }
-
     @Override
     public void visit(RanaDeFuego r) {  
     }
