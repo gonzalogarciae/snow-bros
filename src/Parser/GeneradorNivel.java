@@ -72,6 +72,7 @@ public class GeneradorNivel {
                 // coordenadas x sin las los | (limites de la pantalla)
                 int baseWorldX = (x - 1) * TILE_SIZE; 
                 int worldY = (lineas.size() - 1 - y) * TILE_SIZE;
+                int puntaje=0;
 
                 switch (c) {
                     case '-': {
@@ -156,7 +157,10 @@ public class GeneradorNivel {
                     case 'X':
                         nivel.agregarObstaculo(fabricaEntidades.getParedDestructible(baseWorldX, worldY));
                         break;
-                        
+                     case'Q':
+                        nivel.agregarPlataforma(fabricaEntidades.getPlataformaQuebradiza(baseWorldX,worldY,puntaje));
+                        break;
+   
                     default:
                     break;
                 }

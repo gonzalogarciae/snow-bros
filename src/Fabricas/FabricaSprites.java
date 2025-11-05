@@ -180,7 +180,7 @@ public abstract class FabricaSprites {
     }
 
      public Sprites getPlataformaQuebradiza() {
-        return new Sprites( getMapeoEstadoImagenHardcoding ("plataforma_quebradiza.png"), 0);
+        return new Sprites( getMapeoEstadoImagenHardcoding ("plataforma_quebradiza.jpeg"), 0);
     }
 
      public Sprites getProyectilDeNieve() {

@@ -200,14 +200,24 @@ public class Juego implements ControladorJuego{
          }
       }
 
-      for (Plataforma plataforma : new ArrayList<>(nivelActual.getPlataformas())) {
-         if (jugador.getHitBox().colisionaCon(plataforma.getHitBox())) {
-               jugador.accept(plataforma);
-         }
-      }
+   List<Plataforma> todasLasPlataformas = new ArrayList<>(nivelActual.getPlataformas());
+    for (Plataforma plataforma : todasLasPlataformas) {
+        if (plataforma.debeSerEliminada()) {
+            nivelActual.eliminarPlataforma(plataforma);
+            System.out.println(">>> PLATAFORMA ROTA ELIMINADA <<<");
+        }
+    }
+    
+    // DESPUÉS: Procesar colisiones solo con plataformas NO rotas
+    for (Plataforma plataforma : new ArrayList<>(nivelActual.getPlataformas())) {
+        if (jugador.getHitBox().colisionaCon(plataforma.getHitBox())) {
+            plataforma.visit(jugador);
+        }
+    }
 
-      if (!jugador.enSuperficieChequeo)
-         jugador.enSuelo = false;
+    if (!jugador.enSuperficieChequeo) {
+        jugador.enSuelo = false;
+    }
 
       for (Enemigo enemigo : new ArrayList<>(nivelActual.getEnemigos())) {
          if (jugador.getHitBox().colisionaCon(enemigo.getHitBox())) {

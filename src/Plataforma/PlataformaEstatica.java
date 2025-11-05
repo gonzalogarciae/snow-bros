@@ -2,6 +2,7 @@ package Plataforma;
 
 import Enemigo.*;
 import Fabricas.Sprites;
+import Logica.HitBox;
 import Logica.Jugador;
 import Proyectil.ProyectilDeNieve;
 
@@ -9,6 +10,7 @@ public class PlataformaEstatica extends Plataforma{
 
     public PlataformaEstatica(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
+        hitbox = new HitBox(posicionX, posicionY + distanciaAlPiso, 25, 5);
     }
    
     public void visit(Jugador j){

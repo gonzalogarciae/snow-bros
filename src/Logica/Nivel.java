@@ -108,7 +108,15 @@ public class Nivel {
         }
         proyectiles.remove(proyectil);
     }
-
+      public void eliminarPlataforma(Plataforma plataforma){
+        plataforma.getHitBox().eliminar();
+        for (Observer observer : plataforma.getObservers()){
+            
+            observer.eliminarComponenteVisual(); 
+            plataforma.removerObserver(observer);
+        }
+        proyectiles.remove(plataforma);
+    }
     public void eliminarEnemigo(Enemigo enemigo){
         enemigo.getHitBox().eliminar();
         for (Observer observer : enemigo.getObservers()){

@@ -20,7 +20,7 @@ public abstract class Plataforma extends Entidad implements Visitor{
         distanciaAlPiso = 70;
         distanciaPared=-1;
         distanciaTecho=-1;
-        hitbox = new HitBox(posicionX, posicionY + distanciaAlPiso, 25, 5);
+        //hitbox = new HitBox(posicionX, posicionY + distanciaAlPiso, 25, 5);
     }
     
     
@@ -28,6 +28,9 @@ public abstract class Plataforma extends Entidad implements Visitor{
         super(sprites, posicionX, posicionY);
         this.distanciaAlPiso = distanciaAlPiso;
         hitbox = new HitBox(posicionX, posicionY + distanciaAlPiso, 25, 5);
+    }
+     public boolean debeSerEliminada() {
+        return false; // Por defecto, las plataformas no se eliminan
     }
 
     public void mover() {
