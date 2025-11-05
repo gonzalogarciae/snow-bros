@@ -10,8 +10,6 @@ public class Fantasma extends Enemigo {
     protected int distanciaAlPiso;
     protected int puntajeEmpujado = 0;
     protected int puntajeCongelado = 0;
-    protected long tiempoUltimaColisionEnemigo = 0;
-    protected long tiempoEntreColisionesEnemigos = 500;
 
 
     public Fantasma(Sprites sprites, int posicionX, int posicionY){
@@ -109,11 +107,5 @@ public class Fantasma extends Enemigo {
     public void visit(ProyectilDeNieve b) {
         // TODO 
     }
-
-    protected boolean puedeColisionarConEnemigo() {
-        long ahora = System.currentTimeMillis();
-        return (ahora - tiempoUltimaColisionEnemigo) >= tiempoEntreColisionesEnemigos;
-    }
-
 
 }

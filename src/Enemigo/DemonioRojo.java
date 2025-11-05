@@ -1,7 +1,6 @@
 package Enemigo;
 
 import Fabricas.Sprites;
-import Grafica.ConstantesTeclado;
 import Logica.*;
 import Proyectil.ProyectilDeNieve;
 import Visitor.Visitor;
@@ -10,10 +9,7 @@ public class DemonioRojo extends CongelableVisitable {
     protected int distanciaAlPiso;
     protected int puntajeEmpujado = 150;
     protected int puntajeCongelado = 300;
-     protected long tiempoUltimaColisionEnemigo = 0;
-    protected long tiempoEntreColisionesEnemigos = 500;
 
-    
     public DemonioRojo(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
         distanciaAlPiso=12;
@@ -67,8 +63,7 @@ public class DemonioRojo extends CongelableVisitable {
         } 
     }
 
- public void visit(RanaDeFuego r){
-   
+    public void visit(RanaDeFuego r){
     }
 
     public void visit(TrollAmarillo t){
@@ -80,24 +75,23 @@ public class DemonioRojo extends CongelableVisitable {
     }
 
     public void visit(DemonioRojo d){
-          System.out.println("DemonioRojo colisionó con RanaDeFuego");
-    if (this == d) 
-        return; 
-    if (this.posicionX <= d.posicionX && puedeColisionarConEnemigo()) {
-        cambiarDireccion();
-        d.cambiarDireccion();
-        posicionX -= 3;
-        d.posicionX += 3;
-        tiempoUltimaColisionEnemigo = System.currentTimeMillis();
+        if (this == d) 
+            return; 
+        if (this.posicionX <= d.posicionX && puedeColisionarConEnemigo()) {
+            cambiarDireccion();
+            d.cambiarDireccion();
+            posicionX -= 3;
+            d.posicionX += 3;
+            tiempoUltimaColisionEnemigo = System.currentTimeMillis();
+        }
     }
-}
 
     public void visit(Fantasma f){
-     if (puedeColisionarConEnemigo()) {
-        cambiarDireccion();
-        f.cambiarDireccion();
-        tiempoUltimaColisionEnemigo = System.currentTimeMillis();
-    }
+        if (puedeColisionarConEnemigo()) {
+            cambiarDireccion();
+            f.cambiarDireccion();
+            tiempoUltimaColisionEnemigo = System.currentTimeMillis();
+        }
     }
 
     public void visit(Calabaza c){
@@ -125,9 +119,5 @@ public class DemonioRojo extends CongelableVisitable {
         c.visit(this);
     }
 
-    protected boolean puedeColisionarConEnemigo() {
-      long ahora = System.currentTimeMillis();
-      return (ahora - tiempoUltimaColisionEnemigo) >= tiempoEntreColisionesEnemigos;
-   }
     
 }

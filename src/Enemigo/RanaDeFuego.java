@@ -1,6 +1,5 @@
 package Enemigo;
 import Fabricas.*;
-import Grafica.ConstantesTeclado;
 import Logica.HitBox;
 import Logica.Juego;
 import Logica.Jugador;
@@ -14,8 +13,6 @@ public class RanaDeFuego extends CongelableVisitable {
     protected int puntajeCongelado = 300;
     protected int contadorDisparo = 0;
     protected int frecuenciaDisparo = 180; 
-    protected long tiempoUltimaColisionEnemigo = 0;
-    protected long tiempoEntreColisionesEnemigos = 500;
     
     public RanaDeFuego(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
@@ -148,11 +145,6 @@ public class RanaDeFuego extends CongelableVisitable {
     @Override
     public void visit(Kamakichi k) {
         throw new UnsupportedOperationException("Unimplemented method 'visit'");
-    }
-
-    protected boolean puedeColisionarConEnemigo() {
-        long ahora = System.currentTimeMillis();
-        return (ahora - tiempoUltimaColisionEnemigo) >= tiempoEntreColisionesEnemigos;
     }
 
 }

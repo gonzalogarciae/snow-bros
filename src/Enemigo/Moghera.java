@@ -40,7 +40,6 @@ public class Moghera extends Jefe {
 
     @Override
     public void visit(DemonioRojo d) {
-        // TODO Auto-generated method stub
         
     }
 
