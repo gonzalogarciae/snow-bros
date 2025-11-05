@@ -15,36 +15,29 @@ public class PlataformaEstatica extends Plataforma{
    
     public void visit(Jugador j){
         if(j.isEstaCayendo()){
-            int jugadorPosY = j.getPosicionY();
-            //System.out.println("jugador aterrizo con pies en " + j.getPosicionY() + " con superficie de plataforma en " + getYSuperficie());
             j.aterrizoEnSuperficie();
-           
-          j.setEnSuperficieChequeo(true);
+            j.setEnSuperficieChequeo(true);
         }
        else
        {
-            //System.out.println("chequeando posicion del jugador de los pieces en " + j.getPosicionjugadorPiesY() + " con superficie de plataforma en " + getYSuperficie());
-            //int jugadorPosY = j.getPosicionjugadorPiesY();
             int jugadorPosY = j.getPosicionY();
             if(jugadorPosY <= getYSuperficie() + 20 )
                 if(jugadorPosY >= getYSuperficie() - 20  ){
-                //j.enSuperficieChequeo = true;
-                j.setEnSuperficieChequeo(true);
+                    j.setEnSuperficieChequeo(true);
                     if (j.getVelocidadY() != 0) {  
                         return;
                     }
                 }
                
-                
             int jugadorPosX = j.getPosicionX();
             int mitadAnchoJugador = j.getHitBox().getAncho() / 2;
             int margen =5 ; // margen lateral
 
             int paredIzquierda = getXSuperficieParedIzquierda();
-            int paredDerecha = getXSuperficieParedDerecha();//getHitBox().getX() + (getHitBox().getAncho() / 2);
+            int paredDerecha = getXSuperficieParedDerecha();
 
             //  Pared izquierda 
-            if (j.estadoDireccion.getDireccion() > 0) { // moviéndose a la derecha
+            if (j.estadoDireccion.getDireccion() > 0) { 
                 int bordeDerechoJugador = jugadorPosX + mitadAnchoJugador;
                 if (bordeDerechoJugador >= paredIzquierda-margen &&
                     jugadorPosX < paredIzquierda) {
@@ -54,8 +47,6 @@ public class PlataformaEstatica extends Plataforma{
                     j.setPosicionX(paredIzquierda - mitadAnchoJugador - 1);
                     j.getHitBox().actualizar(j.getPosicionX(), j.getPosicionY());
                     j.bloqueadoPorParedIzquierda();
-                    System.out.println(" BLOQUEADO izquierda | pared=" + paredIzquierda + " | jugadorX=" + j.getPosicionX());
-                    //System.out.println("direcion +" + j.setDireccion(0));
                     return;
                 }
             }
@@ -64,7 +55,7 @@ public class PlataformaEstatica extends Plataforma{
             if (j.estadoDireccion.getDireccion() < 0) { // Moviéndose a la izquierda
                 int bordeIzquierdoJugador = jugadorPosX - mitadAnchoJugador;
 
-                if (bordeIzquierdoJugador < paredDerecha && jugadorPosX > paredDerecha) { // Ya atravesó
+                if (bordeIzquierdoJugador < paredDerecha && jugadorPosX > paredDerecha) { 
                     j.setPosicionX(paredDerecha + mitadAnchoJugador + 1);
                     j.getHitBox().actualizar(j.getPosicionX(), j.getPosicionY());
                     j.bloqueadoPorParedDerecha();
@@ -72,25 +63,21 @@ public class PlataformaEstatica extends Plataforma{
                 }
             }
             //colision con techo
-            if(j.getVelocidadY() > 0) {  // Si está subiendo
+            if(j.getVelocidadY() > 0) {  
        
               int mitadAltoJugador = j.getHitBox().getAlto() / 2;
               int jugadorCabezaY = jugadorPosY + mitadAltoJugador;
               int techoY = getYSuperficieTecho(); 
         
-              // Si la cabeza choca con el techo
                if (jugadorCabezaY >= techoY - 5) {
                j.setPosicionY(techoY );
-               //j.setPosicionY(techoY - mitadAltoJugador - 1);
-               j.setVelocidadY(0); // Lo hacemos caer inmediatamente
+               j.setVelocidadY(0); 
                j.setEnSuperficieChequeo(false);
                System.out.println("[TECHO] Chocó con techo en Y=" + j.getPosicionY());
                  return;
-               }
-           }
-           
+                }
+            }
         } 
-     
     }
 
     @Override

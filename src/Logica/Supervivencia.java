@@ -9,7 +9,7 @@ public class Supervivencia implements ModoJuego {
     
     @Override
     public void inicializar(Jugador jugador) {
-        jugador.setVidas(1); // ¡UNA SOLA VIDA!
+        jugador.setVidas(1); 
         jugador.setPuntaje(0);
         System.out.println("[MODO SUPERVIVENCIA] Inicializado - 1 vida, objetivo: " + PUNTAJE_OBJETIVO);
     }
@@ -26,7 +26,7 @@ public class Supervivencia implements ModoJuego {
     
     @Override
     public boolean verificarCondicionDerrota(Jugador jugador) {
-        return !jugador.estaVivo(); // Sin segundas oportunidades
+        return !jugador.estaVivo(); 
     }
     
     @Override

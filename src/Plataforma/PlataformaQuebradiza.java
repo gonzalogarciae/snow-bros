@@ -3,10 +3,8 @@ package Plataforma;
 
 import Enemigo.*;
 import Fabricas.Sprites;
-import Grafica.GUI;
 import Logica.HitBox;
 import Logica.Jugador;
-import Logica.Nivel;
 import Proyectil.ProyectilDeNieve;
 
 public class PlataformaQuebradiza extends Plataforma {
@@ -14,8 +12,8 @@ public class PlataformaQuebradiza extends Plataforma {
     protected int puntaje = 300;
     protected boolean rota = false;
     protected boolean estaUsada = false;
-    private int contadorFrames = 0;
-    private static final int FRAMES_ANTES_DE_ROMPER = 60; // ~1 segundo a 60fps
+    protected int contadorFrames = 0;
+    private static final int FRAMES_ANTES_DE_ROMPER = 60; 
 
     public PlataformaQuebradiza(Sprites sprites, int posicionX, int posicionY) {
         super(sprites, posicionX, posicionY);
@@ -51,7 +49,7 @@ public class PlataformaQuebradiza extends Plataforma {
                         if (contadorFrames >= FRAMES_ANTES_DE_ROMPER) {
                             System.out.println("  *** ROMPIENDO POR TIEMPO ***");
                             rota = true;
-                            return; // Salir inmediatamente
+                            return; 
                         }
                     }
                     

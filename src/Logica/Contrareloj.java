@@ -19,7 +19,6 @@ public class Contrareloj implements ModoJuego {
     
     @Override
     public void actualizar(int deltaMs) {
-        // Decrementar tiempo cada segundo
         if (tiempoRestante > 0) {
             tiempoRestante--;
             System.out.println("[CONTRARELOJ] Tiempo restante: " + tiempoRestante + "s");
@@ -28,7 +27,7 @@ public class Contrareloj implements ModoJuego {
     
     @Override
     public boolean verificarCondicionVictoria(Jugador jugador) {
-        return false; // Implementar cuando tengas meta
+        return false; 
     }
     
     @Override
