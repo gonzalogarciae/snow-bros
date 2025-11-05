@@ -33,6 +33,9 @@ public class DemonioRojo extends CongelableVisitable {
     }
 
     public void mover(){
+        if (detenido) {
+            return; // Salir sin hacer nada
+        }
         if(!detenido){
             contadorCambioDireccion++;
             if (contadorCambioDireccion >= intervaloAleatorio) {
