@@ -74,6 +74,7 @@ public class Nivel {
     }
 
     public void agregarPowerUp(PowerUp powerUp) {
+        powerUp.setNivel(this); // ← asigna el nivel actual
         powerUps.add(powerUp);
     }
 
