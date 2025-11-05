@@ -168,6 +168,22 @@ public class Juego implements ControladorJuego{
       System.out.println("[JUEGO] BolaDeFuego creada en: (" + bola.getPosicionX() + ", " + bola.getPosicionY() + ")");
    }
 
+   public void lanzarBomba(Enemigo enemigo, int direccion) {
+      System.out.println("[JUEGO] lanzarBolaDeFuego llamado - Enemigo: " + enemigo.getClass().getSimpleName() + " Dirección: " + direccion);
+      Bomba bomba = fabricaEntidades.getBomba(
+         enemigo.getPosicionX() + (direccion * 30), 
+         enemigo.getPosicionY()
+      );
+      
+      bomba.setDireccion(direccion);  
+      bomba.setNivel(nivelActual);
+      nivelActual.getProyectiles().add(bomba);      
+      Observer observer = controladorGrafica.registrarEntidad(bomba);
+      bomba.registrarObserver(observer);
+      GestorSonidos.getInstancia().reproducir("bolaDeFuego");
+      System.out.println("[JUEGO] Bomba creada en: (" + bomba.getPosicionX() + ", " + bomba.getPosicionY() + ")");
+   }
+
    public void moverJugador(){
       if (nivelActual == null || nivelActual.getJugador() == null) {
         return;

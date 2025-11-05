@@ -92,34 +92,7 @@ public abstract class Proyectil extends Entidad implements Visitor{
     public boolean debeEliminarse() {
         return eliminado; 
     }
-
-    // [public void mover() {
-       
-    //     contadorCambioDireccion++;
-        
-    //     if (contadorCambioDireccion >= intervaloAleatorio) {
-    //         if (random.nextDouble() < 0.3) {
-    //             cambiarDireccion();
-    //         }
-    //         contadorCambioDireccion = 0;
-    //         intervaloAleatorio = random.nextInt(200) + 100;
-    //     }
-        
-    //     if (direccion == -1) {
-    //         moverIzquierda();
-    //     } else {
-    //         moverDerecha();
-    //     }
-        
-    //     if (direccion != direccionAnterior) {
-    //         direccionAnterior = direccion;
-    //     }
-        
-    //     hitbox.actualizar(posicionX, posicionY);
-    //     notificarObservers();
-    // }
-
-    
+ 
     public void mover() {
         if (esEmpujable && direccionEmpuje != 0) {
             if (direccionEmpuje == 1) {

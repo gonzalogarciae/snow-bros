@@ -17,8 +17,11 @@ public class Bomba extends Proyectil{
 
     @Override
     public void visit(Jugador j) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+         if (!eliminado) {
+            j.setVidas(-3);
+            j.respawn();
+            marcarParaEliminacion();
+        }
     }
 
     @Override
@@ -59,8 +62,7 @@ public class Bomba extends Proyectil{
 
     @Override
     public void visit(Kamakichi k) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        
     }
 
     @Override

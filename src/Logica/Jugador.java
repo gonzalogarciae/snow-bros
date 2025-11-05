@@ -35,6 +35,7 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     protected int tiempoInvencibilidad = 0;
     protected boolean vivo = true;
     protected int tiempoEfectoVelocidad = 0;
+    protected boolean subiendoEscalera=false;
     protected boolean enEscalera=false;
     
     public Jugador(Sprites sprites, int posicionX, int posicionY){
@@ -231,19 +232,23 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
        else
           subirEscalera();
     }
-    public boolean setEnEscalera(boolean enEscalera){
-        return enEscalera=true;
+
+    public void setEnEscalera(boolean b){
+        enEscalera=b;
     }
+
     public boolean isEscalera(){
         return enEscalera;
     }
+
     public void subirEscalera(){
-        enEscalera=true;
-        velocidadY=0;
-        enSuelo=false;
-        estaCayendo=false;
-        
+
+       System.out.println("subiendo escalera");
+        subiendoEscalera = true;
+        int nuevaY = getPosicionY() - velocidadY;
+        setPosicionY(nuevaY);
     }
+
     public void saltar() {
         if (enSuelo) {
             velocidadY = ConstantesJugador.FUERZA_SALTO;
@@ -263,8 +268,10 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     }
   
     public void actualizarFisica() {
+       if(subiendoEscalera) return;
         if(enSuelo) return;
-            velocidadY += ConstantesJugador.GRAVEDAD;
+
+        velocidadY += ConstantesJugador.GRAVEDAD;
 
         if(velocidadY < 0) 
             estaCayendo=true;
