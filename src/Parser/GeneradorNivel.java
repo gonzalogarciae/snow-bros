@@ -126,6 +126,7 @@ public class GeneradorNivel {
                         break;
                     case 'Z':
                         nivel.agregarPlataforma(fabricaEntidades.getPlataformaMovil(baseWorldX, worldY));
+                        break;
                     case '1':
                         nivel.agregarPowerUp(fabricaEntidades.getPocionAzul(baseWorldX, worldY));
                         break;

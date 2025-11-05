@@ -82,15 +82,20 @@ public class Juego implements ControladorJuego{
       controladorGrafica.mostrarPantallaGameOver();
    }
 
-   public void cabiarEstiloJuego(int estilo) {
+   public void cambiarEstiloJuego(int estilo) {
+      
       FabricaSprites fabricaSprites;
       if (estilo == 2) {
          fabricaSprites = new SpritesAlternativos();
+         System.out.println("[DEBUG] Creando SpritesAlternativos");
       } else {
          fabricaSprites = new SpritesOriginales();
+         System.out.println("[DEBUG] Creando SpritesOriginales");
       }
+      
       fabricaEntidades = new FabricaEntidades(fabricaSprites);
-
+     
+      
    }
 
     public void cambiarModoJuego(int modo) {

@@ -79,7 +79,7 @@ public class PanelPantallaPrincipal extends PanelVista {
 	protected void registrarOyenteBotonModoOriginal() {
 		botonOriginal.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				controladorVistas.setModoJuego(1);
+				controladorVistas.setEstiloDeJuego(1);
                 controladorVistas.accionarPantallaModoJuego();
 
 			}
@@ -97,7 +97,7 @@ public class PanelPantallaPrincipal extends PanelVista {
 	protected void registrarOyenteBotonModoAlternativo() {
 		botonAlternativo.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				controladorVistas.setModoJuego(2);
+				controladorVistas.setEstiloDeJuego(2);
                 controladorVistas.accionarPantallaModoJuego();
 
 			}
