@@ -8,8 +8,6 @@ import Proyectil.ProyectilDeNieve;
 import Visitor.Visitor;
 
 public class Kamakichi extends Jefe {
-    protected int contadorDisparo=0;
-    protected int frecuenciaDisparo= 100;
     
     public Kamakichi(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
