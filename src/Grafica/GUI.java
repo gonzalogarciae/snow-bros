@@ -62,7 +62,7 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 						controladorJuego.cambiarDireccionJugador(ConstantesTeclado.DERECHA);
 						break;
 					case KeyEvent.VK_W:
-						controladorJuego.jugadorParaArriba();
+						controladorJuego.jugadorArriba();
 						break;
 					//case KeyEvent.VK_S:
 						//System.out.println("Bajando escalera");

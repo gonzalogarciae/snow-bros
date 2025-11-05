@@ -10,6 +10,7 @@ public interface ControladorJuego {
     //public void subirEscalera();
     //public void bajarEscalera();
     //public void detenerMovimientoVertical();
+    public void jugadorArriba();
 
 }
 

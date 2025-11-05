@@ -15,7 +15,12 @@ public class Escalera extends Obstaculo{
 
     @Override
     public void visit(Jugador j) {
-        
+      j.setEnEscalera(true);
+        if(j.isEscalera()){
+            System.out.println("detectamos la escalera");
+            j.subirEscalera();
+
+        }
     }
 
     @Override
