@@ -1,6 +1,7 @@
 package Enemigo;
 
 import Fabricas.Sprites;
+import Logica.ConstantesJugador;
 import Logica.HitBox;
 import Logica.Jugador;
 import Proyectil.ProyectilDeNieve;
@@ -11,27 +12,43 @@ public class TrollAmarillo extends CongelableVisitable {
     protected int distanciaAlPiso;
     protected int puntajeEmpujado = 300;
     protected int puntajeCongelado = 500;
+    
 
     public TrollAmarillo(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
         distanciaAlPiso=20;
+        velocidad = 2;
+        enSuelo = false;
+        estaCayendo = true;
         hitbox = new HitBox(posicionX, posicionY, 98, 71); 
     }
 
-    public int getDistanciaAlPiso(){
-        return distanciaAlPiso;
-    }
+    @Override
+    public void mover() {
+        if (detenido) return;
 
-    public int getPosicionY(){
-        return posicionY+distanciaAlPiso;
-    }
+        setEnSuelo(false);         
+        actualizarFisica();        
 
-    public int getPuntajeCongelado(){
-        return puntajeCongelado;
-    }
+        contadorCambioDireccion++;
+        if (contadorCambioDireccion >= intervaloAleatorio) {
+            if (random.nextDouble() < 0.3) {
+                cambiarDireccion();
+            }
+            contadorCambioDireccion = 0;
+            intervaloAleatorio = random.nextInt(200) + 100;
+        }
 
-    public int getPuntajeEmpujado(){
-        return puntajeEmpujado;
+        moverHorizontalmente();
+        moverVerticalmente();
+
+        if (direccionEnX != direccionAnterior) {
+            direccionAnterior = direccionEnX;
+        }
+
+        misSprites.setEstadoActual(direccionEnX);
+        hitbox.actualizar(getPosicionX(), getPosicionY());
+        notificarObservers();
     }
 
     @Override
@@ -121,6 +138,27 @@ public class TrollAmarillo extends CongelableVisitable {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'visit'");
     }
+
+    public int getDistanciaAlPiso(){
+        return distanciaAlPiso;
+    }
+
+    public int getPosicionY(){
+        return posicionY+distanciaAlPiso;
+    }
+
+    public int getPuntajeCongelado(){
+        return puntajeCongelado;
+    }
+
+    public int getPuntajeEmpujado(){
+        return puntajeEmpujado;
+    }
+
+    public int getYBase() {
+        return posicionY + distanciaAlPiso;
+    }
+
 
 
 }

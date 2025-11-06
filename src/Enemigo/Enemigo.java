@@ -2,6 +2,7 @@ package Enemigo;
 
 import Fabricas.Sprites;
 import Grafica.ConstantesVistas;
+import Logica.ConstantesJugador;
 import Logica.Entidad;
 import Logica.Juego;
 import Logica.Nivel;
@@ -26,6 +27,12 @@ public abstract class Enemigo extends Entidad implements Visitor{
     protected long tiempoUltimaColisionEnemigo;
     protected long tiempoEntreColisionesEnemigos;
     protected Nivel nivel;
+    protected boolean enSuelo;
+    protected boolean subiendoEscalera= false;
+    protected boolean estaCayendo;
+    protected int velocidadX= 0;
+    protected int velocidadY= 0;
+    protected static final int GRAVEDAD_ENEMIGO = -1;
     
     public Enemigo(Sprites sprites, int posicionX, int posicionY){
        super(sprites, posicionX, posicionY);
@@ -60,6 +67,37 @@ public abstract class Enemigo extends Entidad implements Visitor{
         return posicionY;
     }
 
+    public void actualizarFisica() {
+         if (enSuelo)
+            return;
+        if (subiendoEscalera)
+        return;
+
+        System.out.println("se esta actualizando la fisica");
+        velocidadY += GRAVEDAD_ENEMIGO;
+
+        if (velocidadY < 0)
+            estaCayendo = true;
+        else
+            estaCayendo = false;
+
+        int nuevaY = getPosicionY() + velocidadY;
+        setPosicionY(nuevaY);
+    }
+
+    public void setVelocidadY(int v) {
+        velocidadY = v;
+    }
+
+    public void setEnSuelo(boolean s) {
+        enSuelo = s;
+    }
+
+    public void setEstaCayendo(boolean c) {
+        estaCayendo = c;
+    }
+
+
     public void cambiarDireccion(){
         direccionEnX = direccionEnX * -1; 
         direccionEnY = direccionEnY * -1;
@@ -79,6 +117,10 @@ public abstract class Enemigo extends Entidad implements Visitor{
 
     public int getPuntajeCongelado(){
         return puntajeCongelado;
+    }
+
+    public int getVelocidadY() {
+        return velocidadY;
     }
 
     public void verificarDisparo(Juego juego) {
@@ -171,5 +213,9 @@ public abstract class Enemigo extends Entidad implements Visitor{
     protected boolean puedeColisionarConEnemigo() {
         long ahora = System.currentTimeMillis();
         return (ahora - tiempoUltimaColisionEnemigo) >= tiempoEntreColisionesEnemigos;
+    }
+
+    public boolean enemigoEstaCayendo() {
+        return estaCayendo;
     }
 }

@@ -83,49 +83,63 @@ public class PlataformaEstatica extends Plataforma {
     @Override
     public void visit(RanaDeFuego r) {
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
     }
 
-    @Override
+
+   @Override
     public void visit(TrollAmarillo t) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        if (t.enemigoEstaCayendo()) {
+            int trollBaseY = t.getPosicionY();
+            int plataformaY = getYSuperficie();
+            int margenY = 10;
+
+            if (Math.abs(trollBaseY - plataformaY) <= margenY) {
+                int trollMitadAncho = t.getHitBox().getAncho() / 2;
+                int trollIzquierda = t.getPosicionX() - trollMitadAncho;
+                int trollDerecha = t.getPosicionX() + trollMitadAncho;
+
+                int paredIzquierda = getXSuperficieParedIzquierda();
+                int paredDerecha = getXSuperficieParedDerecha();
+
+                if (trollDerecha >= paredIzquierda && trollIzquierda <= paredDerecha) {
+                    t.setPosicionY(plataformaY - t.getDistanciaAlPiso());
+                    t.setVelocidadY(0);
+                    t.setEnSuelo(true);
+                    t.setEstaCayendo(false);
+                    t.getHitBox().actualizar(t.getPosicionX(), t.getPosicionY());
+                }
+            }
+        }
     }
 
     @Override
     public void visit(DemonioRojo d) {
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
     }
 
     @Override
     public void visit(Fantasma f) {
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
     }
 
     @Override
     public void visit(Calabaza c) {
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
     }
 
     @Override
     public void visit(Moghera m) {
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
     }
 
     @Override
     public void visit(Kamakichi k) {
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
     }
 
     @Override
     public void visit(ProyectilDeNieve b) {
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
     }
 
 }
