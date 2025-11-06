@@ -153,7 +153,7 @@ public abstract class FabricaSprites {
     }
 
      public Sprites getPlataformaMovil() {
-        return new Sprites( getMapeoEstadoImagenHardcoding ("plataforma_movil.jpeg"), 0);
+        return new Sprites( getMapeoEstadoImagenHardcoding ("plataforma_movil.png"), 0);
     }
 
      public Sprites getPlataformaEstatica() {

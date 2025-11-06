@@ -19,8 +19,8 @@ public class PlataformaMovil extends Plataforma{
         this.velocidad = 1;
         this.limiteIzquierdo = posicionX - 150;
         this.limiteDerecho = 0;
-        this.limiteDerecho = ConstantesVistas.PANEL_ANCHO - 150;
-        hitbox = new HitBox(posicionX, posicionY, 200,36);
+        this.limiteDerecho = ConstantesVistas.PANEL_ANCHO - 140;
+        hitbox = new HitBox(posicionX, posicionY, 44,10);
     }
 
     public int getDesplazamientoEnX(){
@@ -65,9 +65,10 @@ public class PlataformaMovil extends Plataforma{
             int jugadorPosY = j.getPosicionY();
             if (jugadorPosY <= getYSuperficie() + 25 && jugadorPosY >= getYSuperficie() - 25) {
                 j.setEnSuperficieChequeo(true);
+                j.setEnSuelo(true);
                 j.setPosicionX(j.getPosicionX() + getDesplazamientoEnX());
                 j.getHitBox().actualizar(j.getPosicionX(), j.getPosicionY());
-            
+                
                 return;
             }
             colisionConTecho(j, jugadorPosY);

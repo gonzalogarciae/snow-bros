@@ -30,7 +30,7 @@ public class Moghera extends Jefe {
                 direccionAnterior = direccionEnX;
             }
             
-            this.misSprites.setEstadoActual(direccionEnX);
+            this.misSprites.setEstadoActual(0);
             hitbox.actualizar(getPosicionX(), getPosicionY());
             notificarObservers();
             contarDisparosLanzados();
