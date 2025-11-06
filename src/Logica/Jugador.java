@@ -1,4 +1,5 @@
 package Logica;
+
 import EstadoDireccion.EstadoDireccion;
 import Fabricas.Sprites;
 import Grafica.ConstantesTeclado;
@@ -6,116 +7,119 @@ import Sonido.GestorSonidos;
 import Visitor.Visitable;
 import Visitor.Visitor;
 
-public class Jugador extends Entidad implements EntidadJugador,Visitable{
-   
+public class Jugador extends Entidad implements EntidadJugador, Visitable {
+
     protected int nivel;
     protected int tiempoRestante;
     protected int vidas;
     protected int puntaje;
     protected int velocidad;
     protected boolean estaCorriendo = false;
-    public EstadoDireccion  estadoDireccion;
+    public EstadoDireccion estadoDireccion;
     protected boolean enSuelo;
     protected boolean estaCayendo;
     protected int velocidadY = 0;
-    protected int velocidadX=0;
-    protected int alto;
+    protected int velocidadX = 0;
     protected boolean ultimaDireccionDerecha = true;
     protected boolean enSuperficieChequeo = true;
-    protected boolean enParedChequeo=false;
+    protected boolean enParedChequeo = false;
     protected Integer posicionBloqueadaX = null;
     protected boolean detenido = false;
     protected int tiempoDetenido = 0;
 
     protected int timerGeneral = 0;
-    //estos timers son temporales calculo, se podria usar un timer para todo los
-    //powerups o incluso colisiones con enemigos - Brian.
+    // estos timers son temporales calculo, se podria usar un timer para todo los
+    // powerups o incluso colisiones con enemigos - Brian.
     protected int danio = 1;
     protected boolean invencible = false;
     protected int tiempoInvencibilidad = 0;
     protected boolean vivo = true;
     protected int tiempoEfectoVelocidad = 0;
-    protected boolean subiendoEscalera=false;
-    protected boolean enEscalera=false;
-    private int topeEscaleraY = Integer.MIN_VALUE;
+    public boolean subiendoEscalera = false;
+    public boolean enEscalera = false;
+    public boolean bajarPorEscalera = false;
 
-    
-    public Jugador(Sprites sprites, int posicionX, int posicionY){
+    int pasoEscalera = 6; // movimiento vertical constante
+    private int topeEscaleraY = 0;
+    private int baseEscaleraY = 0;
+
+    public Jugador(Sprites sprites, int posicionX, int posicionY) {
         super(sprites, posicionX, posicionY);
         estadoDireccion = new EstadoDireccion(this);
         vidas = 3;
         puntaje = 0;
         velocidad = 3;
-        nivel = 1;              
+        nivel = 1;
         tiempoRestante = 300;
         enSuelo = false;
         estaCayendo = true;
         hitbox = new HitBox(posicionX, posicionY, 66, 84);
-        alto = posicionY - 100/2;
     }
 
-    public void setDireccion(int direccion){
+    public void setDireccion(int direccion) {
         if (this.estadoDireccion.getDireccion() != direccion) {
             posicionBloqueadaX = null;
             enParedChequeo = false;
         }
-       estadoDireccion.cambiarDireccion(direccion);
-       notificarObservers();
+        estadoDireccion.cambiarDireccion(direccion);
+        notificarObservers();
     }
 
     protected int getClaveRepresentandoEstado() {
-        int ret = 0;  
+        int ret = 0;
         int direccionHorizontal = estadoDireccion.getDireccion();
-        if (vidas==0) {
+        if (vidas == 0) {
             return ConstantesJugador.JUGADOR_MUERTO;
         }
-        if(direccionHorizontal == ConstantesTeclado.NEUTRAL){
-            if(ultimaDireccionDerecha)
+        if (direccionHorizontal == ConstantesTeclado.NEUTRAL) {
+            if (ultimaDireccionDerecha)
                 ret = ConstantesJugador.JUGADOR_PARADO_DERECHA;
             else
                 ret = ConstantesJugador.JUGADOR_PARADO_IZQUIERDA;
         }
-       
-        if(direccionHorizontal == ConstantesTeclado.DERECHA)
+
+        if (direccionHorizontal == ConstantesTeclado.DERECHA)
             ret = ConstantesJugador.JUGADOR_CAMINAR_DERECHA;
 
-        if(direccionHorizontal == ConstantesTeclado.IZQUIERDA)
+        if (direccionHorizontal == ConstantesTeclado.IZQUIERDA)
             ret = ConstantesJugador.JUGADOR_CAMINAR_IZQUIERDA;
 
-        if(ret == ConstantesJugador.JUGADOR_CAMINAR_DERECHA)
+        if (ret == ConstantesJugador.JUGADOR_CAMINAR_DERECHA)
             ultimaDireccionDerecha = true;
         else {
-            if(ret == ConstantesJugador.JUGADOR_CAMINAR_IZQUIERDA )
+            if (ret == ConstantesJugador.JUGADOR_CAMINAR_IZQUIERDA)
                 ultimaDireccionDerecha = false;
         }
 
-        if(estaCorriendo){
-            ret = ultimaDireccionDerecha? ConstantesJugador.JUGADOR_CORRER_DERECHA : ConstantesJugador.JUGADOR_CORRER_IZQUIERDA;
+        if (estaCorriendo) {
+            ret = ultimaDireccionDerecha ? ConstantesJugador.JUGADOR_CORRER_DERECHA
+                    : ConstantesJugador.JUGADOR_CORRER_IZQUIERDA;
         }
-        
-        if(!enSuelo)
-            ret = ultimaDireccionDerecha? ConstantesJugador.JUGADOR_SALTAR_DERECHA : ConstantesJugador.JUGADOR_SALTAR_IZQUIERDA;
 
-        return ret;  
+        if (!enSuelo)
+            ret = ultimaDireccionDerecha ? ConstantesJugador.JUGADOR_SALTAR_DERECHA
+                    : ConstantesJugador.JUGADOR_SALTAR_IZQUIERDA;
+
+        return ret;
     }
 
     public boolean esInvencible() {
         return invencible;
     }
 
-    public void corriendo(int velocidad, int tiempo){
+    public void corriendo(int velocidad, int tiempo) {
         setVelocidad(velocidad, tiempo);
         estaCorriendo = true;
-        timerGeneral  = tiempo;
+        timerGeneral = tiempo;
     }
 
-    public void setEstaCorriendo(boolean corriendo){
+    public void setEstaCorriendo(boolean corriendo) {
         this.estaCorriendo = corriendo;
     }
-    
+
     public void setVelocidad(int velocidad, int tiempo) {
         this.velocidad = velocidad;
-       timerGeneral  = tiempo;
+        timerGeneral = tiempo;
     }
 
     public void decrementarTimerGeneral(int deltaMs) {
@@ -128,7 +132,7 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         actualizarInvencibilidad(deltaMs);
     }
 
-    public void actualizarTimerGeneral(int nuevoTiempoGeneral){
+    public void actualizarTimerGeneral(int nuevoTiempoGeneral) {
         resetEstados();
         timerGeneral = nuevoTiempoGeneral;
     }
@@ -140,18 +144,18 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         invencible = false;
     }
 
-    public void setVelocidadResbaladiza(int velocidad, int tiempo){
+    public void setVelocidadResbaladiza(int velocidad, int tiempo) {
         setVelocidad(velocidad, tiempo);
         timerGeneral = tiempo;
     }
 
-    public void setPuntaje(int puntaje){
+    public void setPuntaje(int puntaje) {
         this.puntaje += puntaje;
     }
 
-    public void setVidas(int cantidad){
-        vidas += cantidad; 
-        
+    public void setVidas(int cantidad) {
+        vidas += cantidad;
+
         if (vidas <= 0) {
             pierdePartida();
         }
@@ -186,7 +190,7 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
     public void setDanio(int danio) {
         this.danio = danio;
     }
-    
+
     public int getVidas() {
         return vidas;
     }
@@ -203,19 +207,19 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         return nivel;
     }
 
-    public int getDireccionDerecha(){
-        return ultimaDireccionDerecha ? 1 : 0 ;
+    public int getDireccionDerecha() {
+        return ultimaDireccionDerecha ? 1 : 0;
     }
 
     public int getDanio() {
         return danio;
     }
 
-    public int getPosicionjugadorPiesY(){
+    public int getPosicionjugadorPiesY() {
         return getPosicionY() - hitbox.getAlto() / 2;
     }
-    
-    public int getPosicionjugadorParedX(){
+
+    public int getPosicionjugadorParedX() {
         return getPosicionY() - hitbox.getAncho() / 2;
     }
 
@@ -223,111 +227,116 @@ public class Jugador extends Entidad implements EntidadJugador,Visitable{
         return velocidadY;
     }
 
-    public boolean enSuperficieChequeo(){
+    public boolean enSuperficieChequeo() {
         return enParedChequeo;
     }
-    public void setTopeEscaleraY(int y) {
-    this.topeEscaleraY = y;
-}
 
-     public void abajo()
-    {
-       if(!enEscalera)
-          saltar();
-       else
-          bajarEscalera();
-    }
-    public void arriba()
-    {
-       if(!enEscalera)
-          saltar();
-       else
-          subirEscalera();
+    public void abajo() {
+        if (enEscalera)
+            bajarEscalera();
     }
 
-    public void setEnEscalera(boolean b){
-        enEscalera=b;
+    public void arriba() {
+        if (!enEscalera)
+            saltar();
+        else
+            subirEscalera();
     }
 
-    public boolean isEscalera(){
+    public void setEnEscalera(int minimo, int maximo) {
+        enEscalera = true;
+        topeEscaleraY = maximo;
+        baseEscaleraY = minimo;
+    }
+
+    public boolean isEscalera() {
         return enEscalera;
     }
-public void subirEscalera() {
-    System.out.println("subiendo escalera");
-    subiendoEscalera = true;
 
-    int pasoEscalera = 4; // movimiento vertical constante
-    int nuevaY = getPosicionY() + pasoEscalera;
+    public void subirEscalera() {
+        subiendoEscalera = true;
+        bajarPorEscalera = true;
 
-    if (nuevaY >= topeEscaleraY) {
-        nuevaY = topeEscaleraY;
-        subiendoEscalera = false;
+        int nuevaY = getPosicionY() + pasoEscalera;
+
+        if (nuevaY >= topeEscaleraY) {
+
+            System.out.println("llego al tope");
+            nuevaY = topeEscaleraY;
+        }
+
+        setPosicionY(nuevaY);
+        System.out.println("posicion seteada " + nuevaY);
     }
 
-    setPosicionY(nuevaY);
-}
-public void bajarEscalera() {
-    System.out.println("subiendo escalera");
-    subiendoEscalera = true;
+    public void bajarEscalera() {
+        if (!bajarPorEscalera)
+            return;
+        System.out.println("bajando escalera");
+        subiendoEscalera = true;
 
-    int pasoEscalera = 6; // movimiento vertical constante
-    int nuevaY = getPosicionY() - pasoEscalera;
+        int nuevaY = getPosicionY() - pasoEscalera;
 
-    if (nuevaY <= topeEscaleraY) {
-        nuevaY = topeEscaleraY;
-        subiendoEscalera = false;
+        if (nuevaY <= baseEscaleraY) {
+
+            System.out.println("llego al minimo");
+            nuevaY = topeEscaleraY;
+        }
+
+        setPosicionY(nuevaY);
+        System.out.println("posicion seteada " + nuevaY);
     }
-
-    setPosicionY(nuevaY);
-}
-
 
     public void saltar() {
         if (enSuelo) {
             velocidadY = ConstantesJugador.FUERZA_SALTO;
             enSuelo = false;
             GestorSonidos.getInstancia().reproducir("salto");
-        } 
+        }
     }
 
-    public void chocarCabeza(){
-        enSuelo=false;
-        estaCayendo=true;
+    public void chocarCabeza() {
+        enSuelo = false;
+        estaCayendo = true;
     }
 
-    public void aterrizoEnSuperficie(){
+    public void aterrizoEnSuperficie() {
         enSuelo = true;
         estaCayendo = false;
     }
-  
-    public void actualizarFisica() {
-       if(subiendoEscalera) return;
-        if(enSuelo) return;
 
+    public void actualizarFisica() {
+
+        if (enSuelo)
+            return;
+        if (subiendoEscalera)
+            return;
+
+        System.out.println("se esta actualizando la fisica");
         velocidadY += ConstantesJugador.GRAVEDAD;
 
-        if(velocidadY < 0) 
-            estaCayendo=true;
-        else 
-           estaCayendo=false;
+        if (velocidadY < 0)
+            estaCayendo = true;
+        else
+            estaCayendo = false;
 
         int nuevaY = getPosicionY() + velocidadY;
         setPosicionY(nuevaY);
     }
 
-    public void mover(){
+    public void mover() {
         estadoDireccion.mover();
         if (posicionBloqueadaX != null && enParedChequeo) {
             setPosicionX(posicionBloqueadaX);
         } else {
-            posicionBloqueadaX = null; 
+            posicionBloqueadaX = null;
         }
 
         actualizarFisica();
         actualizarInvencibilidad(16);
         this.misSprites.setEstadoActual(getClaveRepresentandoEstado());
         hitbox.actualizar(getPosicionX(), getPosicionY());
-        notificarObservers(); 
+        notificarObservers();
     }
 
     public void bloqueadoPorParedIzquierda() {
@@ -342,8 +351,8 @@ public void bajarEscalera() {
         velocidadX = 0;
     }
 
-    public void accept(Visitor v){
-       v.visit(this);
+    public void accept(Visitor v) {
+        v.visit(this);
     }
 
     public boolean isEnSuelo() {
@@ -370,21 +379,21 @@ public void bajarEscalera() {
 
     public void pierdePartida() {
         if (!vivo) {
-          return; 
+            return;
         }
         vivo = false;
         velocidadY = 0;
         velocidadX = 0;
         this.misSprites.setEstadoActual(ConstantesJugador.JUGADOR_MUERTO);
-    
+
         System.out.println("[JUGADOR] ☠️ HA MUERTO - GAME OVER ☠️");
         notificarObservers();
     }
- 
+
     public void respawn() {
         System.out.println("[JUGADOR] Respawneando...");
         setPosicionX(264);
-        setPosicionY(200); 
+        setPosicionY(200);
         velocidadY = 0;
         velocidadX = 0;
         enSuelo = false;
@@ -395,11 +404,11 @@ public void bajarEscalera() {
     }
 
     public void activarInvencibilidad() {
-       invencible = true;
-       tiempoInvencibilidad = ConstantesJugador.DURACION_INVENCIBILIDAD_MS;
-       System.out.println("[JUGADOR] Invencibilidad activada por " + ConstantesJugador.DURACION_INVENCIBILIDAD_MS + "ms");
+        invencible = true;
+        tiempoInvencibilidad = ConstantesJugador.DURACION_INVENCIBILIDAD_MS;
+        System.out.println(
+                "[JUGADOR] Invencibilidad activada por " + ConstantesJugador.DURACION_INVENCIBILIDAD_MS + "ms");
     }
-
 
     public boolean isInvencible() {
         return invencible;
@@ -415,6 +424,5 @@ public void bajarEscalera() {
             }
         }
     }
-   
-}
 
+}

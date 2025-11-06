@@ -1,4 +1,5 @@
 package Logica;
+
 import Enemigo.CongelableVisitable;
 import Enemigo.Enemigo;
 import Fabricas.*;
@@ -14,410 +15,403 @@ import Sonido.GestorSonidos;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Juego implements ControladorJuego{
-   
-   protected Nivel nivelActual;
-   protected boolean reinicialNivel;
-   protected ControladorGrafica controladorGrafica;
-   protected FabricaEntidades fabricaEntidades;
-   protected HiloGeneral hiloGeneral;
-   protected GeneradorNivel generadorNivel;
-   protected Jugador jugador;
-   private boolean juegoTerminado = false; 
-   private boolean activo = true;
-   protected String nombreJugador;
-   protected Top5Usuarios ranking;
-   protected ModoJuego modoJuegoActual;
+public class Juego implements ControladorJuego {
 
-   public Juego(ControladorGrafica controladorGrafica){
-      this.controladorGrafica = controladorGrafica;
-      fabricaEntidades= new FabricaEntidades( new SpritesOriginales());
-      generadorNivel = new GeneradorNivel();
-      modoJuegoActual = new Clasica(); 
-   }
+    protected Nivel nivelActual;
+    protected boolean reinicialNivel;
+    protected ControladorGrafica controladorGrafica;
+    protected FabricaEntidades fabricaEntidades;
+    protected HiloGeneral hiloGeneral;
+    protected GeneradorNivel generadorNivel;
+    protected Jugador jugador;
+    private boolean juegoTerminado = false;
+    private boolean activo = true;
+    protected String nombreJugador;
+    protected Top5Usuarios ranking;
+    protected ModoJuego modoJuegoActual;
 
-   public void configurar(){
-      controladorGrafica.mostrarPantallaInicial();
-   } 
+    public Juego(ControladorGrafica controladorGrafica) {
+        this.controladorGrafica = controladorGrafica;
+        fabricaEntidades = new FabricaEntidades(new SpritesOriginales());
+        generadorNivel = new GeneradorNivel();
+        modoJuegoActual = new Clasica();
+    }
 
-   public void iniciar(){
-         try {
-         Thread.sleep(100);
-      } catch (InterruptedException e) {
-         e.printStackTrace();
-      }
-      juegoTerminado = false;
-      activo = true;
+    public void configurar() {
+        controladorGrafica.mostrarPantallaInicial();
+    }
 
-      if (nivelActual == null) {
-         nivelActual = generadorNivel.generarNivel(modoJuegoActual.obtenerNivelActual(), fabricaEntidades);
-      } else {
-         nivelActual.reiniciar();
-      }
-      jugador = nivelActual.getJugador();
-      
-      if (jugador != null) {
-         int vidasActuales = jugador.getVidas();
-         if (vidasActuales != 3) {
-               jugador.setVidas(3 - vidasActuales); 
-         }
-         jugador.vivo = true; 
-         jugador.setPuntaje(-jugador.getPuntaje()); 
-         jugador.respawn(); 
-         jugador.enSuelo = true; 
-         jugador.velocidadY = 0; 
-         jugador.estaCayendo = false; 
+    public void iniciar() {
+        try {
+            Thread.sleep(100);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+        juegoTerminado = false;
+        activo = true;
 
-         System.out.println("[REINICIAR] Jugador reiniciado con " + jugador.getVidas() + " vidas");
-      }
+        if (nivelActual == null) {
+            nivelActual = generadorNivel.generarNivel(modoJuegoActual.obtenerNivelActual(), fabricaEntidades);
+        } else {
+            nivelActual.reiniciar();
+        }
+        jugador = nivelActual.getJugador();
 
-      registrarObservers();
-      GestorSonidos.getInstancia().loop("nivel");
-      controladorGrafica.mostrarPantallaJuego();
-      hiloGeneral = new HiloGeneral(this);
-      hiloGeneral.start();
-   }
+        if (jugador != null) {
+            int vidasActuales = jugador.getVidas();
+            if (vidasActuales != 3) {
+                jugador.setVidas(3 - vidasActuales);
+            }
+            jugador.vivo = true;
+            jugador.setPuntaje(-jugador.getPuntaje());
+            jugador.respawn();
+            jugador.enSuelo = true;
+            jugador.velocidadY = 0;
+            jugador.estaCayendo = false;
 
-   public void perder(){ //esta incompleto 
-      controladorGrafica.mostrarPantallaGameOver();
-   }
+            System.out.println("[REINICIAR] Jugador reiniciado con " + jugador.getVidas() + " vidas");
+        }
 
-   public void cambiarEstiloJuego(int estilo) {
-      
-      FabricaSprites fabricaSprites;
-      if (estilo == 2) {
-         fabricaSprites = new SpritesAlternativos();
-         System.out.println("[DEBUG] Creando SpritesAlternativos");
-      } else {
-         fabricaSprites = new SpritesOriginales();
-         System.out.println("[DEBUG] Creando SpritesOriginales");
-      }
-      
-      fabricaEntidades = new FabricaEntidades(fabricaSprites);
-     
-      
-   }
+        registrarObservers();
+        GestorSonidos.getInstancia().loop("nivel");
+        controladorGrafica.mostrarPantallaJuego();
+        hiloGeneral = new HiloGeneral(this);
+        hiloGeneral.start();
+    }
+
+    public void perder() { // esta incompleto
+        controladorGrafica.mostrarPantallaGameOver();
+    }
+
+    public void cambiarEstiloJuego(int estilo) {
+        FabricaSprites fabricaSprites;
+        if (estilo == 2) {
+            fabricaSprites = new SpritesAlternativos();
+        } else {
+            fabricaSprites = new SpritesOriginales();
+        }
+        fabricaEntidades = new FabricaEntidades(fabricaSprites);
+
+    }
 
     public void cambiarModoJuego(int modo) {
-      switch(modo) {
-         case 1:
-            modoJuegoActual = new Clasica();
-            System.out.println("[JUEGO] modo: Clásico");
-            break;
-         case 2:
-            modoJuegoActual = new Contrareloj();
-            System.out.println("[JUEGO] modo: Contrareloj");
-            break;
-         case 3:
-            modoJuegoActual = new Supervivencia();
-            System.out.println("[JUEGO] modo: Contrareloj");
-            break;
-         default:
-            System.out.println("[JUEGO] hmm se ha defaulteado a modo clasica");
-            modoJuegoActual = new Clasica();
-      }
-   }
-
-   public void actualizarTiempo(int deltaMs) {
-      if (nivelActual != null && nivelActual.getJugador() != null) {
-          Jugador j = nivelActual.getJugador();
-          if(j == null)
-          {
-              System.out.println("ERRROR NO HAY JUGADOR AAAAAAAAA");
-              return;
-          }
-        j.decrementarTimerGeneral(deltaMs);
-      }
-   }
-
-   public void cambiarDireccionJugador(int direccion) {
-      nivelActual.getJugador().setDireccion(direccion);
-   }
-
-   @Override
-   public void setDatosJugador(String nombre, Top5Usuarios ranking) {
-      this.nombreJugador = nombre;
-      this.ranking = ranking;
-   }
-
-   public void lanzarProyectilDeNieve() {      
-      Jugador jugador = nivelActual.getJugador();
-      int direccionDisparo = jugador.ultimaDireccionDerecha ? 1 : -1;
-      ProyectilDeNieve proyectilDeNieve = fabricaEntidades.getProyectilDeNieve(
-         jugador.getPosicionX() + (direccionDisparo * 30), 
-         jugador.getPosicionY()
-      );
-      
-      proyectilDeNieve.setDireccion(direccionDisparo);  
-      proyectilDeNieve.setNivel(nivelActual);
-      proyectilDeNieve.setEstado(nivelActual.getJugador().getDanio());           
-      nivelActual.getProyectiles().add(proyectilDeNieve);      
-      Observer observer = controladorGrafica.registrarEntidad(proyectilDeNieve);
-      proyectilDeNieve.registrarObserver(observer);
-      GestorSonidos.getInstancia().reproducir("disparo");
-   }
-
-   public void lanzarBolaDeFuego(Enemigo enemigo, int direccion) {
-      System.out.println("[JUEGO] lanzarBolaDeFuego llamado - Enemigo: " + enemigo.getClass().getSimpleName() + " Dirección: " + direccion);
-      BolaDeFuego bola = fabricaEntidades.getBolaDeFuego(
-         enemigo.getPosicionX() + (direccion * 30), 
-         enemigo.getPosicionY()
-      );
-      
-      bola.setDireccion(direccion);  
-      bola.setNivel(nivelActual);
-      nivelActual.getProyectiles().add(bola);      
-      Observer observer = controladorGrafica.registrarEntidad(bola);
-      bola.registrarObserver(observer);
-      GestorSonidos.getInstancia().reproducir("bolaDeFuego");
-      System.out.println("[JUEGO] BolaDeFuego creada en: (" + bola.getPosicionX() + ", " + bola.getPosicionY() + ")");
-   }
-
-   public void lanzarBomba(Enemigo enemigo, int direccion) {
-      System.out.println("[JUEGO] lanzarBolaDeFuego llamado - Enemigo: " + enemigo.getClass().getSimpleName() + " Dirección: " + direccion);
-      Bomba bomba = fabricaEntidades.getBomba(
-         enemigo.getPosicionX() + (direccion * 30), 
-         enemigo.getPosicionY()
-      );
-      
-      bomba.setDireccion(direccion);  
-      bomba.setNivel(nivelActual);
-      nivelActual.getProyectiles().add(bomba);      
-      Observer observer = controladorGrafica.registrarEntidad(bomba);
-      bomba.registrarObserver(observer);
-      GestorSonidos.getInstancia().reproducir("bolaDeFuego");
-      System.out.println("[JUEGO] Bomba creada en: (" + bomba.getPosicionX() + ", " + bomba.getPosicionY() + ")");
-   }
-
-   public void moverJugador(){
-      if (nivelActual == null || nivelActual.getJugador() == null) {
-        return;
-      }
-      Jugador jugador = nivelActual.getJugador();
-      if (!jugador.estaVivo()) {
-         return;
-      }
-      jugador.mover();
-      detectarColisionDesdeJugador();
-    
-      // Verificar si ACABA de morir
-      if (!jugador.estaVivo()) {
-        gameOver(jugador);
-      }
-   }
-
-   public void detectarColisiones(){
-      detectarColisionDesdeJugador();
-      detectarColisionDesdeEnemigo();
-   }
-   
-   private void detectarColisionDesdeJugador() {
-      Jugador jugador = nivelActual.getJugador();
-      jugador.enSuperficieChequeo = false;
-
-      for (Obstaculo obstaculo : new ArrayList<>(nivelActual.getObstaculos())) {
-         if (jugador.getHitBox().colisionaCon(obstaculo.getHitBox())) {
-               jugador.accept(obstaculo);
-         }
-      }
-
-   List<Plataforma> todasLasPlataformas = new ArrayList<>(nivelActual.getPlataformas());
-    for (Plataforma plataforma : todasLasPlataformas) {
-        if (plataforma.debeSerEliminada()) {
-            nivelActual.eliminarPlataforma(plataforma);
-            System.out.println(">>> PLATAFORMA ROTA ELIMINADA <<<");
-        }
-    }
-    
-    // DESPUÉS: Procesar colisiones solo con plataformas NO rotas
-    for (Plataforma plataforma : new ArrayList<>(nivelActual.getPlataformas())) {
-        if (jugador.getHitBox().colisionaCon(plataforma.getHitBox())) {
-            plataforma.visit(jugador);
+        switch (modo) {
+            case 1:
+                modoJuegoActual = new Clasica();
+                System.out.println("[JUEGO] modo: Clásico");
+                break;
+            case 2:
+                modoJuegoActual = new Contrareloj();
+                System.out.println("[JUEGO] modo: Contrareloj");
+                break;
+            case 3:
+                modoJuegoActual = new Supervivencia();
+                System.out.println("[JUEGO] modo: Contrareloj");
+                break;
+            default:
+                System.out.println("[JUEGO] hmm se ha defaulteado a modo clasica");
+                modoJuegoActual = new Clasica();
         }
     }
 
-    if (!jugador.enSuperficieChequeo) {
-        jugador.enSuelo = false;
+    public void actualizarTiempo(int deltaMs) {
+        if (nivelActual != null && nivelActual.getJugador() != null) {
+            Jugador j = nivelActual.getJugador();
+            if (j == null) {
+                System.out.println("ERRROR NO HAY JUGADOR AAAAAAAAA");
+                return;
+            }
+            j.decrementarTimerGeneral(deltaMs);
+        }
     }
 
-      for (Enemigo enemigo : new ArrayList<>(nivelActual.getEnemigos())) {
-         if (jugador.getHitBox().colisionaCon(enemigo.getHitBox())) {
-               jugador.accept(enemigo);
-         }
-      }
+    public void cambiarDireccionJugador(int direccion) {
+        nivelActual.getJugador().setDireccion(direccion);
+    }
 
-      PowerUp powerUpAEliminar = null;
+    @Override
+    public void setDatosJugador(String nombre, Top5Usuarios ranking) {
+        this.nombreJugador = nombre;
+        this.ranking = ranking;
+    }
 
-      for (PowerUp power : new ArrayList<>(nivelActual.getPowerUps())) {
-         if (jugador.getHitBox().colisionaCon(power.getHitBox())) {
-               jugador.accept(power);
-               powerUpAEliminar = power;
-         }
-      }
+    public void lanzarProyectilDeNieve() {
+        Jugador jugador = nivelActual.getJugador();
+        int direccionDisparo = jugador.ultimaDireccionDerecha ? 1 : -1;
+        ProyectilDeNieve proyectilDeNieve = fabricaEntidades.getProyectilDeNieve(
+                jugador.getPosicionX() + (direccionDisparo * 30),
+                jugador.getPosicionY());
 
-      if (powerUpAEliminar != null) {
-         nivelActual.eliminarPowerUp(powerUpAEliminar);
-      }
+        proyectilDeNieve.setDireccion(direccionDisparo);
+        proyectilDeNieve.setNivel(nivelActual);
+        proyectilDeNieve.setEstado(nivelActual.getJugador().getDanio());
+        nivelActual.getProyectiles().add(proyectilDeNieve);
+        Observer observer = controladorGrafica.registrarEntidad(proyectilDeNieve);
+        proyectilDeNieve.registrarObserver(observer);
+        GestorSonidos.getInstancia().reproducir("disparo");
+    }
 
-      for (Proyectil proyectil : new ArrayList<>(nivelActual.getProyectiles())) {
-         if (jugador.getHitBox().colisionaCon(proyectil.getHitBox())) {
-               jugador.accept(proyectil);
-         }
-      }
-   }
-   
-   public void moverEnemigos() {
-      for (Enemigo enemigo : new ArrayList<>(nivelActual.getEnemigos())) {
-         enemigo.mover();
-         enemigo.verificarDisparo(this);
-      }
+    public void lanzarBolaDeFuego(Enemigo enemigo, int direccion) {
+        System.out.println("[JUEGO] lanzarBolaDeFuego llamado - Enemigo: " + enemigo.getClass().getSimpleName()
+                + " Dirección: " + direccion);
+        BolaDeFuego bola = fabricaEntidades.getBolaDeFuego(
+                enemigo.getPosicionX() + (direccion * 30),
+                enemigo.getPosicionY());
 
-      for (Proyectil proyectil : (nivelActual.getProyectiles())) {
-         proyectil.mover();
-      }
-   }
+        bola.setDireccion(direccion);
+        bola.setNivel(nivelActual);
+        nivelActual.getProyectiles().add(bola);
+        Observer observer = controladorGrafica.registrarEntidad(bola);
+        bola.registrarObserver(observer);
+        GestorSonidos.getInstancia().reproducir("bolaDeFuego");
+        System.out.println("[JUEGO] BolaDeFuego creada en: (" + bola.getPosicionX() + ", " + bola.getPosicionY() + ")");
+    }
 
-   private void detectarColisionDesdeEnemigo() {
-      for (CongelableVisitable congelable : new ArrayList<>(nivelActual.getCongelablesVisitables())) {
+    public void lanzarBomba(Enemigo enemigo, int direccion) {
+        System.out.println("[JUEGO] lanzarBolaDeFuego llamado - Enemigo: " + enemigo.getClass().getSimpleName()
+                + " Dirección: " + direccion);
+        Bomba bomba = fabricaEntidades.getBomba(
+                enemigo.getPosicionX() + (direccion * 30),
+                enemigo.getPosicionY());
 
-         for (Obstaculo obstaculo : new ArrayList<>(nivelActual.getObstaculos())) {
-               if (congelable.getHitBox().colisionaCon(obstaculo.getHitBox())) {
-                  congelable.accept(obstaculo);
-               }
-         }
+        bomba.setDireccion(direccion);
+        bomba.setNivel(nivelActual);
+        nivelActual.getProyectiles().add(bomba);
+        Observer observer = controladorGrafica.registrarEntidad(bomba);
+        bomba.registrarObserver(observer);
+        GestorSonidos.getInstancia().reproducir("bolaDeFuego");
+        System.out.println("[JUEGO] Bomba creada en: (" + bomba.getPosicionX() + ", " + bomba.getPosicionY() + ")");
+    }
 
-         for (Enemigo enemigo : new ArrayList<>(nivelActual.getEnemigos())) {
-               if (congelable.getHitBox().colisionaCon(enemigo.getHitBox())) {
-                  if (congelable != enemigo) {
-                     congelable.accept(enemigo);
-                  }
-               }
-         }
+    public void moverJugador() {
+        if (nivelActual == null || nivelActual.getJugador() == null) {
+            return;
+        }
+        Jugador jugador = nivelActual.getJugador();
+        if (!jugador.estaVivo()) {
+            return;
+        }
+        jugador.mover();
+        detectarColisionDesdeJugador();
 
-         for (Proyectil proyectil : new ArrayList<>(nivelActual.getProyectiles())) {
-               if (congelable.getHitBox().colisionaCon(proyectil.getHitBox())) {
-                  congelable.accept(proyectil);
-               }
-         }
-      }
-   }
+        // Verificar si ACABA de morir
+        if (!jugador.estaVivo()) {
+            gameOver(jugador);
+        }
+    }
 
-   public void moverPlataformas() {
-      for (Plataforma plataforma : nivelActual.getPlataformas()) {
-         plataforma.mover();
-      }
-   }
+    public void detectarColisiones() {
+        detectarColisionDesdeJugador();
+        detectarColisionDesdeEnemigo();
+    }
 
-   public void jugadorArriba() {
-      nivelActual.getJugador().arriba();
-      //if(nivelActual.getJugador().estaEnEscalera())
-         //subirEscalera
-      //nivelActual.getJugador().saltar();
-   }
-   
-   public void jugadorAbajo(){
-       nivelActual.getJugador().abajo();
+    private void detectarColisionDesdeJugador() {
+        Jugador jugador = nivelActual.getJugador();
+        jugador.enSuperficieChequeo = false;
 
-   }
+        jugador.enEscalera = false;
 
+        for (Obstaculo obstaculo : new ArrayList<>(nivelActual.getObstaculos())) {
+            if (jugador.getHitBox().colisionaCon(obstaculo.getHitBox())) {
+                jugador.accept(obstaculo);
+            }
+        }
 
-   
-   public void saltarJugador() {
-      nivelActual.getJugador().saltar();
-   }
+        if (!jugador.enEscalera) {
+            System.out.println("jugador ya no esta en  escalera");
+            jugador.subiendoEscalera = false;
+        }
 
-   protected void registrarObservers() {
-      registrarObserverJugador(nivelActual.getJugador());
-      //registrarObserverSilueta(nivelActual.getSilueta());
-      registrarObserversParaEntidades(nivelActual.getEnemigos());
-      registrarObserversParaEntidades(nivelActual.getCongelablesVisitables());
-		registrarObserversParaEntidades(nivelActual.getObstaculos());
-		registrarObserversParaEntidades(nivelActual.getPlataformas());
-      registrarObserversParaEntidades(nivelActual.getPowerUps());
-	}
-   
-   protected void registrarObserverJugador(Jugador jugador) {
-		Observer observerJugador = controladorGrafica.registrarJugador(jugador);
-		jugador.registrarObserver(observerJugador);
-	}
-	
-   protected void registrarObserverSilueta(Silueta siluetaRuta) {
-      Observer observer = controladorGrafica.registrarSilueta(siluetaRuta);
-      if (observer != null) {
-        siluetaRuta.registrarObserver(observer);
-      } else {
-         System.out.println("[INFO] No se creó ObserverGrafico para: " 
-               + siluetaRuta.getClass().getSimpleName() 
-               + " en (" + siluetaRuta.getPosicionX() + ", " + siluetaRuta.getPosicionY() + ")");
-      }
-   }  
+        List<Plataforma> todasLasPlataformas = new ArrayList<>(nivelActual.getPlataformas());
+        for (Plataforma plataforma : todasLasPlataformas) {
+            if (plataforma.debeSerEliminada()) {
+                nivelActual.eliminarPlataforma(plataforma);
+                System.out.println(">>> PLATAFORMA ROTA ELIMINADA <<<");
+            }
+        }
 
-   protected void registrarObserversParaEntidades(List<? extends Entidad> entidades) {
-      for(Entidad entidad : entidades) {
-         Observer observer = controladorGrafica.registrarEntidad(entidad);
-         entidad.registrarObserver(observer);
-      }
-   }
+        // DESPUÉS: Procesar colisiones solo con plataformas NO rotas
+        for (Plataforma plataforma : new ArrayList<>(nivelActual.getPlataformas())) {
+            if (jugador.getHitBox().colisionaCon(plataforma.getHitBox())) {
+                plataforma.visit(jugador);
+            }
+        }
 
-   public void superarNivel(){
-      //
-   }
+        if (!jugador.enSuperficieChequeo) {
+            jugador.enSuelo = false;
+        }
 
-   public Nivel getNivel(){
-      return nivelActual;
-   }
+        for (Enemigo enemigo : new ArrayList<>(nivelActual.getEnemigos())) {
+            if (jugador.getHitBox().colisionaCon(enemigo.getHitBox())) {
+                jugador.accept(enemigo);
+            }
+        }
 
-   public void gameOver(Jugador j){
-      if (juegoTerminado) {
-         return; 
-      }
-      
-      if (j.getVidas() <= 0 && !j.estaVivo()) {
-         juegoTerminado = true;
-         activo = false;
-         
-         if (ranking != null && nombreJugador != null) {
-               ranking.agregarAlTop5(nombreJugador, j.getPuntaje());
-         }
-         
-         hiloGeneral.detener();
-         
-         try {
-               Thread.sleep(750);
-         } catch (InterruptedException e) {
-               e.printStackTrace();
-         }
+        PowerUp powerUpAEliminar = null;
 
-         try {
-               GestorSonidos.getInstancia().detener("nivel");
-         } catch (Exception e) {
-               System.out.println("[ERROR] No se pudo detener música");
-         }
-         
-         controladorGrafica.mostrarPantallaGameOver();
-         
-         System.out.println("[GAME OVER] ==================");
-      }
-   }
+        for (PowerUp power : new ArrayList<>(nivelActual.getPowerUps())) {
+            if (jugador.getHitBox().colisionaCon(power.getHitBox())) {
+                jugador.accept(power);
+                powerUpAEliminar = power;
+            }
+        }
 
-   public boolean estaActivo() {
-         return activo;
-   }
+        if (powerUpAEliminar != null) {
+            nivelActual.eliminarPowerUp(powerUpAEliminar);
+        }
 
-   public void detenerJuego() {
-         activo = false;
-   }
-   
-   public void reiniciar() {
-      if (hiloGeneral != null) hiloGeneral.detener();
-         nivelActual = generadorNivel.generarNivel(modoJuegoActual.obtenerNivelActual(), fabricaEntidades);
-         registrarObservers();
-         controladorGrafica.mostrarPantallaJuego();
-         System.out.println("[DEBUG] Respawn jugador en: X=" + jugador.getPosicionX() + " Y=" + jugador.getPosicionY());
-         System.out.println("[DEBUG] En suelo: " + jugador.enSuelo + "  Está cayendo: " + jugador.estaCayendo);
-         detectarColisionDesdeJugador();
+        for (Proyectil proyectil : new ArrayList<>(nivelActual.getProyectiles())) {
+            if (jugador.getHitBox().colisionaCon(proyectil.getHitBox())) {
+                jugador.accept(proyectil);
+            }
+        }
+    }
 
-      System.out.println("[DEBUG] Tras colisión inicial -> En suelo: " + jugador.enSuelo + "  Está cayendo: " + jugador.estaCayendo);
-   }
+    public void moverEnemigos() {
+        for (Enemigo enemigo : new ArrayList<>(nivelActual.getEnemigos())) {
+            enemigo.mover();
+            enemigo.verificarDisparo(this);
+        }
+
+        for (Proyectil proyectil : (nivelActual.getProyectiles())) {
+            proyectil.mover();
+        }
+    }
+
+    private void detectarColisionDesdeEnemigo() {
+        for (CongelableVisitable congelable : new ArrayList<>(nivelActual.getCongelablesVisitables())) {
+
+            for (Obstaculo obstaculo : new ArrayList<>(nivelActual.getObstaculos())) {
+                if (congelable.getHitBox().colisionaCon(obstaculo.getHitBox())) {
+                    congelable.accept(obstaculo);
+                }
+            }
+
+            for (Enemigo enemigo : new ArrayList<>(nivelActual.getEnemigos())) {
+                if (congelable.getHitBox().colisionaCon(enemigo.getHitBox())) {
+                    if (congelable != enemigo) {
+                        congelable.accept(enemigo);
+                    }
+                }
+            }
+
+            for (Proyectil proyectil : new ArrayList<>(nivelActual.getProyectiles())) {
+                if (congelable.getHitBox().colisionaCon(proyectil.getHitBox())) {
+                    congelable.accept(proyectil);
+                }
+            }
+        }
+    }
+
+    public void moverPlataformas() {
+        for (Plataforma plataforma : nivelActual.getPlataformas()) {
+            plataforma.mover();
+        }
+    }
+
+    public void jugadorArriba() {
+        nivelActual.getJugador().arriba();
+    }
+
+    public void jugadorAbajo() {
+        nivelActual.getJugador().abajo();
+
+    }
+
+    protected void registrarObservers() {
+        registrarObserverJugador(nivelActual.getJugador());
+        // registrarObserverSilueta(nivelActual.getSilueta());
+        registrarObserversParaEntidades(nivelActual.getEnemigos());
+        registrarObserversParaEntidades(nivelActual.getCongelablesVisitables());
+        registrarObserversParaEntidades(nivelActual.getObstaculos());
+        registrarObserversParaEntidades(nivelActual.getPlataformas());
+        registrarObserversParaEntidades(nivelActual.getPowerUps());
+    }
+
+    protected void registrarObserverJugador(Jugador jugador) {
+        Observer observerJugador = controladorGrafica.registrarJugador(jugador);
+        jugador.registrarObserver(observerJugador);
+    }
+
+    protected void registrarObserverSilueta(Silueta siluetaRuta) {
+        Observer observer = controladorGrafica.registrarSilueta(siluetaRuta);
+        if (observer != null) {
+            siluetaRuta.registrarObserver(observer);
+        } else {
+            System.out.println("[INFO] No se creó ObserverGrafico para: "
+                    + siluetaRuta.getClass().getSimpleName()
+                    + " en (" + siluetaRuta.getPosicionX() + ", " + siluetaRuta.getPosicionY() + ")");
+        }
+    }
+
+    protected void registrarObserversParaEntidades(List<? extends Entidad> entidades) {
+        for (Entidad entidad : entidades) {
+            Observer observer = controladorGrafica.registrarEntidad(entidad);
+            entidad.registrarObserver(observer);
+        }
+    }
+
+    public void superarNivel() {
+        //
+    }
+
+    public Nivel getNivel() {
+        return nivelActual;
+    }
+
+    public void gameOver(Jugador j) {
+        if (juegoTerminado) {
+            return;
+        }
+
+        if (j.getVidas() <= 0 && !j.estaVivo()) {
+            juegoTerminado = true;
+            activo = false;
+
+            if (ranking != null && nombreJugador != null) {
+                ranking.agregarAlTop5(nombreJugador, j.getPuntaje());
+            }
+
+            hiloGeneral.detener();
+
+            try {
+                Thread.sleep(750);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+
+            try {
+                GestorSonidos.getInstancia().detener("nivel");
+            } catch (Exception e) {
+                System.out.println("[ERROR] No se pudo detener música");
+            }
+
+            controladorGrafica.mostrarPantallaGameOver();
+
+            System.out.println("[GAME OVER] ==================");
+        }
+    }
+
+    public boolean estaActivo() {
+        return activo;
+    }
+
+    public void detenerJuego() {
+        activo = false;
+    }
+
+    public void reiniciar() {
+        if (hiloGeneral != null)
+            hiloGeneral.detener();
+        nivelActual = generadorNivel.generarNivel(modoJuegoActual.obtenerNivelActual(), fabricaEntidades);
+        registrarObservers();
+        controladorGrafica.mostrarPantallaJuego();
+        System.out.println("[DEBUG] Respawn jugador en: X=" + jugador.getPosicionX() + " Y=" + jugador.getPosicionY());
+        System.out.println("[DEBUG] En suelo: " + jugador.enSuelo + "  Está cayendo: " + jugador.estaCayendo);
+        detectarColisionDesdeJugador();
+
+        System.out.println("[DEBUG] Tras colisión inicial -> En suelo: " + jugador.enSuelo + "  Está cayendo: "
+                + jugador.estaCayendo);
+    }
 
 }
