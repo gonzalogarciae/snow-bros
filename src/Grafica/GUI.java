@@ -90,6 +90,7 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 	public void accionarInicioJuego() { 
 		controladorJuego.cambiarModoJuego(this.modoDeJuego);
 		controladorJuego.setDatosJugador(nombreUsuario, panelPantallaPuntaje.getPuntajes());
+		panelPantallaJuego.setEstiloJuego(this.estiloDeJuego);
 		mostrarPantallaJuego();
 		controladorJuego.iniciar();
 	}

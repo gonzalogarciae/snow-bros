@@ -24,9 +24,11 @@ public class PanelPantallaJuego extends PanelVista {
 	private JLabel labelNivel;
 	private JLabel labelVidas;
 	private JLabel labelTiempo;
+	private int estiloJuego;
 
 	public PanelPantallaJuego(ControladorVistas controladorVistas) {
 		super(controladorVistas);
+		this.estiloJuego = 0;
 		setPreferredSize(new Dimension(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO));
 		setLayout(new BorderLayout());
 		setDoubleBuffered(true);
@@ -140,9 +142,40 @@ public class PanelPantallaJuego extends PanelVista {
 	
 	// Operaciones propias para construccion de PanelPantallaJuego
 	
+		public void setEstiloJuego(int estilo) {
+		this.estiloJuego = estilo;
+		actualizarFondoJuego();
+	}
+
+	private void actualizarFondoJuego() {
+		String rutaFondo;
+		if (estiloJuego == 2) {
+			rutaFondo = "/Imagenes/Pantallas/fondoJuego2.png";
+		} else {
+			rutaFondo = "/Imagenes/Pantallas/fondoJuego1.png";
+		}
+
+		ImageIcon iconoImagen = new ImageIcon(this.getClass().getResource(rutaFondo));
+		Image imagenEscalada = iconoImagen.getImage().getScaledInstance(
+			ConstantesVistas.PANEL_ANCHO, 
+			ConstantesVistas.LONGITUD_JUEGO, 
+			Image.SCALE_SMOOTH
+		);
+		ImageIcon iconoImagenEscalado = new ImageIcon(imagenEscalada);
+		imagenFondoPanelJuego.setIcon(iconoImagenEscalado);
+		
+		
+		panelJuego.revalidate();
+		panelJuego.repaint();
+	}
+
 	protected void agregarPanelJuegoConFondoYScroll() {
 		imagenFondoPanelJuego = new JLabel();
-		ImageIcon iconoImagen = new ImageIcon(this.getClass().getResource("/Imagenes/Pantallas/fondoJuego1.png"));
+		String rutaFondo = (estiloJuego == 2) ? 
+			"/Imagenes/Pantallas/fondoJuego2.png" : 
+			"/Imagenes/Pantallas/fondoJuego1.png";
+			
+		ImageIcon iconoImagen = new ImageIcon(this.getClass().getResource(rutaFondo));
 		Image imagenEscalada = iconoImagen.getImage().getScaledInstance(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.LONGITUD_JUEGO, Image.SCALE_SMOOTH);
 		ImageIcon iconoImagenEscalado = new ImageIcon(imagenEscalada);
 		imagenFondoPanelJuego.setIcon(iconoImagenEscalado);
