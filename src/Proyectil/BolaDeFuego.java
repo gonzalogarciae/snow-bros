@@ -10,7 +10,7 @@ public class BolaDeFuego extends Proyectil{
 
     public BolaDeFuego(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
-        velocidad = 5; // Velocidad horizontal
+        velocidad = 5; 
     }
 
     @Override
@@ -22,8 +22,8 @@ public class BolaDeFuego extends Proyectil{
         }
         
         misSprites.setEstadoActual(direccion);
-        
         hitbox.actualizar(posicionX, posicionY);
+        desactivarProyectilSobreLimites();
         notificarObservers();
     }
 

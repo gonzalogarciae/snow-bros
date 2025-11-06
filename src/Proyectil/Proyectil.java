@@ -25,11 +25,12 @@ public abstract class Proyectil extends Entidad implements Visitor{
     protected boolean esEmpujable = false;
     protected int velocidadEmpuje = 6;
     protected int direccionEmpuje = 0;
+    protected boolean activa;
 
     public Proyectil(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
-        this.limiteIzquierdo = 0;
-        this.limiteDerecho = ConstantesVistas.PANEL_ANCHO - 120; 
+        this.limiteIzquierdo = -50;
+        this.limiteDerecho = ConstantesVistas.PANEL_ANCHO + 100; 
         this.velocidad = 1;
         this.random = new Random();
         this.direccion = random.nextBoolean() ? 1 : -1;
@@ -37,34 +38,30 @@ public abstract class Proyectil extends Entidad implements Visitor{
         this.contadorCambioDireccion = 0;
         this.intervaloAleatorio = random.nextInt(200) + 100;
         this.eliminado = false; 
+        activa = true;
         hitbox = new HitBox(posicionX, posicionY, 34, 49); 
     }
 
-    public void cambiarDireccion(){
-        direccion = direccion * -1; 
-    }
 
-    public void prepararNuevoFrame() {
-    
-    }
-
-    public int getDireccion() {
-        return direccion;
-    }
-
-    
     public void setDireccion(int direccion) {
         this.direccion = direccion;
         this.direccionAnterior = direccion;
     }
 
-    
     public void setNivel(Nivel nivel) {
         this.nivel = nivel;
     }
 
     public void setEmpujable(boolean empujable) {
         this.esEmpujable = empujable;
+    }
+
+    public int getDireccionEmpuje() {
+        return direccionEmpuje;
+    }
+
+    public int getDireccion() {
+        return direccion;
     }
 
     public void empujar(int direccion) {
@@ -75,11 +72,6 @@ public abstract class Proyectil extends Entidad implements Visitor{
             notificarObservers();
         }
     }
-
-    public int getDireccionEmpuje() {
-        return direccionEmpuje;
-    }
-
     
     public void marcarParaEliminacion() {
         this.eliminado = true;
@@ -91,6 +83,13 @@ public abstract class Proyectil extends Entidad implements Visitor{
     
     public boolean debeEliminarse() {
         return eliminado; 
+    }
+
+    public void cambiarDireccion(){
+        direccion = direccion * -1; 
+    }
+
+    public void prepararNuevoFrame() {
     }
  
     public void mover() {
@@ -120,6 +119,13 @@ public abstract class Proyectil extends Entidad implements Visitor{
             posicionX -= velocidad;
         } else {
             marcarParaEliminacion(); 
+        }
+    }
+
+    protected void desactivarProyectilSobreLimites(){
+        if (posicionX < limiteIzquierdo - 50 || posicionX > limiteDerecho + 100) {
+            activa = false;
+            System.out.println("[BOLA] Salió de pantalla en X=" + posicionX + ", ELIMINADA");
         }
     }
 }

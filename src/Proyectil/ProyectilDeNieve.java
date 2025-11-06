@@ -15,7 +15,6 @@ public class ProyectilDeNieve extends Proyectil{
     
     private int estado;
     private Nivel nivel;
-    private boolean activa = true;
     private static final int VELOCIDAD_HORIZONTAL = 8;
     private boolean empujado= false;
 
@@ -23,19 +22,24 @@ public class ProyectilDeNieve extends Proyectil{
     
     public ProyectilDeNieve(Sprites sprites, int posicionX, int posicionY) {
         super(sprites, posicionX, posicionY);
-        
         this.estado = PEQUEÑA;
         this.direccion = 1; 
         this.velocidad = VELOCIDAD_HORIZONTAL;
         this.nivel = null; 
-        
         hitbox = new HitBox(posicionX, posicionY, 21, 30);
-        
         System.out.println("[BOLA CREADA] Posición inicial: (" + posicionX + ", " + posicionY + ")");
     }
     
-    public boolean isActiva() {
-        return activa;
+    public void setDireccion(int direccion) {
+        this.direccion = direccion;
+    }
+    
+    public void setNivel(Nivel nivel) {
+        this.nivel = nivel;
+    }
+
+    public void setEstado(int estado) {
+        this.estado = estado;
     }
     
     @Override
@@ -57,27 +61,9 @@ public class ProyectilDeNieve extends Proyectil{
         if (estado == GRANDE) {
             misSprites.setEstadoActual(direccion*2);
         }
-        
         hitbox.actualizar(posicionX, posicionY);
-        
-        if (posicionX < limiteIzquierdo - 50 || posicionX > limiteDerecho + 100) {
-            activa = false;
-            System.out.println("[BOLA] Salió de pantalla en X=" + posicionX + ", ELIMINADA");
-        }
-
+        desactivarProyectilSobreLimites();
         notificarObservers();
-    }
-    
-    public void setDireccion(int direccion) {
-        this.direccion = direccion;
-    }
-    
-    public void setNivel(Nivel nivel) {
-        this.nivel = nivel;
-    }
-
-    public void setEstado(int estado) {
-        this.estado = estado;
     }
     
     @Override
@@ -91,7 +77,6 @@ public class ProyectilDeNieve extends Proyectil{
     }
     
     public void visit(Plataforma p) {
-        System.out.println("[BOLA] Atravesó plataforma");
     }
     
     public void resetearColision() {
