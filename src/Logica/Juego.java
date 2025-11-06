@@ -47,14 +47,14 @@ public class Juego implements ControladorJuego {
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
-        
+
         juegoTerminado = false;
         activo = true;
 
         if (nivelActual == null) {
             nivelActual = generadorNivel.generarNivel(modoJuegoActual.obtenerNivelActual(), fabricaEntidades);
         }
-        
+
         jugador = nivelActual.getJugador();
 
         if (jugador != null) {
@@ -71,7 +71,7 @@ public class Juego implements ControladorJuego {
 
             System.out.println("[REINICIAR] Jugador reiniciado con " + jugador.getVidas() + " vidas");
         }
-        
+
         registrarObservers();
         GestorSonidos.getInstancia().loop("nivel");
         controladorGrafica.mostrarPantallaJuego();
@@ -115,13 +115,15 @@ public class Juego implements ControladorJuego {
     }
 
     public void actualizarTiempo(int deltaMs) {
-        if (nivelActual != null && nivelActual.getJugador() != null) {
-            Jugador j = nivelActual.getJugador();
-            if (j == null) {
-                System.out.println("ERRROR NO HAY JUGADOR AAAAAAAAA");
-                return;
-            }
-            j.decrementarTimerGeneral(deltaMs);
+        if(nivelActual == null) return;
+
+        //actualizar tiempo para jugador
+        Jugador j = nivelActual.getJugador();
+        j.decrementarTimerGeneral(deltaMs);
+
+        //actualizar tiempo para enemigos
+        for (Enemigo enemigo: nivelActual.getEnemigos()){
+            enemigo.actualizarDetencion(deltaMs);
         }
     }
 
@@ -270,7 +272,7 @@ public class Juego implements ControladorJuego {
     public void moverEnemigos() {
         for (Enemigo enemigo : new ArrayList<>(nivelActual.getEnemigos())) {
             enemigo.mover();
-            enemigo.verificarDisparo(this); 
+            enemigo.verificarDisparo(this);
         }
 
         for (Proyectil proyectil : (nivelActual.getProyectiles())) {
@@ -303,9 +305,9 @@ public class Juego implements ControladorJuego {
 
              for (Plataforma plataforma : nivelActual.getPlataformas()) {
                 if (congelable.getHitBox().colisionaCon(plataforma.getHitBox())) {
-                    congelable.accept(plataforma); 
+                    congelable.accept(plataforma);
                 }
-        
+
             }
         }
     }
@@ -407,15 +409,15 @@ public class Juego implements ControladorJuego {
         activo = false;
     }
 
-  
+
 
 public void reiniciar() {
     if (hiloGeneral != null)
         hiloGeneral.detener();
-    
+
     // Generas un nivel NUEVO, no necesitas reiniciar el viejo
     nivelActual = generadorNivel.generarNivel(modoJuegoActual.obtenerNivelActual(), fabricaEntidades);
-    
+
     iniciar(); // Esto configura todo desde cero
 }
 

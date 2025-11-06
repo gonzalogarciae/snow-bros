@@ -16,7 +16,7 @@ public class HiloGeneral extends Thread {
     public void detener(){
         running  = false;
     }
-   
+
     @Override
     public void run() {
         lastTime = System.nanoTime();
@@ -32,9 +32,6 @@ public class HiloGeneral extends Thread {
             juego.detectarColisiones();
             juego.actualizarTiempo(deltaMs);
 
-            for (Enemigo enemigo: juego.getNivel().getEnemigos()){
-                enemigo.actualizarDetencion(16);
-            }
             try {
                 Thread.sleep(16); // ~60 FPS
             } catch (InterruptedException e) {
