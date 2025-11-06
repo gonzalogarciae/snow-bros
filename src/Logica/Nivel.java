@@ -127,6 +127,13 @@ public class Nivel {
         }
         enemigos.remove(enemigo);
     }
+    public void limpiarEntidades() {
+      enemigos.clear();
+      proyectiles.clear();
+      plataformas.clear();
+    
+     // cualquier otra lista dinámica
+}
 
 
 }

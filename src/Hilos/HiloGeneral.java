@@ -17,26 +17,38 @@ public class HiloGeneral extends Thread {
         running  = false;
     }
 
+    
     @Override
     public void run() {
+        running = true;
         lastTime = System.nanoTime();
+       while (running) {
+        long start = System.nanoTime();
 
-        while (true) {
-            long now = System.nanoTime();
-            int deltaMs = (int) ((now - lastTime) / 1_000_000);
-            lastTime = now;
+        long now = System.nanoTime();
+        int deltaMs = (int) ((now - lastTime) / 1_000_000);
+        lastTime = now;
 
-            juego.moverJugador();
-            juego.moverEnemigos();
-            juego.moverPlataformas();
-            juego.detectarColisiones();
-            juego.actualizarTiempo(deltaMs);
+        juego.moverJugador();
+        juego.moverEnemigos();
+        juego.moverPlataformas();
+        juego.detectarColisiones();
+        juego.actualizarTiempo(deltaMs);
 
-            try {
-                Thread.sleep(16); // ~60 FPS
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
+
+        for (Enemigo enemigo : juego.getNivel().getEnemigos()) {
+            enemigo.actualizarDetencion(16);
         }
-    }
+
+        long end = System.nanoTime();
+        System.out.println("Frame time: " + (end - start) / 1_000_000 + " ms");
+
+        try {
+            Thread.sleep(16); // ~60 FPS
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+      }
+   }
+
 }

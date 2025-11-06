@@ -424,5 +424,42 @@ public class Jugador extends Entidad implements EntidadJugador, Visitable {
             }
         }
     }
+     public void reiniciarGameplay() {
+    vivo = true;
+    vidas = 3;
+    puntaje = 0;
+    invencible = false;
+    tiempoInvencibilidad = 0;
+    timerGeneral = 0;
+    estaCorriendo = false;
+}
+
+public void reiniciarFisica() {
+    velocidadY = 0;
+    velocidadX = 0;
+    enSuelo = false;
+    estaCayendo = true;
+    posicionBloqueadaX = null;
+    enParedChequeo = false;
+}
+
+
+public void reiniciarEstado() {
+    reiniciarGameplay();
+    reiniciarFisica();
+    misSprites.setEstadoActual(ConstantesJugador.JUGADOR_PARADO_DERECHA);
+    hitbox.actualizar(getPosicionX(), getPosicionY());
+}
+public void setVidasAbsolutas(int nuevasVidas) {
+    this.vidas = nuevasVidas;
+    if (vidas <= 0) {
+        pierdePartida();
+    }
+    notificarObservers();
+}
+
+
+
+
 
 }
