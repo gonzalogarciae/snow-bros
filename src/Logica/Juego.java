@@ -40,45 +40,45 @@ public class Juego implements ControladorJuego {
     public void configurar() {
         controladorGrafica.mostrarPantallaInicial();
     }
-
-    public void iniciar() {
-        try {
-            Thread.sleep(100);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
-        juegoTerminado = false;
-        activo = true;
-
-        if (nivelActual == null) {
-            nivelActual = generadorNivel.generarNivel(modoJuegoActual.obtenerNivelActual(), fabricaEntidades);
-        } else {
-            nivelActual.reiniciar();
-        }
-        jugador = nivelActual.getJugador();
-
-        if (jugador != null) {
-            int vidasActuales = jugador.getVidas();
-            if (vidasActuales != 3) {
-                jugador.setVidas(3 - vidasActuales);
-            }
-            jugador.vivo = true;
-            jugador.setPuntaje(-jugador.getPuntaje());
-            jugador.respawn();
-            jugador.enSuelo = true;
-            jugador.velocidadY = 0;
-            jugador.estaCayendo = false;
-
-            System.out.println("[REINICIAR] Jugador reiniciado con " + jugador.getVidas() + " vidas");
-        }
-
-        registrarObservers();
-        GestorSonidos.getInstancia().loop("nivel");
-        controladorGrafica.mostrarPantallaJuego();
-        hiloGeneral = new HiloGeneral(this);
-        hiloGeneral.start();
+ public void iniciar() {
+    try {
+        Thread.sleep(100);
+    } catch (InterruptedException e) {
+        e.printStackTrace();
     }
+    
+    juegoTerminado = false;
+    activo = true;
 
+    // QUITAMOS el else que llamaba a nivelActual.reiniciar()
+    if (nivelActual == null) {
+        nivelActual = generadorNivel.generarNivel(modoJuegoActual.obtenerNivelActual(), fabricaEntidades);
+    }
+    
+    jugador = nivelActual.getJugador();
+
+    if (jugador != null) {
+        int vidasActuales = jugador.getVidas();
+        if (vidasActuales != 3) {
+            jugador.setVidas(3 - vidasActuales);
+        }
+        jugador.vivo = true;
+        jugador.setPuntaje(-jugador.getPuntaje());
+        jugador.respawn();
+        jugador.enSuelo = true;
+        jugador.velocidadY = 0;
+        jugador.estaCayendo = false;
+
+        System.out.println("[REINICIAR] Jugador reiniciado con " + jugador.getVidas() + " vidas");
+    }
+    
+    registrarObservers();
+    GestorSonidos.getInstancia().loop("nivel");
+    controladorGrafica.mostrarPantallaJuego();
+    detectarColisionDesdeJugador();
+    hiloGeneral = new HiloGeneral(this);
+    hiloGeneral.start();
+}
     public void perder() { // esta incompleto
         controladorGrafica.mostrarPantallaGameOver();
     }
@@ -400,18 +400,16 @@ public class Juego implements ControladorJuego {
         activo = false;
     }
 
-    public void reiniciar() {
-        if (hiloGeneral != null)
-            hiloGeneral.detener();
-        nivelActual = generadorNivel.generarNivel(modoJuegoActual.obtenerNivelActual(), fabricaEntidades);
-        registrarObservers();
-        controladorGrafica.mostrarPantallaJuego();
-        System.out.println("[DEBUG] Respawn jugador en: X=" + jugador.getPosicionX() + " Y=" + jugador.getPosicionY());
-        System.out.println("[DEBUG] En suelo: " + jugador.enSuelo + "  Está cayendo: " + jugador.estaCayendo);
-        detectarColisionDesdeJugador();
+  
 
-        System.out.println("[DEBUG] Tras colisión inicial -> En suelo: " + jugador.enSuelo + "  Está cayendo: "
-                + jugador.estaCayendo);
-    }
+public void reiniciar() {
+    if (hiloGeneral != null)
+        hiloGeneral.detener();
+    
+    // Generas un nivel NUEVO, no necesitas reiniciar el viejo
+    nivelActual = generadorNivel.generarNivel(modoJuegoActual.obtenerNivelActual(), fabricaEntidades);
+    
+    iniciar(); // Esto configura todo desde cero
+}
 
 }

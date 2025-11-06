@@ -129,38 +129,4 @@ public class Nivel {
     }
 
 
-    public void reiniciar() {
-    
-//     limpiarLista(obstaculos);
-//     limpiarLista(plataformas);
-//     limpiarLista(enemigos);
-//     limpiarLista(powerUps);
-//     limpiarLista(proyectiles);
-//     limpiarLista(congelablesVisitables);
-
-//    if (jugador != null) {
-//         jugador.setVidas(3); 
-//         jugador.setPuntaje(0);
-//         jugador.setPosicionX(264);
-//         jugador.setPosicionY(200);
-//         jugador.setVelocidadY(0);
-//         jugador.setVelocidadY(0);
-//         jugador.setEnSuelo(false);
-//         jugador.setEstaCayendo(true);
-//        jugador.respawn(); // si querés usar el respawn propio
-//         jugador.notificarObservers();
-//     }
-}
-    
-private void limpiarLista(List<? extends Entidad> lista) {
-    for (Entidad e : lista) {
-        for (Observer o : e.getObservers()) {
-            o.eliminarComponenteVisual();
-            e.removerObserver(o);
-        }
-        e.getHitBox().eliminar();
-    }
-    lista.clear();
-}
-
 }
