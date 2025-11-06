@@ -8,8 +8,8 @@ public class SonidoGenerico implements Sonido {
   private Clip clip;
 
     public SonidoGenerico(String ruta)  {
-     
-     /*   
+
+     /*
    try {
            // ruta= "Sonido_Mp3\Jump.wav";
             java.net.URL url = getClass().getResource(ruta);
@@ -54,23 +54,23 @@ public class SonidoGenerico implements Sonido {
             e.printStackTrace();
         }
     }
-    
-    
-    
+
+
+
     public void reproducir() {
         if (clip != null) {
             clip.setFramePosition(0);
             clip.start();
         }
     }
-    
+
     public void loop() {
         if (clip != null) {
             clip.setFramePosition(0);
             clip.loop(Clip.LOOP_CONTINUOUSLY); // Loop infinito
         }
     }
-    
+
     public void pausar() {
         if (clip.isRunning()) {
             clip.stop();
@@ -78,10 +78,11 @@ public class SonidoGenerico implements Sonido {
     }
 
     public void detener() {
-        clip.stop();
-        clip.close();
+        if (clip != null && clip.isRunning())
+            clip.stop();
+
+        if (clip != null)
+            clip.setFramePosition(0);
+
     }
 }
-
-
-
