@@ -20,7 +20,6 @@ public abstract class Plataforma extends Entidad implements Visitor{
         distanciaAlPiso = 70;
         distanciaPared=-1;
         distanciaTecho=-1;
-        //hitbox = new HitBox(posicionX, posicionY + distanciaAlPiso, 25, 5);
     }
     
     

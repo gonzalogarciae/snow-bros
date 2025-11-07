@@ -7,7 +7,6 @@ import Visitor.Visitor;
 
 public class BolaDeFuego extends Proyectil{
 
-
     public BolaDeFuego(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
         velocidad = 5; 
@@ -27,8 +26,9 @@ public class BolaDeFuego extends Proyectil{
         notificarObservers();
     }
 
+    @Override
     public void accept(Visitor c){
-        //hacer
+        
     }
 
     @Override

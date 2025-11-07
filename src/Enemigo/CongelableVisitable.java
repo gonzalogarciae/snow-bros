@@ -16,6 +16,7 @@ public abstract class CongelableVisitable extends Enemigo implements Visitable {
     protected int limiteIzquierdo = 0;
     protected int limiteDerecho = ConstantesVistas.PANEL_ANCHO - 100; 
     protected boolean activa = true;
+    protected boolean fueEmpujado = false;
 
     public CongelableVisitable(Sprites sprites, int posicionX, int posicionY) {
         super(sprites, posicionX, posicionY);
@@ -87,6 +88,7 @@ public abstract class CongelableVisitable extends Enemigo implements Visitable {
         if (posicionX < limiteIzquierdo || posicionX > limiteDerecho) {
             activa = false;
             nivel.eliminarEnemigo(this);
+            nivel.eliminarCongelableVisitable(this);
             System.out.println("[BOLA] Salió de pantalla en X=" + posicionX + ", ELIMINADA");
         }
     }

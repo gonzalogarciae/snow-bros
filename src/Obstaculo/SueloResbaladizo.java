@@ -14,7 +14,6 @@ public class SueloResbaladizo extends Obstaculo {
 
     public SueloResbaladizo(Sprites sprites, int posicionX, int posicionY) {
         super(sprites, posicionX, posicionY);
-        // distanciaAlPiso=-31;
         hitbox = new HitBox(posicionX, posicionY, 50, 20);
     }
 

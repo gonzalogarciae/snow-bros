@@ -30,19 +30,19 @@ public class ParedDestructible extends Obstaculo{
         return puntaje;
     }
 
+    @Override
     public void visit(Jugador j){
          int jugadorPosX = j.getPosicionX();
             int mitadAnchoJugador = j.getHitBox().getAncho() / 2;
-            int margen = 5; // margen lateral
+            int margen = 5;
 
             int paredIzquierda = getXSuperficieParedIzquierda();
             int paredDerecha = getXSuperficieParedDerecha();
 
-            // Pared izquierda
+            //Pared izquierda
             if (j.estadoDireccion.getDireccion() > 0) {
                 int bordeDerechoJugador = jugadorPosX + mitadAnchoJugador;
-                if (bordeDerechoJugador >= paredIzquierda - margen &&
-                        jugadorPosX < paredIzquierda) {
+                if (bordeDerechoJugador >= paredIzquierda - margen && jugadorPosX < paredIzquierda) {
                     if (j.isEstaCayendo() && j.getVelocidadY() < 0) {
                         j.setVelocidadY(0);
                     }
@@ -53,15 +53,14 @@ public class ParedDestructible extends Obstaculo{
                 }
             }
 
-            // pared Derecha
-            if (j.estadoDireccion.getDireccion() < 0) { // Moviéndose a la izquierda
+            //Pared Derecha
+            if (j.estadoDireccion.getDireccion() < 0) {
                 int bordeIzquierdoJugador = jugadorPosX - mitadAnchoJugador;
 
                 if (bordeIzquierdoJugador < paredDerecha && jugadorPosX > paredDerecha) {
                     j.setPosicionX(paredDerecha + mitadAnchoJugador + 1);
                     j.getHitBox().actualizar(j.getPosicionX(), j.getPosicionY());
                     j.bloqueadoPorParedDerecha();
-                    return;
                 }
             }
     }
@@ -77,29 +76,25 @@ public class ParedDestructible extends Obstaculo{
 
     @Override
     public void visit(TrollAmarillo t) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        
     }
 
     @Override
     public void visit(DemonioRojo d) {
-      if(d.getCongelado()){
-       nivel.eliminarEnemigo(d);
-       nivel.eliminarObstaculo(this);
-     System.out.println("colicion de bola con pared");
-      } 
-
-
+        if(d.getCongelado()){
+            nivel.eliminarEnemigo(d);
+            nivel.eliminarObstaculo(this);
+        } 
     }
-     public void setNivel(Nivel nivel) {
-    this.nivel = nivel;
-}
+
+    public void setNivel(Nivel nivel) {
+        this.nivel = nivel;
+    }
 
 
     @Override
     public void visit(Fantasma f) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        
     }
 
     @Override
@@ -109,13 +104,11 @@ public class ParedDestructible extends Obstaculo{
 
     @Override
     public void visit(Moghera m) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        
     }
 
     @Override
     public void visit(Kamakichi k) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        
     }
 }

@@ -11,8 +11,9 @@ public class Bomba extends Proyectil{
         super(sprites, posicionX, posicionY);
     }
 
+    @Override
     public void accept(Visitor c){
-        //hacer
+
     }
 
     @Override
@@ -26,38 +27,32 @@ public class Bomba extends Proyectil{
 
     @Override
     public void visit(RanaDeFuego r) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        
     }
 
     @Override
     public void visit(TrollAmarillo t) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        
     }
 
     @Override
     public void visit(DemonioRojo d) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        
     }
 
     @Override
     public void visit(Fantasma f) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        
     }
 
     @Override
     public void visit(Calabaza c) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        
     }
 
     @Override
     public void visit(Moghera m) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        
     }
 
     @Override
@@ -67,7 +62,6 @@ public class Bomba extends Proyectil{
 
     @Override
     public void visit(ProyectilDeNieve b) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        
     }
 }

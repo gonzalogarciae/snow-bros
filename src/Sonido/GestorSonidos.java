@@ -4,20 +4,12 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class GestorSonidos {
-    //private static final Map<String, Sonido> sonidos = new HashMap<>();
-   // private static final String RUTA_BASE = "SonidosOriginales\\";
     private static GestorSonidos instancia;
-
-
     private final Map<String, Sonido> sonidos = new HashMap<>();
-
-
     private static final String RUTA_BASE = "SonidosOriginal/";
-
 
     private GestorSonidos() {
         cargarSonidos();
-
     }
 
     public static GestorSonidos getInstancia() {
@@ -28,7 +20,6 @@ public class GestorSonidos {
     }
 
     private void cargarSonidos() {
-
         sonidos.put("salto", new SonidoGenerico(RUTA_BASE + "SnowBros_salto.wav"));
         sonidos.put("empujarBolaDeNieve", new SonidoGenerico(RUTA_BASE + "SnowBros_empujarBolaDeNieve.wav"));
         sonidos.put("bola_nieve", new SonidoGenerico(RUTA_BASE + "SnowBros_disparo.wav"));
@@ -40,7 +31,6 @@ public class GestorSonidos {
         sonidos.put("panelPantalla", new SonidoGenerico(RUTA_BASE + "SnowBros_SonidoPanelPantalla.wav"));
         sonidos.put("disparo", new SonidoGenerico(RUTA_BASE + "SnowBros_disparo.wav"));
         sonidos.put("vidaExtra", new SonidoGenerico(RUTA_BASE + "SnowBros_vidaExtra.wav"));
-
         sonidos.put("bolaDeFuego", new SonidoGenerico(RUTA_BASE + "RanaDeFuego_bolaDeFuego.wav"));
     }
 
@@ -54,7 +44,7 @@ public class GestorSonidos {
     }
 
    public void loop(String clave) {
-       System.out.println("Looping sound: " + clave);
+        System.out.println("Looping sound: " + clave);
         Sonido sonido = sonidos.get(clave);
         if (sonido != null) {
             sonido.loop();
@@ -70,7 +60,7 @@ public class GestorSonidos {
         }
     }
 
-    public void detenerTodos() { // para cuando termina el juego
+    public void detenerTodos() {
         for (Sonido sonido : sonidos.values()) {
             if (sonido != null) {
                 sonido.detener();
