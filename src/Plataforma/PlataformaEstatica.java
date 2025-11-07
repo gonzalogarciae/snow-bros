@@ -97,7 +97,7 @@ public class PlataformaEstatica extends Plataforma {
 
     @Override
     public void visit(RanaDeFuego r) {
-        // TODO Auto-generated method stub
+
     }
 
     @Override
@@ -128,32 +128,32 @@ public class PlataformaEstatica extends Plataforma {
 
     @Override
     public void visit(DemonioRojo d) {
-        // TODO Auto-generated method stub
+
     }
 
     @Override
     public void visit(Fantasma f) {
-        // TODO Auto-generated method stub
+
     }
 
     @Override
     public void visit(Calabaza c) {
-        // TODO Auto-generated method stub
+
     }
 
     @Override
     public void visit(Moghera m) {
-        // TODO Auto-generated method stub
+
     }
 
     @Override
     public void visit(Kamakichi k) {
-        // TODO Auto-generated method stub
+
     }
 
     @Override
     public void visit(ProyectilDeNieve b) {
-        // TODO Auto-generated method stub
+
     }
 
 }

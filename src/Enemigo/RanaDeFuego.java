@@ -97,7 +97,9 @@ public class RanaDeFuego extends CongelableVisitable {
     public void visit(RanaDeFuego r){
         if(congelado){
             nivel.eliminarEnemigo(r);
+            nivel.eliminarCongelableVisitable(r);
             nivel.eliminarEnemigo(this);
+            nivel.eliminarCongelableVisitable(this);
         } else {
             if (this == r) return;
 
@@ -114,7 +116,9 @@ public class RanaDeFuego extends CongelableVisitable {
     public void visit(TrollAmarillo t){
         if(congelado){
             nivel.eliminarEnemigo(t);
+            nivel.eliminarCongelableVisitable(t);
             nivel.eliminarEnemigo(this);
+            nivel.eliminarCongelableVisitable(this);
         } else {
             if (puedeColisionarConEnemigo()) {
                 cambiarDireccion();
@@ -128,7 +132,9 @@ public class RanaDeFuego extends CongelableVisitable {
     public void visit(DemonioRojo d){
         if(congelado){
             nivel.eliminarEnemigo(d);
+            nivel.eliminarCongelableVisitable(d);
             nivel.eliminarEnemigo(this);
+            nivel.eliminarCongelableVisitable(this);
         } else {
             if (puedeColisionarConEnemigo()) {
                 cambiarDireccion();

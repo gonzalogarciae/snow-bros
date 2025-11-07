@@ -64,8 +64,8 @@ public class Nivel {
         this.jugador = j;
     }
 
-   public void agregarObstaculo(Obstaculo o) {
-         o.setNivel(this);
+    public void agregarObstaculo(Obstaculo o) {
+        o.setNivel(this);
         obstaculos.add(o);
     }
 
@@ -101,7 +101,8 @@ public class Nivel {
         }
         powerUps.remove(powerUp);
     }
-     public void eliminarObstaculo(Obstaculo ob){
+
+    public void eliminarObstaculo(Obstaculo ob){
         ob.getHitBox().eliminar();
         for (Observer observer : ob.getObservers()){
             observer.eliminarComponenteVisual(); 
@@ -109,6 +110,7 @@ public class Nivel {
         }
         obstaculos.remove(ob);
     }
+
     public void eliminarProyectil(Proyectil proyectil){
         proyectil.getHitBox().eliminar();
         for (Observer observer : proyectil.getObservers()){
@@ -134,7 +136,17 @@ public class Nivel {
             enemigo.removerObserver(observer);
         }
         enemigos.remove(enemigo);
-        congelablesVisitables.remove(enemigo);
+        System.out.println(enemigos);
+    }
+
+    public void eliminarCongelableVisitable(CongelableVisitable congelable){
+        congelable.getHitBox().eliminar();
+        for (Observer observer : congelable.getObservers()){
+            observer.eliminarComponenteVisual(); 
+            congelable.removerObserver(observer);
+        }
+        congelablesVisitables.remove(congelable);
+        System.out.println(enemigos);
     }
 
     public void eliminarJugador(Jugador jugador){
@@ -165,8 +177,8 @@ public class Nivel {
     private void eliminarObserversPlataformas() {
         for(Plataforma plat: plataformas){
             for (Observer observer : plat.getObservers()){
-            observer.eliminarComponenteVisual(); 
-            plat.removerObserver(observer);
+                observer.eliminarComponenteVisual(); 
+                plat.removerObserver(observer);
             }
         }
     }
@@ -174,8 +186,8 @@ public class Nivel {
     private void eliminarObserversEnemigos(){
         for(Enemigo enemigo : enemigos){
             for (Observer observer : enemigo.getObservers()){
-            observer.eliminarComponenteVisual(); 
-            enemigo.removerObserver(observer);
+                observer.eliminarComponenteVisual(); 
+                enemigo.removerObserver(observer);
             }
         }
     }
@@ -183,8 +195,8 @@ public class Nivel {
     private void eliminarObserversProyectiles(){
         for(Proyectil proyectil : proyectiles){
             for (Observer observer : proyectil.getObservers()){
-            observer.eliminarComponenteVisual(); 
-            proyectil.removerObserver(observer);
+                observer.eliminarComponenteVisual(); 
+                proyectil.removerObserver(observer);
             }
         }
     }
@@ -192,8 +204,8 @@ public class Nivel {
     private void eliminarObserversPowerUps(){
         for(PowerUp power : powerUps){
             for (Observer observer : power.getObservers()){
-            observer.eliminarComponenteVisual(); 
-            power.removerObserver(observer);
+                observer.eliminarComponenteVisual(); 
+                power.removerObserver(observer);
             }
         }
     }
@@ -201,8 +213,8 @@ public class Nivel {
     private void eliminarObserversObstaculos(){
         for(Obstaculo obstaculo : obstaculos){
             for (Observer observer : obstaculo.getObservers()){
-            observer.eliminarComponenteVisual(); 
-            obstaculo.removerObserver(observer);
+                observer.eliminarComponenteVisual(); 
+                obstaculo.removerObserver(observer);
             }
         }
     }
@@ -210,8 +222,8 @@ public class Nivel {
     private void eliminarObserversCongelablesVisitables(){
         for(CongelableVisitable congelable : congelablesVisitables){
             for (Observer observer : congelable.getObservers()){
-            observer.eliminarComponenteVisual(); 
-            congelable.removerObserver(observer);
+                observer.eliminarComponenteVisual(); 
+                congelable.removerObserver(observer);
             }
         }
     }

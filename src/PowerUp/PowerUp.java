@@ -14,7 +14,6 @@ public abstract class PowerUp extends Entidad implements Visitor{
 
     protected PowerUp(Sprites sprites, int posicionX, int posicionY) {
 		super(sprites, posicionX, posicionY);
-		this.puntaje = puntaje;
         hitbox = new HitBox(posicionX, posicionY, 34, 49); 
 	}
 
