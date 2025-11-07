@@ -216,4 +216,8 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 		ventana.revalidate();
 		ventana.repaint();
 	}
+	
+	public void actualizarTiempoEnPantalla(int tiempoRestante) {
+		panelPantallaJuego.actualizarTiempo(tiempoRestante);
+	}
 }

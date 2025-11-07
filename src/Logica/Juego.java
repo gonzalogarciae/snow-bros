@@ -50,6 +50,7 @@ public class Juego implements ControladorJuego {
         detectarColisiones();
         chequearListaDeEnemigos();
         actualizarTiempo(deltaMs);
+        controladorGrafica.actualizarTiempoEnPantalla(modoJuegoActual.getTiempoRestante());
     }
  
 
@@ -70,6 +71,7 @@ public class Juego implements ControladorJuego {
         jugador = nivelActual.getJugador();
 
         if (jugador != null) {
+            modoJuegoActual.inicializar(jugador);
             jugador.reiniciarEstado(); // método limpio que vos definiste
             jugador.respawn();         // posición inicial + invencibilidad
             // System.out.println("[REINICIAR] Jugador reiniciado con " + jugador.getVidas() + " vidas");
@@ -125,8 +127,9 @@ public class Juego implements ControladorJuego {
         if(nivelActual == null) return;
 
         //actualizar tiempo para jugador
-        Jugador j = nivelActual.getJugador();
-        j.decrementarTimerGeneral(deltaMs);
+        modoJuegoActual.actualizar(deltaMs);
+        controladorGrafica.actualizarTiempoEnPantalla(modoJuegoActual.getTiempoRestante());
+
 
         //actualizar tiempo para enemigos
         for (Enemigo enemigo: nivelActual.getEnemigos()){

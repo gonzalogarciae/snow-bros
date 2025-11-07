@@ -14,6 +14,7 @@ public interface ControladorJuego {
     public void jugadorArriba();
 
     public void jugadorAbajo();
+    
     public void cambiarEstiloJuego(int estilo);
 
 }

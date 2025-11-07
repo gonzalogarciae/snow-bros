@@ -4,17 +4,25 @@ public class Clasica implements ModoJuego {
 
     private int nivel = 0;
     private String ruta = "src/Parser/CLASICA/";
+    private static final int TIEMPO_INICIAL_MS = 300_000;
+    private int tiempoRestanteMs;
     
     @Override
     public void inicializar(Jugador jugador) {
         jugador.setVidas(3);
         jugador.setPuntaje(0);
-        System.out.println("[MODO CLÁSICO] Inicializado - 3 vidas");
+        this.tiempoRestanteMs = TIEMPO_INICIAL_MS;
+
     }
     
     @Override
     public void actualizar(int deltaMs) {
-        // No hace nada en clásico
+        if (tiempoRestanteMs > 0) {
+            tiempoRestanteMs -= deltaMs;
+        }
+        if (tiempoRestanteMs < 0) {
+            tiempoRestanteMs = 0;
+        }
     }
     
     @Override
@@ -40,5 +48,9 @@ public class Clasica implements ModoJuego {
     @Override
     public String obtenerSiguienteNivel() {
         return ruta + "FLOOR_" + ++nivel + ".txt";
+    }
+
+    public int getTiempoRestante() {
+       return tiempoRestanteMs / 1000;
     }
 }

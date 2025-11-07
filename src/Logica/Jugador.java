@@ -40,9 +40,11 @@ public class Jugador extends Entidad implements EntidadJugador, Visitable {
     public boolean enEscalera = false;
     public boolean bajarPorEscalera = false;
 
-    int pasoEscalera = 6; // movimiento vertical constante
+
+    private int pasoEscalera = 6; // movimiento vertical constante
     private int topeEscaleraY = 0;
     private int baseEscaleraY = 0;
+    
 
     public Jugador(Sprites sprites, int posicionX, int posicionY) {
         super(sprites, posicionX, posicionY);

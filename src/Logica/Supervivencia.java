@@ -6,17 +6,25 @@ public class Supervivencia implements ModoJuego {
 
     private int nivel = 0;
     private String ruta = "src/Parser/SUPERVIVENCIA/";
+    private int tiempoRestanteMs;
+    private static final int TIEMPO_INICIAL_MS = 300_000;
     
     @Override
     public void inicializar(Jugador jugador) {
         jugador.setVidas(1); 
         jugador.setPuntaje(0);
+        this.tiempoRestanteMs = TIEMPO_INICIAL_MS;
         System.out.println("[MODO SUPERVIVENCIA] Inicializado - 1 vida, objetivo: " + PUNTAJE_OBJETIVO);
     }
     
-    @Override
+   @Override
     public void actualizar(int deltaMs) {
-        // Podría aumentar dificultad progresivamente
+        if (tiempoRestanteMs > 0) {
+            tiempoRestanteMs -= deltaMs;
+        }
+        if (tiempoRestanteMs < 0) {
+            tiempoRestanteMs = 0;
+        }
     }
     
     @Override
@@ -42,6 +50,10 @@ public class Supervivencia implements ModoJuego {
     @Override
     public String obtenerSiguienteNivel() {
         return ruta + "FLOOR_" + ++nivel + ".txt";
+    }
+
+    public int getTiempoRestante(){
+        return tiempoRestanteMs / 1000;
     }
 
 }

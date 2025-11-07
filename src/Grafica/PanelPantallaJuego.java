@@ -245,4 +245,8 @@ public class PanelPantallaJuego extends PanelVista {
 	protected void decorarLabelsInformacion() {
 		
 	}
+
+	public void actualizarTiempo(int tiempoRestante) {
+    labelTiempo.setText(String.valueOf(tiempoRestante)); // muestra "300", "299", etc.
+}
 }
