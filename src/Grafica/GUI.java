@@ -20,6 +20,7 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 	protected PanelPantallaPuntaje panelPantallaPuntajes;
 	protected PanelPantallaRegistrarUsuario panelPantallaRegistrarUsuario;
 	protected PanelPantallaGameOver panelPantallaGameOver;
+	protected PanelPantallaGanaste panelPantallaGanaste;
 	protected ControladorJuego controladorJuego;
 	protected ControladorGrafica controladorGrafica;
 	protected String nombreUsuario;
@@ -34,6 +35,7 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 		panelPantallaModo = new PanelPantallaModo(this);
 		panelPantallaRegistrarUsuario = new PanelPantallaRegistrarUsuario(this);
 		panelPantallaGameOver = new PanelPantallaGameOver(this);
+		panelPantallaGanaste=new PanelPantallaGanaste(this);
 		configurarVentana();
 		registrarOyenteVentana();
 		mostrarPantallaInicial();
@@ -114,6 +116,10 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 	public void accionarPantallaGameOver() {
 		mostrarPantallaGameOver();
 	}
+	public void accionarPantallaGanaste() {
+		mostrarPantallaGanaste();
+	}
+
 
 	public void accionarPantallaRegistrarUsuario(){
 		mostrarPantallaRegistrarUsuario();
@@ -194,6 +200,10 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 
 	public void mostrarPantallaGameOver() {
 		ventana.setContentPane(panelPantallaGameOver);
+		refrescar();
+	}
+	public void mostrarPantallaGanaste() {
+		ventana.setContentPane(panelPantallaGanaste);
 		refrescar();
 	}
 
