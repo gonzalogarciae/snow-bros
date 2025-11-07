@@ -377,7 +377,24 @@ public class Juego implements ControladorJuego {
     }
 
     public void superarNivel() {
-        
+        String siguienteNivel = modoJuegoActual.obtenerSiguienteNivel();
+        if (nivelActual != null) {
+            nivelActual.limpiarEntidades();
+            nivelActual.eliminarJugador(jugador);
+        }
+
+        nivelActual = generadorNivel.generarNivel(siguienteNivel, fabricaEntidades);
+        jugador = nivelActual.getJugador();
+        if (jugador != null) {
+            jugador.reiniciarEstado();
+            jugador.setNivel(jugador.getNivel()+1);
+            jugador.respawn();
+        }
+
+        // Reinicio sonido
+        GestorSonidos.getInstancia().detenerTodos();
+
+        iniciar();
     }
 
     public Nivel getNivel() {

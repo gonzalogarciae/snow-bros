@@ -115,7 +115,7 @@ public class Nivel {
             observer.eliminarComponenteVisual(); 
             plataforma.removerObserver(observer);
         }
-        proyectiles.remove(plataforma);
+        plataformas.remove(plataforma);
     }
     
     public void eliminarEnemigo(Enemigo enemigo){
@@ -128,11 +128,82 @@ public class Nivel {
         congelablesVisitables.remove(enemigo);
     }
 
-    public void limpiarEntidades() {
-      enemigos.clear();
-      proyectiles.clear();
-      plataformas.clear();
+    public void eliminarJugador(Jugador jugador){
+        jugador.getHitBox().eliminar();
+        for (Observer observer : jugador.getObservers()){
+            observer.eliminarComponenteVisual(); 
+            jugador.removerObserver(observer);
+        }
+        
+        this.jugador = null;
     }
 
+    public void limpiarEntidades() {
+        eliminarObserversEnemigos();
+        enemigos.clear();
+        eliminarObserversProyectiles();
+        proyectiles.clear();
+        eliminarObserversPlataformas();
+        plataformas.clear();
+        eliminarObserversObstaculos();
+        obstaculos.clear();
+        eliminarObserversPowerUps();
+        powerUps.clear();
+        eliminarObserversCongelablesVisitables();
+        congelablesVisitables.clear();
+    }
 
+    private void eliminarObserversPlataformas() {
+        for(Plataforma plat: plataformas){
+            for (Observer observer : plat.getObservers()){
+            observer.eliminarComponenteVisual(); 
+            plat.removerObserver(observer);
+            }
+        }
+    }
+
+    private void eliminarObserversEnemigos(){
+        for(Enemigo enemigo : enemigos){
+            for (Observer observer : enemigo.getObservers()){
+            observer.eliminarComponenteVisual(); 
+            enemigo.removerObserver(observer);
+            }
+        }
+    }
+
+    private void eliminarObserversProyectiles(){
+        for(Proyectil proyectil : proyectiles){
+            for (Observer observer : proyectil.getObservers()){
+            observer.eliminarComponenteVisual(); 
+            proyectil.removerObserver(observer);
+            }
+        }
+    }
+
+    private void eliminarObserversPowerUps(){
+        for(PowerUp power : powerUps){
+            for (Observer observer : power.getObservers()){
+            observer.eliminarComponenteVisual(); 
+            power.removerObserver(observer);
+            }
+        }
+    }
+
+    private void eliminarObserversObstaculos(){
+        for(Obstaculo obstaculo : obstaculos){
+            for (Observer observer : obstaculo.getObservers()){
+            observer.eliminarComponenteVisual(); 
+            obstaculo.removerObserver(observer);
+            }
+        }
+    }
+
+    private void eliminarObserversCongelablesVisitables(){
+        for(CongelableVisitable congelable : congelablesVisitables){
+            for (Observer observer : congelable.getObservers()){
+            observer.eliminarComponenteVisual(); 
+            congelable.removerObserver(observer);
+            }
+        }
+    }
 }
