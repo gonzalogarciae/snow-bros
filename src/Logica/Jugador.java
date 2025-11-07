@@ -13,6 +13,7 @@ public class Jugador extends Entidad implements EntidadJugador, Visitable {
     protected int tiempoRestante;
     protected int vidas;
     protected int puntaje;
+    int velocidadDefault = 3;
     protected int velocidad;
     protected boolean estaCorriendo = false;
     public EstadoDireccion estadoDireccion;
@@ -27,7 +28,7 @@ public class Jugador extends Entidad implements EntidadJugador, Visitable {
     protected boolean detenido = false;
     protected int tiempoDetenido = 0;
 
-    protected int timerGeneral = 0;
+    protected float timerGeneral = 0;
     // estos timers son temporales calculo, se podria usar un timer para todo los
     // powerups o incluso colisiones con enemigos - Brian.
     protected int danio = 1;
@@ -48,7 +49,7 @@ public class Jugador extends Entidad implements EntidadJugador, Visitable {
         estadoDireccion = new EstadoDireccion(this);
         vidas = 3;
         puntaje = 0;
-        velocidad = 3;
+        velocidad = velocidadDefault;
         nivel = 1;
         tiempoRestante = 300;
         enSuelo = false;
@@ -109,7 +110,7 @@ public class Jugador extends Entidad implements EntidadJugador, Visitable {
 
     public void corriendo(int velocidad, int tiempo) {
         setVelocidad(velocidad, tiempo);
-        estaCorriendo = true;
+
         timerGeneral = tiempo;
     }
 
@@ -124,11 +125,13 @@ public class Jugador extends Entidad implements EntidadJugador, Visitable {
 
     public void decrementarTimerGeneral(int deltaMs) {
         if (timerGeneral > 0)
-            timerGeneral -= deltaMs;
-        else if (timerGeneral + 10 > 0) {
+            timerGeneral -= deltaMs / 1000f; // convert ms → seconds
+        else if (timerGeneral + 0.05f > 0) { // same logic but in seconds
             resetEstados();
-            timerGeneral = -100;
+            timerGeneral = -0.1f;
         }
+
+        System.out.println("timerGeneral: " + timerGeneral + " deltaMs: " + deltaMs);
         actualizarInvencibilidad(deltaMs);
     }
 
@@ -138,10 +141,11 @@ public class Jugador extends Entidad implements EntidadJugador, Visitable {
     }
 
     protected void resetEstados() {
-        System.out.println("estado especial reseteado");
+        System.out.println("estado del jugador reseteado");
         detenido = false;
         estaCorriendo = false;
         invencible = false;
+        velocidad = velocidadDefault;
     }
 
     public void setVelocidadResbaladiza(int velocidad, int tiempo) {
@@ -424,42 +428,39 @@ public class Jugador extends Entidad implements EntidadJugador, Visitable {
             }
         }
     }
-     public void reiniciarGameplay() {
-    vivo = true;
-    vidas = 3;
-    puntaje = 0;
-    invencible = false;
-    tiempoInvencibilidad = 0;
-    timerGeneral = 0;
-    estaCorriendo = false;
-}
 
-public void reiniciarFisica() {
-    velocidadY = 0;
-    velocidadX = 0;
-    enSuelo = false;
-    estaCayendo = true;
-    posicionBloqueadaX = null;
-    enParedChequeo = false;
-}
-
-
-public void reiniciarEstado() {
-    reiniciarGameplay();
-    reiniciarFisica();
-    misSprites.setEstadoActual(ConstantesJugador.JUGADOR_PARADO_DERECHA);
-    hitbox.actualizar(getPosicionX(), getPosicionY());
-}
-public void setVidasAbsolutas(int nuevasVidas) {
-    this.vidas = nuevasVidas;
-    if (vidas <= 0) {
-        pierdePartida();
+    public void reiniciarGameplay() {
+        vivo = true;
+        vidas = 3;
+        puntaje = 0;
+        invencible = false;
+        tiempoInvencibilidad = 0;
+        timerGeneral = 0;
+        estaCorriendo = false;
     }
-    notificarObservers();
-}
 
+    public void reiniciarFisica() {
+        velocidadY = 0;
+        velocidadX = 0;
+        enSuelo = false;
+        estaCayendo = true;
+        posicionBloqueadaX = null;
+        enParedChequeo = false;
+    }
 
+    public void reiniciarEstado() {
+        reiniciarGameplay();
+        reiniciarFisica();
+        misSprites.setEstadoActual(ConstantesJugador.JUGADOR_PARADO_DERECHA);
+        hitbox.actualizar(getPosicionX(), getPosicionY());
+    }
 
-
+    public void setVidasAbsolutas(int nuevasVidas) {
+        this.vidas = nuevasVidas;
+        if (vidas <= 0) {
+            pierdePartida();
+        }
+        notificarObservers();
+    }
 
 }

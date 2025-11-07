@@ -8,12 +8,26 @@ import Proyectil.ProyectilDeNieve;
 
 public class PlataformaEstatica extends Plataforma {
 
+    boolean resbaladiza = false;
+
     public PlataformaEstatica(Sprites sprites, int posicionX, int posicionY) {
         super(sprites, posicionX, posicionY);
         hitbox = new HitBox(posicionX, posicionY + distanciaAlPiso, 25, 5);
     }
 
+    public void setResbaladiza(boolean resbaladiza) {
+        this.resbaladiza = resbaladiza;
+    }
+
     public void visit(Jugador j) {
+        if (resbaladiza)
+            j.corriendo(1, 2);
+        colisionConEntidad(j);
+    }
+
+    // estaria bueno hacer esto mas general para tambien incluir enemigos que se
+    // muevan igual q el jugador
+    void colisionConEntidad(Jugador j) {
         if (j.isEstaCayendo() || j.subiendoEscalera) {
             System.out.println("ha tocado superficie de una plataforma no deberia poder bajaer mas");
             j.bajarPorEscalera = false;
@@ -78,6 +92,7 @@ public class PlataformaEstatica extends Plataforma {
                 }
             }
         }
+
     }
 
     @Override
@@ -85,8 +100,7 @@ public class PlataformaEstatica extends Plataforma {
         // TODO Auto-generated method stub
     }
 
-
-   @Override
+    @Override
     public void visit(TrollAmarillo t) {
         if (t.enemigoEstaCayendo()) {
             int trollBaseY = t.getPosicionY();
