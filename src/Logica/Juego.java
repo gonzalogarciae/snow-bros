@@ -50,9 +50,18 @@ public class Juego implements ControladorJuego {
         detectarColisiones();
         chequearListaDeEnemigos();
         actualizarTiempo(deltaMs);
+        chequearCondicionesDeModo();
         controladorGrafica.actualizarTiempoEnPantalla(modoJuegoActual.getTiempoRestante());
     }
- 
+
+    void chequearCondicionesDeModo()
+    {
+        jugador = nivelActual.getJugador();
+        if(modoJuegoActual.verificarCondicionDerrota(jugador))
+            gameOver(jugador);
+
+    }
+
 
     public void iniciar() {
         try {
@@ -200,16 +209,8 @@ public class Juego implements ControladorJuego {
             return;
         }
         Jugador jugador = nivelActual.getJugador();
-        if (!jugador.estaVivo()) {
-            return;
-        }
         jugador.mover();
-        detectarColisionDesdeJugador();
 
-        // Verificar si ACABA de morir
-        if (!jugador.estaVivo()) {
-            gameOver(jugador);
-        }
     }
 
     public void detectarColisiones() {
