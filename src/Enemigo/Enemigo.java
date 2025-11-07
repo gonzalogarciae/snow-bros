@@ -21,7 +21,7 @@ public abstract class Enemigo extends Entidad implements Visitor{
     protected int intervaloAleatorio;
     protected boolean detenido = false;
     protected int tiempoDetenido = 0; 
-    protected boolean congelado = false;
+    public boolean congelado = false;
     protected int direccionEnY;
     protected int direccionEnX;
     protected long tiempoUltimaColisionEnemigo;

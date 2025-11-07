@@ -64,9 +64,11 @@ public class Nivel {
         this.jugador = j;
     }
 
-    public void agregarObstaculo(Obstaculo o) {
+   public void agregarObstaculo(Obstaculo o) {
+         o.setNivel(this);
         obstaculos.add(o);
     }
+
 
     public void agregarPlataforma(Plataforma p) {
         plataformas.add(p);
@@ -99,7 +101,14 @@ public class Nivel {
         }
         powerUps.remove(powerUp);
     }
-
+     public void eliminarObstaculo(Obstaculo ob){
+        ob.getHitBox().eliminar();
+        for (Observer observer : ob.getObservers()){
+            observer.eliminarComponenteVisual(); 
+            ob.removerObserver(observer);
+        }
+        obstaculos.remove(ob);
+    }
     public void eliminarProyectil(Proyectil proyectil){
         proyectil.getHitBox().eliminar();
         for (Observer observer : proyectil.getObservers()){

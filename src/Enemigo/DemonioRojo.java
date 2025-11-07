@@ -31,7 +31,7 @@ public class DemonioRojo extends CongelableVisitable {
     public int getPuntajeEmpujado(){
         return puntajeEmpujado;
     }
-
+   
     public void mover(){
         if (detenido) {
             return; // Salir sin hacer nada
