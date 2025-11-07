@@ -43,14 +43,15 @@ public class Juego implements ControladorJuego {
         controladorGrafica.mostrarPantallaInicial();
     }
 
-    public void actualizar(int deltaMs)
-    {
+    public void actualizar(int deltaMs){
         moverJugador();
         moverEnemigos();
         moverPlataformas();
         detectarColisiones();
+        chequearListaDeEnemigos();
         actualizarTiempo(deltaMs);
     }
+ 
 
     public void iniciar() {
         try {
@@ -324,6 +325,12 @@ public class Juego implements ControladorJuego {
         }
     }
 
+    protected void chequearListaDeEnemigos(){
+        if (nivelActual.getEnemigos().isEmpty()){
+            this.superarNivel();
+        }
+    }
+
     public void jugadorArriba() {
         nivelActual.getJugador().arriba();
     }
@@ -367,7 +374,7 @@ public class Juego implements ControladorJuego {
     }
 
     public void superarNivel() {
-        //
+        
     }
 
     public Nivel getNivel() {

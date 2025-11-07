@@ -7,7 +7,6 @@ import Plataforma.Plataforma;
 import PowerUp.PowerUp;
 import Proyectil.Proyectil;
 import java.util.LinkedList;
-import java.util.List;
 
 public class Nivel {
    
@@ -74,7 +73,7 @@ public class Nivel {
     }
 
     public void agregarPowerUp(PowerUp powerUp) {
-        powerUp.setNivel(this); // ← asigna el nivel actual
+        powerUp.setNivel(this); 
         powerUps.add(powerUp);
     }
 
@@ -126,14 +125,14 @@ public class Nivel {
             enemigo.removerObserver(observer);
         }
         enemigos.remove(enemigo);
+        congelablesVisitables.remove(enemigo);
     }
+
     public void limpiarEntidades() {
       enemigos.clear();
       proyectiles.clear();
       plataformas.clear();
-    
-     // cualquier otra lista dinámica
-}
+    }
 
 
 }

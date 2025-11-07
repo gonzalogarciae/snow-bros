@@ -3,13 +3,14 @@ package Logica;
 public interface ModoJuego {
 
 
-    void inicializar(Jugador jugador);
-    void actualizar(int deltaMs);
-    boolean verificarCondicionVictoria(Jugador jugador);
-    boolean verificarCondicionDerrota(Jugador jugador);
+    public void inicializar(Jugador jugador);
+    public void actualizar(int deltaMs);
+    public boolean verificarCondicionVictoria(Jugador jugador);
+    public boolean verificarCondicionDerrota(Jugador jugador);
 
-    String getNombre();
-    String obtenerNivelActual();
-    String obtenerSiguienteNivel();
+    public String getNombre();
+    public String obtenerNivelActual();
+    public String obtenerSiguienteNivel();
+    public int getTiempoRestante();
 
 }

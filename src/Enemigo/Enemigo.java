@@ -42,7 +42,7 @@ public abstract class Enemigo extends Entidad implements Visitor{
         this.direccionAnterior = this.direccionEnX;
         this.contadorCambioDireccion = 0;
         this.intervaloAleatorio = random.nextInt(200) + 100;
-        direccionEnY = 1;
+        this.direccionEnY = 1;
         this.tiempoEntreColisionesEnemigos = 500;
         this.tiempoUltimaColisionEnemigo = 0;
     }
@@ -143,7 +143,7 @@ public abstract class Enemigo extends Entidad implements Visitor{
     }
 
     protected void moverDerecha(){
-        int limiteDerecho = ConstantesVistas.PANEL_ANCHO - 120;
+        int limiteDerecho = ConstantesVistas.PANEL_ANCHO - 100;
         if (posicionX < limiteDerecho) {
             posicionX += velocidad;
         } else {

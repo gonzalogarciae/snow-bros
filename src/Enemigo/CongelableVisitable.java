@@ -2,6 +2,7 @@ package Enemigo;
 
 import Fabricas.Sprites;
 import Grafica.ConstantesTeclado;
+import Grafica.ConstantesVistas;
 import Logica.Juego;
 import Logica.Jugador;
 import Logica.Nivel;
@@ -12,7 +13,10 @@ public abstract class CongelableVisitable extends Enemigo implements Visitable {
     protected Nivel nivel;
     protected int velocidadEmpuje = 6; 
     protected boolean eliminado = false;
-    
+    protected int limiteIzquierdo = 0;
+    protected int limiteDerecho = ConstantesVistas.PANEL_ANCHO - 100; 
+    protected boolean activa = true;
+
     public CongelableVisitable(Sprites sprites, int posicionX, int posicionY) {
         super(sprites, posicionX, posicionY);
     }
@@ -64,7 +68,7 @@ public abstract class CongelableVisitable extends Enemigo implements Visitable {
             hitbox.actualizar(getPosicionX(), getPosicionY());
             this.misSprites.setEstadoActual(15); 
             notificarObservers();
-
+            desactivarBolaDeNieveSobreLimites();
 
             System.out.println("[DEMONIO] Empujada por jugador en dirección: " + direccionJugador);
         }
@@ -77,5 +81,13 @@ public abstract class CongelableVisitable extends Enemigo implements Visitable {
 
     public boolean setCongelado(boolean c){
         return congelado = c;
+    }
+
+    protected void desactivarBolaDeNieveSobreLimites(){
+        if (posicionX < limiteIzquierdo || posicionX > limiteDerecho) {
+            activa = false;
+            nivel.eliminarEnemigo(this);
+            System.out.println("[BOLA] Salió de pantalla en X=" + posicionX + ", ELIMINADA");
+        }
     }
 }
