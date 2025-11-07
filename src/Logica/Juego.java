@@ -373,7 +373,39 @@ public class Juego implements ControladorJuego {
     public Nivel getNivel() {
         return nivelActual;
     }
+    public void Win(Jugador j){
+        if(juegoTerminado){
+          return;
+        }
+      
+            hiloGeneral.detener();
 
+            if (Thread.currentThread() != hiloGeneral) {
+                try {
+                    hiloGeneral.join(); // Wait until stopped only if this isn't the game thread
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+            }
+
+            try {
+                Thread.sleep(750);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+
+            try {
+                GestorSonidos.getInstancia().detener("nivel");
+            } catch (Exception e) {
+                System.out.println("[ERROR] No se pudo detener música");
+            }
+
+            controladorGrafica.mostrarPantallaGanaste();
+
+            System.out.println("[WIN] ==================");
+        
+
+    }
     public void gameOver(Jugador j) {
         if (juegoTerminado) {
             return;
