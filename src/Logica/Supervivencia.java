@@ -48,8 +48,8 @@ public class Supervivencia implements ModoJuego {
     }
 
     @Override
-    public String obtenerSiguienteNivel() {
-        return ruta + "FLOOR_" + ++nivel + ".txt";
+    public void siguienteNivel() {
+        ++nivel;
     }
 
     public int getTiempoRestante(){

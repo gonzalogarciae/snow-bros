@@ -10,7 +10,7 @@ public interface ModoJuego {
 
     public String getNombre();
     public String obtenerNivelActual();
-    public String obtenerSiguienteNivel();
+    public void siguienteNivel();
     public int getTiempoRestante();
 
 }

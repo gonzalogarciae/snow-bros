@@ -31,7 +31,6 @@ public class Juego implements ControladorJuego {
     protected ModoJuego modoJuegoActual;
     protected boolean reiniciando = false;
 
-
     public Juego(ControladorGrafica controladorGrafica) {
         this.controladorGrafica = controladorGrafica;
         fabricaEntidades = new FabricaEntidades(new SpritesOriginales());
@@ -43,7 +42,7 @@ public class Juego implements ControladorJuego {
         controladorGrafica.mostrarPantallaInicial();
     }
 
-    public void actualizar(int deltaMs){
+    public void actualizar(int deltaMs) {
         moverJugador();
         moverEnemigos();
         moverPlataformas();
@@ -54,47 +53,72 @@ public class Juego implements ControladorJuego {
         controladorGrafica.actualizarTiempoEnPantalla(modoJuegoActual.getTiempoRestante());
     }
 
-    void chequearCondicionesDeModo()
-    {
+    void chequearCondicionesDeModo() {
         jugador = nivelActual.getJugador();
-        if(modoJuegoActual.verificarCondicionDerrota(jugador))
+        if (modoJuegoActual.verificarCondicionDerrota(jugador))
             gameOver(jugador);
 
     }
 
-
     public void iniciar() {
         try {
-            Thread.sleep(900); 
+            Thread.sleep(900);
         } catch (InterruptedException e) {
             e.printStackTrace();
+        }
+
+        if (hiloGeneral != null && hiloGeneral.isAlive()) {
+            hiloGeneral.detener();
+            try {
+                if (Thread.currentThread() != hiloGeneral) {
+                    hiloGeneral.join();
+                }
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+            hiloGeneral = null;
         }
 
         juegoTerminado = false;
         activo = true;
 
         if (nivelActual == null) {
-            nivelActual = generadorNivel.generarNivel(modoJuegoActual.obtenerNivelActual(), fabricaEntidades);
+            String nivelInicial = modoJuegoActual.obtenerNivelActual();
+            cargarNivel(nivelInicial);
         }
 
+        hiloGeneral = new HiloGeneral(this);
+        hiloGeneral.start();
+    }
+
+    public void superarNivel() {
+        modoJuegoActual.siguienteNivel();
+
+        String siguienteNivel = modoJuegoActual.obtenerNivelActual();
+        cargarNivel(siguienteNivel);
+
+        iniciar();
+    }
+
+    private void cargarNivel(String idNivel) {
+        if (nivelActual != null) {
+            nivelActual.limpiarEntidades();
+            nivelActual.eliminarJugador(jugador);
+        }
+
+        nivelActual = generadorNivel.generarNivel(idNivel, fabricaEntidades);
         jugador = nivelActual.getJugador();
 
         if (jugador != null) {
             modoJuegoActual.inicializar(jugador);
-            jugador.reiniciarEstado(); 
-            jugador.respawn();         
-           
+            jugador.reiniciarEstado();
+            jugador.respawn();
         }
 
         registrarObservers();
+        GestorSonidos.getInstancia().detenerTodos();
         GestorSonidos.getInstancia().loop("nivel");
         controladorGrafica.mostrarPantallaJuego();
-
-        detectarColisionDesdeJugador(); 
-
-        hiloGeneral = new HiloGeneral(this);
-        hiloGeneral.start();
-
     }
 
     public void perder() { // esta incompleto
@@ -115,32 +139,31 @@ public class Juego implements ControladorJuego {
     public void cambiarModoJuego(int modo) {
         switch (modo) {
             case 1:
-            modoJuegoActual = new Clasica();
-            System.out.println("[JUEGO] modo: Clásico");
-            break;
+                modoJuegoActual = new Clasica();
+                System.out.println("[JUEGO] modo: Clásico");
+                break;
             case 2:
-            modoJuegoActual = new Contrareloj();
-            System.out.println("[JUEGO] modo: Contrareloj");
-            break;
+                modoJuegoActual = new Contrareloj();
+                System.out.println("[JUEGO] modo: Contrareloj");
+                break;
             case 3:
-            modoJuegoActual = new Supervivencia();
-            System.out.println("[JUEGO] modo: Contrareloj");
-            break;
+                modoJuegoActual = new Supervivencia();
+                System.out.println("[JUEGO] modo: Contrareloj");
+                break;
             default:
-            System.out.println("[JUEGO] hmm se ha defaulteado a modo clasica");
-            modoJuegoActual = new Clasica();
+                System.out.println("[JUEGO] hmm se ha defaulteado a modo clasica");
+                modoJuegoActual = new Clasica();
         }
     }
 
     public void actualizarTiempo(int deltaMs) {
-        if(nivelActual == null) 
-        return;
+        if (nivelActual == null)
+            return;
 
-        
         modoJuegoActual.actualizar(deltaMs);
         controladorGrafica.actualizarTiempoEnPantalla(modoJuegoActual.getTiempoRestante());
 
-        for (Enemigo enemigo: nivelActual.getEnemigos()){
+        for (Enemigo enemigo : nivelActual.getEnemigos()) {
             enemigo.actualizarDetencion(deltaMs);
         }
         for (PowerUp p : nivelActual.getPowerUps()) {
@@ -165,8 +188,8 @@ public class Juego implements ControladorJuego {
         Jugador jugador = nivelActual.getJugador();
         int direccionDisparo = jugador.ultimaDireccionDerecha ? 1 : -1;
         ProyectilDeNieve proyectilDeNieve = fabricaEntidades.getProyectilDeNieve(
-            jugador.getPosicionX() + (direccionDisparo * 30),
-            jugador.getPosicionY());
+                jugador.getPosicionX() + (direccionDisparo * 30),
+                jugador.getPosicionY());
 
         proyectilDeNieve.setDireccion(direccionDisparo);
         proyectilDeNieve.setNivel(nivelActual);
@@ -179,10 +202,10 @@ public class Juego implements ControladorJuego {
 
     public void lanzarBolaDeFuego(Enemigo enemigo, int direccion) {
         System.out.println("[JUEGO] lanzarBolaDeFuego llamado - Enemigo: " + enemigo.getClass().getSimpleName()
-            + " Dirección: " + direccion);
+                + " Dirección: " + direccion);
         BolaDeFuego bola = fabricaEntidades.getBolaDeFuego(
-            enemigo.getPosicionX() + (direccion * 30),
-            enemigo.getPosicionY());
+                enemigo.getPosicionX() + (direccion * 30),
+                enemigo.getPosicionY());
 
         bola.setDireccion(direccion);
         bola.setNivel(nivelActual);
@@ -195,10 +218,10 @@ public class Juego implements ControladorJuego {
 
     public void lanzarBomba(Enemigo enemigo, int direccion) {
         System.out.println("[JUEGO] lanzarBolaDeFuego llamado - Enemigo: " + enemigo.getClass().getSimpleName()
-            + " Dirección: " + direccion);
+                + " Dirección: " + direccion);
         Bomba bomba = fabricaEntidades.getBomba(
-            enemigo.getPosicionX() + (direccion * 30),
-            enemigo.getPosicionY());
+                enemigo.getPosicionX() + (direccion * 30),
+                enemigo.getPosicionY());
 
         bomba.setDireccion(direccion);
         bomba.setNivel(nivelActual);
@@ -332,8 +355,8 @@ public class Juego implements ControladorJuego {
         }
     }
 
-    protected void chequearListaDeEnemigos(){
-        if (nivelActual.getEnemigos().isEmpty()){
+    protected void chequearListaDeEnemigos() {
+        if (nivelActual.getEnemigos().isEmpty()) {
             this.superarNivel();
         }
     }
@@ -366,11 +389,12 @@ public class Juego implements ControladorJuego {
         Observer observer = controladorGrafica.registrarSilueta(siluetaRuta);
         if (observer != null) {
             siluetaRuta.registrarObserver(observer);
-        } else {
+        } else
             System.out.println("[INFO] No se creó ObserverGrafico para: "
-                + siluetaRuta.getClass().getSimpleName()
-                + " en (" + siluetaRuta.getPosicionX() + ", " + siluetaRuta.getPosicionY() + ")");
-        }
+                    + siluetaRuta.getClass().getSimpleName()
+                    + " en (" + siluetaRuta.getPosicionX() + ", " + siluetaRuta.getPosicionY() + ")");
+    }
+
     }
 
     protected void registrarObserversParaEntidades(List<? extends Entidad> entidades) {
@@ -380,62 +404,45 @@ public class Juego implements ControladorJuego {
         }
     }
 
-    public void superarNivel() {
-        String siguienteNivel = modoJuegoActual.obtenerSiguienteNivel();
-        if (nivelActual != null) {
-            nivelActual.limpiarEntidades();
-            nivelActual.eliminarJugador(jugador);
-        }
-
-        nivelActual = generadorNivel.generarNivel(siguienteNivel, fabricaEntidades);
-        jugador = nivelActual.getJugador();
-        if (jugador != null) {
-            jugador.reiniciarEstado();
-            jugador.setNivel(jugador.getNivel()+1);
-            jugador.respawn();
-        }
-
-        GestorSonidos.getInstancia().detenerTodos();
-
-        iniciar();
-    }
-
     public Nivel getNivel() {
         return nivelActual;
     }
-    public void Win(Jugador j){
-        if(juegoTerminado){
-          return;
+
+    public void Win(Jugador j) {
+        if (juegoTerminado) {
+            return;
         }
-      
-            hiloGeneral.detener();
 
-            if (Thread.currentThread() != hiloGeneral) {
-                try {
-                    hiloGeneral.join(); 
-                } catch (InterruptedException e) {
-                    e.printStackTrace();
-                }
-            }
+        hiloGeneral.detener();
 
+        if (Thread.currentThread() != hiloGeneral)
+
+        {
             try {
-                Thread.sleep(750);
+                hiloGeneral.join();
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
+        }
 
-            try {
-                GestorSonidos.getInstancia().detener("nivel");
-            } catch (Exception e) {
-                System.out.println("[ERROR] No se pudo detener música");
-            }
+        try {
+            Thread.sleep(750);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
 
-            controladorGrafica.mostrarPantallaGanaste();
+        try {
+            GestorSonidos.getInstancia().detener("nivel");
+        } catch (Exception e) {
+            System.out.println("[ERROR] No se pudo detener música");
+        }
 
-            System.out.println("[WIN] ==================");
-        
+        controladorGrafica.mostrarPantallaGanaste();
+
+        System.out.println("[WIN] ==================");
 
     }
+
     public void gameOver(Jugador j) {
         if (juegoTerminado) {
             return;
@@ -453,7 +460,7 @@ public class Juego implements ControladorJuego {
 
             if (Thread.currentThread() != hiloGeneral) {
                 try {
-                    hiloGeneral.join(); 
+                    hiloGeneral.join();
                 } catch (InterruptedException e) {
                     e.printStackTrace();
                 }
@@ -485,11 +492,13 @@ public class Juego implements ControladorJuego {
         activo = false;
     }
 
-
     public synchronized void reiniciar() {
         if (hiloGeneral != null) {
             hiloGeneral.detener();
-            try { hiloGeneral.join(); } catch (InterruptedException e) {}
+            try {
+                hiloGeneral.join();
+            } catch (InterruptedException e) {
+            }
             hiloGeneral = null;
         }
 
@@ -508,6 +517,5 @@ public class Juego implements ControladorJuego {
 
         iniciar();
     }
-
 
 }

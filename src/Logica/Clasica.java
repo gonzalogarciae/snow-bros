@@ -45,9 +45,15 @@ public class Clasica implements ModoJuego {
         return ruta + "FLOOR_" + nivel + ".txt";
     }
 
+    //@Override
+    //public String obtenerSiguienteNivel() {
+        //return ruta + "FLOOR_" + ++nivel + ".txt";
+    //}
+
+
     @Override
-    public String obtenerSiguienteNivel() {
-        return ruta + "FLOOR_" + ++nivel + ".txt";
+    public void siguienteNivel() {
+        ++nivel;
     }
 
     public int getTiempoRestante() {
