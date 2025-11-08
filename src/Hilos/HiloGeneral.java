@@ -14,6 +14,7 @@ public class HiloGeneral extends Thread {
 
     public void detener() {
         running = false;
+        interrupt(); 
     }
 
     @Override

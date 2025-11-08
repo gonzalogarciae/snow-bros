@@ -60,67 +60,69 @@ public class Juego implements ControladorJuego {
 
     }
 
-    public void iniciar() {
+public void iniciar() {
+    try {
+        Thread.sleep(900);
+    } catch (InterruptedException e) {
+        e.printStackTrace();
+    }
+
+    if (hiloGeneral != null && hiloGeneral.isAlive()) {
+        hiloGeneral.detener();
         try {
-            Thread.sleep(900);
+            if (Thread.currentThread() != hiloGeneral) {
+                hiloGeneral.join();
+            }
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
-
-        if (hiloGeneral != null && hiloGeneral.isAlive()) {
-            hiloGeneral.detener();
-            try {
-                if (Thread.currentThread() != hiloGeneral) {
-                    hiloGeneral.join();
-                }
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
-            hiloGeneral = null;
-        }
-
-        juegoTerminado = false;
-        activo = true;
-
-        if (nivelActual == null) {
-            String nivelInicial = modoJuegoActual.obtenerNivelActual();
-            cargarNivel(nivelInicial);
-        }
-
-        hiloGeneral = new HiloGeneral(this);
-        hiloGeneral.start();
+        hiloGeneral = null;
     }
 
-    public void superarNivel() {
-        modoJuegoActual.siguienteNivel();
+    juegoTerminado = false;
+    activo = true;
 
-        String siguienteNivel = modoJuegoActual.obtenerNivelActual();
-        cargarNivel(siguienteNivel);
-
-        iniciar();
+    if (nivelActual == null) {
+        cargarNivel();
     }
 
-    private void cargarNivel(String idNivel) {
-        if (nivelActual != null) {
-            nivelActual.limpiarEntidades();
-            nivelActual.eliminarJugador(jugador);
-        }
+    hiloGeneral = new HiloGeneral(this);
+    hiloGeneral.start();
+}
 
-        nivelActual = generadorNivel.generarNivel(idNivel, fabricaEntidades);
-        jugador = nivelActual.getJugador();
+public void superarNivel() {
+    modoJuegoActual.siguienteNivel();
+    limpiarNivel();
+    cargarNivel();
+    iniciar();
+}
 
-        if (jugador != null) {
-            modoJuegoActual.inicializar(jugador);
-            jugador.reiniciarEstado();
-            jugador.respawn();
-        }
+private void limpiarNivel()
+{
+    if (nivelActual != null) {
+        nivelActual.limpiarEntidades();
+        nivelActual.eliminarJugador(jugador);
+        nivelActual = null;
+    }
+}
 
-        registrarObservers();
-        GestorSonidos.getInstancia().detenerTodos();
-        GestorSonidos.getInstancia().loop("nivel");
-        controladorGrafica.mostrarPantallaJuego();
+private void cargarNivel() {
+    // generate new level
+    nivelActual = generadorNivel.generarNivel(modoJuegoActual.obtenerNivelActual(), fabricaEntidades);
+    jugador = nivelActual.getJugador();
+
+    if (jugador != null) {
+        modoJuegoActual.inicializar(jugador);
+        jugador.reiniciarEstado();
+        jugador.respawn();
     }
 
+    // prepare sound, graphics, observers
+    registrarObservers();
+    GestorSonidos.getInstancia().detenerTodos();
+    GestorSonidos.getInstancia().loop("nivel");
+    controladorGrafica.mostrarPantallaJuego();
+}
     public void perder() { // esta incompleto
         controladorGrafica.mostrarPantallaGameOver();
     }
@@ -389,12 +391,11 @@ public class Juego implements ControladorJuego {
         Observer observer = controladorGrafica.registrarSilueta(siluetaRuta);
         if (observer != null) {
             siluetaRuta.registrarObserver(observer);
-        } else
+        } else {
             System.out.println("[INFO] No se creó ObserverGrafico para: "
                     + siluetaRuta.getClass().getSimpleName()
                     + " en (" + siluetaRuta.getPosicionX() + ", " + siluetaRuta.getPosicionY() + ")");
-    }
-
+        }
     }
 
     protected void registrarObserversParaEntidades(List<? extends Entidad> entidades) {
@@ -404,42 +405,50 @@ public class Juego implements ControladorJuego {
         }
     }
 
+
+
     public Nivel getNivel() {
         return nivelActual;
     }
 
-    public void Win(Jugador j) {
-        if (juegoTerminado) {
-            return;
-        }
+     public void Win(Jugador j) {
+     if (juegoTerminado) {
+     return;
+     }
 
-        hiloGeneral.detener();
+    hiloGeneral.detener();
 
-        if (Thread.currentThread() != hiloGeneral)
+    if(Thread.currentThread()!=hiloGeneral)
 
-        {
-            try {
-                hiloGeneral.join();
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
-        }
-
+    {
         try {
-            Thread.sleep(750);
+            hiloGeneral.join();
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
+    }
 
-        try {
-            GestorSonidos.getInstancia().detener("nivel");
-        } catch (Exception e) {
-            System.out.println("[ERROR] No se pudo detener música");
-        }
+    try
+    {
+        Thread.sleep(750);
+    }catch(
+    InterruptedException e)
+    {
+        e.printStackTrace();
+    }
 
-        controladorGrafica.mostrarPantallaGanaste();
+    try
+    {
+        GestorSonidos.getInstancia().detener("nivel");
+    }catch(
+    Exception e)
+    {
+        System.out.println("[ERROR] No se pudo detener música");
+    }
 
-        System.out.println("[WIN] ==================");
+    controladorGrafica.mostrarPantallaGanaste();
+
+    System.out.println("[WIN] ==================");
 
     }
 
@@ -478,6 +487,7 @@ public class Juego implements ControladorJuego {
                 System.out.println("[ERROR] No se pudo detener música");
             }
 
+            limpiarNivel();
             controladorGrafica.mostrarPantallaGameOver();
 
             System.out.println("[GAME OVER] ==================");
@@ -492,30 +502,10 @@ public class Juego implements ControladorJuego {
         activo = false;
     }
 
-    public synchronized void reiniciar() {
-        if (hiloGeneral != null) {
-            hiloGeneral.detener();
-            try {
-                hiloGeneral.join();
-            } catch (InterruptedException e) {
-            }
-            hiloGeneral = null;
-        }
-
-        if (nivelActual != null) {
-            nivelActual.limpiarEntidades();
-        }
-
-        nivelActual = generadorNivel.generarNivel(modoJuegoActual.obtenerNivelActual(), fabricaEntidades);
-        jugador = nivelActual.getJugador();
-        if (jugador != null) {
-            jugador.reiniciarEstado();
-            jugador.respawn();
-        }
-
-        GestorSonidos.getInstancia().detenerTodos();
-
-        iniciar();
-    }
+    //public synchronized void reiniciar() {
+        //System.out.println("reiniciando");
+        //cargarNivel();
+        //iniciar();
+    //}
 
 }
