@@ -89,8 +89,8 @@ public abstract class FabricaSprites {
         return new Sprites( getMapeoEstadoImagenHardcoding ("vida_extra.gif"), 0);
     }
     
-    public Sprites getFruta() {
-        return new Sprites( getMapeoEstadoImagenHardcoding ("fruta.gif"), 0);
+     public Sprites getFruta() {
+        return new Sprites( getMapeoEstadoImagenHardcoding ("fruta.gif"), 25);
     }
     
     public Sprites getMoghera() {
@@ -110,6 +110,8 @@ public abstract class FabricaSprites {
         mapeoEstadoImagen.put(13, rutaACarpeta + "/demonio_rojo_atrapado3.gif");
         mapeoEstadoImagen.put(14, rutaACarpeta + "/bola_de_nieve.png");
         mapeoEstadoImagen.put(15, rutaACarpeta + "/bola_de_nieve_girar.gif");
+         mapeoEstadoImagen.put(16, rutaACarpeta + "/fruta.gif");
+
         
         return new Sprites(mapeoEstadoImagen, 1);
     }

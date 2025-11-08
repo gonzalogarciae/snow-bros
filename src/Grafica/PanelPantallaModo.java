@@ -4,6 +4,8 @@ import java.awt.*;
 import java.awt.event.*;
 import javax.swing.*;
 
+import Sonido.GestorSonidos;
+
 
 public class PanelPantallaModo extends PanelVista{
     protected PanelPantallaModo panelmodo;
@@ -40,6 +42,7 @@ public class PanelPantallaModo extends PanelVista{
         decorarBotonVolver();
         agregarOyenteBotonVolver();
         add(botonVolver);
+        GestorSonidos.getInstancia().reproducir("Boton");
     }
 
     protected void agregarBotonModoClasica(){
@@ -47,6 +50,7 @@ public class PanelPantallaModo extends PanelVista{
         decorarBotonModoClasica();
         agregarOyenteBotonModoClasica();
         add(botonModoClasica);
+        GestorSonidos.getInstancia().reproducir("Boton");
     }
 
     protected void agregarBotonModoContrareloj(){
@@ -54,6 +58,7 @@ public class PanelPantallaModo extends PanelVista{
         decorarBotonModoContrareloj();
         agregarOyenteBotonModoContrareloj();
         add(botonModoContrareloj);
+        GestorSonidos.getInstancia().reproducir("Boton");
     }
 
     protected void agregarBotonModoSupervivencia(){
@@ -61,6 +66,7 @@ public class PanelPantallaModo extends PanelVista{
         decorarBotonModoSupervivencia();
         agregarOyenteBotonModoSupervivencia();
         add(botonModoSupervivencia);
+       
     }
 
     protected void decorarBotonVolver(){
@@ -98,7 +104,9 @@ public class PanelPantallaModo extends PanelVista{
                 modoDeJuego = 1;
 				controladorVistas.setModoJuego(modoDeJuego);
 				controladorVistas.accionarPantallaRegistrarUsuario();;
+                GestorSonidos.getInstancia().reproducir("Boton");
 			}
+            
         });
     }
 
@@ -108,6 +116,7 @@ public class PanelPantallaModo extends PanelVista{
                 modoDeJuego = 2;
 				controladorVistas.setModoJuego(modoDeJuego);
 				controladorVistas.accionarPantallaRegistrarUsuario();;
+                GestorSonidos.getInstancia().reproducir("Boton");
 			}
             
 		});
@@ -119,6 +128,7 @@ public class PanelPantallaModo extends PanelVista{
                 modoDeJuego = 3;
 				controladorVistas.setModoJuego(modoDeJuego);
 				controladorVistas.accionarPantallaRegistrarUsuario();;
+                GestorSonidos.getInstancia().reproducir("Boton");
 			}
             
 		});

@@ -9,6 +9,8 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 
+import Sonido.GestorSonidos;
+
 public class PanelPantallaPrincipal extends PanelVista {
 	
 	private static final long serialVersionUID = -3884090044789061650L;
@@ -81,6 +83,7 @@ public class PanelPantallaPrincipal extends PanelVista {
 			public void actionPerformed(ActionEvent e) {
 				controladorVistas.setEstiloDeJuego(1);
                 controladorVistas.accionarPantallaModoJuego();
+				GestorSonidos.getInstancia().reproducir("Boton");
 
 			}
 		});
@@ -90,6 +93,7 @@ public class PanelPantallaPrincipal extends PanelVista {
         botonPuntajes.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 controladorVistas.accionarPantallaPuntajes();
+				 GestorSonidos.getInstancia().reproducir("Boton");
             }
         });
     }
@@ -99,6 +103,7 @@ public class PanelPantallaPrincipal extends PanelVista {
 			public void actionPerformed(ActionEvent e) {
 				controladorVistas.setEstiloDeJuego(2);
                 controladorVistas.accionarPantallaModoJuego();
+				GestorSonidos.getInstancia().reproducir("Boton");
 
 			}
 		});

@@ -104,10 +104,13 @@ public class DemonioRojo extends CongelableVisitable {
 
     public void visit(DemonioRojo d){
         if(congelado){
+            d.transformarEnFruta();
+        this.transformarEnFruta();
             nivel.eliminarEnemigo(d);
             nivel.eliminarCongelableVisitable(d);
             nivel.eliminarEnemigo(this);
             nivel.eliminarCongelableVisitable(this);
+            
         } else {
             if (this == d) 
                 return;

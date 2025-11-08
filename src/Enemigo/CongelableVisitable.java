@@ -6,6 +6,7 @@ import Grafica.ConstantesVistas;
 import Logica.Juego;
 import Logica.Jugador;
 import Logica.Nivel;
+import PowerUp.Fruta;
 import Visitor.Visitable;
 
 public abstract class CongelableVisitable extends Enemigo implements Visitable {
@@ -17,6 +18,7 @@ public abstract class CongelableVisitable extends Enemigo implements Visitable {
     protected int limiteDerecho = ConstantesVistas.PANEL_ANCHO - 100; 
     protected boolean activa = true;
     protected boolean fueEmpujado = false;
+    protected Fruta fruta;
 
     public CongelableVisitable(Sprites sprites, int posicionX, int posicionY) {
         super(sprites, posicionX, posicionY);
@@ -92,4 +94,19 @@ public abstract class CongelableVisitable extends Enemigo implements Visitable {
             System.out.println("[BOLA] Salió de pantalla en X=" + posicionX + ", ELIMINADA");
         }
     }
+     
+    public void transformarEnFruta() {
+   if (nivel == null) return; // seguridad
+    
+    // Crear el power-up
+    Fruta fruta = new Fruta(this.misSprites, this.posicionX, this.getPosicionY());
+    
+    // Agregarlo al nivel
+    nivel.agregarPowerUp(fruta);
+    
+    // Cambiar sprite si quieres mostrar animación de transformación
+    this.misSprites.setEstadoActual(16); 
+   
+    System.out.println("[DEMONIO] Transformado en fruta en X=" + this.posicionX + " Y=" + this.getPosicionY());
+}
 }

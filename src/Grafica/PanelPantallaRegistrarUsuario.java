@@ -13,6 +13,8 @@ import javax.swing.JOptionPane;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 
+import Sonido.GestorSonidos;
+
 public class PanelPantallaRegistrarUsuario extends PanelVista {
 
     protected static final long serialVersionUID = -3884090044789061650L;
@@ -76,6 +78,7 @@ public class PanelPantallaRegistrarUsuario extends PanelVista {
         botonConfirmarNombre.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
                 confirmarNombre();
+                GestorSonidos.getInstancia().reproducir("Boton");
 			}
 		});
     }
@@ -84,6 +87,7 @@ public class PanelPantallaRegistrarUsuario extends PanelVista {
         botonVolver.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				controladorVistas.accionarPantallaModoJuego();;
+                GestorSonidos.getInstancia().reproducir("Boton");
 			}
 		});
     }

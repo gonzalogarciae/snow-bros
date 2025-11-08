@@ -77,7 +77,9 @@ public class Nivel {
     public void agregarPowerUp(PowerUp powerUp) {
         powerUp.setNivel(this); 
         powerUps.add(powerUp);
+        
     }
+    
 
     public void agregarEnemigo(Enemigo e) {
         enemigos.add(e);
@@ -227,4 +229,5 @@ public class Nivel {
             }
         }
     }
+    
 }

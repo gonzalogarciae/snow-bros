@@ -8,6 +8,9 @@ import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
+
+import Sonido.GestorSonidos;
+
 import java.awt.Dimension;
 
 public class PanelPantallaGameOver extends PanelVista {
@@ -74,6 +77,7 @@ public class PanelPantallaGameOver extends PanelVista {
         botonPuntaje.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 controladorVistas.accionarPantallaPuntajes();
+                GestorSonidos.getInstancia().reproducir("Boton");
             }
         });
     }
@@ -87,6 +91,7 @@ public class PanelPantallaGameOver extends PanelVista {
         botonVolver.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 controladorVistas.accionarPantallaPrincipal();
+                GestorSonidos.getInstancia().reproducir("Boton");
             }
         });
     }

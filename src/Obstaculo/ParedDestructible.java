@@ -71,11 +71,23 @@ public class ParedDestructible extends Obstaculo{
 
     @Override
     public void visit(RanaDeFuego r) {
+         if(r.getCongelado()){
+          nivel.eliminarEnemigo(r);
+          nivel.eliminarObstaculo(this);
+          System.out.println("colicion de bola con pared");
+        } 
+
+
        
     }
 
     @Override
     public void visit(TrollAmarillo t) {
+         if(t.getCongelado()){
+          nivel.eliminarEnemigo(t);
+          nivel.eliminarObstaculo(this);
+          System.out.println("colicion de bola con pared");
+        } 
         
     }
 

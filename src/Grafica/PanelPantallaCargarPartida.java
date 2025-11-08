@@ -8,6 +8,9 @@ import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
+
+import Sonido.GestorSonidos;
+
 import java.awt.Dimension;
 
 public class PanelPantallaCargarPartida extends PanelVista {
@@ -65,6 +68,7 @@ public class PanelPantallaCargarPartida extends PanelVista {
 		botonJugar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				controladorVistas.accionarInicioJuego();
+				GestorSonidos.getInstancia().reproducir("Boton");
 			}
 		});
 	}
@@ -73,6 +77,7 @@ public class PanelPantallaCargarPartida extends PanelVista {
 		botonVolver.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				controladorVistas.accionarPantallaModoJuego();
+				GestorSonidos.getInstancia().reproducir("Boton");
 			}
 		});
 	}
