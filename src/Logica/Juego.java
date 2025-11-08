@@ -65,7 +65,7 @@ public class Juego implements ControladorJuego {
 
     public void iniciar() {
         try {
-            Thread.sleep(900); // pequeña pausa para evitar condiciones de carrera
+            Thread.sleep(900); 
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
@@ -81,16 +81,16 @@ public class Juego implements ControladorJuego {
 
         if (jugador != null) {
             modoJuegoActual.inicializar(jugador);
-            jugador.reiniciarEstado(); // método limpio que vos definiste
-            jugador.respawn();         // posición inicial + invencibilidad
-            // System.out.println("[REINICIAR] Jugador reiniciado con " + jugador.getVidas() + " vidas");
+            jugador.reiniciarEstado(); 
+            jugador.respawn();         
+           
         }
 
         registrarObservers();
         GestorSonidos.getInstancia().loop("nivel");
         controladorGrafica.mostrarPantallaJuego();
 
-        detectarColisionDesdeJugador(); // importante para activar flags como enSuelo
+        detectarColisionDesdeJugador(); 
 
         hiloGeneral = new HiloGeneral(this);
         hiloGeneral.start();
@@ -133,16 +133,21 @@ public class Juego implements ControladorJuego {
     }
 
     public void actualizarTiempo(int deltaMs) {
-        if(nivelActual == null) return;
+        if(nivelActual == null) 
+        return;
 
-        //actualizar tiempo para jugador
+        
         modoJuegoActual.actualizar(deltaMs);
         controladorGrafica.actualizarTiempoEnPantalla(modoJuegoActual.getTiempoRestante());
 
-
-        //actualizar tiempo para enemigos
         for (Enemigo enemigo: nivelActual.getEnemigos()){
             enemigo.actualizarDetencion(deltaMs);
+        }
+        for (PowerUp p : nivelActual.getPowerUps()) {
+            if (p.getObservers().isEmpty()) {
+                Observer observer = controladorGrafica.registrarEntidad(p);
+                p.registrarObserver(observer);
+            }
         }
     }
 
@@ -231,7 +236,6 @@ public class Juego implements ControladorJuego {
         }
 
         if (!jugador.enEscalera) {
-            // System.out.println("jugador ya no esta en  escalera");
             jugador.subiendoEscalera = false;
         }
 
@@ -243,7 +247,6 @@ public class Juego implements ControladorJuego {
             }
         }
 
-        // DESPUÉS: Procesar colisiones solo con plataformas NO rotas
         for (Plataforma plataforma : new ArrayList<>(nivelActual.getPlataformas())) {
             if (jugador.getHitBox().colisionaCon(plataforma.getHitBox())) {
                 plataforma.visit(jugador);
@@ -392,7 +395,6 @@ public class Juego implements ControladorJuego {
             jugador.respawn();
         }
 
-        // Reinicio sonido
         GestorSonidos.getInstancia().detenerTodos();
 
         iniciar();
@@ -410,7 +412,7 @@ public class Juego implements ControladorJuego {
 
             if (Thread.currentThread() != hiloGeneral) {
                 try {
-                    hiloGeneral.join(); // Wait until stopped only if this isn't the game thread
+                    hiloGeneral.join(); 
                 } catch (InterruptedException e) {
                     e.printStackTrace();
                 }
@@ -451,7 +453,7 @@ public class Juego implements ControladorJuego {
 
             if (Thread.currentThread() != hiloGeneral) {
                 try {
-                    hiloGeneral.join(); // Wait until stopped only if this isn't the game thread
+                    hiloGeneral.join(); 
                 } catch (InterruptedException e) {
                     e.printStackTrace();
                 }
@@ -502,7 +504,6 @@ public class Juego implements ControladorJuego {
             jugador.respawn();
         }
 
-        // Reinicio sonido
         GestorSonidos.getInstancia().detenerTodos();
 
         iniciar();

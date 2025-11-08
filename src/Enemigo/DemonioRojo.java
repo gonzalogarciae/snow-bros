@@ -34,7 +34,7 @@ public class DemonioRojo extends CongelableVisitable {
    
     public void mover(){
         if (detenido) {
-            return; // Salir sin hacer nada
+            return; 
         }
         if(!detenido){
             contadorCambioDireccion++;
@@ -73,10 +73,9 @@ public class DemonioRojo extends CongelableVisitable {
 
     public void visit(RanaDeFuego r){
         if(congelado){
-            nivel.eliminarEnemigo(r);
-            nivel.eliminarCongelableVisitable(r);
-            nivel.eliminarEnemigo(this);
-            nivel.eliminarCongelableVisitable(this);
+            r.eliminarYTransformarEnFruta();
+            this.eliminarYTransformarEnFruta();
+ 
         } else {
             if (puedeColisionarConEnemigo()) {
                 cambiarDireccion();
@@ -89,10 +88,8 @@ public class DemonioRojo extends CongelableVisitable {
 
     public void visit(TrollAmarillo t){
         if(congelado){
-            nivel.eliminarEnemigo(t);
-            nivel.eliminarCongelableVisitable(t);
-            nivel.eliminarEnemigo(this);
-            nivel.eliminarCongelableVisitable(this);
+            t.eliminarYTransformarEnFruta();
+            this.eliminarYTransformarEnFruta();
         } else {
             if (puedeColisionarConEnemigo()) {
                 cambiarDireccion();
@@ -104,12 +101,8 @@ public class DemonioRojo extends CongelableVisitable {
 
     public void visit(DemonioRojo d){
         if(congelado){
-            d.transformarEnFruta();
-        this.transformarEnFruta();
-            nivel.eliminarEnemigo(d);
-            nivel.eliminarCongelableVisitable(d);
-            nivel.eliminarEnemigo(this);
-            nivel.eliminarCongelableVisitable(this);
+            d.eliminarYTransformarEnFruta();
+            this.eliminarYTransformarEnFruta();
             
         } else {
             if (this == d) 
@@ -134,11 +127,11 @@ public class DemonioRojo extends CongelableVisitable {
     }
 
     public void visit(Calabaza c){
-        //hacer
+
     }
 
     public void visit(ProyectilDeNieve b){
-        //hacer
+
     }
 
     @Override

@@ -29,8 +29,6 @@ public class Jugador extends Entidad implements EntidadJugador, Visitable {
     protected int tiempoDetenido = 0;
 
     protected float timerGeneral = 0;
-    // estos timers son temporales calculo, se podria usar un timer para todo los
-    // powerups o incluso colisiones con enemigos - Brian.
     protected int danio = 1;
     protected boolean invencible = false;
     protected int tiempoInvencibilidad = 0;
@@ -41,7 +39,7 @@ public class Jugador extends Entidad implements EntidadJugador, Visitable {
     public boolean bajarPorEscalera = false;
 
 
-    private int pasoEscalera = 6; // movimiento vertical constante
+    private int pasoEscalera = 6; 
     private int topeEscaleraY = 0;
     private int baseEscaleraY = 0;
     
@@ -127,8 +125,8 @@ public class Jugador extends Entidad implements EntidadJugador, Visitable {
 
     public void decrementarTimerGeneral(int deltaMs) {
         if (timerGeneral > 0)
-            timerGeneral -= deltaMs / 1000f; // convert ms → seconds
-        else if (timerGeneral + 0.05f > 0) { // same logic but in seconds
+            timerGeneral -= deltaMs / 1000f;
+        else if (timerGeneral + 0.05f > 0) {
             resetEstados();
             timerGeneral = -0.1f;
         }

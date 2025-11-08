@@ -89,7 +89,7 @@ public abstract class FabricaSprites {
         return new Sprites( getMapeoEstadoImagenHardcoding ("vida_extra.gif"), 0);
     }
     
-     public Sprites getFruta() {
+    public Sprites getFruta() {
         return new Sprites( getMapeoEstadoImagenHardcoding ("fruta.gif"), 25);
     }
     
@@ -110,7 +110,7 @@ public abstract class FabricaSprites {
         mapeoEstadoImagen.put(13, rutaACarpeta + "/demonio_rojo_atrapado3.gif");
         mapeoEstadoImagen.put(14, rutaACarpeta + "/bola_de_nieve.png");
         mapeoEstadoImagen.put(15, rutaACarpeta + "/bola_de_nieve_girar.gif");
-         mapeoEstadoImagen.put(16, rutaACarpeta + "/fruta.gif");
+        mapeoEstadoImagen.put(16, rutaACarpeta + "/fruta.gif");
 
         
         return new Sprites(mapeoEstadoImagen, 1);
@@ -120,8 +120,8 @@ public abstract class FabricaSprites {
         Map<Integer,String> mapeoEstadoImagen = new HashMap<Integer,String>();
         mapeoEstadoImagen.put(-1, rutaACarpeta + "/troll_amarillo_izquierda.gif");
         mapeoEstadoImagen.put(1, rutaACarpeta + "/troll_amarillo_derecha.gif");
-
         mapeoEstadoImagen.put(14, rutaACarpeta + "/bola_de_nieve.png");
+        mapeoEstadoImagen.put(16, rutaACarpeta + "/fruta.gif");
         
         return new Sprites(mapeoEstadoImagen, 1);
     }
@@ -130,8 +130,8 @@ public abstract class FabricaSprites {
         Map<Integer,String> mapeoEstadoImagen = new HashMap<Integer,String>();
         mapeoEstadoImagen.put(-1, rutaACarpeta + "/rana_de_fuego_izquierda.gif");
         mapeoEstadoImagen.put(1, rutaACarpeta + "/rana_de_fuego_derecha.gif");
-
         mapeoEstadoImagen.put(14, rutaACarpeta + "/bola_de_nieve.png");
+        mapeoEstadoImagen.put(16, rutaACarpeta + "/fruta.gif");
 
         return new Sprites(mapeoEstadoImagen, 1);
      }

@@ -17,13 +17,19 @@ public abstract class PowerUp extends Entidad implements Visitor{
         hitbox = new HitBox(posicionX, posicionY, 34, 49); 
 	}
 
+    public void setNivel(Nivel nivel) {
+        this.nivel = nivel;
+    }
+
     public int getPuntaje(){
         return puntaje;
     }
     public Nivel getNivel() {
        return nivel;
    }
-   public void setNivel(Nivel nivel) {
-    this.nivel = nivel;
+
+   public void actualizar(){
+    
    }
+
 }

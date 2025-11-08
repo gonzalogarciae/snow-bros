@@ -70,10 +70,8 @@ public class TrollAmarillo extends CongelableVisitable {
         
     public void visit(RanaDeFuego r){
         if(congelado){
-            nivel.eliminarEnemigo(r);
-            nivel.eliminarCongelableVisitable(r);
-            nivel.eliminarEnemigo(this);
-            nivel.eliminarCongelableVisitable(this);
+            r.eliminarYTransformarEnFruta();
+            this.eliminarYTransformarEnFruta();
         } else {
             if (puedeColisionarConEnemigo()) {
                 cambiarDireccion();
@@ -86,10 +84,8 @@ public class TrollAmarillo extends CongelableVisitable {
 
     public void visit(TrollAmarillo t){
         if(congelado){
-            nivel.eliminarEnemigo(t);
-            nivel.eliminarCongelableVisitable(t);
-            nivel.eliminarEnemigo(this);
-            nivel.eliminarCongelableVisitable(this);
+            t.eliminarYTransformarEnFruta();
+            this.eliminarYTransformarEnFruta();
         } else{
             if (this == t) return; 
 
@@ -106,10 +102,8 @@ public class TrollAmarillo extends CongelableVisitable {
 
     public void visit(DemonioRojo d){
         if(congelado){
-            nivel.eliminarEnemigo(d);
-            nivel.eliminarCongelableVisitable(d);
-            nivel.eliminarEnemigo(this);
-            nivel.eliminarCongelableVisitable(this);
+            d.eliminarYTransformarEnFruta();
+            this.eliminarYTransformarEnFruta();
         } else {
             if (puedeColisionarConEnemigo()) {
                 cambiarDireccion();
@@ -121,27 +115,25 @@ public class TrollAmarillo extends CongelableVisitable {
     }
 
     public void visit(Fantasma f){
-        //hacer
+        
     }
 
     public void visit(Calabaza c){
-        //hacer
+        
     }
 
     public void visit(ProyectilDeNieve b){
-        //hacer
+        
     }
 
     @Override
     public void visit(Moghera m) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        
     }
 
     @Override
     public void visit(Kamakichi k) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        
     }
 
     public int getDistanciaAlPiso(){

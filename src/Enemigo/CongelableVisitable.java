@@ -49,6 +49,31 @@ public abstract class CongelableVisitable extends Enemigo implements Visitable {
         notificarObservers();
     }
 
+    public void transformarEnFruta() {
+        if (nivel == null) 
+            return;
+
+        Fruta fruta = new Fruta(this.misSprites, this.posicionX, this.getPosicionY());
+        nivel.agregarPowerUp(fruta);
+
+        this.misSprites.setEstadoActual(16); 
+
+        nivel.eliminarEnemigo(this);
+        nivel.eliminarCongelableVisitable(this);
+        notificarObservers();
+    
+
+        System.out.println("[DEMONIO] Transformado en fruta en X=" + this.posicionX + " Y=" + this.getPosicionY());
+        System.out.println("[DEBUG] Fruta agregada al nivel en X=" + posicionX + ", Y=" + getPosicionY());
+        System.out.println("[DEBUG] Total powerUps en nivel: " + nivel.getPowerUps().size());
+    }
+    
+    protected void eliminarYTransformarEnFruta() {
+        transformarEnFruta();
+        nivel.eliminarEnemigo(this);
+        nivel.eliminarCongelableVisitable(this);
+    }
+
     public void setNivel(Nivel nivel) {
         this.nivel = nivel;
     }
@@ -87,26 +112,10 @@ public abstract class CongelableVisitable extends Enemigo implements Visitable {
     }
 
     protected void desactivarBolaDeNieveSobreLimites(){
-        if (posicionX < limiteIzquierdo || posicionX > limiteDerecho) {
+         if (posicionX < limiteIzquierdo || posicionX > limiteDerecho) {
             activa = false;
-            nivel.eliminarEnemigo(this);
-            nivel.eliminarCongelableVisitable(this);
-            System.out.println("[BOLA] Salió de pantalla en X=" + posicionX + ", ELIMINADA");
+            transformarEnFruta();
+            System.out.println("[BOLA] Salió de pantalla en X=" + posicionX + ", TRANSFORMADO EN FRUTA");
         }
     }
-     
-    public void transformarEnFruta() {
-   if (nivel == null) return; // seguridad
-    
-    // Crear el power-up
-    Fruta fruta = new Fruta(this.misSprites, this.posicionX, this.getPosicionY());
-    
-    // Agregarlo al nivel
-    nivel.agregarPowerUp(fruta);
-    
-    // Cambiar sprite si quieres mostrar animación de transformación
-    this.misSprites.setEstadoActual(16); 
-   
-    System.out.println("[DEMONIO] Transformado en fruta en X=" + this.posicionX + " Y=" + this.getPosicionY());
-}
 }
