@@ -91,10 +91,23 @@ public void iniciar() {
 }
 
 public void superarNivel() {
+    try{
+    if (nivelActual == null) {
+                //System.out.println("[INFO] No se pudo cargar el nivel: " + siguienteNivel + ". ¡Victoria!");
+                Win(jugador);
+                return;
+            }
+
     modoJuegoActual.siguienteNivel();
     limpiarNivel();
     cargarNivel();
     iniciar();
+     } catch (Exception e) {
+            //System.out.println("[ERROR] Error al cargar nivel " + siguienteNivel + ": " + e.getMessage());
+            Win(jugador);
+        }
+
+
 }
 
 private void limpiarNivel()
@@ -412,43 +425,44 @@ private void cargarNivel() {
     }
 
      public void Win(Jugador j) {
-     if (juegoTerminado) {
-     return;
-     }
-
-    hiloGeneral.detener();
-
-    if(Thread.currentThread()!=hiloGeneral)
-
-    {
-        try {
-            hiloGeneral.join();
-        } catch (InterruptedException e) {
-            e.printStackTrace();
+     if(juegoTerminado){
+            return;
         }
-    }
+        
+        juegoTerminado = true;
+        activo = false;
 
-    try
-    {
-        Thread.sleep(750);
-    }catch(
-    InterruptedException e)
-    {
-        e.printStackTrace();
-    }
+        if (ranking != null && nombreJugador != null) {
+            ranking.agregarAlTop5(nombreJugador, j.getPuntaje());
+        }
 
-    try
-    {
-        GestorSonidos.getInstancia().detener("nivel");
-    }catch(
-    Exception e)
-    {
-        System.out.println("[ERROR] No se pudo detener música");
-    }
+        if (hiloGeneral != null) {
+            hiloGeneral.detener();
 
-    controladorGrafica.mostrarPantallaGanaste();
+            if (Thread.currentThread() != hiloGeneral) {
+                try {
+                    hiloGeneral.join();
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+            }
+        }
 
-    System.out.println("[WIN] ==================");
+        try {
+                Thread.sleep(750);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+
+            try {
+                GestorSonidos.getInstancia().detener("nivel");
+            } catch (Exception e) {
+                System.out.println("[ERROR] No se pudo detener música");
+            }
+
+        controladorGrafica.mostrarPantallaGanaste();
+        System.out.println("[WIN] ¡JUEGO COMPLETADO! ==================");
+   
 
     }
 
