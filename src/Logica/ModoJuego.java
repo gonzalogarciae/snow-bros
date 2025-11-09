@@ -2,7 +2,6 @@ package Logica;
 
 public interface ModoJuego {
 
-
     public void inicializar(Jugador jugador);
     public void actualizar(int deltaMs);
     public boolean verificarCondicionVictoria(Jugador jugador);

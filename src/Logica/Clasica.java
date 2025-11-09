@@ -12,7 +12,6 @@ public class Clasica implements ModoJuego {
         jugador.setVidas(3);
         jugador.setPuntaje(0);
         this.tiempoRestanteMs = TIEMPO_INICIAL_MS;
-
     }
     
     @Override
@@ -27,7 +26,7 @@ public class Clasica implements ModoJuego {
     
     @Override
     public boolean verificarCondicionVictoria(Jugador jugador) {
-        return false; 
+        return jugador.getVidas() > 0 && jugador.estaVivo();
     }
     
     @Override

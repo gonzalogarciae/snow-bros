@@ -2,10 +2,10 @@ package Logica;
 
 public class Contrareloj implements ModoJuego {
     
-    private static final int TIEMPO_INICIAL_MS = 180_000; 
-    private int tiempoRestanteMs;
-    private int nivel = 0;
-    private String ruta = "src/Parser/CONTRARELOJ/";
+    protected static final int TIEMPO_INICIAL_MS = 70_000; 
+    protected int tiempoRestanteMs;
+    protected int nivel = 0;
+    protected String ruta = "src/Parser/CONTRARELOJ/";
     
     @Override
     public void inicializar(Jugador jugador) {
@@ -28,13 +28,12 @@ public class Contrareloj implements ModoJuego {
     
     @Override
     public boolean verificarCondicionVictoria(Jugador jugador) {
-        return false; 
+        return (jugador.getVidas() > 0 && jugador.estaVivo()) && tiempoRestanteMs > 0;
     }
     
     @Override
     public boolean verificarCondicionDerrota(Jugador jugador) {
-        return (jugador.getVidas() <= 0 && !jugador.estaVivo()) 
-               || tiempoRestanteMs <= 0;
+        return (jugador.getVidas() <= 0 && !jugador.estaVivo()) || tiempoRestanteMs <= 0;
     }
     
     public int getTiempoRestante() {
@@ -46,7 +45,6 @@ public class Contrareloj implements ModoJuego {
         return "Contrareloj";
     }
 
-
     @Override
     public String obtenerNivelActual() {
         return ruta + "FLOOR_" + nivel + ".txt";
@@ -55,6 +53,7 @@ public class Contrareloj implements ModoJuego {
     @Override
     public void siguienteNivel() {
         ++nivel;
+        this.tiempoRestanteMs = TIEMPO_INICIAL_MS;
     }
 
 }

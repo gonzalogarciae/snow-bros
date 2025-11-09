@@ -53,7 +53,7 @@ public class Juego implements ControladorJuego {
         controladorGrafica.actualizarTiempoEnPantalla(modoJuegoActual.getTiempoRestante());
     }
 
-    void chequearCondicionesDeModo() {
+    private void chequearCondicionesDeModo() {
         jugador = nivelActual.getJugador();
         if (modoJuegoActual.verificarCondicionDerrota(jugador))
             gameOver(jugador);
@@ -92,20 +92,17 @@ public class Juego implements ControladorJuego {
 
     public void superarNivel() {
         try{
-        if (nivelActual == null) {
+            if (nivelActual == null) {
                     win(jugador);
                     return;
-                }
-
-        modoJuegoActual.siguienteNivel();
-        limpiarNivel();
-        cargarNivel();
-        iniciar();
+            }
+            modoJuegoActual.siguienteNivel();
+            limpiarNivel();
+            cargarNivel();
+            iniciar();
         } catch (Exception e) {
                 win(jugador);
             }
-
-
     }
 
     private void limpiarNivel(){
@@ -119,7 +116,6 @@ public class Juego implements ControladorJuego {
     private void cargarNivel() {
         nivelActual = generadorNivel.generarNivel(modoJuegoActual.obtenerNivelActual(), fabricaEntidades);
         jugador = nivelActual.getJugador();
-
         if (jugador != null) {
             modoJuegoActual.inicializar(jugador);
             jugador.reiniciarEstado();
@@ -413,8 +409,6 @@ public class Juego implements ControladorJuego {
         }
     }
 
-
-
     public Nivel getNivel() {
         return nivelActual;
     }
@@ -423,10 +417,11 @@ public class Juego implements ControladorJuego {
         if(juegoTerminado){
             return;
         }
+        if(modoJuegoActual.verificarCondicionVictoria(j)){
+            juegoTerminado = true;
+            activo = false;
+        }
         
-        juegoTerminado = true;
-        activo = false;
-
         if (ranking != null && nombreJugador != null) {
             ranking.agregarAlTop5(nombreJugador, j.getPuntaje());
         }
