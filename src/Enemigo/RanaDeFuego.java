@@ -24,14 +24,6 @@ public class RanaDeFuego extends CongelableVisitable {
         return distanciaAlPiso;
     }
 
-    public int getPuntajeCongelado(){
-        return puntajeCongelado;
-    }
-
-    public int getPuntajeEmpujado(){
-        return puntajeEmpujado;
-    }
-
     @Override
     public void visit(Jugador jugador) {
         if (!detenido) {
@@ -51,7 +43,6 @@ public class RanaDeFuego extends CongelableVisitable {
         if (!juego.estaActivo()) return;
         if (contadorDisparo >= frecuenciaDisparo && !detenido) {
             contadorDisparo = 0;
-            System.out.println("[RANA] ¡Intentando disparar! Dirección: " + direccionEnX);
             juego.lanzarBolaDeFuego(this, this.direccionEnX);
         }
     }
@@ -85,7 +76,6 @@ public class RanaDeFuego extends CongelableVisitable {
         if (!detenido) {
             contadorDisparo++;
             if (contadorDisparo % 60 == 0) {
-                System.out.println("[RANA] Contador: " + contadorDisparo + " / " + frecuenciaDisparo);
             }
         }
     }

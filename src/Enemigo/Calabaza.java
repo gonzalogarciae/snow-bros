@@ -92,7 +92,6 @@ public class Calabaza extends CongelableVisitable {
     }
 
     public void visit(Calabaza c){
-        System.out.println("DemonioRojo colisionó con RanaDeFuego");
         if (this == c) return; 
         if (this.posicionX <= c.posicionX && puedeColisionarConEnemigo()) {
             cambiarDireccion();

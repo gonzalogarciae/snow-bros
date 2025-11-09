@@ -27,7 +27,7 @@ public class Clasica implements ModoJuego {
     
     @Override
     public boolean verificarCondicionVictoria(Jugador jugador) {
-        return false; // Implementar cuando tengas meta
+        return false; 
     }
     
     @Override
@@ -44,12 +44,6 @@ public class Clasica implements ModoJuego {
     public String obtenerNivelActual() {
         return ruta + "FLOOR_" + nivel + ".txt";
     }
-
-    //@Override
-    //public String obtenerSiguienteNivel() {
-        //return ruta + "FLOOR_" + ++nivel + ".txt";
-    //}
-
 
     @Override
     public void siguienteNivel() {

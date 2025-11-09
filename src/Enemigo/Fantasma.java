@@ -74,11 +74,9 @@ public class Fantasma extends Enemigo {
     }
 
     public void visit(Fantasma f){
-        System.out.println("DemonioRojo colisionó con RanaDeFuego");
         if (this == f) 
-            return; // evita colisión consigo mismo
+            return; 
 
-        // Solo el Demonio con menor posición X procesa la colisión
         if (this.posicionX <= f.posicionX && puedeColisionarConEnemigo()) {
             cambiarDireccion();
             f.cambiarDireccion();

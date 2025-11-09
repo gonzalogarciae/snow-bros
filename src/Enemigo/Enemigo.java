@@ -2,7 +2,6 @@ package Enemigo;
 
 import Fabricas.Sprites;
 import Grafica.ConstantesVistas;
-import Logica.ConstantesJugador;
 import Logica.Entidad;
 import Logica.Juego;
 import Logica.Nivel;
@@ -55,8 +54,16 @@ public abstract class Enemigo extends Entidad implements Visitor{
         posicionY = p;
     }
 
-    public void setNivel(Nivel nivel) {
-        this.nivel = nivel;
+    public void setVelocidadY(int v) {
+        velocidadY = v;
+    }
+
+    public void setEnSuelo(boolean s) {
+        enSuelo = s;
+    }
+
+    public void setEstaCayendo(boolean c) {
+        estaCayendo = c;
     }
 
     public int getPosicionX(){
@@ -65,6 +72,26 @@ public abstract class Enemigo extends Entidad implements Visitor{
 
     public int getPosicionY(){
         return posicionY;
+    }
+
+     public int getDireccion() {
+        return direccionEnX;
+    }
+
+    public int getDisparosRecibidos(){
+        return disparosRecibidos;
+    }
+
+    public int getPuntajeEmpujado(){
+        return puntajeEmpujado;
+    }
+
+    public int getPuntajeCongelado(){
+        return puntajeCongelado;
+    }
+
+    public int getVelocidadY() {
+        return velocidadY;
     }
 
     public void actualizarFisica() {
@@ -85,42 +112,9 @@ public abstract class Enemigo extends Entidad implements Visitor{
         setPosicionY(nuevaY);
     }
 
-    public void setVelocidadY(int v) {
-        velocidadY = v;
-    }
-
-    public void setEnSuelo(boolean s) {
-        enSuelo = s;
-    }
-
-    public void setEstaCayendo(boolean c) {
-        estaCayendo = c;
-    }
-
-
     public void cambiarDireccion(){
         direccionEnX = direccionEnX * -1; 
         direccionEnY = direccionEnY * -1;
-    }
-
-    public int getDireccion() {
-        return direccionEnX;
-    }
-
-    public int getDisparosRecibidos(){
-        return disparosRecibidos;
-    }
-
-    public int getPuntajeEmpujado(){
-        return puntajeEmpujado;
-    }
-
-    public int getPuntajeCongelado(){
-        return puntajeCongelado;
-    }
-
-    public int getVelocidadY() {
-        return velocidadY;
     }
 
     public void verificarDisparo(Juego juego) {

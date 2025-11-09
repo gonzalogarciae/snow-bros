@@ -67,8 +67,6 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 						controladorJuego.jugadorArriba();
 						break;
 					case KeyEvent.VK_S:
-						//System.out.println("Bajando escalera");
-						//controladorJuego.bajarEscalera();
 						controladorJuego.jugadorAbajo();
 						break;
 					case KeyEvent.VK_SPACE:
@@ -83,7 +81,6 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 					controladorJuego.cambiarDireccionJugador(ConstantesTeclado.NEUTRAL); 
 				}
 				if (e.getKeyCode() == KeyEvent.VK_W || e.getKeyCode() == KeyEvent.VK_S){
-					//controladorJuego.detenerMovimientoVertical();
 				}
 			}
 		});
@@ -116,10 +113,10 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 	public void accionarPantallaGameOver() {
 		mostrarPantallaGameOver();
 	}
+
 	public void accionarPantallaGanaste() {
 		mostrarPantallaGanaste();
 	}
-
 
 	public void accionarPantallaRegistrarUsuario(){
 		mostrarPantallaRegistrarUsuario();
@@ -202,6 +199,7 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 		ventana.setContentPane(panelPantallaGameOver);
 		refrescar();
 	}
+	
 	public void mostrarPantallaGanaste() {
 		ventana.setContentPane(panelPantallaGanaste);
 		refrescar();

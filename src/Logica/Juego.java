@@ -60,83 +60,78 @@ public class Juego implements ControladorJuego {
 
     }
 
-public void iniciar() {
-    try {
-        Thread.sleep(900);
-    } catch (InterruptedException e) {
-        e.printStackTrace();
-    }
-
-    if (hiloGeneral != null && hiloGeneral.isAlive()) {
-        hiloGeneral.detener();
+    public void iniciar() {
         try {
-            if (Thread.currentThread() != hiloGeneral) {
-                hiloGeneral.join();
-            }
+            Thread.sleep(900);
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
-        hiloGeneral = null;
-    }
 
-    juegoTerminado = false;
-    activo = true;
-
-    if (nivelActual == null) {
-        cargarNivel();
-    }
-
-    hiloGeneral = new HiloGeneral(this);
-    hiloGeneral.start();
-}
-
-public void superarNivel() {
-    try{
-    if (nivelActual == null) {
-                //System.out.println("[INFO] No se pudo cargar el nivel: " + siguienteNivel + ". ¡Victoria!");
-                Win(jugador);
-                return;
+        if (hiloGeneral != null && hiloGeneral.isAlive()) {
+            hiloGeneral.detener();
+            try {
+                if (Thread.currentThread() != hiloGeneral) {
+                    hiloGeneral.join();
+                }
+            } catch (InterruptedException e) {
+                e.printStackTrace();
             }
-
-    modoJuegoActual.siguienteNivel();
-    limpiarNivel();
-    cargarNivel();
-    iniciar();
-     } catch (Exception e) {
-            //System.out.println("[ERROR] Error al cargar nivel " + siguienteNivel + ": " + e.getMessage());
-            Win(jugador);
+            hiloGeneral = null;
         }
 
+        juegoTerminado = false;
+        activo = true;
 
-}
+        if (nivelActual == null) {
+            cargarNivel();
+        }
 
-private void limpiarNivel()
-{
-    if (nivelActual != null) {
+        hiloGeneral = new HiloGeneral(this);
+        hiloGeneral.start();
+    }
+
+    public void superarNivel() {
+        try{
+        if (nivelActual == null) {
+                    win(jugador);
+                    return;
+                }
+
+        modoJuegoActual.siguienteNivel();
+        limpiarNivel();
+        cargarNivel();
+        iniciar();
+        } catch (Exception e) {
+                win(jugador);
+            }
+
+
+    }
+
+    private void limpiarNivel(){
+        if (nivelActual != null) {
         nivelActual.limpiarEntidades();
         nivelActual.eliminarJugador(jugador);
         nivelActual = null;
-    }
-}
-
-private void cargarNivel() {
-    // generate new level
-    nivelActual = generadorNivel.generarNivel(modoJuegoActual.obtenerNivelActual(), fabricaEntidades);
-    jugador = nivelActual.getJugador();
-
-    if (jugador != null) {
-        modoJuegoActual.inicializar(jugador);
-        jugador.reiniciarEstado();
-        jugador.respawn();
+        }
     }
 
-    // prepare sound, graphics, observers
-    registrarObservers();
-    GestorSonidos.getInstancia().detenerTodos();
-    GestorSonidos.getInstancia().loop("nivel");
-    controladorGrafica.mostrarPantallaJuego();
-}
-    public void perder() { // esta incompleto
+    private void cargarNivel() {
+        nivelActual = generadorNivel.generarNivel(modoJuegoActual.obtenerNivelActual(), fabricaEntidades);
+        jugador = nivelActual.getJugador();
+
+        if (jugador != null) {
+            modoJuegoActual.inicializar(jugador);
+            jugador.reiniciarEstado();
+            jugador.respawn();
+        }
+        registrarObservers();
+        GestorSonidos.getInstancia().detenerTodos();
+        GestorSonidos.getInstancia().loop("nivel");
+        controladorGrafica.mostrarPantallaJuego();
+    }
+
+    public void perder() { 
         controladorGrafica.mostrarPantallaGameOver();
     }
 
@@ -424,8 +419,8 @@ private void cargarNivel() {
         return nivelActual;
     }
 
-     public void Win(Jugador j) {
-     if(juegoTerminado){
+    public void win(Jugador j) {
+        if(juegoTerminado){
             return;
         }
         
@@ -516,10 +511,5 @@ private void cargarNivel() {
         activo = false;
     }
 
-    //public synchronized void reiniciar() {
-        //System.out.println("reiniciando");
-        //cargarNivel();
-        //iniciar();
-    //}
 
 }

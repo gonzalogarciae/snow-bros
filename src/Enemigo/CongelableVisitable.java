@@ -24,6 +24,14 @@ public abstract class CongelableVisitable extends Enemigo implements Visitable {
         super(sprites, posicionX, posicionY);
     }
 
+    public boolean getCongelado(){
+        return congelado;
+    }
+
+    public boolean setCongelado(boolean c){
+        return congelado = c;
+    }
+
     public void sumarDisparosRecibidos(int n){
         if(disparosRecibidos<4){
             disparosRecibidos += n;
@@ -74,6 +82,7 @@ public abstract class CongelableVisitable extends Enemigo implements Visitable {
         nivel.eliminarCongelableVisitable(this);
     }
 
+    
     public void setNivel(Nivel nivel) {
         this.nivel = nivel;
     }
@@ -98,17 +107,7 @@ public abstract class CongelableVisitable extends Enemigo implements Visitable {
             notificarObservers();
             desactivarBolaDeNieveSobreLimites();
 
-            System.out.println("[DEMONIO] Empujada por jugador en dirección: " + direccionJugador);
         }
-    }
-
-
-    public boolean getCongelado(){
-        return congelado;
-    }
-
-    public boolean setCongelado(boolean c){
-        return congelado = c;
     }
 
     protected void desactivarBolaDeNieveSobreLimites(){

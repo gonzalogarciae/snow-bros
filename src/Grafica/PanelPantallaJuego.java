@@ -188,7 +188,7 @@ public class PanelPantallaJuego extends PanelVista {
 
 		panelScrollJuego = new JScrollPane(panelJuego);
 		panelScrollJuego.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
-		panelScrollJuego.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+		panelScrollJuego.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_NEVER);
 		panelScrollJuego.setWheelScrollingEnabled(false);
 		panelScrollJuego.setBounds(0, 0, ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_JUEGO_ALTO);
 

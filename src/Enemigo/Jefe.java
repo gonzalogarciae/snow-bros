@@ -38,12 +38,5 @@ public abstract class Jefe extends CongelableVisitable {
         }
     }
 
-    public int getPuntajeCongelado(){
-        return puntajeCongelado;
-    }
-
-    public int getPuntajeEmpujado(){
-        return puntajeEmpujado;
-    }
 
 }

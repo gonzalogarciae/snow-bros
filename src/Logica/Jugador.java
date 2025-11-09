@@ -167,10 +167,6 @@ public class Jugador extends Entidad implements EntidadJugador, Visitable {
         notificarObservers();
     }
 
-    public void setNivel(int nivel) {
-        this.nivel = nivel;
-    }
-
     public void setEnSuelo(boolean enSuelo) {
         this.enSuelo = enSuelo;
     }
