@@ -9,32 +9,54 @@ import Visitor.Visitor;
 
 public class Moghera extends Jefe {
 
+    protected int distanciaAlPiso;
+    protected int puntajeEmpujado = 5000;
+    protected int puntajeCongelado = 1000;
+
     public Moghera(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
+        this.distanciaAlPiso = 15;
+        enSuelo = false;
+        estaCayendo = true;
         hitbox = new HitBox(posicionX, posicionY, 142, 100);
     }
 
+    public int getDistanciaAlPiso(){
+        return distanciaAlPiso;
+    }
+
+    public int getPosicionY(){
+        return posicionY + distanciaAlPiso;
+    }
+
+    public int getPuntajeCongelado(){
+        return puntajeCongelado;
+    }
+
     public void mover(){
-        if(!detenido){
-            contadorCambioDireccion++;
-            if (contadorCambioDireccion >= intervaloAleatorio) {
-                if (random.nextDouble() < 0.3) { 
-                    cambiarDireccion();
-                }
-                contadorCambioDireccion = 0;
-                intervaloAleatorio = random.nextInt(200) + 100;
+       if (detenido) return;
+
+        setEnSuelo(false);         
+        actualizarFisica();        
+
+        contadorCambioDireccion++;
+        if (contadorCambioDireccion >= intervaloAleatorio) {
+            if (random.nextDouble() < 0.3) {
+                cambiarDireccion();
             }
-            moverVerticalmente();;
-            
-            if (direccionEnX != direccionAnterior) {
-                direccionAnterior = direccionEnX;
-            }
-            
-            this.misSprites.setEstadoActual(0);
-            hitbox.actualizar(getPosicionX(), getPosicionY());
-            notificarObservers();
-            contarDisparosLanzados();
+            contadorCambioDireccion = 0;
+            intervaloAleatorio = random.nextInt(200) + 100;
         }
+        moverVerticalmente();
+        moverHorizontalmente();
+
+        if (direccionEnX != direccionAnterior) {
+            direccionAnterior = direccionEnX;
+        }
+
+        misSprites.setEstadoActual(direccionEnX);
+        hitbox.actualizar(getPosicionX(), getPosicionY());
+        notificarObservers();
     }
 
     public void verificarDisparo(Juego juego) {

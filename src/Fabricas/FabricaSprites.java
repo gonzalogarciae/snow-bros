@@ -94,7 +94,10 @@ public abstract class FabricaSprites {
     }
     
     public Sprites getMoghera() {
-        return new Sprites( getMapeoEstadoImagenHardcoding ("moghera.gif"), 0);
+        Map<Integer,String> mapeoEstadoImagen = new HashMap<Integer,String>();
+        mapeoEstadoImagen.put(-1, rutaACarpeta + "/moghera_izquierda.gif");
+        mapeoEstadoImagen.put(1, rutaACarpeta + "/moghera_derecha.gif");
+        return new Sprites( mapeoEstadoImagen, 1);
     }
     
     public Sprites getKamakichi() {

@@ -27,7 +27,7 @@ public class PlataformaEstatica extends Plataforma {
 
     // estaria bueno hacer esto mas general para tambien incluir enemigos que se
     // muevan igual q el jugador
-    void colisionConEntidad(Jugador j) {
+    protected void colisionConEntidad(Jugador j) {
         if (j.isEstaCayendo() || j.subiendoEscalera) {
             System.out.println("ha tocado superficie de una plataforma no deberia poder bajaer mas");
             j.bajarPorEscalera = false;
@@ -142,8 +142,29 @@ public class PlataformaEstatica extends Plataforma {
     }
 
     @Override
-    public void visit(Moghera m) {
+    public void visit(Moghera moghera) {
+        if (moghera.enemigoEstaCayendo()) {
+            int mogheraBaseY = moghera.getPosicionY();
+            int plataformaY = getYSuperficie();
+            int margenY = 10;
 
+            if (Math.abs(mogheraBaseY - plataformaY) <= margenY) {
+                int mogheraMitadAncho = moghera.getHitBox().getAncho() / 2;
+                int mogheraIzquierda = moghera.getPosicionX() - mogheraMitadAncho;
+                int mogheraDerecha = moghera.getPosicionX() + mogheraMitadAncho;
+
+                int paredIzquierda = getXSuperficieParedIzquierda();
+                int paredDerecha = getXSuperficieParedDerecha();
+
+                if (mogheraDerecha >= paredIzquierda && mogheraIzquierda <= paredDerecha) {
+                    moghera.setPosicionY(plataformaY - moghera.getDistanciaAlPiso());
+                    moghera.setVelocidadY(0);
+                    moghera.setEnSuelo(true);
+                    moghera.setEstaCayendo(false);
+                    moghera.getHitBox().actualizar(moghera.getPosicionX(), moghera.getPosicionY());
+                }
+            }
+        }
     }
 
     @Override

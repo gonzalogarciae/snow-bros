@@ -22,6 +22,18 @@ public class TrollAmarillo extends CongelableVisitable {
         hitbox = new HitBox(posicionX, posicionY, 98, 71); 
     }
 
+    public int getDistanciaAlPiso(){
+        return distanciaAlPiso;
+    }
+
+    public int getPosicionY(){
+        return posicionY + distanciaAlPiso;
+    }
+
+    public int getPuntajeCongelado(){
+        return puntajeCongelado;
+    }
+
     @Override
     public void mover() {
         if (detenido) return;
@@ -135,27 +147,5 @@ public class TrollAmarillo extends CongelableVisitable {
     public void visit(Kamakichi k) {
         
     }
-
-    public int getDistanciaAlPiso(){
-        return distanciaAlPiso;
-    }
-
-    public int getPosicionY(){
-        return posicionY+distanciaAlPiso;
-    }
-
-    public int getPuntajeCongelado(){
-        return puntajeCongelado;
-    }
-
-    public int getPuntajeEmpujado(){
-        return puntajeEmpujado;
-    }
-
-    public int getYBase() {
-        return posicionY + distanciaAlPiso;
-    }
-
-
 
 }
