@@ -471,7 +471,7 @@ private void cargarNivel() {
             return;
         }
 
-        if (j.getVidas() <= 0 && !j.estaVivo()) {
+        if (modoJuegoActual.verificarCondicionDerrota(j))  {
             juegoTerminado = true;
             activo = false;
 
