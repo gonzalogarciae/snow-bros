@@ -219,6 +219,10 @@ public class Jugador extends Entidad implements EntidadJugador, Visitable {
         this.danio = danio;
     }
 
+    public void setNivel(int proxNivel){
+        this.nivel = proxNivel;
+    }
+
     public int getVidas() {
         return vidas;
     }
@@ -418,17 +422,23 @@ public class Jugador extends Entidad implements EntidadJugador, Visitable {
         notificarObservers();
     }
 
-    public void respawn() {
+   public void respawn() {
         System.out.println("[JUGADOR] Respawneando...");
-        setPosicionX(264);
-        setPosicionY(200);
+        if (nivel == 1){
+            System.out.println("[JUGADOR] Respawneando...EN NIVEL 0");
+            setPosicionX(264);
+            setPosicionY(200);
+        } else{ 
+                setPosicionX(264);
+                setPosicionY(1000);
+                System.out.println("SE GENERO EN NIVEL 2=======");
+            }
+            
         velocidadY = 0;
         velocidadX = 0;
         enSuelo = false;
         estaCayendo = true;
-        resetEstados();
         activarInvencibilidad();
-        GestorSonidos.getInstancia().reproducir("spawn");
         hitbox.actualizar(getPosicionX(), getPosicionY());
         System.out.println("[JUGADOR] Respawneado en (" + getPosicionX() + ", " + getPosicionY() + ")");
     }

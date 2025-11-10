@@ -16,7 +16,6 @@ public class ObserverJugador extends ObserverGrafico{
    public void actualizar() {
 		super.actualizar();
 		if (panelPantallaJuego != null){
-			panelPantallaJuego.actualizarScrollHaciaJugador(jugadorObservado);
          panelPantallaJuego.actualizarInfoJugador(jugadorObservado);
 		}
 	} 

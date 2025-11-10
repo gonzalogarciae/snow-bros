@@ -122,18 +122,19 @@ public class Juego implements ControladorJuego {
     private void cargarNivel() {
         nivelActual = generadorNivel.generarNivel(modoJuegoActual.obtenerNivelActual(), fabricaEntidades);
         jugador = nivelActual.getJugador();
+        jugador.setNivel(modoJuegoActual.getNumeroNivel());
+
         if (jugador != null) {
             modoJuegoActual.inicializar(jugador);
             jugador.reiniciarEstado();
             jugador.respawn();
         }
         registrarObservers();
-        controladorGrafica.actualizarNivelEnPantalla(modoJuegoActual.getNumeroNivel());
         GestorSonidos.getInstancia().detenerTodos();
         GestorSonidos.getInstancia().loop("nivel");
         controladorGrafica.mostrarPantallaJuego();
+        controladorGrafica.getPantallaJuego().actualizarScrollHaciaJugador(jugador);
     }
-
     public void perder() {
         controladorGrafica.mostrarPantallaGameOver();
     }

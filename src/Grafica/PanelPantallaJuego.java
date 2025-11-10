@@ -5,6 +5,8 @@ import Logica.EntidadLogica;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.Image;
+import java.awt.Point;
+
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
@@ -91,7 +93,6 @@ public class PanelPantallaJuego extends PanelVista {
 		
 	protected void actualizarInfoJugador(EntidadJugador jugador) {
 		actualizarLabelsInformacion(jugador);
-		actualizarScrollHaciaJugador(jugador);
 	}
 	
 	protected void actualizarLabelsInformacion(EntidadJugador jugador) {
@@ -134,13 +135,36 @@ public class PanelPantallaJuego extends PanelVista {
 	
 	// Operacion para observer de jugador
 	
-	protected void actualizarScrollHaciaJugador(EntidadJugador jugador) {
-		/*int posYJugador = AdaptadorPosicionPixel.transformarY(jugador.getPosicionY());
+	public void actualizarScrollHaciaJugador(EntidadJugador jugador) {
+		int posYJugador = AdaptadorPosicionPixel.transformarY(jugador.getPosicionY());
 		int margenDebajoJugador = ConstantesVistas.MARGEN_DEBAJO_JUGADOR;
-		int viewportNuevoY =  (posYJugador + margenDebajoJugador) - ConstantesVistas.PANEL_ALTO;
-		panelScrollJuego.getViewport().setViewPosition(new Point(0,viewportNuevoY));*/	
+		int viewportNuevoY = (posYJugador + margenDebajoJugador) - ConstantesVistas.PANEL_ALTO;
+
+		Point posicionActual = panelScrollJuego.getViewport().getViewPosition();
+		int yActual = posicionActual.y;
+
+		int pasos = 30; 
+		int delay = 15; 
+		int diferencia = viewportNuevoY - yActual;
+		int paso = diferencia / pasos;
+
+		javax.swing.Timer timer = new javax.swing.Timer(delay, null);
+		final int[] contador = {0};
+
+		timer.addActionListener(e -> {
+			if (contador[0] < pasos) {
+				int nuevoY = yActual + paso * contador[0];
+				panelScrollJuego.getViewport().setViewPosition(new Point(0, nuevoY));
+				contador[0]++;
+			} else {
+				panelScrollJuego.getViewport().setViewPosition(new Point(0, viewportNuevoY));
+				((javax.swing.Timer) e.getSource()).stop();
+			}
+		});
+
+		timer.start();
 	}
-	
+		
 	// Operaciones propias para construccion de PanelPantallaJuego
 	
 		public void setEstiloJuego(int estilo) {

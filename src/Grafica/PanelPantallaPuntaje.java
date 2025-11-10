@@ -47,15 +47,12 @@ public class PanelPantallaPuntaje extends PanelVista{
        
     }
 
-    private void actualizarLabelsUsuarios() {
-        ArrayList<Usuario> top5 = puntajes.mostrarTop5();
-        
+    private void actualizarLabelsUsuarios() {        
         Usuario1.setText(obtenerTextoUsuario(1));
         Usuario2.setText(obtenerTextoUsuario(2));
         Usuario3.setText(obtenerTextoUsuario(3));
         Usuario4.setText(obtenerTextoUsuario(4));
         Usuario5.setText(obtenerTextoUsuario(5));
-        
     }
     
     private String obtenerTextoUsuario(int puesto) {

@@ -40,6 +40,32 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 		registrarOyenteVentana();
 		mostrarPantallaInicial();
 	}
+
+	public void setModoJuego(int modo) {
+        this.modoDeJuego = modo;
+    }
+
+	public void setEstiloDeJuego(int estilo) {
+    	this.estiloDeJuego = estilo;
+		controladorJuego.cambiarEstiloJuego(estilo); 
+    	System.out.println("[GUI] Estilo cambiado a: " + estilo);
+	}
+
+	public void setNombreUsuario(String nombre){
+		nombreUsuario = nombre;
+	}
+
+	public int getModoDeJuego() {
+        return this.modoDeJuego;
+    }
+
+	public int getEstiloDeJuego() {
+		return this.estiloDeJuego;
+	}
+
+	public PanelPantallaJuego getPantallaJuego(){
+		return panelPantallaJuego;
+	}
 	
 	protected void configurarVentana() {
 		ventana = new JFrame("Snow Bros");
@@ -120,29 +146,6 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 
 	public void accionarPantallaRegistrarUsuario(){
 		mostrarPantallaRegistrarUsuario();
-	}
-
-	public void setModoJuego(int modo) {
-        this.modoDeJuego = modo;
-    }
-
-	public int getModoDeJuego() {
-        return this.modoDeJuego;
-    }
-
-	public void setEstiloDeJuego(int estilo) {
-    	this.estiloDeJuego = estilo;
-		controladorJuego.cambiarEstiloJuego(estilo); 
-    	System.out.println("[GUI] Estilo cambiado a: " + estilo);
-
-	}
-	
-	public void setNombreUsuario(String nombre){
-		nombreUsuario = nombre;
-	}
-
-	public int getEstiloDeJuego() {
-		return this.estiloDeJuego;
 	}
 
 	public void registrarControladorJuego(ControladorJuego controladorJuego){

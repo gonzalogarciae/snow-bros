@@ -16,4 +16,5 @@ public interface ControladorGrafica {
 	public Observer registrarEntidad(EntidadLogica entidadLogica);
 	public Observer registrarJugador(EntidadJugador entidadJugador);
 	public Observer registrarSilueta(EntidadLogica silueta);
+	public PanelPantallaJuego getPantallaJuego();
 }
