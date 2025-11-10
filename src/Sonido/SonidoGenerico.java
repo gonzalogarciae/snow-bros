@@ -8,24 +8,6 @@ public class SonidoGenerico implements Sonido {
   private Clip clip;
 
     public SonidoGenerico(String ruta)  {
-
-     /*
-   try {
-           // ruta= "Sonido_Mp3\Jump.wav";
-            java.net.URL url = getClass().getResource(ruta);
-            if (url == null) {
-                System.err.println("Archivo no encontrado: " + ruta);
-                return;
-            }
-
-            AudioInputStream audioIn = AudioSystem.getAudioInputStream(url);
-            clip = AudioSystem.getClip();
-            clip.open(audioIn);
-
-        } catch (Exception e) {
-            System.err.println("Error al cargar sonido: " + ruta);
-            e.printStackTrace();
-        }*/
            try {
             String[] rutasAProbar = {
                 ruta,
@@ -54,8 +36,6 @@ public class SonidoGenerico implements Sonido {
             e.printStackTrace();
         }
     }
-
-
 
     public void reproducir() {
         if (clip != null) {

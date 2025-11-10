@@ -23,16 +23,17 @@ public class GestorSonidos {
         sonidos.put("salto", new SonidoGenerico(RUTA_BASE + "SnowBros_salto.wav"));
         sonidos.put("empujarBolaDeNieve", new SonidoGenerico(RUTA_BASE + "SnowBros_empujarBolaDeNieve.wav"));
         sonidos.put("bola_nieve", new SonidoGenerico(RUTA_BASE + "SnowBros_disparo.wav"));
-        sonidos.put("Invencible", new SonidoGenerico(RUTA_BASE + "PowerUp.wav"));
         sonidos.put("nivel", new SonidoGenerico(RUTA_BASE + "SnowBros_SonidoFondo.wav"));
-        sonidos.put("win", new SonidoGenerico(RUTA_BASE + "SnowBros_Win.wav"));
         sonidos.put("muerte", new SonidoGenerico(RUTA_BASE + "SnowBros_muerte.wav"));
         sonidos.put("powerUp", new SonidoGenerico(RUTA_BASE + "SnowBros_powerUp.wav"));
         sonidos.put("panelPantalla", new SonidoGenerico(RUTA_BASE + "SnowBros_SonidoPanelPantalla.wav"));
         sonidos.put("disparo", new SonidoGenerico(RUTA_BASE + "SnowBros_disparo.wav"));
         sonidos.put("vidaExtra", new SonidoGenerico(RUTA_BASE + "SnowBros_vidaExtra.wav"));
         sonidos.put("bolaDeFuego", new SonidoGenerico(RUTA_BASE + "RanaDeFuego_bolaDeFuego.wav"));
-         sonidos.put("Boton", new SonidoGenerico(RUTA_BASE + "SnowBros_botones.wav"));
+        sonidos.put("Boton", new SonidoGenerico(RUTA_BASE + "SnowBros_botones.wav"));
+        sonidos.put("puntaje", new SonidoGenerico(RUTA_BASE + "SnowBros_puntaje.wav"));
+        sonidos.put("spawn", new SonidoGenerico(RUTA_BASE + "SnowBros_spawn.wav"));
+        sonidos.put("gameOver", new SonidoGenerico(RUTA_BASE + "SnowBros_gameOver.wav"));
     }
 
     public void reproducir(String clave) {

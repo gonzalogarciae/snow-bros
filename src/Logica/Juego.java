@@ -296,7 +296,10 @@ public class Juego implements ControladorJuego {
         for (Enemigo enemigo : new ArrayList<>(nivelActual.getEnemigos())) {
             if (jugador.getHitBox().colisionaCon(enemigo.getHitBox())) {
                 jugador.accept(enemigo);
+            } else if(jugador.estaEmpujando) {
+                jugador.estaEmpujando = false;
             }
+
         }
 
         PowerUp powerUpAEliminar = null;
@@ -506,7 +509,7 @@ public class Juego implements ControladorJuego {
 
             limpiarNivel();
             controladorGrafica.mostrarPantallaGameOver();
-
+            GestorSonidos.getInstancia().reproducir("gameOver");
             System.out.println("[GAME OVER] ==================");
         }
     }

@@ -37,7 +37,7 @@ public class Jugador extends Entidad implements EntidadJugador, Visitable {
     public boolean subiendoEscalera = false;
     public boolean enEscalera = false;
     public boolean bajarPorEscalera = false;
-
+    public boolean estaEmpujando = false;
 
     private int pasoEscalera = 6; 
     private int topeEscaleraY = 0;
@@ -69,9 +69,11 @@ public class Jugador extends Entidad implements EntidadJugador, Visitable {
     protected int getClaveRepresentandoEstado() {
         int ret = 0;
         int direccionHorizontal = estadoDireccion.getDireccion();
+
         if (vidas == 0) {
             return ConstantesJugador.JUGADOR_MUERTO;
         }
+
         if (direccionHorizontal == ConstantesTeclado.NEUTRAL) {
             if (ultimaDireccionDerecha)
                 ret = ConstantesJugador.JUGADOR_PARADO_DERECHA;
@@ -100,7 +102,33 @@ public class Jugador extends Entidad implements EntidadJugador, Visitable {
         if (!enSuelo)
             ret = ultimaDireccionDerecha ? ConstantesJugador.JUGADOR_SALTAR_DERECHA
                     : ConstantesJugador.JUGADOR_SALTAR_IZQUIERDA;
+        
+        if(estaEmpujando)
+            ret = ultimaDireccionDerecha ? ConstantesJugador.JUGADOR_EMPUJAR_DERECHA
+                    : ConstantesJugador.JUGADOR_EMPUJAR_IZQUIERDA;
 
+        if (invencible) {
+            if (!enSuelo)
+                ret = ultimaDireccionDerecha
+                        ? ConstantesJugador.JUGADOR_SALTAR_DERECHA_INVENCIBLE
+                        : ConstantesJugador.JUGADOR_SALTAR_IZQUIERDA_INVENCIBLE;
+            else if (estaCorriendo)
+                ret = ultimaDireccionDerecha
+                        ? ConstantesJugador.JUGADOR_CORRER_DERECHA_INVENCIBLE
+                        : ConstantesJugador.JUGADOR_CORRER_IZQUIERDA_INVENCIBLE;
+            else if (estaEmpujando)
+                ret = ultimaDireccionDerecha
+                        ? ConstantesJugador.JUGADOR_EMPUJAR_DERECHA_INVENCIBLE
+                        : ConstantesJugador.JUGADOR_EMPUJAR_IZQUIERDA_INVENCIBLE;
+            else if (direccionHorizontal == ConstantesTeclado.NEUTRAL)
+                ret = ultimaDireccionDerecha 
+                        ? ConstantesJugador.JUGADOR_PARADO_DERECHA_INVENCIBLE 
+                        : ConstantesJugador.JUGADOR_PARADO_IZQUIERDA_INVENCIBLE;
+            else
+                ret = ultimaDireccionDerecha
+                        ? ConstantesJugador.JUGADOR_CAMINAR_DERECHA_INVENCIBLE
+                        : ConstantesJugador.JUGADOR_CAMINAR_IZQUIERDA_INVENCIBLE;
+        }
         return ret;
     }
 
@@ -398,10 +426,13 @@ public class Jugador extends Entidad implements EntidadJugador, Visitable {
         velocidadX = 0;
         enSuelo = false;
         estaCayendo = true;
+        resetEstados();
         activarInvencibilidad();
+        GestorSonidos.getInstancia().reproducir("spawn");
         hitbox.actualizar(getPosicionX(), getPosicionY());
         System.out.println("[JUGADOR] Respawneado en (" + getPosicionX() + ", " + getPosicionY() + ")");
     }
+
 
     public void activarInvencibilidad() {
         invencible = true;

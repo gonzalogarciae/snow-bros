@@ -108,6 +108,7 @@ public abstract class CongelableVisitable extends Enemigo implements Visitable {
             setPosicionX(getPosicionX() + direccionEnX * velocidadEmpuje);
             hitbox.actualizar(getPosicionX(), getPosicionY());
             this.misSprites.setEstadoActual(15);
+            jugador.estaEmpujando = true;
             notificarObservers();
             desactivarBolaDeNieveSobreLimites();
 
