@@ -30,38 +30,36 @@ public class ObserverGrafico extends JLabel implements Observer{
         actualizarPosicionTamano();
     }
 	
-    protected void actualizarImagen() {
-        if (entidadObservada == null) {
-            System.err.println("[WARN] entidadObservada is null in ObserverGrafico");
-            return; 
-        }
+   protected void actualizarImagen() {
+    if (entidadObservada == null) return;
 
-        String rutaImagen = entidadObservada.getSprites().getRutaImagenActual();
-        if (rutaImagen == null) {
-            System.err.println("[ERROR] Ruta de imagen es null para " + entidadObservada.getClass().getSimpleName());
-            return;
-        }
-
-        java.net.URL resource = getClass().getClassLoader().getResource(rutaImagen);
-        if (resource == null) {
-            System.err.println("[ERROR] No se encontró recurso: " + rutaImagen +
-                            " para " + entidadObservada.getClass().getSimpleName());
-            return; 
-        }
-
-        ImageIcon icono = new ImageIcon(resource);
-        setIcon(icono);
+    if (!entidadObservada.debeDibujarse()) {
+        setIcon(null); // no mostrar imagen
+        return;
     }
-	
+
+    String rutaImagen = entidadObservada.getSprites().getRutaImagenActual();
+    if (rutaImagen == null) return;
+
+    java.net.URL resource = getClass().getClassLoader().getResource(rutaImagen);
+    if (resource == null) return;
+
+    ImageIcon icono = new ImageIcon(resource);
+    setIcon(icono);
+}
+
+
 	protected void actualizarPosicionTamano() {
-		int x = AdaptadorPosicionPixel.transformarX(entidadObservada.getPosicionX());
-		int y = AdaptadorPosicionPixel.transformarY(entidadObservada.getPosicionY());
-		int ancho = this.getIcon().getIconWidth();
-		int alto = this.getIcon().getIconHeight();
-        setBounds(entidadObservada.getPosicionX(), 
-          entidadObservada.getPosicionY(), 
-          ancho, alto);
-		setBounds(x, y, ancho, alto);
+		if (getIcon() == null || entidadObservada == null) return;
+
+    int x = AdaptadorPosicionPixel.transformarX(entidadObservada.getPosicionX());
+    int y = AdaptadorPosicionPixel.transformarY(entidadObservada.getPosicionY());
+    int ancho = getIcon().getIconWidth();
+    int alto = getIcon().getIconHeight();
+
+    setBounds(x, y, ancho, alto);
+
+
 	}
 
    void hitboxOverlay(Graphics g)

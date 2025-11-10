@@ -62,5 +62,9 @@ public class Entidad implements EntidadLogica{
 			o.actualizar();
 		}
 	}
-    
+    public boolean debeDibujarse() {
+    return true; // por defecto, todas se dibujan
+}
+
+
 }
