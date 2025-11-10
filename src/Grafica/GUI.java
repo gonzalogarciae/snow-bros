@@ -218,4 +218,9 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 	public void actualizarTiempoEnPantalla(int tiempoRestante) {
 		panelPantallaJuego.actualizarTiempo(tiempoRestante);
 	}
+
+	@Override
+	public void actualizarNivelEnPantalla(int nivel) {
+		panelPantallaJuego.actualizarNivel(nivel);
+	}
 }

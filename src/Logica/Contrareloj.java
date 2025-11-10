@@ -50,10 +50,15 @@ public class Contrareloj implements ModoJuego {
         return ruta + "FLOOR_" + nivel + ".txt";
     }
 
+     @Override
+    public int getNumeroNivel() {
+        return nivel + 1; 
+    }
+
+
     @Override
     public void siguienteNivel() {
         ++nivel;
         this.tiempoRestanteMs = TIEMPO_INICIAL_MS;
     }
-
 }

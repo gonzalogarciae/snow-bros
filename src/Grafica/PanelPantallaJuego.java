@@ -96,10 +96,11 @@ public class PanelPantallaJuego extends PanelVista {
 	
 	protected void actualizarLabelsInformacion(EntidadJugador jugador) {
 		labelPuntaje.setText(textoConCantidadDigitos(jugador.getPuntaje(), 5));
-		labelNivel.setText(textoConCantidadDigitos(jugador.getNivel(), 5));
-		labelVidas.setText(textoConCantidadDigitos(jugador.getVidas(), 3));
-		//labelTiempo.setText(textoConCantidadDigitos(jugador.getTiempoRestante(), 3));
-		
+		labelVidas.setText(textoConCantidadDigitos(jugador.getVidas(), 3));	
+	}
+
+	public void actualizarNivel(int nivel) {
+		labelNivel.setText(textoConCantidadDigitos(nivel, 5));
 	}
 	
 	protected String textoConCantidadDigitos(int numero, int digitos) {

@@ -11,5 +11,6 @@ public interface ModoJuego {
     public String obtenerNivelActual();
     public void siguienteNivel();
     public int getTiempoRestante();
+    public int getNumeroNivel();
 
 }

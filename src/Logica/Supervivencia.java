@@ -48,6 +48,11 @@ public class Supervivencia implements ModoJuego {
     }
 
     @Override
+    public int getNumeroNivel() {
+        return nivel + 1; 
+    }
+
+    @Override
     public void siguienteNivel() {
         ++nivel;
     }

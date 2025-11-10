@@ -428,7 +428,7 @@ public class Jugador extends Entidad implements EntidadJugador, Visitable {
     public void reiniciarGameplay() {
         vivo = true;
         vidas = 3;
-        puntaje = 0;
+        //puntaje = 0;
         invencible = false;
         tiempoInvencibilidad = 0;
         timerGeneral = 0;

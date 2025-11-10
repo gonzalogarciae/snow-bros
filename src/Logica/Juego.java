@@ -97,8 +97,14 @@ public class Juego implements ControladorJuego {
                 return;
             }
             modoJuegoActual.siguienteNivel();
+            int puntajeAcumulado = jugador.getPuntaje();
+            int vidasActuales = jugador.getVidas();
             limpiarNivel();
             cargarNivel();
+            if (jugador != null) {
+                jugador.setPuntaje(puntajeAcumulado);
+                jugador.setVidasAbsolutas(vidasActuales);
+            }
             iniciar();
         } catch (Exception e) {
             win(jugador);
@@ -122,6 +128,7 @@ public class Juego implements ControladorJuego {
             jugador.respawn();
         }
         registrarObservers();
+        controladorGrafica.actualizarNivelEnPantalla(modoJuegoActual.getNumeroNivel());
         GestorSonidos.getInstancia().detenerTodos();
         GestorSonidos.getInstancia().loop("nivel");
         controladorGrafica.mostrarPantallaJuego();
