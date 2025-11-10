@@ -138,6 +138,9 @@ public abstract class FabricaSprites {
         Map<Integer,String> mapeoEstadoImagen = new HashMap<Integer,String>();
         mapeoEstadoImagen.put(-1, rutaACarpeta + "/troll_amarillo_izquierda.gif");
         mapeoEstadoImagen.put(1, rutaACarpeta + "/troll_amarillo_derecha.gif");
+        mapeoEstadoImagen.put(11, rutaACarpeta + "/troll_amarillo_atrapado1.gif");
+        mapeoEstadoImagen.put(12, rutaACarpeta + "/troll_amarillo_atrapado2.gif");
+        mapeoEstadoImagen.put(13, rutaACarpeta + "/troll_amarillo_atrapado3.gif");
         mapeoEstadoImagen.put(14, rutaACarpeta + "/bola_de_nieve.png");
         mapeoEstadoImagen.put(16, rutaACarpeta + "/fruta.gif");
         
@@ -148,6 +151,9 @@ public abstract class FabricaSprites {
         Map<Integer,String> mapeoEstadoImagen = new HashMap<Integer,String>();
         mapeoEstadoImagen.put(-1, rutaACarpeta + "/rana_de_fuego_izquierda.gif");
         mapeoEstadoImagen.put(1, rutaACarpeta + "/rana_de_fuego_derecha.gif");
+        mapeoEstadoImagen.put(11, rutaACarpeta + "/rana_de_fuego_atrapado1.gif");
+        mapeoEstadoImagen.put(12, rutaACarpeta + "/rana_de_fuego_atrapado2.gif");
+        mapeoEstadoImagen.put(13, rutaACarpeta + "/rana_de_fuego_atrapado3.gif");
         mapeoEstadoImagen.put(14, rutaACarpeta + "/bola_de_nieve.png");
         mapeoEstadoImagen.put(16, rutaACarpeta + "/fruta.gif");
 
@@ -228,6 +234,6 @@ public abstract class FabricaSprites {
      }
 
      public Sprites getBomba() {
-        return new Sprites( getMapeoEstadoImagenHardcoding ("bomba.png"), 0);
+        return new Sprites( getMapeoEstadoImagenHardcoding ("bomba.gif"), 0);
     }
 }

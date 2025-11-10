@@ -107,7 +107,7 @@ public class ProyectilDeNieve extends Proyectil{
     @Override
     public void visit(Moghera m){
         m.congelar(estado);
-        if(m.getDisparosRecibidos() == 7 && !m.getCongelado()){
+        if(m.getDisparosRecibidos() >= 7 && !m.getCongelado()){
             nivel.eliminarEnemigo(m);
         }
         nivel.eliminarProyectil(this);
@@ -116,7 +116,7 @@ public class ProyectilDeNieve extends Proyectil{
     @Override
     public void visit(Kamakichi k){
         k.congelar(estado);
-        if(k.getDisparosRecibidos() == 7 && !k.getCongelado()){
+        if(k.getDisparosRecibidos() >= 7 && !k.getCongelado()){
             nivel.eliminarEnemigo(k);
         }
         nivel.eliminarProyectil(this);

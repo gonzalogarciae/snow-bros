@@ -3,8 +3,7 @@ package Enemigo;
 import Fabricas.Sprites;
 
 public abstract class Jefe extends CongelableVisitable {
-    protected int puntajeEmpujado;
-    protected int puntajeCongelado;
+
     protected int contadorDisparo;
     protected int frecuenciaDisparo;
 
@@ -29,7 +28,9 @@ public abstract class Jefe extends CongelableVisitable {
     public void congelar(int danio){
         sumarDisparosRecibidos(danio);
         detenerPor(4000);
-        System.out.println("Disparos recibidos al Kamakichi: " + disparosRecibidos);
+        if(disparosRecibidos >= 7){
+            nivel.getJugador().setPuntaje(puntajeCongelado);
+        }
     }
 
     public void sumarDisparosRecibidos(int n){
