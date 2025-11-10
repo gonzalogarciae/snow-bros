@@ -8,10 +8,7 @@ import Visitor.Visitor;
 
 public class TrollAmarillo extends CongelableVisitable {
 
-    protected int distanciaAlPiso;
-    protected int puntajeEmpujado = 300;
-    protected int puntajeCongelado = 500;
-    
+    protected int distanciaAlPiso;  
 
     public TrollAmarillo(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
@@ -19,6 +16,8 @@ public class TrollAmarillo extends CongelableVisitable {
         velocidad = 2;
         enSuelo = false;
         estaCayendo = true;
+        this.puntajeEmpujado = 300;
+        this.puntajeCongelado = 500;
         hitbox = new HitBox(posicionX, posicionY, 98, 71); 
     }
 
@@ -72,6 +71,10 @@ public class TrollAmarillo extends CongelableVisitable {
         }
 
         if(congelado){
+            if(!fueEmpujado){
+                nivel.getJugador().setPuntaje(puntajeEmpujado);
+                fueEmpujado = true;
+            }
             empujarBolaDeNieve(jugador);
         }
     }

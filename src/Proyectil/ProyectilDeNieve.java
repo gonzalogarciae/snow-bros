@@ -16,9 +16,6 @@ public class ProyectilDeNieve extends Proyectil{
     private int estado;
     private Nivel nivel;
     private static final int VELOCIDAD_HORIZONTAL = 8;
-    private boolean empujado= false;
-
-    private Enemigo ultimoEnemigoGolpeado = null;
     
     public ProyectilDeNieve(Sprites sprites, int posicionX, int posicionY) {
         super(sprites, posicionX, posicionY);
@@ -27,7 +24,6 @@ public class ProyectilDeNieve extends Proyectil{
         this.velocidad = VELOCIDAD_HORIZONTAL;
         this.nivel = null; 
         hitbox = new HitBox(posicionX, posicionY, 21, 30);
-        System.out.println("[BOLA CREADA] Posición inicial: (" + posicionX + ", " + posicionY + ")");
     }
     
     @Override
@@ -68,12 +64,6 @@ public class ProyectilDeNieve extends Proyectil{
         notificarObservers();
     }
     
-    @Override
-    public void prepararNuevoFrame() {
-        ultimoEnemigoGolpeado = null;
-        empujado = false;
-    }
-
     public void visit(Obstaculo o) {
         nivel.eliminarProyectil(this);
     }
@@ -81,15 +71,10 @@ public class ProyectilDeNieve extends Proyectil{
     public void visit(Plataforma p) {
     }
     
-    public void resetearColision() {
-        ultimoEnemigoGolpeado = null;
-    }
-    
     @Override
     public void visit(RanaDeFuego r){
         r.congelar(estado);
         if(r.getDisparosRecibidos() == 4 && !r.getCongelado()){
-            nivel.getJugador().setPuntaje(r.getPuntajeCongelado());
             r.setCongelado(true);
         }
         nivel.eliminarProyectil(this);
@@ -99,18 +84,16 @@ public class ProyectilDeNieve extends Proyectil{
     public void visit(TrollAmarillo t){
         t.congelar(estado);
         if(t.getDisparosRecibidos() == 4 && !t.getCongelado()){
-            nivel.getJugador().setPuntaje(t.getPuntajeCongelado());
             t.setCongelado(true);
         }
         nivel.eliminarProyectil(this);
     }
 
+    @Override
     public void visit(DemonioRojo d){
         d.congelar(estado);
         if(d.getDisparosRecibidos() >= 4 && !d.getCongelado()){
-            nivel.getJugador().setPuntaje(d.getPuntajeCongelado());
             d.setCongelado(true);
-            System.out.println(d.getCongelado());
         }
         nivel.eliminarProyectil(this);
     }
@@ -125,8 +108,6 @@ public class ProyectilDeNieve extends Proyectil{
     public void visit(Moghera m){
         m.congelar(estado);
         if(m.getDisparosRecibidos() == 7 && !m.getCongelado()){
-            nivel.getJugador().setPuntaje(m.getPuntajeCongelado());
-
             nivel.eliminarEnemigo(m);
         }
         nivel.eliminarProyectil(this);
@@ -136,8 +117,6 @@ public class ProyectilDeNieve extends Proyectil{
     public void visit(Kamakichi k){
         k.congelar(estado);
         if(k.getDisparosRecibidos() == 7 && !k.getCongelado()){
-            nivel.getJugador().setPuntaje(k.getPuntajeCongelado());
-
             nivel.eliminarEnemigo(k);
         }
         nivel.eliminarProyectil(this);

@@ -8,9 +8,6 @@ import Proyectil.ProyectilDeNieve;
 public class Fantasma extends Enemigo {
 
     protected int distanciaAlPiso;
-    protected int puntajeEmpujado = 0;
-    protected int puntajeCongelado = 0;
-
 
     public Fantasma(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);

@@ -10,14 +10,14 @@ import Visitor.Visitor;
 public class Moghera extends Jefe {
 
     protected int distanciaAlPiso;
-    protected int puntajeEmpujado = 5000;
-    protected int puntajeCongelado = 1000;
 
     public Moghera(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
         this.distanciaAlPiso = 15;
         enSuelo = false;
         estaCayendo = true;
+        this.puntajeEmpujado = 5000;
+        this.puntajeCongelado = 1000;
         hitbox = new HitBox(posicionX, posicionY, 142, 100);
     }
 
@@ -25,6 +25,7 @@ public class Moghera extends Jefe {
         return distanciaAlPiso;
     }
 
+    @Override
     public int getPosicionY(){
         return posicionY + distanciaAlPiso;
     }
@@ -33,6 +34,7 @@ public class Moghera extends Jefe {
         return puntajeCongelado;
     }
 
+    @Override
     public void mover(){
        if (detenido) return;
 
@@ -59,6 +61,7 @@ public class Moghera extends Jefe {
         notificarObservers();
     }
 
+    @Override
     public void verificarDisparo(Juego juego) {
         if (!juego.estaActivo()) return;
         if (contadorDisparo >= frecuenciaDisparo && !detenido) {
@@ -68,6 +71,7 @@ public class Moghera extends Jefe {
         }
     }
 
+    @Override
     public void visit(Jugador jugador) {
         if(!jugador.esInvencible()){
             jugador.setVidas(-1);
@@ -75,12 +79,14 @@ public class Moghera extends Jefe {
         }
     }
 
+    @Override
     public void accept(Visitor c) {
         c.visit(this);
     }
 
+    @Override
     public void visit(ProyectilDeNieve b){
-        //hacer
+
     }
 
     @Override

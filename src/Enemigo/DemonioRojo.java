@@ -6,11 +6,9 @@ import Proyectil.ProyectilDeNieve;
 import Visitor.Visitor;
 
 public class DemonioRojo extends CongelableVisitable {
+    
     protected int distanciaAlPiso;
-    protected int puntajeEmpujado = 150;
-    protected int puntajeCongelado = 300;
 
-    // escalera
     private int pasoEscalera = 6;
     private int topeEscaleraY = 0;
     private int baseEscaleraY = 0;
@@ -20,6 +18,8 @@ public class DemonioRojo extends CongelableVisitable {
     public DemonioRojo(Sprites sprites, int posicionX, int posicionY) {
         super(sprites, posicionX, posicionY);
         distanciaAlPiso = 12;
+        this.puntajeCongelado = 300;
+        this.puntajeEmpujado = 150;
         hitbox = new HitBox(posicionX, posicionY, 66, 49);
     }
 
@@ -149,6 +149,10 @@ public class DemonioRojo extends CongelableVisitable {
         }
 
         if (congelado) {
+            if(!fueEmpujado){
+                nivel.getJugador().setPuntaje(puntajeEmpujado);
+                fueEmpujado = true;
+            }
             empujarBolaDeNieve(jugador);
         }
     }

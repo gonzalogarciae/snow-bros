@@ -8,8 +8,6 @@ import Visitor.Visitor;
 
 public class Calabaza extends CongelableVisitable {
 
-    protected int puntajeEmpujado = 200;
-    protected int puntajeCongelado = 400;
     protected long tiempoUltimaColisionEnemigo = 0;
     protected long tiempoEntreColisionesEnemigos = 500;
 
@@ -27,6 +25,7 @@ public class Calabaza extends CongelableVisitable {
         return puntajeEmpujado;
     }
 
+    @Override
     public void mover(){
         if (!detenido) {
         contadorCambioDireccion++;
@@ -51,6 +50,7 @@ public class Calabaza extends CongelableVisitable {
         }
     }
 
+    @Override
     public void congelar(int estado){
         if(estado == 1){
             detenerPor(2000);
@@ -59,6 +59,7 @@ public class Calabaza extends CongelableVisitable {
         }
     }
 
+    @Override
     public void visit(Jugador jugador) {
         if(!detenido){
             if(!jugador.esInvencible()){
@@ -69,6 +70,7 @@ public class Calabaza extends CongelableVisitable {
         
     }
 
+    @Override
     public void visit(TrollAmarillo t){
         if (puedeColisionarConEnemigo()) {
             cambiarDireccion();
@@ -78,6 +80,7 @@ public class Calabaza extends CongelableVisitable {
         }
     }
 
+    @Override
     public void visit(DemonioRojo d){
         if (puedeColisionarConEnemigo()) {
             cambiarDireccion();
@@ -87,12 +90,15 @@ public class Calabaza extends CongelableVisitable {
         }
     }
 
+    @Override
     public void visit(Fantasma f){
-        //hacer
+        
     }
 
+    @Override
     public void visit(Calabaza c){
         if (this == c) return; 
+
         if (this.posicionX <= c.posicionX && puedeColisionarConEnemigo()) {
             cambiarDireccion();
             c.cambiarDireccion();
@@ -102,26 +108,30 @@ public class Calabaza extends CongelableVisitable {
         }
     }
 
+    @Override
     public void visit(ProyectilDeNieve b){
-        //hacer
+        
     }
 
+    @Override
     public void visit(Moghera m) {
-        // TODO 
+        
     }
 
+    @Override
     public void visit(Kamakichi k) {
-        // TODO 
+        
     }
 
     public void lanzarHabilidad(){
-        //hacer
+        
     }
     
     @Override
     public void visit(RanaDeFuego r) {  
     }
 
+    @Override
     public void accept(Visitor c){
         c.visit(this);
     }

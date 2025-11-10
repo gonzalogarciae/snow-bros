@@ -9,14 +9,14 @@ import Visitor.Visitor;
 public class RanaDeFuego extends CongelableVisitable {
 
     protected int distanciaAlPiso;
-    protected int puntajeEmpujado = 150;
-    protected int puntajeCongelado = 300;
     protected int contadorDisparo = 0;
     protected int frecuenciaDisparo = 180; 
     
     public RanaDeFuego(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
-        distanciaAlPiso=20;
+        distanciaAlPiso = 20;
+        this.puntajeEmpujado = 150; 
+        this.puntajeCongelado = 300;
         hitbox = new HitBox(posicionX, posicionY, 71, 66); 
     }
 
@@ -34,6 +34,10 @@ public class RanaDeFuego extends CongelableVisitable {
         }
 
         if(congelado){
+            if(!fueEmpujado){
+                nivel.getJugador().setPuntaje(puntajeEmpujado);
+                fueEmpujado = true;
+            }
             empujarBolaDeNieve(jugador);
         }
     }

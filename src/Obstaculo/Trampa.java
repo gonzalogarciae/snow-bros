@@ -13,13 +13,15 @@ public class Trampa extends Obstaculo{
         hitbox = new HitBox(posicionX, posicionY, 66, 59); 
     }
     
-   public void visit(Jugador jugador){
+    @Override
+    public void visit(Jugador jugador){
         if (!jugador.esInvencible()) {
                 jugador.setVidas(-1);
                 jugador.respawn();
             }
-   }
-   
+    }
+    
+    @Override
     public void visit(ProyectilDeNieve b){
         
     }

@@ -55,8 +55,8 @@ public abstract class CongelableVisitable extends Enemigo implements Visitable {
         detenerPor(6000);
         this.misSprites.setEstadoActual(10 + disparosRecibidos);
         if (disparosRecibidos >= 4) {
+            nivel.getJugador().setPuntaje(puntajeCongelado);
             detenido = true;
-            System.out.println("Transformando en bola de nieve...");
         }
         notificarObservers();
     }
