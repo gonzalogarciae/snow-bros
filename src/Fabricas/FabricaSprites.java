@@ -129,6 +129,9 @@ public abstract class FabricaSprites {
         mapeoEstadoImagen.put(14, rutaACarpeta + "/bola_de_nieve.png");
         mapeoEstadoImagen.put(15, rutaACarpeta + "/bola_de_nieve_girar.gif");
         mapeoEstadoImagen.put(16, rutaACarpeta + "/fruta.gif");
+         mapeoEstadoImagen.put(17, rutaACarpeta + "/pocion_verde.gif");
+         mapeoEstadoImagen.put(18, rutaACarpeta + "/pocion_azul.gif");
+         mapeoEstadoImagen.put(19, rutaACarpeta + "/pocion_azul.gif");
 
         
         return new Sprites(mapeoEstadoImagen, 1);
@@ -143,6 +146,9 @@ public abstract class FabricaSprites {
         mapeoEstadoImagen.put(13, rutaACarpeta + "/troll_amarillo_atrapado3.gif");
         mapeoEstadoImagen.put(14, rutaACarpeta + "/bola_de_nieve.png");
         mapeoEstadoImagen.put(16, rutaACarpeta + "/fruta.gif");
+         mapeoEstadoImagen.put(17, rutaACarpeta + "/pocion_verde.gif");
+         mapeoEstadoImagen.put(18, rutaACarpeta + "/pocion_azul.gif");
+         mapeoEstadoImagen.put(19, rutaACarpeta + "/pocion_azul.gif");
         
         return new Sprites(mapeoEstadoImagen, 1);
     }
@@ -156,6 +162,9 @@ public abstract class FabricaSprites {
         mapeoEstadoImagen.put(13, rutaACarpeta + "/rana_de_fuego_atrapado3.gif");
         mapeoEstadoImagen.put(14, rutaACarpeta + "/bola_de_nieve.png");
         mapeoEstadoImagen.put(16, rutaACarpeta + "/fruta.gif");
+        mapeoEstadoImagen.put(17, rutaACarpeta + "/pocion_verde.gif");
+         mapeoEstadoImagen.put(18, rutaACarpeta + "/pocion_azul.gif");
+         mapeoEstadoImagen.put(19, rutaACarpeta + "/pocion_azul.gif");
 
         return new Sprites(mapeoEstadoImagen, 1);
      }

@@ -92,6 +92,7 @@ public class RanaDeFuego extends CongelableVisitable {
         if(congelado){
             r.eliminarYTransformarEnFruta();
             this.eliminarYTransformarEnFruta();
+             r.generarPowerUpAleatorio();
         } else {
             if (this == r) return;
 
@@ -109,6 +110,7 @@ public class RanaDeFuego extends CongelableVisitable {
         if(congelado){
             t.eliminarYTransformarEnFruta();
             this.eliminarYTransformarEnFruta();
+            t.generarPowerUpAleatorio();
         } else {
             if (puedeColisionarConEnemigo()) {
                 cambiarDireccion();
@@ -123,6 +125,7 @@ public class RanaDeFuego extends CongelableVisitable {
         if(congelado){
             d.eliminarYTransformarEnFruta();
             this.eliminarYTransformarEnFruta();
+              d.generarPowerUpAleatorio();
         } else {
             if (puedeColisionarConEnemigo()) {
                 cambiarDireccion();

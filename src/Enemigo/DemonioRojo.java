@@ -189,7 +189,8 @@ public class DemonioRojo extends CongelableVisitable {
         if (congelado) {
             d.eliminarYTransformarEnFruta();
             this.eliminarYTransformarEnFruta();
-
+            d.generarPowerUpAleatorio();
+           
         } else {
             if (this == d)
                 return;
