@@ -91,25 +91,25 @@ public class Juego implements ControladorJuego {
     }
 
     public void superarNivel() {
-        try{
+        try {
             if (nivelActual == null) {
-                    win(jugador);
-                    return;
+                win(jugador);
+                return;
             }
             modoJuegoActual.siguienteNivel();
             limpiarNivel();
             cargarNivel();
             iniciar();
         } catch (Exception e) {
-                win(jugador);
-            }
+            win(jugador);
+        }
     }
 
-    private void limpiarNivel(){
+    private void limpiarNivel() {
         if (nivelActual != null) {
-        nivelActual.limpiarEntidades();
-        nivelActual.eliminarJugador(jugador);
-        nivelActual = null;
+            nivelActual.limpiarEntidades();
+            nivelActual.eliminarJugador(jugador);
+            nivelActual = null;
         }
     }
 
@@ -127,7 +127,7 @@ public class Juego implements ControladorJuego {
         controladorGrafica.mostrarPantallaJuego();
     }
 
-    public void perder() { 
+    public void perder() {
         controladorGrafica.mostrarPantallaGameOver();
     }
 
@@ -326,10 +326,17 @@ public class Juego implements ControladorJuego {
     private void detectarColisionDesdeEnemigo() {
         for (CongelableVisitable congelable : new ArrayList<>(nivelActual.getCongelablesVisitables())) {
 
+            congelable.enEscalera = false;
+
             for (Obstaculo obstaculo : new ArrayList<>(nivelActual.getObstaculos())) {
                 if (congelable.getHitBox().colisionaCon(obstaculo.getHitBox())) {
                     congelable.accept(obstaculo);
                 }
+            }
+
+            if (!congelable.enEscalera) {
+                congelable.subiendoEscalera = false;
+                congelable.bajandoEscalera = false;
             }
 
             for (Enemigo enemigo : new ArrayList<>(nivelActual.getEnemigos())) {
@@ -414,14 +421,14 @@ public class Juego implements ControladorJuego {
     }
 
     public void win(Jugador j) {
-        if(juegoTerminado){
+        if (juegoTerminado) {
             return;
         }
-        if(modoJuegoActual.verificarCondicionVictoria(j)){
+        if (modoJuegoActual.verificarCondicionVictoria(j)) {
             juegoTerminado = true;
             activo = false;
         }
-        
+
         if (ranking != null && nombreJugador != null) {
             ranking.agregarAlTop5(nombreJugador, j.getPuntaje());
         }
@@ -439,20 +446,19 @@ public class Juego implements ControladorJuego {
         }
 
         try {
-                Thread.sleep(750);
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
+            Thread.sleep(750);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
 
-            try {
-                GestorSonidos.getInstancia().detener("nivel");
-            } catch (Exception e) {
-                System.out.println("[ERROR] No se pudo detener música");
-            }
+        try {
+            GestorSonidos.getInstancia().detener("nivel");
+        } catch (Exception e) {
+            System.out.println("[ERROR] No se pudo detener música");
+        }
 
         controladorGrafica.mostrarPantallaGanaste();
         System.out.println("[WIN] ¡JUEGO COMPLETADO! ==================");
-   
 
     }
 
@@ -461,7 +467,7 @@ public class Juego implements ControladorJuego {
             return;
         }
 
-        if (modoJuegoActual.verificarCondicionDerrota(j))  {
+        if (modoJuegoActual.verificarCondicionDerrota(j)) {
             juegoTerminado = true;
             activo = false;
 
@@ -505,6 +511,5 @@ public class Juego implements ControladorJuego {
     public void detenerJuego() {
         activo = false;
     }
-
 
 }

@@ -12,32 +12,36 @@ import Visitor.Visitable;
 public abstract class CongelableVisitable extends Enemigo implements Visitable {
 
     protected Nivel nivel;
-    protected int velocidadEmpuje = 6; 
+    protected int velocidadEmpuje = 6;
     protected boolean eliminado = false;
     protected int limiteIzquierdo = 0;
-    protected int limiteDerecho = ConstantesVistas.PANEL_ANCHO - 100; 
+    protected int limiteDerecho = ConstantesVistas.PANEL_ANCHO - 100;
     protected boolean activa = true;
     protected boolean fueEmpujado = false;
     protected Fruta fruta;
+
+    public boolean enEscalera = false;
+    public boolean bajandoEscalera = false;
+    public boolean subiendoEscalera = false;
 
     public CongelableVisitable(Sprites sprites, int posicionX, int posicionY) {
         super(sprites, posicionX, posicionY);
     }
 
-    public boolean getCongelado(){
+    public boolean getCongelado() {
         return congelado;
     }
 
-    public boolean setCongelado(boolean c){
+    public boolean setCongelado(boolean c) {
         return congelado = c;
     }
 
-    public void sumarDisparosRecibidos(int n){
-        if(disparosRecibidos<4){
+    public void sumarDisparosRecibidos(int n) {
+        if (disparosRecibidos < 4) {
             disparosRecibidos += n;
         }
     }
-    
+
     public void marcarParaEliminacion() {
         this.eliminado = true;
     }
@@ -46,7 +50,7 @@ public abstract class CongelableVisitable extends Enemigo implements Visitable {
         return eliminado;
     }
 
-    public void congelar(int danio){
+    public void congelar(int danio) {
         sumarDisparosRecibidos(danio);
         detenerPor(6000);
         this.misSprites.setEstadoActual(10 + disparosRecibidos);
@@ -58,60 +62,60 @@ public abstract class CongelableVisitable extends Enemigo implements Visitable {
     }
 
     public void transformarEnFruta() {
-        if (nivel == null) 
+        if (nivel == null)
             return;
 
         Fruta fruta = new Fruta(this.misSprites, this.posicionX, this.getPosicionY());
         nivel.agregarPowerUp(fruta);
 
-        this.misSprites.setEstadoActual(16); 
+        this.misSprites.setEstadoActual(16);
 
         nivel.eliminarEnemigo(this);
         nivel.eliminarCongelableVisitable(this);
         notificarObservers();
-    
 
         System.out.println("[DEMONIO] Transformado en fruta en X=" + this.posicionX + " Y=" + this.getPosicionY());
         System.out.println("[DEBUG] Fruta agregada al nivel en X=" + posicionX + ", Y=" + getPosicionY());
         System.out.println("[DEBUG] Total powerUps en nivel: " + nivel.getPowerUps().size());
     }
-    
+
     protected void eliminarYTransformarEnFruta() {
         transformarEnFruta();
         nivel.eliminarEnemigo(this);
         nivel.eliminarCongelableVisitable(this);
     }
 
-    
     public void setNivel(Nivel nivel) {
         this.nivel = nivel;
     }
 
     public void verificarDisparo(Juego juego) {
-      
+
     }
-    
-    public void empujarBolaDeNieve(Jugador jugador){
-        int direccionJugador = jugador.getDireccionDerecha() == 1 ? ConstantesTeclado.DERECHA : ConstantesTeclado.IZQUIERDA;
+
+    public void empujarBolaDeNieve(Jugador jugador) {
+        int direccionJugador = jugador.getDireccionDerecha() == 1 ? ConstantesTeclado.DERECHA
+                : ConstantesTeclado.IZQUIERDA;
         int distancia = this.posicionX - jugador.getPosicionX();
 
         boolean puedeEmpujarDerecha = direccionJugador == ConstantesTeclado.DERECHA && distancia < 40 && distancia > 0;
-        boolean puedeEmpujarIzquierda = direccionJugador == ConstantesTeclado.IZQUIERDA && distancia > -40 && distancia < 0;
+        boolean puedeEmpujarIzquierda = direccionJugador == ConstantesTeclado.IZQUIERDA && distancia > -40
+                && distancia < 0;
 
         if (puedeEmpujarDerecha || puedeEmpujarIzquierda) {
             this.direccionEnX = direccionJugador;
 
             setPosicionX(getPosicionX() + direccionEnX * velocidadEmpuje);
             hitbox.actualizar(getPosicionX(), getPosicionY());
-            this.misSprites.setEstadoActual(15); 
+            this.misSprites.setEstadoActual(15);
             notificarObservers();
             desactivarBolaDeNieveSobreLimites();
 
         }
     }
 
-    protected void desactivarBolaDeNieveSobreLimites(){
-         if (posicionX < limiteIzquierdo || posicionX > limiteDerecho) {
+    protected void desactivarBolaDeNieveSobreLimites() {
+        if (posicionX < limiteIzquierdo || posicionX > limiteDerecho) {
             activa = false;
             transformarEnFruta();
             System.out.println("[BOLA] Salió de pantalla en X=" + posicionX + ", TRANSFORMADO EN FRUTA");

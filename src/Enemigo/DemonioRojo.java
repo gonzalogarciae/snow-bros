@@ -10,53 +10,135 @@ public class DemonioRojo extends CongelableVisitable {
     protected int puntajeEmpujado = 150;
     protected int puntajeCongelado = 300;
 
-    public DemonioRojo(Sprites sprites, int posicionX, int posicionY){
+    // escalera
+    private int pasoEscalera = 6;
+    private int topeEscaleraY = 0;
+    private int baseEscaleraY = 0;
+    private int contadorTomarEscalera = 0;
+    private int intervaloEscalera = 5;
+
+    public DemonioRojo(Sprites sprites, int posicionX, int posicionY) {
         super(sprites, posicionX, posicionY);
-        distanciaAlPiso=12;
-        hitbox = new HitBox(posicionX, posicionY, 66, 59); 
+        distanciaAlPiso = 12;
+        hitbox = new HitBox(posicionX, posicionY, 66, 49);
     }
 
-    public int getDistanciaAlPiso(){
+    public int getDistanciaAlPiso() {
         return distanciaAlPiso;
     }
 
-    public int getPosicionY(){
-        return posicionY+distanciaAlPiso;
+    public int getPosicionY() {
+        return posicionY;
     }
 
-    public int getPuntajeCongelado(){
+    public int getPuntajeCongelado() {
         return puntajeCongelado;
     }
 
-    public int getPuntajeEmpujado(){
+    public int getPuntajeEmpujado() {
         return puntajeEmpujado;
     }
-   
-    public void mover(){
-        if (detenido) {
-            return; 
+
+    public void setEnEscalera(int baseEscalera, int topeEscalera) {
+        enEscalera = true;
+        topeEscaleraY = topeEscalera;
+        baseEscaleraY = baseEscalera;
+    }
+
+    public void decisionEscalera() {
+        if (subiendoEscalera || bajandoEscalera)
+            return;
+
+        contadorTomarEscalera++;
+        if (contadorTomarEscalera >= 50) {
+            if (random.nextDouble() < 0.8) {
+                tomarEscalera();
+                contadorTomarEscalera = 0;
+            }
+
         }
-        if(!detenido){
+    }
+
+    void tomarEscalera() {
+        boolean bajar = getPosicionY() + 5 >= topeEscaleraY;
+        if (bajar) {
+            subiendoEscalera = false;
+            bajandoEscalera = true;
+        } else {
+            subiendoEscalera = true;
+            bajandoEscalera = false;
+        }
+    }
+
+    public void subirEscalera() {
+        int nuevaY = getPosicionY() + pasoEscalera;
+
+        System.out.println(
+                "[demoniorojo] subiendo escalera. nueva posicion: " + nuevaY + "tope de escalera: " + topeEscaleraY);
+        if (nuevaY >= topeEscaleraY) {
+
+            System.out.println(" [DemonioRojo] llego al tope");
+            nuevaY = topeEscaleraY;
+            subiendoEscalera = false;
+        }
+
+        setPosicionY(nuevaY);
+        System.out.println("[DemonioRojo] posicion seteada " + nuevaY);
+    }
+
+    public void bajarEscalera() {
+        int nuevaY = getPosicionY() - pasoEscalera;
+
+        System.out.println(
+                "[demoniorojo] bajando escalera. nueva posicion: " + nuevaY + "base de escalera: " + baseEscaleraY);
+        if (nuevaY <= baseEscaleraY) {
+
+            System.out.println("llego al minimo");
+            nuevaY = baseEscaleraY;
+            bajandoEscalera = false;
+        }
+
+        setPosicionY(nuevaY);
+        System.out.println("posicion seteada " + nuevaY);
+    }
+
+    public void mover() {
+        if (detenido) {
+            return;
+        }
+
+        if (enEscalera) {
+            decisionEscalera();
+
+            if (subiendoEscalera)
+                subirEscalera();
+
+            if (bajandoEscalera)
+                bajarEscalera();
+        }
+
+        if (!subiendoEscalera && !bajandoEscalera) {
             contadorCambioDireccion++;
             if (contadorCambioDireccion >= intervaloAleatorio) {
-                if (random.nextDouble() < 0.3) { 
+                if (random.nextDouble() < 0.3) {
                     cambiarDireccion();
                 }
                 contadorCambioDireccion = 0;
                 intervaloAleatorio = random.nextInt(200) + 100;
             }
             moverHorizontalmente();
-            
+
             if (direccionEnX != direccionAnterior) {
                 direccionAnterior = direccionEnX;
             }
-            
+
             this.misSprites.setEstadoActual(direccionEnX);
-            hitbox.actualizar(getPosicionX(), getPosicionY());
-            notificarObservers();
         }
+
+        hitbox.actualizar(getPosicionX(), getPosicionY());
+        notificarObservers();
     }
-    
+
     @Override
     public void visit(Jugador jugador) {
         if (!detenido) {
@@ -66,16 +148,16 @@ public class DemonioRojo extends CongelableVisitable {
             }
         }
 
-        if(congelado){
+        if (congelado) {
             empujarBolaDeNieve(jugador);
         }
     }
 
-    public void visit(RanaDeFuego r){
-        if(congelado){
+    public void visit(RanaDeFuego r) {
+        if (congelado) {
             r.eliminarYTransformarEnFruta();
             this.eliminarYTransformarEnFruta();
- 
+
         } else {
             if (puedeColisionarConEnemigo()) {
                 cambiarDireccion();
@@ -86,8 +168,8 @@ public class DemonioRojo extends CongelableVisitable {
         }
     }
 
-    public void visit(TrollAmarillo t){
-        if(congelado){
+    public void visit(TrollAmarillo t) {
+        if (congelado) {
             t.eliminarYTransformarEnFruta();
             this.eliminarYTransformarEnFruta();
         } else {
@@ -96,16 +178,16 @@ public class DemonioRojo extends CongelableVisitable {
                 t.cambiarDireccion();
                 tiempoUltimaColisionEnemigo = System.currentTimeMillis();
             }
-        }   
+        }
     }
 
-    public void visit(DemonioRojo d){
-        if(congelado){
+    public void visit(DemonioRojo d) {
+        if (congelado) {
             d.eliminarYTransformarEnFruta();
             this.eliminarYTransformarEnFruta();
-            
+
         } else {
-            if (this == d) 
+            if (this == d)
                 return;
 
             if (this.posicionX <= d.posicionX && puedeColisionarConEnemigo()) {
@@ -118,7 +200,7 @@ public class DemonioRojo extends CongelableVisitable {
         }
     }
 
-    public void visit(Fantasma f){
+    public void visit(Fantasma f) {
         if (puedeColisionarConEnemigo()) {
             cambiarDireccion();
             f.cambiarDireccion();
@@ -126,11 +208,11 @@ public class DemonioRojo extends CongelableVisitable {
         }
     }
 
-    public void visit(Calabaza c){
+    public void visit(Calabaza c) {
 
     }
 
-    public void visit(ProyectilDeNieve b){
+    public void visit(ProyectilDeNieve b) {
 
     }
 
@@ -143,9 +225,8 @@ public class DemonioRojo extends CongelableVisitable {
     }
 
     @Override
-    public void accept(Visitor c){
+    public void accept(Visitor c) {
         c.visit(this);
     }
 
-    
 }

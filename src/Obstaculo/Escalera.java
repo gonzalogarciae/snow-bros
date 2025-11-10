@@ -20,17 +20,20 @@ public class Escalera extends Obstaculo {
 
     @Override
     public void visit(RanaDeFuego r) {
-
+        // r.setEnEscalera(getPosicionY() - hitbox.getAlto(), getPosicionY() +
+        // r.getHitBox().getAlto());
     }
 
     @Override
     public void visit(TrollAmarillo t) {
-        
+
     }
 
     @Override
     public void visit(DemonioRojo d) {
-    
+        int baseEscalera = getPosicionY() - hitbox.getAlto();
+        int topEscalera = getPosicionY() + d.getHitBox().getAlto();
+        d.setEnEscalera(baseEscalera, topEscalera);
     }
 
     @Override
