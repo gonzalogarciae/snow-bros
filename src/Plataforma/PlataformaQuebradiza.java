@@ -13,7 +13,7 @@ public class PlataformaQuebradiza extends Plataforma {
     protected boolean rota = false;
     protected boolean estaUsada = false;
     protected int contadorFrames = 0;
-    private static final int FRAMES_ANTES_DE_ROMPER = 60; 
+    private static final int FRAMES_ANTES_DE_ROMPER = 40; 
 
     public PlataformaQuebradiza(Sprites sprites, int posicionX, int posicionY) {
         super(sprites, posicionX, posicionY);
@@ -26,7 +26,6 @@ public class PlataformaQuebradiza extends Plataforma {
             return;
         }
 
-        // Copia exacta de PlataformaEstatica
         if (j.isEstaCayendo()) {
             j.aterrizoEnSuperficie();
             j.setEnSuperficieChequeo(true);
@@ -59,7 +58,6 @@ public class PlataformaQuebradiza extends Plataforma {
                 }
             }
             
-            // Colisiones con paredes (igual que PlataformaEstatica)
             int jugadorPosX = j.getPosicionX();
             int mitadAnchoJugador = j.getHitBox().getAncho() / 2;
             int margen = 5;

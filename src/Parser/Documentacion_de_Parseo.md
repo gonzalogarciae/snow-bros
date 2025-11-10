@@ -30,6 +30,8 @@ Este documento describe cómo definir y leer niveles basados en un sistema de ma
 | `A`     | Trampa                                         |
 | `-`     | Piso / plataforma                              |
 | `|`     | Pared vertical                                 |
+| `X`     | Pared destructible                             |
+| `Q`     | Plataforma quebradiza                          |
 | Espacio | Aire / vacío                                   |
 
 ---

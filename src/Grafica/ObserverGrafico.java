@@ -2,6 +2,8 @@ package Grafica;
 
 import java.awt.Graphics;
 import java.awt.Color;
+import java.awt.Container;
+
 import Logica.HitBox;
 import Logica.EntidadLogica;
 import javax.swing.ImageIcon;
@@ -89,10 +91,15 @@ public class ObserverGrafico extends JLabel implements Observer{
       hitboxOverlay(g);
     }
 
-   public void eliminarComponenteVisual(){
-        if (getParent() != null) {
-            getParent().remove(this);
+    public void eliminarComponenteVisual(){
+        Container padre = getParent();
+        if (padre != null) {
+           padre.remove(this);
+           padre.revalidate();
+           padre.repaint();
         }
-    }
-
+       setIcon(null);
+       entidadObservada = null;
+    } 
 }
+
