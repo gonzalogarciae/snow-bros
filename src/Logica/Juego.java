@@ -15,6 +15,7 @@ import Proyectil.*;
 import Sonido.GestorSonidos;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 public class Juego implements ControladorJuego {
 
@@ -31,6 +32,7 @@ public class Juego implements ControladorJuego {
     protected Top5Usuarios ranking;
     protected ModoJuego modoJuegoActual;
     protected boolean reiniciando = false;
+    protected static Random random = new Random();
 
     public Juego(ControladorGrafica controladorGrafica) {
         this.controladorGrafica = controladorGrafica;
@@ -102,6 +104,14 @@ public class Juego implements ControladorJuego {
             int vidasActuales = jugador.getVidas();
             limpiarNivel();
             cargarNivel();
+             PowerUp.generarPowerUpsAleatorios(nivelActual, fabricaEntidades,  1+random.nextInt(2) );
+               
+            for (PowerUp powerUp : nivelActual.getPowerUps()) {
+                if (powerUp.getObservers().isEmpty()) {
+                Observer observer = controladorGrafica.registrarEntidad(powerUp);
+                powerUp.registrarObserver(observer);
+                } 
+            }
             if (jugador != null) {
                 jugador.setPuntaje(puntajeAcumulado);
                 jugador.setVidasAbsolutas(vidasActuales);
