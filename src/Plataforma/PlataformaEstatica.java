@@ -21,7 +21,7 @@ public class PlataformaEstatica extends Plataforma {
 
     public void visit(Jugador j) {
         if (resbaladiza)
-            j.corriendo(1, 2);
+            j.corriendo(1, 1);
         colisionConEntidad(j);
     }
 
