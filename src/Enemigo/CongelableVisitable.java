@@ -7,6 +7,10 @@ import Logica.Juego;
 import Logica.Jugador;
 import Logica.Nivel;
 import PowerUp.Fruta;
+import PowerUp.PocionAzul;
+import PowerUp.PocionRoja;
+import PowerUp.PocionVerde;
+import PowerUp.PowerUp;
 import Visitor.Visitable;
 
 public abstract class CongelableVisitable extends Enemigo implements Visitable {
@@ -78,11 +82,39 @@ public abstract class CongelableVisitable extends Enemigo implements Visitable {
         System.out.println("[DEBUG] Fruta agregada al nivel en X=" + posicionX + ", Y=" + getPosicionY());
         System.out.println("[DEBUG] Total powerUps en nivel: " + nivel.getPowerUps().size());
     }
-
+    
     protected void eliminarYTransformarEnFruta() {
         transformarEnFruta();
         nivel.eliminarEnemigo(this);
         nivel.eliminarCongelableVisitable(this);
+    }
+     public void generarPowerUpAleatorio() {
+        if (nivel == null) {
+            return;
+        }
+
+        double probabilidad = random.nextDouble();
+        PowerUp powerUp = null;
+
+        if (probabilidad < 0.30) {
+            // 30% de probabilidad - NO generar nada
+        } else if (probabilidad < 0.75) {
+            // 20% de probabilidad - Poción Verde
+             this.misSprites.setEstadoActual(17);
+            powerUp = new PocionVerde(this.misSprites, this.posicionX, this.getPosicionY());
+        } else if (probabilidad < 0.90) {
+            // 15% de probabilidad - Poción Azul
+             this.misSprites.setEstadoActual(18);
+            powerUp = new PocionAzul(this.misSprites, this.posicionX, this.getPosicionY());
+        } else {
+            // 10% de probabilidad - Poción Roja
+             this.misSprites.setEstadoActual(19);
+            powerUp = new PocionRoja(this.misSprites, this.posicionX, this.getPosicionY());
+        }
+        if (powerUp != null) {
+            nivel.agregarPowerUp(powerUp);
+           
+        }
     }
 
     public void setNivel(Nivel nivel) {

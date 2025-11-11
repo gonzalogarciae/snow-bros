@@ -136,6 +136,7 @@ public class Juego implements ControladorJuego {
         controladorGrafica.mostrarPantallaJuego();
         controladorGrafica.getPantallaJuego().actualizarScrollHaciaJugador(jugador);
     }
+
     public void perder() {
         controladorGrafica.mostrarPantallaGameOver();
     }
@@ -176,6 +177,11 @@ public class Juego implements ControladorJuego {
             return;
 
         modoJuegoActual.actualizar(deltaMs);
+
+        //actualizar tiempo para jugador
+        Jugador j = nivelActual.getJugador();
+        j.decrementarTimerGeneral(deltaMs);
+
         controladorGrafica.actualizarTiempoEnPantalla(modoJuegoActual.getTiempoRestante());
 
         for (Enemigo enemigo : nivelActual.getEnemigos()) {
@@ -293,7 +299,7 @@ public class Juego implements ControladorJuego {
 
         if (!jugador.enSuperficieChequeo) {
             jugador.enSuelo = false;
-        }
+        } 
 
         for (Enemigo enemigo : new ArrayList<>(nivelActual.getEnemigos())) {
             if (jugador.getHitBox().colisionaCon(enemigo.getHitBox())) {

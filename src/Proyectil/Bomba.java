@@ -2,6 +2,7 @@ package Proyectil;
 
 import Enemigo.*;
 import Fabricas.Sprites;
+import Logica.HitBox;
 import Logica.Jugador;
 import Visitor.Visitor;
 
@@ -9,6 +10,7 @@ public class Bomba extends Proyectil{
 
     public Bomba(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
+        hitbox = new HitBox(posicionX, posicionY, 64, 50); 
     }
 
     @Override
