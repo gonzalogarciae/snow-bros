@@ -2,6 +2,7 @@ package Logica;
 
 import Enemigo.CongelableVisitable;
 import Enemigo.Enemigo;
+import Enemigo.Fantasma;
 import Fabricas.*;
 import Grafica.ControladorGrafica;
 import Grafica.Observer;
@@ -427,6 +428,22 @@ public class Juego implements ControladorJuego {
         }
     }
 
+    public void generarFantasma(Enemigo enemigo, int direccion) {
+        System.out.println("[JUEGO] generarFantasma llamado - Enemigo: " + enemigo.getClass().getSimpleName());
+        
+        Fantasma fantasma = fabricaEntidades.getFantasma(
+                enemigo.getPosicionX() + 20,
+                enemigo.getPosicionY() - 80);
+
+        fantasma.setNivel(nivelActual);
+        nivelActual.agregarEnemigo(fantasma);
+        
+        Observer observer = controladorGrafica.registrarEntidad(fantasma);
+        fantasma.registrarObserver(observer);
+        
+        System.out.println("[JUEGO] Fantasma creado en: (" + fantasma.getPosicionX() + ", " + fantasma.getPosicionY() + ")");
+    }
+
     public Nivel getNivel() {
         return nivelActual;
     }
@@ -469,6 +486,7 @@ public class Juego implements ControladorJuego {
         }
 
         controladorGrafica.mostrarPantallaGanaste();
+        GestorSonidos.getInstancia().reproducir("win");
         System.out.println("[WIN] ¡JUEGO COMPLETADO! ==================");
 
     }

@@ -3,6 +3,7 @@ package Enemigo;
 import Fabricas.Sprites;
 import Logica.HitBox;
 import Logica.Jugador;
+import Logica.Nivel;
 import Proyectil.ProyectilDeNieve;
 
 public class Fantasma extends Enemigo {
@@ -13,6 +14,7 @@ public class Fantasma extends Enemigo {
         super(sprites, posicionX, posicionY);
         distanciaAlPiso=15;
         hitbox = new HitBox(posicionX, posicionY, 110, 74); 
+        this.enSuelo = true;
     }
     
     public int getDistanciaAlPiso(){
@@ -21,6 +23,10 @@ public class Fantasma extends Enemigo {
 
     public int getPosicionY(){
         return posicionY+distanciaAlPiso;
+    }
+
+     public void setNivel(Nivel nivel) {
+        this.nivel = nivel;
     }
 
     public void mover(){
@@ -47,6 +53,11 @@ public class Fantasma extends Enemigo {
         }
     }
 
+    @Override
+    public void actualizarFisica() {
+        
+    }
+
     public void visit(Jugador jugador){
         if(!jugador.esInvencible()){
             jugador.setVidas(-1);
@@ -70,25 +81,12 @@ public class Fantasma extends Enemigo {
         //hacer
     }
 
-    public void visit(Fantasma f){
-        if (this == f) 
-            return; 
-
-        if (this.posicionX <= f.posicionX && puedeColisionarConEnemigo()) {
-            cambiarDireccion();
-            f.cambiarDireccion();
-            posicionX -= 3;
-            f.posicionX += 3;
-            tiempoUltimaColisionEnemigo = System.currentTimeMillis();
+        public void visit(Fantasma f){
+            
         }
-    }
 
     public void visit(Calabaza c){
-        if (puedeColisionarConEnemigo()) {
-            cambiarDireccion();
-            c.cambiarDireccion();
-            tiempoUltimaColisionEnemigo = System.currentTimeMillis();
-        }
+        
     }
 
     public void visit(Moghera m) {

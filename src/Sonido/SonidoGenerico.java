@@ -23,7 +23,7 @@ public class SonidoGenerico implements Sonido {
             }
 
             if (url == null) {
-                System.err.println("❌ Archivo no encontrado: " + ruta);
+                System.err.println("Archivo no encontrado: " + ruta);
                 return;
             }
 
@@ -47,7 +47,7 @@ public class SonidoGenerico implements Sonido {
     public void loop() {
         if (clip != null) {
             clip.setFramePosition(0);
-            clip.loop(Clip.LOOP_CONTINUOUSLY); // Loop infinito
+            clip.loop(Clip.LOOP_CONTINUOUSLY); 
         }
     }
 

@@ -34,6 +34,7 @@ public class GestorSonidos {
         sonidos.put("puntaje", new SonidoGenerico(RUTA_BASE + "SnowBros_puntaje.wav"));
         sonidos.put("spawn", new SonidoGenerico(RUTA_BASE + "SnowBros_spawn.wav"));
         sonidos.put("gameOver", new SonidoGenerico(RUTA_BASE + "SnowBros_gameOver.wav"));
+        sonidos.put("win", new SonidoGenerico(RUTA_BASE + "SnowBros_win.wav"));
     }
 
     public void reproducir(String clave) {

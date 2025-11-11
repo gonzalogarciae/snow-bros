@@ -5,6 +5,7 @@ import Fabricas.FabricaSprites;
 import Fabricas.Sprites;
 import Grafica.Observer;
 import Logica.HitBox;
+import Logica.Juego;
 import Logica.Jugador;
 import Logica.Nivel;
 import Proyectil.ProyectilDeNieve;
@@ -19,46 +20,16 @@ public class Calabaza extends CongelableVisitable {
     protected long tiempoEntreColisionesEnemigos = 500;
     protected boolean pausado = true;
     protected long tiempoAparicion = 10000; // milisegundos
-protected long tiempoCreacion;
-protected boolean aparecio = false;
-protected Nivel nivel;
-private boolean fantasmaGenerado = false;
-protected FabricaSprites miSprite;
-protected FabricaEntidades fabricaEntidades;
-
-
-
-
-
-
+    protected long tiempoCreacion;
+    protected boolean aparecio = false;
+    protected Nivel nivel;
+    private boolean fantasmaGenerado = false;
+    
     public Calabaza(Sprites sprites, int posicionX, int posicionY){
-    super(sprites, posicionX, posicionY);
-    hitbox = new HitBox(posicionX, posicionY, 50, 100);
-    this.tiempoCreacion = System.currentTimeMillis();
-}
-
-
-
-public void setFabricaEntidades(FabricaEntidades fabrica) {
-    this.fabricaEntidades = fabrica;
-}
-
-private void generarFantasma() {
-    if (fabricaEntidades == null || nivel == null) return;
-
-    int x = this.posicionX + 20;
-    int y = this.posicionY - 30;
-
-    Fantasma f = fabricaEntidades.getFantasma(x, y);
-    nivel.agregarEnemigo(f);
-
-    // Crear y agregar el observer visual
-    notificarObservers();
-
-    System.out.println("Fantasma generado en: " + x + ", " + y);
-}
-
-
+        super(sprites, posicionX, posicionY);
+        hitbox = new HitBox(posicionX, posicionY, 50, 100);
+        this.tiempoCreacion = System.currentTimeMillis();
+    }
 
     public int getPuntajeCongelado(){
         return puntajeCongelado;
@@ -67,54 +38,58 @@ private void generarFantasma() {
     public int getPuntajeEmpujado(){
         return puntajeEmpujado;
     }
-    protected void verificarAparicion() {
-   if (!aparecio && System.currentTimeMillis() - tiempoCreacion >= tiempoAparicion) {
-        aparecio = true;
-        pausado = false;
 
-        // Crear fantasma solo 1 vez
-        if (!fantasmaGenerado && nivel != null) {
-            generarFantasma();
-            fantasmaGenerado = true;
+    protected void verificarAparicion() {
+        if (!aparecio && System.currentTimeMillis() - tiempoCreacion >= tiempoAparicion) {
+                aparecio = true;
+                pausado = false;
         }
     }
 
-}
-
+    @Override
+    public void verificarDisparo(Juego juego) {
+        if (aparecio && !fantasmaGenerado && !detenido) {
+            juego.generarFantasma(this, direccionEnX);
+            fantasmaGenerado = true;
+            System.out.println("[CALABAZA] Generando fantasma");
+        }
+    }
 
    
    @Override
-public void mover(){
-    verificarAparicion();
-    if (!aparecio || detenido) return;
+    public void mover(){
+        verificarAparicion();
+        if (!aparecio || detenido) return;
 
-    contadorCambioDireccion++;
+        contadorCambioDireccion++;
 
-    if (contadorCambioDireccion >= intervaloAleatorio) {
-        if (random.nextDouble() < 0.3) {
-            cambiarDireccion(); 
+        if (contadorCambioDireccion >= intervaloAleatorio) {
+            if (random.nextDouble() < 0.3) {
+                cambiarDireccion(); 
+            }
+            contadorCambioDireccion = 0;
+            intervaloAleatorio = random.nextInt(200) + 100;
         }
-        contadorCambioDireccion = 0;
-        intervaloAleatorio = random.nextInt(200) + 100;
+
+        moverHorizontalmente();
+        moverVerticalmente();
+
+        if (direccionEnX != direccionAnterior) {
+            direccionAnterior = direccionEnX;
+        }
+
+        this.misSprites.setEstadoActual(direccionEnX);
+        hitbox.actualizar(getPosicionX(), getPosicionY());
+        notificarObservers();
     }
 
-    moverHorizontalmente();
-    moverVerticalmente();
-
-    if (direccionEnX != direccionAnterior) {
-        direccionAnterior = direccionEnX;
+    public boolean debeDibujarse() {
+        return aparecio;
     }
 
-    this.misSprites.setEstadoActual(direccionEnX);
-    hitbox.actualizar(getPosicionX(), getPosicionY());
-    notificarObservers();
-}
- public boolean debeDibujarse() {
-    return aparecio;
-}
-public void setNivel(Nivel nivel) {
-    this.nivel = nivel;
-}
+    public void setNivel(Nivel nivel) {
+        this.nivel = nivel;
+    }
 
 
 
