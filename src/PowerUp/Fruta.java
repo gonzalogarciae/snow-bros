@@ -17,11 +17,12 @@ public class Fruta extends PowerUp {
 	}
 
     public void setFruta(){
-		esFruta=true;
+		esFruta = true;
 	}
+
 	public void setNivel(Nivel nivel) {
     	this.nivel = nivel;
-   }
+   	}
 
 	@Override
 	public void actualizar() {

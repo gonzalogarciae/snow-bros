@@ -1,9 +1,7 @@
 package Enemigo;
 
-import Fabricas.FabricaEntidades;
-import Fabricas.FabricaSprites;
+
 import Fabricas.Sprites;
-import Grafica.Observer;
 import Logica.HitBox;
 import Logica.Juego;
 import Logica.Jugador;

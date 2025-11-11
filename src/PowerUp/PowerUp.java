@@ -24,12 +24,13 @@ public abstract class PowerUp extends Entidad implements Visitor{
     public int getPuntaje(){
         return puntaje;
     }
+
     public Nivel getNivel() {
        return nivel;
-   }
+    }
 
-   public void actualizar(){
+    public void actualizar(){
     
-   }
+    }
 
 }

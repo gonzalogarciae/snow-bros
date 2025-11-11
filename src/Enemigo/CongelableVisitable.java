@@ -6,11 +6,7 @@ import Grafica.ConstantesVistas;
 import Logica.Juego;
 import Logica.Jugador;
 import Logica.Nivel;
-import PowerUp.Fruta;
-import PowerUp.PocionAzul;
-import PowerUp.PocionRoja;
-import PowerUp.PocionVerde;
-import PowerUp.PowerUp;
+import PowerUp.*;
 import Visitor.Visitable;
 
 public abstract class CongelableVisitable extends Enemigo implements Visitable {
@@ -88,7 +84,8 @@ public abstract class CongelableVisitable extends Enemigo implements Visitable {
         nivel.eliminarEnemigo(this);
         nivel.eliminarCongelableVisitable(this);
     }
-     public void generarPowerUpAleatorio() {
+
+    public void generarPowerUpAleatorio() {
         if (nivel == null) {
             return;
         }

@@ -425,13 +425,11 @@ public class Jugador extends Entidad implements EntidadJugador, Visitable {
    public void respawn() {
         System.out.println("[JUGADOR] Respawneando...");
         if (nivel == 1){
-            System.out.println("[JUGADOR] Respawneando...EN NIVEL 0");
             setPosicionX(264);
             setPosicionY(200);
         } else{ 
                 setPosicionX(264);
                 setPosicionY(1000);
-                System.out.println("SE GENERO EN NIVEL 2=======");
             }
             
         velocidadY = 0;

@@ -13,7 +13,7 @@ public class PlataformaQuebradiza extends Plataforma {
     protected boolean rota = false;
     protected boolean estaUsada = false;
     protected int contadorFrames = 0;
-    private static final int FRAMES_ANTES_DE_ROMPER = 40; 
+    private static final int FRAMES_ANTES_DE_ROMPER = 10; 
 
     public PlataformaQuebradiza(Sprites sprites, int posicionX, int posicionY) {
         super(sprites, posicionX, posicionY);
