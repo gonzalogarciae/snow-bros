@@ -94,17 +94,17 @@ public abstract class CongelableVisitable extends Enemigo implements Visitable {
         PowerUp powerUp = null;
 
         if (probabilidad < 0.30) {
-            // 30% de probabilidad - NO generar nada
+           
         } else if (probabilidad < 0.75) {
-            // 20% de probabilidad - Poción Verde
+            
              this.misSprites.setEstadoActual(17);
             powerUp = new PocionVerde(this.misSprites, this.posicionX, this.getPosicionY());
         } else if (probabilidad < 0.90) {
-            // 15% de probabilidad - Poción Azul
-             this.misSprites.setEstadoActual(18);
-            powerUp = new PocionAzul(this.misSprites, this.posicionX, this.getPosicionY());
+            
+                this.misSprites.setEstadoActual(18);
+                powerUp = new PocionAzul(this.misSprites, this.posicionX, this.getPosicionY());
         } else {
-            // 10% de probabilidad - Poción Roja
+            
              this.misSprites.setEstadoActual(19);
             powerUp = new PocionRoja(this.misSprites, this.posicionX, this.getPosicionY());
         }

@@ -26,7 +26,7 @@ public class PocionVerde extends PowerUp {
 
     public void detenerEnemigos(LinkedList<Enemigo> enemigos) {
         for (Enemigo enemigo : enemigos) {
-            enemigo.detenerPor(2000); // Ahora esto funcionará correctamente
+            enemigo.detenerPor(2000); 
         }
     }
 

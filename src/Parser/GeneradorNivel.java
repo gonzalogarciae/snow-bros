@@ -31,35 +31,7 @@ public class GeneradorNivel {
 
         return nivel;
     }
-
-    // private void generarPlataformaExtendida(String linea, int y, int x, Nivel
-    // nivel) {
-    // int lastHeight = plataformaAltura(y, x);
-    // int startX = x;
-    // int length = 0;
-
-    // while (x < linea.length()) {
-    // if (linea.charAt(x) != '-') break;
-    // if (plataformaAltura(y, x) != lastHeight) break;
-
-    // for (int yy = y; yy < y + lastHeight && yy < procesado.length; yy++) {
-    // procesado[yy][x] = true;
-    // }
-    // x++;
-    // length++;
-    // }
-
-    // int worldWidth = length * TILE_SIZE;
-    // int worldHeight = lastHeight * TILE_SIZE;
-
-    // nivel.agregarPlataforma(
-    // fabricaEntidades.getPlataformaEstatica(worldX, worldY)
-    // );
-
-    // System.out.println("[DEBUG] Plataforma extendida generada en: (" + worldX +
-    // ", " + worldY + "), ancho: " + worldWidth);
-    // }
-
+    
     private void procesarLineas(FabricaEntidades fabricaEntidades, Nivel nivel) {
         for (int y = 0; y < lineas.size(); y++) {
             String linea = lineas.get(y);
@@ -69,8 +41,6 @@ public class GeneradorNivel {
 
                 procesado[y][x] = true;
                 char c = linea.charAt(x);
-
-                // coordenadas x sin las los | (limites de la pantalla)
                 int baseWorldX = (x - 1) * TILE_SIZE;
                 int worldY = (lineas.size() - 1 - y) * TILE_SIZE;
                 int puntaje = 0;
@@ -93,11 +63,9 @@ public class GeneradorNivel {
                             tipoPlat = "unit";
                         }
 
-                        // Crear la plataforma base
                         var plataforma = fabricaEntidades.getPlataformaEstatica(baseWorldX, worldY, tipoPlat);
                         nivel.agregarPlataforma(plataforma);
-
-                        // Si es 'S', agregar el comportamiento de suelo resbaladizo encima
+                        
                         if (c == 'S') {
                             plataforma.setResbaladiza(true);
                             var suelo = fabricaEntidades.getSueloResbaladizo(baseWorldX, worldY);
@@ -108,7 +76,7 @@ public class GeneradorNivel {
                     }
 
                     case '|': {
-                        // future walls
+                        
                         break;
                     }
 
@@ -149,7 +117,6 @@ public class GeneradorNivel {
                         nivel.agregarPowerUp(fabricaEntidades.getPocionRoja(baseWorldX, worldY));
                         break;
 
-                    // sólo de muestra, aparecen aleatoriamente
                     case '4':
                         nivel.agregarPowerUp(fabricaEntidades.getVidaExtra(baseWorldX, worldY));
                         break;

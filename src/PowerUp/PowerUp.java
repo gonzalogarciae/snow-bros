@@ -82,7 +82,7 @@ public abstract class PowerUp extends Entidad implements Visitor{
     public static void generarPowerUpsConProbabilidad(Nivel nivel, FabricaEntidades fabricaEntidades, 
                                                       double probabilidadGeneracion, int cantidadMaxima) {
         if (random.nextDouble() < probabilidadGeneracion) {
-            int cantidad = random.nextInt(cantidadMaxima)+1 ; // Al menos 1
+            int cantidad = random.nextInt(cantidadMaxima)+1 ; 
             generarPowerUpsAleatorios(nivel, fabricaEntidades, cantidad);
         }
     }

@@ -71,7 +71,6 @@ public class PanelPantallaJuego extends PanelVista {
 
     	ObserverGrafico observerGrafico = new ObserverGrafico(entidadLogica);
 
-    	// Set icon for the background panel (optional)
     	imagenFondoPanelJuego.setIcon(new ImageIcon(
         	getClass().getClassLoader().getResource(entidadLogica.getSprites().getRutaImagenActual())
     	));
@@ -128,8 +127,6 @@ public class PanelPantallaJuego extends PanelVista {
 		return retorno;
 	}
 	
-	// Operacion para observer de jugador
-	
 	public void actualizarScrollHaciaJugador(EntidadJugador jugador) {
 		int posYJugador = AdaptadorPosicionPixel.transformarY(jugador.getPosicionY());
 		int margenDebajoJugador = ConstantesVistas.MARGEN_DEBAJO_JUGADOR;
@@ -159,8 +156,6 @@ public class PanelPantallaJuego extends PanelVista {
 
 		timer.start();
 	}
-		
-	// Operaciones propias para construccion de PanelPantallaJuego
 	
 		public void setEstiloJuego(int estilo) {
 		this.estiloJuego = estilo;
@@ -267,6 +262,6 @@ public class PanelPantallaJuego extends PanelVista {
 	}
 
 	public void actualizarTiempo(int tiempoRestante) {
-    labelTiempo.setText(String.valueOf(tiempoRestante)); // muestra "300", "299", etc.
+    labelTiempo.setText(String.valueOf(tiempoRestante)); 
 }
 }

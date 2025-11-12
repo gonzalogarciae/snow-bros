@@ -26,8 +26,8 @@ public class Juego implements ControladorJuego {
     protected HiloGeneral hiloGeneral;
     protected GeneradorNivel generadorNivel;
     protected Jugador jugador;
-    private boolean juegoTerminado = false;
-    private boolean activo = true;
+    protected boolean juegoTerminado = false;
+    protected boolean activo = true;
     protected String nombreJugador;
     protected Top5Usuarios ranking;
     protected ModoJuego modoJuegoActual;
@@ -189,7 +189,6 @@ public class Juego implements ControladorJuego {
 
         modoJuegoActual.actualizar(deltaMs);
 
-        //actualizar tiempo para jugador
         Jugador j = nivelActual.getJugador();
         j.decrementarTimerGeneral(deltaMs);
 
@@ -414,7 +413,6 @@ public class Juego implements ControladorJuego {
 
     protected void registrarObservers() {
         registrarObserverJugador(nivelActual.getJugador());
-        // registrarObserverSilueta(nivelActual.getSilueta());
         registrarObserversParaEntidades(nivelActual.getEnemigos());
         registrarObserversParaEntidades(nivelActual.getCongelablesVisitables());
         registrarObserversParaEntidades(nivelActual.getObstaculos());

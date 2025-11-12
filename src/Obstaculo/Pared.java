@@ -12,11 +12,11 @@ public class Pared extends Obstaculo{
     }
 
     public void visit(Jugador j){
-        //hacer
+        
     }
 
     public void visit(ProyectilDeNieve b){
-        //hacer
+        
     }
 
     @Override

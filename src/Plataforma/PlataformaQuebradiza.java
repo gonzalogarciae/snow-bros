@@ -41,7 +41,6 @@ public class PlataformaQuebradiza extends Plataforma {
                 if (jugadorPosY >= getYSuperficie() - 20) {
                     j.setEnSuperficieChequeo(true);
                     
-                    // Incrementar contador mientras está parado
                     if (estaUsada) {
                         contadorFrames++;
                         if (contadorFrames >= FRAMES_ANTES_DE_ROMPER) {
@@ -63,7 +62,6 @@ public class PlataformaQuebradiza extends Plataforma {
             int paredIzquierda = getXSuperficieParedIzquierda();
             int paredDerecha = getXSuperficieParedDerecha();
 
-            // Pared izquierda
             if (j.estadoDireccion.getDireccion() > 0) {
                 int bordeDerechoJugador = jugadorPosX + mitadAnchoJugador;
                 if (bordeDerechoJugador >= paredIzquierda - margen && jugadorPosX < paredIzquierda) {
@@ -77,7 +75,6 @@ public class PlataformaQuebradiza extends Plataforma {
                 }
             }
 
-            // Pared derecha
             if (j.estadoDireccion.getDireccion() < 0) {
                 int bordeIzquierdoJugador = jugadorPosX - mitadAnchoJugador;
                 if (bordeIzquierdoJugador < paredDerecha && jugadorPosX > paredDerecha) {
@@ -88,7 +85,6 @@ public class PlataformaQuebradiza extends Plataforma {
                 }
             }
 
-            // Colisión con techo
             if (j.getVelocidadY() > 0) {
                 int mitadAltoJugador = j.getHitBox().getAlto() / 2;
                 int jugadorCabezaY = jugadorPosY + mitadAltoJugador;

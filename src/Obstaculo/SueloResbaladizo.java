@@ -6,8 +6,6 @@ import Logica.HitBox;
 import Logica.Jugador;
 import Proyectil.ProyectilDeNieve;
 
-//suelo resbaladizo solo actua como sprite la verdadera deteccion de la colision se hace en plataformaEstatica
-
 public class SueloResbaladizo extends Obstaculo {
 
     protected int distanciaAlPiso;

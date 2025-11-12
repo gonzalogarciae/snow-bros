@@ -25,8 +25,6 @@ public class PlataformaEstatica extends Plataforma {
         colisionConEntidad(j);
     }
 
-    // estaria bueno hacer esto mas general para tambien incluir enemigos que se
-    // muevan igual q el jugador
     protected void colisionConEntidad(Jugador j) {
         if (j.isEstaCayendo() || j.subiendoEscalera) {
             j.bajarPorEscalera = false;
@@ -44,12 +42,11 @@ public class PlataformaEstatica extends Plataforma {
 
             int jugadorPosX = j.getPosicionX();
             int mitadAnchoJugador = j.getHitBox().getAncho() / 2;
-            int margen = 5; // margen lateral
+            int margen = 5; 
 
             int paredIzquierda = getXSuperficieParedIzquierda();
             int paredDerecha = getXSuperficieParedDerecha();
 
-            // Pared izquierda
             if (j.estadoDireccion.getDireccion() > 0) {
                 int bordeDerechoJugador = jugadorPosX + mitadAnchoJugador;
                 if (bordeDerechoJugador >= paredIzquierda - margen &&
@@ -64,8 +61,7 @@ public class PlataformaEstatica extends Plataforma {
                 }
             }
 
-            // pared Derecha
-            if (j.estadoDireccion.getDireccion() < 0) { // Moviéndose a la izquierda
+            if (j.estadoDireccion.getDireccion() < 0) {
                 int bordeIzquierdoJugador = jugadorPosX - mitadAnchoJugador;
 
                 if (bordeIzquierdoJugador < paredDerecha && jugadorPosX > paredDerecha) {
@@ -75,7 +71,7 @@ public class PlataformaEstatica extends Plataforma {
                     return;
                 }
             }
-            // colision con techo
+        
             if (j.getVelocidadY() > 0) {
 
                 int mitadAltoJugador = j.getHitBox().getAlto() / 2;

@@ -6,7 +6,7 @@ import Logica.Jugador;
 
 public class EstadoDireccion {
     protected Jugador jugador;
-    protected int direccion; // -1=left, 0=neutral, 1=right
+    protected int direccion; 
 
     public EstadoDireccion(Jugador jugador){
         this.jugador = jugador;

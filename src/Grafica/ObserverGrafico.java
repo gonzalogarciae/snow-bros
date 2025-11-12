@@ -35,7 +35,7 @@ public class ObserverGrafico extends JLabel implements Observer {
             return;
 
         if (!entidadObservada.debeDibujarse()) {
-            setIcon(null); // no mostrar imagen
+            setIcon(null); 
             return;
         }
 
@@ -64,24 +64,8 @@ public class ObserverGrafico extends JLabel implements Observer {
 
     }
 
-    void hitboxOverlay(Graphics g) {
-        // // despues el overlay del hitbox si es Q tiene
-        // if (entidadObservada != null && entidadObservada.getHitBox() != null) {
-        // HitBox hb = entidadObservada.getHitBox();
-
-        // // Hitbox relative to this JLabel
-        // int relX = hb.getX() - entidadObservada.getPosicionX();
-        // int relY = hb.getY() - entidadObservada.getPosicionY();
-        // int width = hb.getAncho();
-        // int height = hb.getAlto();
-
-        // g.setColor(new Color(255, 0, 0, 100));
-        // g.fillRect(relX, relY, width, height);
-
-        // g.setColor(Color.RED); // red border
-        // g.drawRect(relX, relY, width, height);
-
-        // }
+    public void hitboxOverlay(Graphics g) {
+       
     }
 
     @Override

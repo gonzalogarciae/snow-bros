@@ -17,7 +17,7 @@ public class Calabaza extends CongelableVisitable {
     protected long tiempoUltimaColisionEnemigo = 0;
     protected long tiempoEntreColisionesEnemigos = 500;
     protected boolean pausado = true;
-    protected long tiempoAparicion = 10000; // milisegundos
+    protected long tiempoAparicion = 10000; 
     protected long tiempoCreacion;
     protected boolean aparecio = false;
     protected Nivel nivel;

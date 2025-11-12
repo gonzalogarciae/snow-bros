@@ -39,7 +39,6 @@ public class ParedDestructible extends Obstaculo{
             int paredIzquierda = getXSuperficieParedIzquierda();
             int paredDerecha = getXSuperficieParedDerecha();
 
-            //Pared izquierda
             if (j.estadoDireccion.getDireccion() > 0) {
                 int bordeDerechoJugador = jugadorPosX + mitadAnchoJugador;
                 if (bordeDerechoJugador >= paredIzquierda - margen && jugadorPosX < paredIzquierda) {
@@ -53,7 +52,6 @@ public class ParedDestructible extends Obstaculo{
                 }
             }
 
-            //Pared Derecha
             if (j.estadoDireccion.getDireccion() < 0) {
                 int bordeIzquierdoJugador = jugadorPosX - mitadAnchoJugador;
 
