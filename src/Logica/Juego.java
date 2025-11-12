@@ -141,6 +141,7 @@ public class Juego implements ControladorJuego {
             jugador.respawn();
         }
         registrarObservers();
+        controladorGrafica.actualizarNivelEnPantalla(modoJuegoActual.getNumeroNivel());
         GestorSonidos.getInstancia().detenerTodos();
         GestorSonidos.getInstancia().loop("nivel");
         controladorGrafica.mostrarPantallaJuego();
