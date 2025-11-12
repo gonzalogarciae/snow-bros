@@ -6,7 +6,6 @@ import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.Image;
 import java.awt.Point;
-
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
@@ -84,10 +83,6 @@ public class PanelPantallaJuego extends PanelVista {
         imagenFondoPanelJuego.getIcon().getIconWidth(),
         imagenFondoPanelJuego.getIcon().getIconHeight()
    		));
-
-    	System.out.println("[DEBUG] ObserverGrafico creado para: " + entidadLogica.getClass().getSimpleName() +
-                       " en (" + entidadLogica.getPosicionX() + ", " + entidadLogica.getPosicionY() + ")");
-
     	return observerGrafico;
 	}
 		

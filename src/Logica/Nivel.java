@@ -138,7 +138,6 @@ public class Nivel {
             enemigo.removerObserver(observer);
         }
         enemigos.remove(enemigo);
-        System.out.println(enemigos);
     }
 
     public void eliminarCongelableVisitable(CongelableVisitable congelable){
@@ -148,7 +147,6 @@ public class Nivel {
             congelable.removerObserver(observer);
         }
         congelablesVisitables.remove(congelable);
-        System.out.println(enemigos);
     }
 
     public void eliminarJugador(Jugador jugador){

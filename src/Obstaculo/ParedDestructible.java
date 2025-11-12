@@ -74,11 +74,7 @@ public class ParedDestructible extends Obstaculo{
          if(r.getCongelado()){
           nivel.eliminarEnemigo(r);
           nivel.eliminarObstaculo(this);
-          System.out.println("colicion de bola con pared");
         } 
-
-
-       
     }
 
     @Override
@@ -86,7 +82,6 @@ public class ParedDestructible extends Obstaculo{
          if(t.getCongelado()){
           nivel.eliminarEnemigo(t);
           nivel.eliminarObstaculo(this);
-          System.out.println("colicion de bola con pared");
         } 
         
     }

@@ -159,7 +159,6 @@ public class Jugador extends Entidad implements EntidadJugador, Visitable {
             timerGeneral = -0.1f;
         }
 
-        System.out.println("timerGeneral: " + timerGeneral + " deltaMs: " + deltaMs);
         actualizarInvencibilidad(deltaMs);
     }
 
@@ -169,7 +168,6 @@ public class Jugador extends Entidad implements EntidadJugador, Visitable {
     }
 
     protected void resetEstados() {
-        System.out.println("estado del jugador reseteado");
         detenido = false;
         estaCorriendo = false;
         invencible = false;
@@ -292,31 +290,24 @@ public class Jugador extends Entidad implements EntidadJugador, Visitable {
         int nuevaY = getPosicionY() + pasoEscalera;
 
         if (nuevaY >= topeEscaleraY) {
-
-            System.out.println("llego al tope");
             nuevaY = topeEscaleraY;
         }
 
         setPosicionY(nuevaY);
-        System.out.println("posicion seteada " + nuevaY);
     }
 
     public void bajarEscalera() {
         if (!bajarPorEscalera)
             return;
-        System.out.println("bajando escalera");
         subiendoEscalera = true;
 
         int nuevaY = getPosicionY() - pasoEscalera;
 
         if (nuevaY <= baseEscaleraY) {
-
-            System.out.println("llego al minimo");
             nuevaY = topeEscaleraY;
         }
 
         setPosicionY(nuevaY);
-        System.out.println("posicion seteada " + nuevaY);
     }
 
     public void saltar() {
@@ -344,7 +335,6 @@ public class Jugador extends Entidad implements EntidadJugador, Visitable {
         if (subiendoEscalera)
             return;
 
-        System.out.println("se esta actualizando la fisica");
         velocidadY += ConstantesJugador.GRAVEDAD;
 
         if (velocidadY < 0)
@@ -418,12 +408,10 @@ public class Jugador extends Entidad implements EntidadJugador, Visitable {
         velocidadX = 0;
         this.misSprites.setEstadoActual(ConstantesJugador.JUGADOR_MUERTO);
 
-        System.out.println("[JUGADOR] ☠️ HA MUERTO - GAME OVER ☠️");
         notificarObservers();
     }
 
    public void respawn() {
-        System.out.println("[JUGADOR] Respawneando...");
         if (nivel == 1){
             setPosicionX(264);
             setPosicionY(200);
@@ -438,15 +426,12 @@ public class Jugador extends Entidad implements EntidadJugador, Visitable {
         estaCayendo = true;
         activarInvencibilidad();
         hitbox.actualizar(getPosicionX(), getPosicionY());
-        System.out.println("[JUGADOR] Respawneado en (" + getPosicionX() + ", " + getPosicionY() + ")");
     }
 
 
     public void activarInvencibilidad() {
         invencible = true;
         tiempoInvencibilidad = ConstantesJugador.DURACION_INVENCIBILIDAD_MS;
-        System.out.println(
-                "[JUGADOR] Invencibilidad activada por " + ConstantesJugador.DURACION_INVENCIBILIDAD_MS + "ms");
     }
 
     public boolean isInvencible() {
@@ -459,7 +444,6 @@ public class Jugador extends Entidad implements EntidadJugador, Visitable {
             if (tiempoInvencibilidad <= 0) {
                 invencible = false;
                 tiempoInvencibilidad = 0;
-                System.out.println("[JUGADOR] Invencibilidad desactivada");
             }
         }
     }

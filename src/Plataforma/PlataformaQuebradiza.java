@@ -31,7 +31,6 @@ public class PlataformaQuebradiza extends Plataforma {
             j.setEnSuperficieChequeo(true);
             
             if (!estaUsada) {
-                System.out.println("  *** ATERRIZANDO - DANDO PUNTOS ***");
                 j.setPuntaje(puntaje);
                 estaUsada = true;
             }
@@ -46,7 +45,6 @@ public class PlataformaQuebradiza extends Plataforma {
                     if (estaUsada) {
                         contadorFrames++;
                         if (contadorFrames >= FRAMES_ANTES_DE_ROMPER) {
-                            System.out.println("  *** ROMPIENDO POR TIEMPO ***");
                             rota = true;
                             return; 
                         }

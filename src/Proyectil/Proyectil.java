@@ -1,13 +1,12 @@
 package Proyectil;
 
-import java.util.Random;
-
 import Fabricas.Sprites;
 import Grafica.ConstantesVistas;
 import Logica.Entidad;
 import Logica.HitBox;
 import Logica.Nivel;
 import Visitor.Visitor;
+import java.util.Random;
 
 public abstract class Proyectil extends Entidad implements Visitor{
 
@@ -125,7 +124,6 @@ public abstract class Proyectil extends Entidad implements Visitor{
     protected void desactivarProyectilSobreLimites(){
         if (posicionX < limiteIzquierdo - 50 || posicionX > limiteDerecho + 100) {
             activa = false;
-            System.out.println("[BOLA] Salió de pantalla en X=" + posicionX + ", ELIMINADA");
         }
     }
 }

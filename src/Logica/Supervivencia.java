@@ -14,7 +14,6 @@ public class Supervivencia implements ModoJuego {
         jugador.setVidas(1); 
         jugador.setPuntaje(0);
         this.tiempoRestanteMs = TIEMPO_INICIAL_MS;
-        System.out.println("[MODO SUPERVIVENCIA] Inicializado - 1 vida, objetivo: " + PUNTAJE_OBJETIVO);
     }
     
    @Override

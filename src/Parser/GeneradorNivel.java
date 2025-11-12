@@ -14,7 +14,6 @@ public class GeneradorNivel {
 
     public Nivel generarNivel(String rutaANivel, FabricaEntidades fabricaEntidades) {
         Path rutaNivel = Paths.get(rutaANivel);
-        System.out.println("ruta a nivel es:" + rutaNivel);
 
         try {
             lineas = Files.readAllLines(rutaNivel);

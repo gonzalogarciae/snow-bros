@@ -29,7 +29,6 @@ public class PlataformaEstatica extends Plataforma {
     // muevan igual q el jugador
     protected void colisionConEntidad(Jugador j) {
         if (j.isEstaCayendo() || j.subiendoEscalera) {
-            System.out.println("ha tocado superficie de una plataforma no deberia poder bajaer mas");
             j.bajarPorEscalera = false;
             j.aterrizoEnSuperficie();
             j.setEnSuperficieChequeo(true);
@@ -87,7 +86,6 @@ public class PlataformaEstatica extends Plataforma {
                     j.setPosicionY(techoY);
                     j.setVelocidadY(0);
                     j.setEnSuperficieChequeo(false);
-                    System.out.println("[TECHO] Chocó con techo en Y=" + j.getPosicionY());
                     return;
                 }
             }

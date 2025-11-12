@@ -48,7 +48,6 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 	public void setEstiloDeJuego(int estilo) {
     	this.estiloDeJuego = estilo;
 		controladorJuego.cambiarEstiloJuego(estilo); 
-    	System.out.println("[GUI] Estilo cambiado a: " + estilo);
 	}
 
 	public void setNombreUsuario(String nombre){

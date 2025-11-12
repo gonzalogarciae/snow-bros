@@ -29,7 +29,6 @@ public class Fruta extends PowerUp {
 		ticksEnPantalla++;
 		if (ticksEnPantalla > TIEMPO_A_RECOJER * 60) {
 			nivel.eliminarPowerUp(this);
-			System.out.println("[FRUTA] Desapareció por tiempo");
 		}
 	}
    

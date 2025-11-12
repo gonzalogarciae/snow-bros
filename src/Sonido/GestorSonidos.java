@@ -47,12 +47,9 @@ public class GestorSonidos {
     }
 
    public void loop(String clave) {
-        System.out.println("Looping sound: " + clave);
         Sonido sonido = sonidos.get(clave);
         if (sonido != null) {
             sonido.loop();
-        } else {
-            System.err.println("Sonido no encontrado: " + clave);
         }
     }
 

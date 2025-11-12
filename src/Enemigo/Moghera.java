@@ -66,7 +66,6 @@ public class Moghera extends Jefe {
         if (!juego.estaActivo()) return;
         if (contadorDisparo >= frecuenciaDisparo && !detenido) {
             contadorDisparo = 0;
-            System.out.println("[RANA] ¡Intentando disparar! Dirección: " + direccionEnX);
             juego.lanzarBolaDeFuego(this, -1);
         }
     }

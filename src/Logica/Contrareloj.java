@@ -12,7 +12,6 @@ public class Contrareloj implements ModoJuego {
         jugador.setVidas(3);
         jugador.setPuntaje(0);
         this.tiempoRestanteMs = TIEMPO_INICIAL_MS;
-        System.out.println("[MODO CONTRARELOJ] Inicializado - " + TIEMPO_INICIAL_MS + " segundos, 3 vidas");
     }
     
     @Override
@@ -22,7 +21,6 @@ public class Contrareloj implements ModoJuego {
         }
         if (tiempoRestanteMs < 0) {
             tiempoRestanteMs = 0;
-            System.out.println("[DEBUG] tiempoRestanteMs: " + tiempoRestanteMs);
         }
     }
     

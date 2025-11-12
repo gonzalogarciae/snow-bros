@@ -73,10 +73,7 @@ public class DemonioRojo extends CongelableVisitable {
     public void subirEscalera() {
         int nuevaY = getPosicionY() + pasoEscalera;
 
-        System.out.println(
-                "[demoniorojo] subiendo escalera. nueva posicion: " + nuevaY + "tope de escalera: " + topeEscaleraY);
         if (nuevaY >= topeEscaleraY) {
-
             System.out.println(" [DemonioRojo] llego al tope");
             nuevaY = topeEscaleraY;
             subiendoEscalera = false;

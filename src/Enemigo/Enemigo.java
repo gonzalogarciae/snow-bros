@@ -95,12 +95,11 @@ public abstract class Enemigo extends Entidad implements Visitor{
     }
 
     public void actualizarFisica() {
-         if (enSuelo)
+        if (enSuelo)
             return;
         if (subiendoEscalera)
-        return;
+            return;
 
-        System.out.println("se esta actualizando la fisica");
         velocidadY += GRAVEDAD_ENEMIGO;
 
         if (velocidadY < 0)
@@ -197,7 +196,6 @@ public abstract class Enemigo extends Entidad implements Visitor{
                 tiempoDetenido = 0;
                 if(disparosRecibidos >= 4){
                     congelado = false;
-                    System.out.println("[DEBUG] Enemigo descongelado. Cantidad de disparos: " + disparosRecibidos + "Congelado: " + congelado);
                 }
                 disparosRecibidos = 0;   
             }

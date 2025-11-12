@@ -1,12 +1,10 @@
 package PowerUp;
 
-import java.util.Random;
-
 import Fabricas.FabricaEntidades;
 import Fabricas.Sprites;
-import Grafica.ConstantesVistas;
 import Logica.*;
 import Visitor.Visitor;
+import java.util.Random;
 
 
 public abstract class PowerUp extends Entidad implements Visitor{
@@ -79,9 +77,6 @@ public abstract class PowerUp extends Entidad implements Visitor{
                 nivel.agregarPowerUp(powerUp);
             }
         }
-        
-        System.out.println("[POWERUP] Total PowerUps realmente creados: " + nivel.getPowerUps().size());
-        System.out.println("[POWERUP DEBUG] ===== FIN GENERACIÓN =====");
     }
     
     public static void generarPowerUpsConProbabilidad(Nivel nivel, FabricaEntidades fabricaEntidades, 
@@ -89,8 +84,6 @@ public abstract class PowerUp extends Entidad implements Visitor{
         if (random.nextDouble() < probabilidadGeneracion) {
             int cantidad = random.nextInt(cantidadMaxima)+1 ; // Al menos 1
             generarPowerUpsAleatorios(nivel, fabricaEntidades, cantidad);
-        } else {
-            System.out.println("[POWERUP] No se generaron PowerUps este nivel (probabilidad no alcanzada)");
         }
     }
 
