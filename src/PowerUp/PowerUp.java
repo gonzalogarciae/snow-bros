@@ -35,12 +35,13 @@ public abstract class PowerUp extends Entidad implements Visitor{
     public void actualizar(){
     
     }
-     public static void generarPowerUpsAleatorios(Nivel nivel, FabricaEntidades fabricaEntidades, int cantidad) {
+
+    public static void generarPowerUpsAleatorios(Nivel nivel, FabricaEntidades fabricaEntidades, int cantidad) {
         if (nivel == null || fabricaEntidades == null) {
-            
             return;
         }
-        int[] alturasValidas = {1200, 1110, 1000, 900}; 
+
+        int[] alturasValidas = {1200, 1110, 1000, 900};
 
         for (int i = 0; i < cantidad; i++) {
            
@@ -52,24 +53,15 @@ public abstract class PowerUp extends Entidad implements Visitor{
             PowerUp powerUp = null;
             
             if (probabilidad < 0.10) {
-              
                 
             } else if (probabilidad < 0.60) {
-                
                 powerUp = fabricaEntidades.getPocionVerde(posX, posY);
-               
             } else if (probabilidad < 0.80) {
-               
                 powerUp = fabricaEntidades.getPocionAzul(posX, posY);
-               
             } else if (probabilidad < 0.95) {
-               
                 powerUp = fabricaEntidades.getPocionRoja(posX, posY);
-                
             } else {
-                
                 powerUp = fabricaEntidades.getVidaExtra(posX, posY);
-                
             }
 
             if (powerUp != null) {
@@ -79,10 +71,9 @@ public abstract class PowerUp extends Entidad implements Visitor{
         }
     }
     
-    public static void generarPowerUpsConProbabilidad(Nivel nivel, FabricaEntidades fabricaEntidades, 
-                                                      double probabilidadGeneracion, int cantidadMaxima) {
-        if (random.nextDouble() < probabilidadGeneracion) {
-            int cantidad = random.nextInt(cantidadMaxima)+1 ; 
+    public static void generarPowerUpsConProbabilidad(Nivel nivel, FabricaEntidades fabricaEntidades, double probabilidadGeneracion, int cantidadMaxima){
+        if (random.nextDouble() < probabilidadGeneracion){
+            int cantidad = random.nextInt(cantidadMaxima) + 1 ; 
             generarPowerUpsAleatorios(nivel, fabricaEntidades, cantidad);
         }
     }

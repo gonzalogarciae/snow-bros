@@ -10,16 +10,14 @@ import Plataforma.Plataforma;
 
 public class ProyectilDeNieve extends Proyectil{
 
-    private static final int PEQUEÑA = 1;
+    private static final int PEQUENIA = 1;
     private static final int GRANDE = 2;
-    
-    private int estado;
-    private Nivel nivel;
     private static final int VELOCIDAD_HORIZONTAL = 8;
+    private int estado;
     
     public ProyectilDeNieve(Sprites sprites, int posicionX, int posicionY) {
         super(sprites, posicionX, posicionY);
-        this.estado = PEQUEÑA;
+        this.estado = PEQUENIA;
         this.direccion = 1; 
         this.velocidad = VELOCIDAD_HORIZONTAL;
         this.nivel = null; 
@@ -52,7 +50,7 @@ public class ProyectilDeNieve extends Proyectil{
         }
         posicionX += velocidad * direccion;
 
-        if (estado == PEQUEÑA) {
+        if (estado == PEQUENIA) {
             misSprites.setEstadoActual(direccion);
         }
 

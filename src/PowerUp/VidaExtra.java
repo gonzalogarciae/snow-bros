@@ -9,8 +9,6 @@ import Sonido.GestorSonidos;
 
 public class VidaExtra extends PowerUp {
 
-	protected int puntaje = 0;
-
     public VidaExtra(Sprites sprites, int posicionX, int posicionY) {
 		super(sprites, posicionX, posicionY);
 		hitbox = new HitBox(posicionX, posicionY, 63, 53);

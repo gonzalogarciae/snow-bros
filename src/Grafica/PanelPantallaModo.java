@@ -3,9 +3,7 @@ package Grafica;
 import java.awt.*;
 import java.awt.event.*;
 import javax.swing.*;
-
 import Sonido.GestorSonidos;
-
 
 public class PanelPantallaModo extends PanelVista{
     protected PanelPantallaModo panelmodo;

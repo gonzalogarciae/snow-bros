@@ -16,15 +16,15 @@ public abstract class Proyectil extends Entidad implements Visitor{
     protected int limiteIzquierdo;
     protected int direccion;
     protected int direccionAnterior;
-    protected Random random;
+    protected int velocidadEmpuje = 6;
+    protected int direccionEmpuje = 0;
     protected int contadorCambioDireccion;
     protected int intervaloAleatorio;
     protected boolean eliminado; 
-    protected Nivel nivel; 
     protected boolean esEmpujable = false;
-    protected int velocidadEmpuje = 6;
-    protected int direccionEmpuje = 0;
     protected boolean activa;
+    protected Random random;
+    protected Nivel nivel; 
 
     public Proyectil(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
@@ -101,8 +101,8 @@ public abstract class Proyectil extends Entidad implements Visitor{
         } else if (!esEmpujable) {
             setPosicionX(getPosicionX() + direccion * velocidad);
         }
-       hitbox.actualizar(getPosicionX(), getPosicionY());
-       notificarObservers();
+        hitbox.actualizar(getPosicionX(), getPosicionY());
+        notificarObservers();
     }
 
     public void moverDerecha(){

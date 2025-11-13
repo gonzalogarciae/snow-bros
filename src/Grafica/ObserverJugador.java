@@ -11,7 +11,7 @@ public class ObserverJugador extends ObserverGrafico{
       super(jugadorObservado);
       this.panelPantallaJuego = panelPantallaJuego;
       this.jugadorObservado=jugadorObservado;
-  }
+   }
 
    public void actualizar() {
 		super.actualizar();

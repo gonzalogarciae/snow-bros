@@ -3,18 +3,15 @@ package PowerUp;
 import Enemigo.*;
 import Fabricas.Sprites;
 import Logica.Jugador;
-import Logica.Nivel;
 import Proyectil.ProyectilDeNieve;
 import Sonido.GestorSonidos;
 import java.util.LinkedList;
 
 public class PocionVerde extends PowerUp {
 
-    protected int puntaje = 300;
-	protected Nivel nivel;
-
     public PocionVerde(Sprites sprites, int posicionX, int posicionY) {
         super(sprites, posicionX, posicionY);
+		this.puntaje = 300;
     }
 
     @Override

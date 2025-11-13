@@ -3,26 +3,22 @@ package PowerUp;
 import Enemigo.*;
 import Fabricas.Sprites;
 import Logica.Jugador;
-import Logica.Nivel;
 import Proyectil.ProyectilDeNieve;
 import Sonido.GestorSonidos;
 
 public class Fruta extends PowerUp {
-	protected boolean esFruta=true;
-	protected int puntaje = 500;
+	
+	protected boolean esFruta = true;
 	private int ticksEnPantalla = 0;
 
     public Fruta(Sprites sprites, int posicionX, int posicionY) {
 		super(sprites, posicionX, posicionY);
+		this.puntaje = 500;
 	}
 
     public void setFruta(){
 		esFruta = true;
 	}
-
-	public void setNivel(Nivel nivel) {
-    	this.nivel = nivel;
-   	}
 
 	@Override
 	public void actualizar() {
@@ -31,7 +27,8 @@ public class Fruta extends PowerUp {
 			nivel.eliminarPowerUp(this);
 		}
 	}
-   
+	
+	@Override
 	public void visit(Jugador jugador){
 		jugador.setPuntaje(puntaje);
 		GestorSonidos.getInstancia().reproducir("powerUp");
@@ -49,7 +46,6 @@ public class Fruta extends PowerUp {
 
 	@Override
 	public void visit(DemonioRojo d) {
-		
 		
 	}
 

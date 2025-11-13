@@ -44,7 +44,6 @@ public class PanelPantallaPuntaje extends PanelVista{
         actualizarLabelsUsuarios();
         this.revalidate();
         this.repaint();
-       
     }
 
     private void actualizarLabelsUsuarios() {        
@@ -108,7 +107,6 @@ public class PanelPantallaPuntaje extends PanelVista{
         Usuario4.setFont(fuenteGrande);
         Usuario5.setFont(fuenteGrande);
     }
-
 
     private void agregarBotonVolver() {
         botonVolver = new JButton();

@@ -8,10 +8,9 @@ import Sonido.GestorSonidos;
 
 public class PocionAzul extends PowerUp {
 
-	protected int puntaje = 300;
-
     public PocionAzul(Sprites sprites, int posicionX, int posicionY) {
 		super(sprites, posicionX, posicionY);
+		this.puntaje = 300;
 	}
 
     @Override
