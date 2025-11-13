@@ -285,7 +285,7 @@ public class Jugador extends Entidad implements EntidadJugador, Visitable {
 
     public void subirEscalera() {
         subiendoEscalera = true;
-        bajarPorEscalera = true;
+       // bajarPorEscalera = true;
 
         int nuevaY = getPosicionY() + pasoEscalera;
 
@@ -299,12 +299,13 @@ public class Jugador extends Entidad implements EntidadJugador, Visitable {
     public void bajarEscalera() {
         if (!bajarPorEscalera)
             return;
-        subiendoEscalera = true;
+        //subiendoEscalera = true;
+        bajarPorEscalera = true;
 
         int nuevaY = getPosicionY() - pasoEscalera;
 
         if (nuevaY <= baseEscaleraY) {
-            nuevaY = topeEscaleraY;
+            nuevaY =  baseEscaleraY;
         }
 
         setPosicionY(nuevaY);
