@@ -17,7 +17,7 @@ public class GeneradorNivel {
         try {
             lineas = Files.readAllLines(rutaNivel);
         } catch (IOException e) {
-            e.printStackTrace();
+            return null;
         }
         int altura = lineas.size();
         int ancho = lineas.get(0).length();
