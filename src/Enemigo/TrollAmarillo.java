@@ -25,12 +25,9 @@ public class TrollAmarillo extends CongelableVisitable {
         return distanciaAlPiso;
     }
 
+    @Override
     public int getPosicionY(){
         return posicionY + distanciaAlPiso;
-    }
-
-    public int getPuntajeCongelado(){
-        return puntajeCongelado;
     }
 
     @Override
@@ -79,10 +76,12 @@ public class TrollAmarillo extends CongelableVisitable {
         }
     }
 
+    @Override
     public void accept(Visitor c){
         c.visit(this);
     }
-        
+
+    @Override
     public void visit(RanaDeFuego r){
         if(congelado){
             r.eliminarYTransformarEnFruta();
@@ -97,6 +96,7 @@ public class TrollAmarillo extends CongelableVisitable {
         }
     }
 
+    @Override
     public void visit(TrollAmarillo t){
         if(congelado){
             t.eliminarYTransformarEnFruta();
@@ -115,6 +115,7 @@ public class TrollAmarillo extends CongelableVisitable {
         
     }
 
+    @Override
     public void visit(DemonioRojo d){
         if(congelado){
             d.eliminarYTransformarEnFruta();
@@ -129,14 +130,17 @@ public class TrollAmarillo extends CongelableVisitable {
         }
     }
 
+    @Override
     public void visit(Fantasma f){
         
     }
 
+    @Override
     public void visit(Calabaza c){
         
     }
 
+    @Override
     public void visit(ProyectilDeNieve b){
         
     }

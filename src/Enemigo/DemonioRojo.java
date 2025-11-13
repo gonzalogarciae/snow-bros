@@ -25,18 +25,6 @@ public class DemonioRojo extends CongelableVisitable {
         return distanciaAlPiso;
     }
 
-    public int getPosicionY() {
-        return posicionY;
-    }
-
-    public int getPuntajeCongelado() {
-        return puntajeCongelado;
-    }
-
-    public int getPuntajeEmpujado() {
-        return puntajeEmpujado;
-    }
-
     public void setEnEscalera(int baseEscalera, int topeEscalera) {
         enEscalera = true;
         topeEscaleraY = topeEscalera;
@@ -46,7 +34,6 @@ public class DemonioRojo extends CongelableVisitable {
     public void decisionEscalera() {
         if (subiendoEscalera || bajandoEscalera)
             return;
-
         contadorTomarEscalera++;
         if (contadorTomarEscalera >= 50) {
             if (random.nextDouble() < 0.8) {
@@ -56,7 +43,7 @@ public class DemonioRojo extends CongelableVisitable {
         }
     }
 
-    void tomarEscalera() {
+    public void tomarEscalera() {
         boolean bajar = getPosicionY() + 5 >= topeEscaleraY;
         if (bajar) {
             subiendoEscalera = false;
@@ -85,11 +72,11 @@ public class DemonioRojo extends CongelableVisitable {
         setPosicionY(nuevaY);
     }
 
+    @Override
     public void mover() {
         if (detenido) {
             return;
         }
-
         if (enEscalera) {
             decisionEscalera();
 
@@ -139,7 +126,8 @@ public class DemonioRojo extends CongelableVisitable {
             empujarBolaDeNieve(jugador);
         }
     }
-
+    
+    @Override
     public void visit(RanaDeFuego r) {
         if (congelado) {
             r.eliminarYTransformarEnFruta();
@@ -155,6 +143,7 @@ public class DemonioRojo extends CongelableVisitable {
         }
     }
 
+    @Override
     public void visit(TrollAmarillo t) {
         if (congelado) {
             t.eliminarYTransformarEnFruta();
@@ -168,12 +157,12 @@ public class DemonioRojo extends CongelableVisitable {
         }
     }
 
+    @Override
     public void visit(DemonioRojo d) {
         if (congelado) {
             d.eliminarYTransformarEnFruta();
             this.eliminarYTransformarEnFruta();
             d.generarPowerUpAleatorio();
-           
         } else {
             if (this == d)
                 return;
@@ -188,6 +177,7 @@ public class DemonioRojo extends CongelableVisitable {
         }
     }
 
+    @Override
     public void visit(Fantasma f) {
         if (puedeColisionarConEnemigo()) {
             cambiarDireccion();
@@ -196,10 +186,12 @@ public class DemonioRojo extends CongelableVisitable {
         }
     }
 
+    @Override
     public void visit(Calabaza c) {
 
     }
 
+    @Override
     public void visit(ProyectilDeNieve b) {
 
     }

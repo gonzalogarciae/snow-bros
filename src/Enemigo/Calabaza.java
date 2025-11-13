@@ -11,31 +11,22 @@ import Visitor.Visitor;
 
 public class Calabaza extends CongelableVisitable {
     
-    protected int puntajeEmpujado = 200;
-    protected int puntajeCongelado = 400;
-    protected long tiempoUltimaColisionEnemigo = 0;
-    protected long tiempoEntreColisionesEnemigos = 500;
-    protected boolean pausado = true;
     protected long tiempoAparicion = 10000; 
     protected long tiempoCreacion;
+    protected boolean pausado = true;
     protected boolean aparecio = false;
-    protected Nivel nivel;
-    private boolean fantasmaGenerado = false;
+    protected boolean fantasmaGenerado = false;
     
     public Calabaza(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
         hitbox = new HitBox(posicionX, posicionY, 50, 100);
         this.tiempoCreacion = System.currentTimeMillis();
+        this.tiempoEntreColisionesEnemigos = 500;
+        this.tiempoUltimaColisionEnemigo = 0;
+        this.puntajeCongelado = 400;
     }
 
-    public int getPuntajeCongelado(){
-        return puntajeCongelado;
-    }
-
-    public int getPuntajeEmpujado(){
-        return puntajeEmpujado;
-    }
-
+    @Override
     public void setNivel(Nivel nivel) {
         this.nivel = nivel;
     }
@@ -55,7 +46,7 @@ public class Calabaza extends CongelableVisitable {
         }
     }
 
-   @Override
+    @Override
     public void mover(){
         verificarAparicion();
         if (!aparecio || detenido) return;
@@ -82,6 +73,7 @@ public class Calabaza extends CongelableVisitable {
         notificarObservers();
     }
 
+    @Override
     public boolean debeDibujarse() {
         return aparecio;
     }
@@ -93,6 +85,10 @@ public class Calabaza extends CongelableVisitable {
         }else{
             detenerPor(4000);
         }
+    }
+
+    public void lanzarHabilidad(){
+        
     }
 
     @Override
@@ -158,10 +154,6 @@ public class Calabaza extends CongelableVisitable {
         
     }
 
-    public void lanzarHabilidad(){
-        
-    }
-    
     @Override
     public void visit(RanaDeFuego r) {  
     }

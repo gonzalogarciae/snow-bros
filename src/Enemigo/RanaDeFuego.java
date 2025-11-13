@@ -84,15 +84,17 @@ public class RanaDeFuego extends CongelableVisitable {
         }
     }
 
+    @Override
     public void accept(Visitor c){
         c.visit(this);
     }
 
+    @Override
     public void visit(RanaDeFuego r){
         if(congelado){
             r.eliminarYTransformarEnFruta();
             this.eliminarYTransformarEnFruta();
-             r.generarPowerUpAleatorio();
+            r.generarPowerUpAleatorio();
         } else {
             if (this == r) return;
 
@@ -106,6 +108,7 @@ public class RanaDeFuego extends CongelableVisitable {
         }
     }
 
+    @Override
     public void visit(TrollAmarillo t){
         if(congelado){
             t.eliminarYTransformarEnFruta();
@@ -121,11 +124,12 @@ public class RanaDeFuego extends CongelableVisitable {
         }
     }
 
+    @Override
     public void visit(DemonioRojo d){
         if(congelado){
             d.eliminarYTransformarEnFruta();
             this.eliminarYTransformarEnFruta();
-              d.generarPowerUpAleatorio();
+            d.generarPowerUpAleatorio();
         } else {
             if (puedeColisionarConEnemigo()) {
                 cambiarDireccion();
@@ -136,9 +140,11 @@ public class RanaDeFuego extends CongelableVisitable {
         }
     }
 
+    @Override
     public void visit(Fantasma f){
     }
 
+    @Override
     public void visit(Calabaza c){
         if (puedeColisionarConEnemigo()) {
             cambiarDireccion();
@@ -148,6 +154,7 @@ public class RanaDeFuego extends CongelableVisitable {
         }
     }
 
+    @Override
     public void visit(ProyectilDeNieve b){
     }
 

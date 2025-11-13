@@ -30,10 +30,6 @@ public class Moghera extends Jefe {
         return posicionY + distanciaAlPiso;
     }
 
-    public int getPuntajeCongelado(){
-        return puntajeCongelado;
-    }
-
     @Override
     public void mover(){
        if (detenido) return;

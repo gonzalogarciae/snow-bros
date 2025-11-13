@@ -15,26 +15,26 @@ public abstract class Enemigo extends Entidad implements Visitor{
     protected int disparosRecibidos = 0;
     protected int velocidad;
     protected int direccionAnterior;
-    protected Random random;
-    protected int contadorCambioDireccion;
-    protected int intervaloAleatorio;
-    protected boolean detenido = false;
-    protected int tiempoDetenido = 0; 
-    protected boolean congelado = false;
     protected int direccionEnY;
     protected int direccionEnX;
+    protected int contadorCambioDireccion;
+    protected int intervaloAleatorio;
+    protected int tiempoDetenido = 0; 
+    protected int velocidadX = 0;
+    protected int velocidadY = 0;
+    protected boolean congelado = false;
+    protected boolean detenido = false;
+    protected boolean enSuelo;
+    protected boolean subiendoEscalera = false;
+    protected boolean estaCayendo;
     protected long tiempoUltimaColisionEnemigo;
     protected long tiempoEntreColisionesEnemigos;
+    protected Random random;
     protected Nivel nivel;
-    protected boolean enSuelo;
-    protected boolean subiendoEscalera= false;
-    protected boolean estaCayendo;
-    protected int velocidadX= 0;
-    protected int velocidadY= 0;
     protected static final int GRAVEDAD_ENEMIGO = -1;
     
     public Enemigo(Sprites sprites, int posicionX, int posicionY){
-       super(sprites, posicionX, posicionY);
+        super(sprites, posicionX, posicionY);
         this.velocidad = 1;
         this.random = new Random();
         this.direccionEnX = random.nextBoolean() ? 1 : -1;
@@ -46,35 +46,7 @@ public abstract class Enemigo extends Entidad implements Visitor{
         this.tiempoUltimaColisionEnemigo = 0;
     }
 
-    public void setPosicionX(int p){
-        posicionX = p;
-    }
-
-    public void setPosicionY(int p){
-        posicionY = p;
-    }
-
-    public void setVelocidadY(int v) {
-        velocidadY = v;
-    }
-
-    public void setEnSuelo(boolean s) {
-        enSuelo = s;
-    }
-
-    public void setEstaCayendo(boolean c) {
-        estaCayendo = c;
-    }
-
-    public int getPosicionX(){
-        return posicionX;
-    }
-
-    public int getPosicionY(){
-        return posicionY;
-    }
-
-     public int getDireccion() {
+    public int getDireccion() {
         return direccionEnX;
     }
 
@@ -94,7 +66,23 @@ public abstract class Enemigo extends Entidad implements Visitor{
         return velocidadY;
     }
 
-    public void actualizarFisica() {
+    public void setSubiendoEscalera(boolean subiendoEscalera){
+        this.subiendoEscalera = subiendoEscalera;
+    }
+
+    public void setVelocidadY(int v){
+        velocidadY = v;
+    }
+
+    public void setEnSuelo(boolean s){
+        enSuelo = s;
+    }
+
+    public void setEstaCayendo(boolean c){
+        estaCayendo = c;
+    }
+
+    public void actualizarFisica(){
         if (enSuelo)
             return;
         if (subiendoEscalera)
@@ -102,10 +90,7 @@ public abstract class Enemigo extends Entidad implements Visitor{
 
         velocidadY += GRAVEDAD_ENEMIGO;
 
-        if (velocidadY < 0)
-            estaCayendo = true;
-        else
-            estaCayendo = false;
+        estaCayendo = velocidadY < 0;
 
         int nuevaY = getPosicionY() + velocidadY;
         setPosicionY(nuevaY);
@@ -116,7 +101,7 @@ public abstract class Enemigo extends Entidad implements Visitor{
         direccionEnY = direccionEnY * -1;
     }
 
-    public void verificarDisparo(Juego juego) {
+    public void verificarDisparo(Juego juego){
     
     }
     
@@ -124,7 +109,8 @@ public abstract class Enemigo extends Entidad implements Visitor{
         return detenido;
     }   
 
-    public void mover() {
+    public void mover(){
+
     }
 
     public void moverHorizontalmente(){
@@ -145,7 +131,7 @@ public abstract class Enemigo extends Entidad implements Visitor{
         }
     }
 
-    protected void moverIzquierda() {
+    protected void moverIzquierda(){
         int limiteIzquierdo = 0;
         if (posicionX > limiteIzquierdo) {
             posicionX -= velocidad;
@@ -155,7 +141,7 @@ public abstract class Enemigo extends Entidad implements Visitor{
         }
     }
 
-    public void moverVerticalmente(){
+    protected void moverVerticalmente(){
         if (direccionEnY == 1) {
             moverArriba();
         } else {
@@ -163,7 +149,7 @@ public abstract class Enemigo extends Entidad implements Visitor{
         }
     }
 
-    protected void moverArriba(){
+    public void moverArriba(){
         int limiteSuperior = ConstantesVistas.PANEL_JUEGO_ALTO - 100;
         if (posicionY < limiteSuperior) {
             posicionY += velocidad;
@@ -173,13 +159,13 @@ public abstract class Enemigo extends Entidad implements Visitor{
         }
     }
 
-    public void moverAbajo() {
+    protected void moverAbajo() {
         int limiteInferior = 100;
         if (posicionY > limiteInferior) {
             posicionY -= velocidad;
         } else {
-                direccionEnY = 1;
-                posicionY = limiteInferior;
+            direccionEnY = 1;
+            posicionY = limiteInferior;
         }
     }
 
@@ -202,12 +188,12 @@ public abstract class Enemigo extends Entidad implements Visitor{
         }
     }
 
-    protected boolean puedeColisionarConEnemigo() {
+    protected boolean puedeColisionarConEnemigo(){
         long ahora = System.currentTimeMillis();
         return (ahora - tiempoUltimaColisionEnemigo) >= tiempoEntreColisionesEnemigos;
     }
 
-    public boolean enemigoEstaCayendo() {
+    public boolean enemigoEstaCayendo(){
         return estaCayendo;
     }
 }

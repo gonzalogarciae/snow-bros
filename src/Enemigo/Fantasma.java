@@ -21,6 +21,7 @@ public class Fantasma extends Enemigo {
         return distanciaAlPiso;
     }
 
+    @Override
     public int getPosicionY(){
         return posicionY+distanciaAlPiso;
     }
@@ -29,6 +30,7 @@ public class Fantasma extends Enemigo {
         this.nivel = nivel;
     }
 
+    @Override
     public void mover(){
         if (!detenido) {
             contadorCambioDireccion++;
@@ -40,6 +42,7 @@ public class Fantasma extends Enemigo {
                 contadorCambioDireccion = 0;
                 intervaloAleatorio = random.nextInt(200) + 100;
             }
+
             moverHorizontalmente();
             moverVerticalmente();
 
@@ -58,6 +61,7 @@ public class Fantasma extends Enemigo {
         
     }
 
+    @Override
     public void visit(Jugador jugador){
         if(!jugador.esInvencible()){
             jugador.setVidas(-1);
@@ -65,6 +69,7 @@ public class Fantasma extends Enemigo {
         }
     }
 
+    @Override
     public void visit(RanaDeFuego r){
        if (puedeColisionarConEnemigo()) {
             cambiarDireccion();
@@ -73,24 +78,31 @@ public class Fantasma extends Enemigo {
         }
     }
 
+    @Override
     public void visit(TrollAmarillo t){
     }
 
+    @Override
     public void visit(DemonioRojo d){
     }
-
+    
+    @Override
     public void visit(Fantasma f){      
     }
 
+    @Override
     public void visit(Calabaza c){
     }
 
+    @Override
     public void visit(Moghera m) {
     }
 
+    @Override
     public void visit(Kamakichi k) {
     }
 
+    @Override
     public void visit(ProyectilDeNieve b) {
     }
 

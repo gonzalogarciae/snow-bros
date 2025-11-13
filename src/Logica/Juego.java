@@ -358,7 +358,7 @@ public class Juego implements ControladorJuego {
     private void detectarColisionDesdeEnemigo() {
         for (CongelableVisitable congelable : new ArrayList<>(nivelActual.getCongelablesVisitables())) {
 
-            congelable.enEscalera = false;
+            congelable.setEnEscalera(false);
 
             for (Obstaculo obstaculo : new ArrayList<>(nivelActual.getObstaculos())) {
                 if (congelable.getHitBox().colisionaCon(obstaculo.getHitBox())) {
@@ -366,9 +366,9 @@ public class Juego implements ControladorJuego {
                 }
             }
 
-            if (!congelable.enEscalera) {
-                congelable.subiendoEscalera = false;
-                congelable.bajandoEscalera = false;
+            if (!congelable.getEnEscalera()) {
+                congelable.setSubiendoEscalera(false);
+                congelable.setBajandoEscalera(false);
             }
 
             for (Enemigo enemigo : new ArrayList<>(nivelActual.getEnemigos())) {

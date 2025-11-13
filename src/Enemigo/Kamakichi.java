@@ -14,6 +14,7 @@ public class Kamakichi extends Jefe {
         hitbox = new HitBox(posicionX, posicionY, 350, 195);
     }
 
+    @Override
     public void mover(){
         if (!detenido) {
         contadorCambioDireccion++;
@@ -56,6 +57,7 @@ public class Kamakichi extends Jefe {
         }
     }
 
+    @Override
     public void visit(ProyectilDeNieve b){
     }
 
@@ -87,6 +89,7 @@ public class Kamakichi extends Jefe {
     public void visit(Kamakichi k) {    
     }
 
+    @Override
     public void accept(Visitor c) {
         c.visit(this);
     }

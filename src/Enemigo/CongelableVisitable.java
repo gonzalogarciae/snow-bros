@@ -11,18 +11,15 @@ import Visitor.Visitable;
 
 public abstract class CongelableVisitable extends Enemigo implements Visitable {
 
-    protected Nivel nivel;
     protected int velocidadEmpuje = 6;
-    protected boolean eliminado = false;
     protected int limiteIzquierdo = 0;
     protected int limiteDerecho = ConstantesVistas.PANEL_ANCHO - 100;
+    protected boolean eliminado = false;
     protected boolean activa = true;
     protected boolean fueEmpujado = false;
+    protected boolean enEscalera = false;
+    protected boolean bajandoEscalera = false;
     protected Fruta fruta;
-
-    public boolean enEscalera = false;
-    public boolean bajandoEscalera = false;
-    public boolean subiendoEscalera = false;
 
     public CongelableVisitable(Sprites sprites, int posicionX, int posicionY) {
         super(sprites, posicionX, posicionY);
@@ -32,12 +29,24 @@ public abstract class CongelableVisitable extends Enemigo implements Visitable {
         return congelado;
     }
 
+    public boolean getEnEscalera(){
+        return enEscalera;
+    }
+
     public boolean setCongelado(boolean c) {
         return congelado = c;
     }
 
     public void setNivel(Nivel nivel) {
         this.nivel = nivel;
+    }
+
+    public void setBajandoEscalera(boolean bajandoEscalera) {
+        this.bajandoEscalera = bajandoEscalera;
+    }
+
+    public void setEnEscalera(boolean enEscalera){
+        this.enEscalera = enEscalera;
     }
 
     public void sumarDisparosRecibidos(int n) {
@@ -69,7 +78,7 @@ public abstract class CongelableVisitable extends Enemigo implements Visitable {
         if (nivel == null)
             return;
 
-        Fruta fruta = new Fruta(this.misSprites, this.posicionX, this.getPosicionY());
+        fruta = new Fruta(this.misSprites, this.posicionX, this.getPosicionY());
         nivel.agregarPowerUp(fruta);
 
         this.misSprites.setEstadoActual(16);
@@ -94,25 +103,22 @@ public abstract class CongelableVisitable extends Enemigo implements Visitable {
 
         if (probabilidad < 0.30) {
            
-        } else if (probabilidad < 0.75) {
-            
-             this.misSprites.setEstadoActual(17);
+        } else if (probabilidad < 0.75) { 
+            this.misSprites.setEstadoActual(17);
             powerUp = new PocionVerde(this.misSprites, this.posicionX, this.getPosicionY());
         } else if (probabilidad < 0.90) {
-            
-                this.misSprites.setEstadoActual(18);
-                powerUp = new PocionAzul(this.misSprites, this.posicionX, this.getPosicionY());
+            this.misSprites.setEstadoActual(18);
+            powerUp = new PocionAzul(this.misSprites, this.posicionX, this.getPosicionY());
         } else {
-            
-             this.misSprites.setEstadoActual(19);
+            this.misSprites.setEstadoActual(19);
             powerUp = new PocionRoja(this.misSprites, this.posicionX, this.getPosicionY());
         }
         if (powerUp != null) {
             nivel.agregarPowerUp(powerUp);
-           
         }
     }
 
+    @Override
     public void verificarDisparo(Juego juego) {
 
     }
