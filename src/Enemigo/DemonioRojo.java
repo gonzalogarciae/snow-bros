@@ -8,12 +8,10 @@ import Visitor.Visitor;
 public class DemonioRojo extends CongelableVisitable {
     
     protected int distanciaAlPiso;
-
-    private int pasoEscalera = 6;
-    private int topeEscaleraY = 0;
-    private int baseEscaleraY = 0;
-    private int contadorTomarEscalera = 0;
-    private int intervaloEscalera = 5;
+    protected int pasoEscalera = 6;
+    protected int topeEscaleraY = 0;
+    protected int baseEscaleraY = 0;
+    protected int contadorTomarEscalera = 0;
 
     public DemonioRojo(Sprites sprites, int posicionX, int posicionY) {
         super(sprites, posicionX, posicionY);
@@ -55,7 +53,6 @@ public class DemonioRojo extends CongelableVisitable {
                 tomarEscalera();
                 contadorTomarEscalera = 0;
             }
-
         }
     }
 
@@ -72,31 +69,20 @@ public class DemonioRojo extends CongelableVisitable {
 
     public void subirEscalera() {
         int nuevaY = getPosicionY() + pasoEscalera;
-
         if (nuevaY >= topeEscaleraY) {
-            System.out.println(" [DemonioRojo] llego al tope");
             nuevaY = topeEscaleraY;
             subiendoEscalera = false;
         }
-
         setPosicionY(nuevaY);
-        System.out.println("[DemonioRojo] posicion seteada " + nuevaY);
     }
 
     public void bajarEscalera() {
         int nuevaY = getPosicionY() - pasoEscalera;
-
-        System.out.println(
-                "[demoniorojo] bajando escalera. nueva posicion: " + nuevaY + "base de escalera: " + baseEscaleraY);
         if (nuevaY <= baseEscaleraY) {
-
-            System.out.println("llego al minimo");
             nuevaY = baseEscaleraY;
             bajandoEscalera = false;
         }
-
         setPosicionY(nuevaY);
-        System.out.println("posicion seteada " + nuevaY);
     }
 
     public void mover() {

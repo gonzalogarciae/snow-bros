@@ -74,31 +74,24 @@ public class Fantasma extends Enemigo {
     }
 
     public void visit(TrollAmarillo t){
-        //hacer
     }
 
     public void visit(DemonioRojo d){
-        //hacer
     }
 
-        public void visit(Fantasma f){
-            
-        }
+    public void visit(Fantasma f){      
+    }
 
     public void visit(Calabaza c){
-        
     }
 
     public void visit(Moghera m) {
-        // TODO 
     }
 
     public void visit(Kamakichi k) {
-        // TODO 
     }
 
     public void visit(ProyectilDeNieve b) {
-        // TODO 
     }
 
 }

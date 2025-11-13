@@ -1,10 +1,6 @@
 package Grafica;
 
-import java.awt.Graphics;
-import java.awt.Color;
 import java.awt.Container;
-
-import Logica.HitBox;
 import Logica.EntidadLogica;
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
@@ -22,7 +18,6 @@ public class ObserverGrafico extends JLabel implements Observer {
 
     public void actualizar() {
         if (entidadObservada == null) {
-            System.err.println("[WARN] entidadObservada is null in ObserverGrafico. Stacktrace follows:");
             Thread.dumpStack();
             return;
         }
@@ -62,16 +57,6 @@ public class ObserverGrafico extends JLabel implements Observer {
 
         setBounds(x, y, ancho, alto);
 
-    }
-
-    public void hitboxOverlay(Graphics g) {
-       
-    }
-
-    @Override
-    protected void paintComponent(Graphics g) {
-        super.paintComponent(g);
-        hitboxOverlay(g);
     }
 
     public void eliminarComponenteVisual() {

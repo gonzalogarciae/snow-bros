@@ -57,42 +57,34 @@ public class Kamakichi extends Jefe {
     }
 
     public void visit(ProyectilDeNieve b){
-        //hacer
     }
 
     @Override
     public void visit(RanaDeFuego r) {
-        
     }
 
     @Override
     public void visit(TrollAmarillo t) {
-        
     }
 
     @Override
     public void visit(DemonioRojo d) {
-        
     }
 
     @Override
     public void visit(Fantasma f) {
-        
     }
 
     @Override
     public void visit(Calabaza c) {
-
     }
 
     @Override
-    public void visit(Moghera m) {
-        
+    public void visit(Moghera m) {   
     }
 
     @Override
-    public void visit(Kamakichi k) {
-        
+    public void visit(Kamakichi k) {    
     }
 
     public void accept(Visitor c) {

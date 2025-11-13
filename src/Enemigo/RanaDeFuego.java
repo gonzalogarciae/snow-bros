@@ -137,7 +137,6 @@ public class RanaDeFuego extends CongelableVisitable {
     }
 
     public void visit(Fantasma f){
-        
     }
 
     public void visit(Calabaza c){
@@ -150,17 +149,14 @@ public class RanaDeFuego extends CongelableVisitable {
     }
 
     public void visit(ProyectilDeNieve b){
-        
     }
 
     @Override
     public void visit(Moghera m) {
-    
     }
 
     @Override
     public void visit(Kamakichi k) {
-    
     }
 
 }

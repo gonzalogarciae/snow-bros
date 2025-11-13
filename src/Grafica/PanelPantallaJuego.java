@@ -16,16 +16,16 @@ import javax.swing.JScrollPane;
 public class PanelPantallaJuego extends PanelVista {
 
 	private static final long serialVersionUID = -1366756178696496543L;
-	private JPanel panelJuego;
-	private JPanel panelInformacion;
-	private JLabel imagenFondoPanelJuego;
-	private JLabel imagenFondoPanelInformacion;
-	private JScrollPane panelScrollJuego;
-	private JLabel labelPuntaje;
-	private JLabel labelNivel;
-	private JLabel labelVidas;
-	private JLabel labelTiempo;
-	private int estiloJuego;
+	protected JPanel panelJuego;
+	protected JPanel panelInformacion;
+	protected JLabel imagenFondoPanelJuego;
+	protected JLabel imagenFondoPanelInformacion;
+	protected JScrollPane panelScrollJuego;
+	protected JLabel labelPuntaje;
+	protected JLabel labelNivel;
+	protected JLabel labelVidas;
+	protected JLabel labelTiempo;
+	protected int estiloJuego;
 
 	public PanelPantallaJuego(ControladorVistas controladorVistas) {
 		super(controladorVistas);
@@ -57,15 +57,11 @@ public class PanelPantallaJuego extends PanelVista {
 	
 	public Observer incorporarSilueta(EntidadLogica entidadLogica) {
     	if (entidadLogica == null) {
-        	System.err.println("[ERROR] Se intentó incorporar null en incorporarSilueta!");
         	Thread.dumpStack();
         	return null;
     	}
 
     	if (entidadLogica.getSprites() == null) {
-        	System.err.println("[WARN] La entidad " + entidadLogica.getClass().getSimpleName() +
-                           " en posición (" + entidadLogica.getPosicionX() + ", " + entidadLogica.getPosicionY() +
-                           ") no tiene sprites. ObserverGrafico no será creado.");
         	return null;
     	}
 

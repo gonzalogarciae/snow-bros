@@ -89,7 +89,6 @@ public class Top5Usuarios {
             }
         }
     } catch (Exception e) {
-        System.err.println("[ERROR] " + e.getMessage());
         e.printStackTrace();
     }
     return lista;

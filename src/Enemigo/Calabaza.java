@@ -10,7 +10,6 @@ import Proyectil.ProyectilDeNieve;
 import Visitor.Visitor;
 
 public class Calabaza extends CongelableVisitable {
-
     
     protected int puntajeEmpujado = 200;
     protected int puntajeCongelado = 400;
@@ -37,6 +36,10 @@ public class Calabaza extends CongelableVisitable {
         return puntajeEmpujado;
     }
 
+    public void setNivel(Nivel nivel) {
+        this.nivel = nivel;
+    }
+
     protected void verificarAparicion() {
         if (!aparecio && System.currentTimeMillis() - tiempoCreacion >= tiempoAparicion) {
                 aparecio = true;
@@ -49,11 +52,9 @@ public class Calabaza extends CongelableVisitable {
         if (aparecio && !fantasmaGenerado && !detenido) {
             juego.generarFantasma(this, direccionEnX);
             fantasmaGenerado = true;
-            System.out.println("[CALABAZA] Generando fantasma");
         }
     }
 
-   
    @Override
     public void mover(){
         verificarAparicion();
@@ -84,12 +85,6 @@ public class Calabaza extends CongelableVisitable {
     public boolean debeDibujarse() {
         return aparecio;
     }
-
-    public void setNivel(Nivel nivel) {
-        this.nivel = nivel;
-    }
-
-
 
     @Override
     public void congelar(int estado){
@@ -139,7 +134,6 @@ public class Calabaza extends CongelableVisitable {
     @Override
     public void visit(Calabaza c){
         if (this == c) return; 
-
         if (this.posicionX <= c.posicionX && puedeColisionarConEnemigo()) {
             cambiarDireccion();
             c.cambiarDireccion();

@@ -14,18 +14,14 @@ public class GeneradorNivel {
 
     public Nivel generarNivel(String rutaANivel, FabricaEntidades fabricaEntidades) {
         Path rutaNivel = Paths.get(rutaANivel);
-
         try {
             lineas = Files.readAllLines(rutaNivel);
         } catch (IOException e) {
-            System.err.println("Error leyendo archivo: " + e.getMessage());
-            return null;
+            e.printStackTrace();
         }
-
         int altura = lineas.size();
         int ancho = lineas.get(0).length();
         procesado = new boolean[altura][ancho];
-
         Nivel nivel = new Nivel();
         procesarLineas(fabricaEntidades, nivel);
 
@@ -143,16 +139,4 @@ public class GeneradorNivel {
         }
     }
 
-    private int plataformaAltura(int lineasY, int lineasX) {
-        int height = 0;
-        while (lineasY + height < lineas.size()) {
-            String lineaActual = lineas.get(lineasY + height);
-            if (lineasX >= lineaActual.length())
-                break;
-            if (lineaActual.charAt(lineasX) != '-')
-                break;
-            height++;
-        }
-        return height;
-    }
 }

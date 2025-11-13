@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class GestorSonidos {
+    
     private static GestorSonidos instancia;
     private final Map<String, Sonido> sonidos = new HashMap<>();
     private static final String RUTA_BASE = "SonidosOriginal/";
@@ -39,11 +40,7 @@ public class GestorSonidos {
 
     public void reproducir(String clave) {
         Sonido sonido = sonidos.get(clave);
-        if (sonido != null) {
-            sonido.reproducir();
-        } else {
-            System.err.println("Sonido no encontrado: " + clave);
-        }
+        sonido.reproducir();
     }
 
    public void loop(String clave) {

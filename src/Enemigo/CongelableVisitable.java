@@ -36,6 +36,10 @@ public abstract class CongelableVisitable extends Enemigo implements Visitable {
         return congelado = c;
     }
 
+    public void setNivel(Nivel nivel) {
+        this.nivel = nivel;
+    }
+
     public void sumarDisparosRecibidos(int n) {
         if (disparosRecibidos < 4) {
             disparosRecibidos += n;
@@ -69,14 +73,9 @@ public abstract class CongelableVisitable extends Enemigo implements Visitable {
         nivel.agregarPowerUp(fruta);
 
         this.misSprites.setEstadoActual(16);
-
         nivel.eliminarEnemigo(this);
         nivel.eliminarCongelableVisitable(this);
         notificarObservers();
-
-        System.out.println("[DEMONIO] Transformado en fruta en X=" + this.posicionX + " Y=" + this.getPosicionY());
-        System.out.println("[DEBUG] Fruta agregada al nivel en X=" + posicionX + ", Y=" + getPosicionY());
-        System.out.println("[DEBUG] Total powerUps en nivel: " + nivel.getPowerUps().size());
     }
     
     protected void eliminarYTransformarEnFruta() {
@@ -114,10 +113,6 @@ public abstract class CongelableVisitable extends Enemigo implements Visitable {
         }
     }
 
-    public void setNivel(Nivel nivel) {
-        this.nivel = nivel;
-    }
-
     public void verificarDisparo(Juego juego) {
 
     }
@@ -148,7 +143,6 @@ public abstract class CongelableVisitable extends Enemigo implements Visitable {
         if (posicionX < limiteIzquierdo || posicionX > limiteDerecho) {
             activa = false;
             transformarEnFruta();
-            System.out.println("[BOLA] Salió de pantalla en X=" + posicionX + ", TRANSFORMADO EN FRUTA");
         }
     }
 }

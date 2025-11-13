@@ -20,7 +20,6 @@ public abstract class Jefe extends CongelableVisitable {
         if (!detenido) {
             contadorDisparo++;
             if (contadorDisparo % 60 == 0) {
-                System.out.println("[RANA] Contador: " + contadorDisparo + " / " + frecuenciaDisparo);
             }
         }
     }
