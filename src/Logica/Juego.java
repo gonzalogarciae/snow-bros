@@ -296,8 +296,9 @@ public class Juego implements ControladorJuego {
 
         if (!jugador.enEscalera) {
             jugador.subiendoEscalera = false;
+            jugador.bajarPorEscalera=false;
         }
-
+        
         List<Plataforma> todasLasPlataformas = new ArrayList<>(nivelActual.getPlataformas());
         for (Plataforma plataforma : todasLasPlataformas) {
             if (plataforma.debeSerEliminada()) {
