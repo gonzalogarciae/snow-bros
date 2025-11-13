@@ -33,6 +33,9 @@ public class Juego implements ControladorJuego {
     protected ModoJuego modoJuegoActual;
     protected boolean reiniciando = false;
     protected static Random random = new Random();
+    protected boolean disparoSolicitado = false;
+    protected long ultimoDisparo = 0;
+    protected static final long TIEMPO_RECARGA_DISPARO = 200; 
 
     public Juego(ControladorGrafica controladorGrafica) {
         this.controladorGrafica = controladorGrafica;
@@ -58,6 +61,7 @@ public class Juego implements ControladorJuego {
         actualizarTiempo(deltaMs);
         chequearCondicionesDeModo();
         controladorGrafica.actualizarTiempoEnPantalla(modoJuegoActual.getTiempoRestante());
+        procesarDisparoPendiente();
     }
 
     private void chequearCondicionesDeModo() {
@@ -164,7 +168,6 @@ public class Juego implements ControladorJuego {
             fabricaSprites = new SpritesOriginales();
         }
         fabricaEntidades = new FabricaEntidades(fabricaSprites);
-
     }
 
     public void cambiarModoJuego(int modo) {
@@ -213,13 +216,23 @@ public class Juego implements ControladorJuego {
         this.ranking = ranking;
     }
 
-    public void lanzarProyectilDeNieve() {
+    private void procesarDisparoPendiente() {
+        if (disparoSolicitado) {
+            long tiempoActual = System.currentTimeMillis();
+            if (tiempoActual - ultimoDisparo >= TIEMPO_RECARGA_DISPARO) {
+                ejecutarDisparo();
+                ultimoDisparo = tiempoActual;
+            }
+            disparoSolicitado = false; 
+        }
+    }
+
+    private void ejecutarDisparo() {
         Jugador jugador = nivelActual.getJugador();
         int direccionDisparo = jugador.ultimaDireccionDerecha ? 1 : -1;
         ProyectilDeNieve proyectilDeNieve = fabricaEntidades.getProyectilDeNieve(
                 jugador.getPosicionX() + (direccionDisparo * 30),
                 jugador.getPosicionY());
-
         proyectilDeNieve.setDireccion(direccionDisparo);
         proyectilDeNieve.setNivel(nivelActual);
         proyectilDeNieve.setEstado(nivelActual.getJugador().getDanio());
@@ -227,6 +240,11 @@ public class Juego implements ControladorJuego {
         Observer observer = controladorGrafica.registrarEntidad(proyectilDeNieve);
         proyectilDeNieve.registrarObserver(observer);
         GestorSonidos.getInstancia().reproducir("disparo");
+    }
+   
+    @Override
+    public void lanzarProyectilDeNieve() {
+        disparoSolicitado = true;
     }
 
     public void lanzarBolaDeFuego(Enemigo enemigo, int direccion) {
