@@ -8,7 +8,10 @@ import Logica.Nivel;
 import Visitor.Visitor;
 import java.util.Random;
 
-public abstract class Enemigo extends Entidad implements Visitor{
+public abstract class Enemigo extends Entidad implements Visitor {
+
+    protected int limiteSuperior;
+    protected int limiteInferior;
 
     protected int puntajeEmpujado;
     protected int puntajeCongelado;
@@ -19,7 +22,7 @@ public abstract class Enemigo extends Entidad implements Visitor{
     protected int direccionEnX;
     protected int contadorCambioDireccion;
     protected int intervaloAleatorio;
-    protected int tiempoDetenido = 0; 
+    protected int tiempoDetenido = 0;
     protected int velocidadX = 0;
     protected int velocidadY = 0;
     protected boolean congelado = false;
@@ -32,8 +35,8 @@ public abstract class Enemigo extends Entidad implements Visitor{
     protected Random random;
     protected Nivel nivel;
     protected static final int GRAVEDAD_ENEMIGO = -1;
-    
-    public Enemigo(Sprites sprites, int posicionX, int posicionY){
+
+    public Enemigo(Sprites sprites, int posicionX, int posicionY) {
         super(sprites, posicionX, posicionY);
         this.velocidad = 1;
         this.random = new Random();
@@ -50,15 +53,15 @@ public abstract class Enemigo extends Entidad implements Visitor{
         return direccionEnX;
     }
 
-    public int getDisparosRecibidos(){
+    public int getDisparosRecibidos() {
         return disparosRecibidos;
     }
 
-    public int getPuntajeEmpujado(){
+    public int getPuntajeEmpujado() {
         return puntajeEmpujado;
     }
 
-    public int getPuntajeCongelado(){
+    public int getPuntajeCongelado() {
         return puntajeCongelado;
     }
 
@@ -66,54 +69,55 @@ public abstract class Enemigo extends Entidad implements Visitor{
         return velocidadY;
     }
 
-    public void setSubiendoEscalera(boolean subiendoEscalera){
+    public void setSubiendoEscalera(boolean subiendoEscalera) {
         this.subiendoEscalera = subiendoEscalera;
     }
 
-    public void setVelocidadY(int v){
+    public void setVelocidadY(int v) {
         velocidadY = v;
     }
 
-    public void setEnSuelo(boolean s){
+    public void setEnSuelo(boolean s) {
         enSuelo = s;
     }
 
-    public void setEstaCayendo(boolean c){
+    public void setEstaCayendo(boolean c) {
         estaCayendo = c;
     }
 
-    public void actualizarFisica(){
+    public void actualizarFisica() {
         if (enSuelo)
             return;
         if (subiendoEscalera)
             return;
 
         velocidadY += GRAVEDAD_ENEMIGO;
+        if (posicionY < limiteInferior)
+            velocidadY = 10;
 
         estaCayendo = velocidadY < 0;
-
         int nuevaY = getPosicionY() + velocidadY;
         setPosicionY(nuevaY);
     }
 
-    public void cambiarDireccion(){
-        direccionEnX = direccionEnX * -1; 
+    public void cambiarDireccion() {
+        direccionEnX = direccionEnX * -1;
         direccionEnY = direccionEnY * -1;
     }
 
-    public void verificarDisparo(Juego juego){
-    
+    public void verificarDisparo(Juego juego) {
+
     }
-    
-    public boolean estaDetenido(){
+
+    public boolean estaDetenido() {
         return detenido;
-    }   
+    }
 
-    public void mover(){
+    public void mover() {
 
     }
 
-    public void moverHorizontalmente(){
+    public void moverHorizontalmente() {
         if (direccionEnX == -1) {
             moverIzquierda();
         } else {
@@ -121,27 +125,28 @@ public abstract class Enemigo extends Entidad implements Visitor{
         }
     }
 
-    protected void moverDerecha(){
+    protected void moverDerecha() {
         int limiteDerecho = ConstantesVistas.PANEL_ANCHO - 100;
         if (posicionX < limiteDerecho) {
             posicionX += velocidad;
         } else {
             direccionEnX = -1;
-            posicionX = limiteDerecho; 
+            posicionX = limiteDerecho;
         }
     }
 
-    protected void moverIzquierda(){
+    protected void moverIzquierda() {
         int limiteIzquierdo = 0;
         if (posicionX > limiteIzquierdo) {
             posicionX -= velocidad;
         } else {
             direccionEnX = 1;
-            posicionX = limiteIzquierdo; 
+            posicionX = limiteIzquierdo;
         }
     }
 
-    protected void moverVerticalmente(){
+    protected void moverVerticalmente() {
+        System.out.println("dirrecion en y:" + direccionEnY);
         if (direccionEnY == 1) {
             moverArriba();
         } else {
@@ -149,51 +154,59 @@ public abstract class Enemigo extends Entidad implements Visitor{
         }
     }
 
-    public void moverArriba(){
-        int limiteSuperior = ConstantesVistas.PANEL_JUEGO_ALTO - 100;
+    public void actualizarYnivel(int techo) {
+        limiteSuperior = techo - 150;
+        limiteInferior = techo - 350;
+        System.out.println("limiteSuperior: " + limiteSuperior + " limiteInferior: " + limiteInferior);
+    }
+
+    public void moverArriba() {
+        // int limiteSuperior = ConstantesVistas.PANEL_JUEGO_ALTO - 100;
         if (posicionY < limiteSuperior) {
             posicionY += velocidad;
         } else {
             direccionEnY = -1;
-            posicionY = limiteSuperior;
+            // posicionY = limiteSuperior;
         }
     }
 
     protected void moverAbajo() {
-        int limiteInferior = 100;
+        System.out.println("posicionY: " + posicionY + "limiteInferior: " + limiteInferior);
         if (posicionY > limiteInferior) {
             posicionY -= velocidad;
         } else {
+
+            System.out.println("QUE ONDA ACA");
             direccionEnY = 1;
-            posicionY = limiteInferior;
+            // posicionY = limiteInferior;
         }
     }
 
-    public void detenerPor(int duracionMs){
+    public void detenerPor(int duracionMs) {
         detenido = true;
         tiempoDetenido = duracionMs;
     }
 
-    public void actualizarDetencion(int deltaMs){
-        if(detenido){
+    public void actualizarDetencion(int deltaMs) {
+        if (detenido) {
             tiempoDetenido -= deltaMs;
-            if(tiempoDetenido <= 0){
+            if (tiempoDetenido <= 0) {
                 detenido = false;
                 tiempoDetenido = 0;
-                if(disparosRecibidos >= 4){
+                if (disparosRecibidos >= 4) {
                     congelado = false;
                 }
-                disparosRecibidos = 0;   
+                disparosRecibidos = 0;
             }
         }
     }
 
-    protected boolean puedeColisionarConEnemigo(){
+    protected boolean puedeColisionarConEnemigo() {
         long ahora = System.currentTimeMillis();
         return (ahora - tiempoUltimaColisionEnemigo) >= tiempoEntreColisionesEnemigos;
     }
 
-    public boolean enemigoEstaCayendo(){
+    public boolean enemigoEstaCayendo() {
         return estaCayendo;
     }
 }

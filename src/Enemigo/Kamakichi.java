@@ -8,41 +8,41 @@ import Proyectil.ProyectilDeNieve;
 import Visitor.Visitor;
 
 public class Kamakichi extends Jefe {
-    
-    public Kamakichi(Sprites sprites, int posicionX, int posicionY){
+
+    public Kamakichi(Sprites sprites, int posicionX, int posicionY) {
         super(sprites, posicionX, posicionY);
         hitbox = new HitBox(posicionX, posicionY, 350, 195);
     }
 
     @Override
-    public void mover(){
+    public void mover() {
         if (!detenido) {
-        contadorCambioDireccion++;
+            contadorCambioDireccion++;
 
-        if (contadorCambioDireccion >= intervaloAleatorio) {
-            if (random.nextDouble() < 0.3) {
-                cambiarDireccion(); 
+            if (contadorCambioDireccion >= intervaloAleatorio) {
+                if (random.nextDouble() < 0.3) {
+                    cambiarDireccion();
+                }
+                contadorCambioDireccion = 0;
+                intervaloAleatorio = random.nextInt(200) + 100;
             }
-            contadorCambioDireccion = 0;
-            intervaloAleatorio = random.nextInt(200) + 100;
-        }
-        moverVerticalmente();
+            moverVerticalmente();
 
-        if (direccionEnX != direccionAnterior) {
-            direccionAnterior = direccionEnX;
-        }
+            if (direccionEnX != direccionAnterior) {
+                direccionAnterior = direccionEnX;
+            }
 
-        this.misSprites.setEstadoActual(0);
-        hitbox.actualizar(getPosicionX(), getPosicionY());
-        notificarObservers();
-        contarDisparosLanzados();
+            this.misSprites.setEstadoActual(0);
+            hitbox.actualizar(getPosicionX(), getPosicionY());
+            notificarObservers();
+            contarDisparosLanzados();
         }
     }
-    
 
     @Override
     public void verificarDisparo(Juego juego) {
-        if (!juego.estaActivo()) return;
+        if (!juego.estaActivo())
+            return;
         if (contadorDisparo >= frecuenciaDisparo && !detenido) {
             contadorDisparo = 0;
             juego.lanzarBomba(this, this.direccionEnX);
@@ -51,14 +51,14 @@ public class Kamakichi extends Jefe {
 
     @Override
     public void visit(Jugador jugador) {
-        if(!jugador.esInvencible()){
+        if (!jugador.esInvencible()) {
             jugador.setVidas(-1);
             jugador.respawn();
         }
     }
 
     @Override
-    public void visit(ProyectilDeNieve b){
+    public void visit(ProyectilDeNieve b) {
     }
 
     @Override
@@ -82,11 +82,11 @@ public class Kamakichi extends Jefe {
     }
 
     @Override
-    public void visit(Moghera m) {   
+    public void visit(Moghera m) {
     }
 
     @Override
-    public void visit(Kamakichi k) {    
+    public void visit(Kamakichi k) {
     }
 
     @Override

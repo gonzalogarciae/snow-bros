@@ -1,5 +1,5 @@
 a,3400
+w,1650
 Charly,600
 lucrecia,500
 Maria,300
-asd,300

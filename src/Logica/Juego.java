@@ -16,6 +16,7 @@ import Sonido.GestorSonidos;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import Grafica.ConstantesVistas;
 
 public class Juego implements ControladorJuego {
 
@@ -35,7 +36,8 @@ public class Juego implements ControladorJuego {
     protected static Random random = new Random();
     protected boolean disparoSolicitado = false;
     protected long ultimoDisparo = 0;
-    protected static final long TIEMPO_RECARGA_DISPARO = 200; 
+    protected int techoDelNivel = 0;
+    protected static final long TIEMPO_RECARGA_DISPARO = 200;
 
     public Juego(ControladorGrafica controladorGrafica) {
         this.controladorGrafica = controladorGrafica;
@@ -112,7 +114,6 @@ public class Juego implements ControladorJuego {
             int vidasActuales = jugador.getVidas();
             limpiarNivel();
             cargarNivel();
-            
             if (jugador != null) {
                 jugador.setPuntaje(puntajeAcumulado);
                 jugador.setVidasAbsolutas(vidasActuales);
@@ -140,6 +141,8 @@ public class Juego implements ControladorJuego {
             modoJuegoActual.inicializar(jugador);
             jugador.reiniciarEstado();
             jugador.respawn();
+
+            techoDelNivel = modoJuegoActual.getNumeroNivel() * ConstantesVistas.PANEL_JUEGO_ALTO;
         }
         registrarObservers();
         controladorGrafica.actualizarNivelEnPantalla(modoJuegoActual.getNumeroNivel());
@@ -216,7 +219,7 @@ public class Juego implements ControladorJuego {
                 ejecutarDisparo();
                 ultimoDisparo = tiempoActual;
             }
-            disparoSolicitado = false; 
+            disparoSolicitado = false;
         }
     }
 
@@ -234,7 +237,7 @@ public class Juego implements ControladorJuego {
         proyectilDeNieve.registrarObserver(observer);
         GestorSonidos.getInstancia().reproducir("disparo");
     }
-   
+
     @Override
     public void lanzarProyectilDeNieve() {
         disparoSolicitado = true;
@@ -242,7 +245,7 @@ public class Juego implements ControladorJuego {
 
     public void lanzarBolaDeFuego(Enemigo enemigo, int direccion) {
         BolaDeFuego bola = fabricaEntidades.getBolaDeFuego(enemigo.getPosicionX() + (direccion * 30),
-            enemigo.getPosicionY());
+                enemigo.getPosicionY());
         bola.setDireccion(direccion);
         bola.setNivel(nivelActual);
         nivelActual.getProyectiles().add(bola);
@@ -253,7 +256,7 @@ public class Juego implements ControladorJuego {
 
     public void lanzarBomba(Enemigo enemigo, int direccion) {
         Bomba bomba = fabricaEntidades.getBomba(enemigo.getPosicionX() + (direccion * 30),
-            enemigo.getPosicionY());
+                enemigo.getPosicionY());
         bomba.setDireccion(direccion);
         bomba.setNivel(nivelActual);
         nivelActual.getProyectiles().add(bomba);
@@ -291,7 +294,7 @@ public class Juego implements ControladorJuego {
             jugador.setSubiendoEscalera(false);
             jugador.setBajarPorEscalera(false);
         }
-        
+
         List<Plataforma> todasLasPlataformas = new ArrayList<>(nivelActual.getPlataformas());
         for (Plataforma plataforma : todasLasPlataformas) {
             if (plataforma.debeSerEliminada()) {
@@ -307,12 +310,12 @@ public class Juego implements ControladorJuego {
 
         if (!jugador.enSuperficieChequeo) {
             jugador.setEnSuelo(false);
-        } 
+        }
 
         for (Enemigo enemigo : new ArrayList<>(nivelActual.getEnemigos())) {
             if (jugador.getHitBox().colisionaCon(enemigo.getHitBox())) {
                 jugador.accept(enemigo);
-            } else if(jugador.estaEmpujando) {
+            } else if (jugador.estaEmpujando) {
                 jugador.estaEmpujando = false;
             }
 
@@ -340,6 +343,7 @@ public class Juego implements ControladorJuego {
 
     public void moverEnemigos() {
         for (Enemigo enemigo : new ArrayList<>(nivelActual.getEnemigos())) {
+            enemigo.actualizarYnivel(techoDelNivel);
             enemigo.mover();
             enemigo.verificarDisparo(this);
         }
@@ -437,7 +441,7 @@ public class Juego implements ControladorJuego {
         }
     }
 
-    public void generarFantasma(Enemigo enemigo, int direccion) {        
+    public void generarFantasma(Enemigo enemigo, int direccion) {
         Fantasma fantasma = fabricaEntidades.getFantasma(enemigo.getPosicionX() + 20, enemigo.getPosicionY() - 80);
         fantasma.setNivel(nivelActual);
         nivelActual.agregarEnemigo(fantasma);

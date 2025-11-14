@@ -1,6 +1,5 @@
 package Enemigo;
 
-
 import Fabricas.Sprites;
 import Logica.HitBox;
 import Logica.Juego;
@@ -10,14 +9,14 @@ import Proyectil.ProyectilDeNieve;
 import Visitor.Visitor;
 
 public class Calabaza extends CongelableVisitable {
-    
-    protected long tiempoAparicion = 10000; 
+
+    protected long tiempoAparicion = 100;
     protected long tiempoCreacion;
     protected boolean pausado = true;
     protected boolean aparecio = false;
     protected boolean fantasmaGenerado = false;
-    
-    public Calabaza(Sprites sprites, int posicionX, int posicionY){
+
+    public Calabaza(Sprites sprites, int posicionX, int posicionY) {
         super(sprites, posicionX, posicionY);
         hitbox = new HitBox(posicionX, posicionY, 50, 100);
         this.tiempoCreacion = System.currentTimeMillis();
@@ -33,8 +32,8 @@ public class Calabaza extends CongelableVisitable {
 
     protected void verificarAparicion() {
         if (!aparecio && System.currentTimeMillis() - tiempoCreacion >= tiempoAparicion) {
-                aparecio = true;
-                pausado = false;
+            aparecio = true;
+            pausado = false;
         }
     }
 
@@ -47,15 +46,16 @@ public class Calabaza extends CongelableVisitable {
     }
 
     @Override
-    public void mover(){
+    public void mover() {
         verificarAparicion();
-        if (!aparecio || detenido) return;
+        if (!aparecio || detenido)
+            return;
 
         contadorCambioDireccion++;
 
         if (contadorCambioDireccion >= intervaloAleatorio) {
             if (random.nextDouble() < 0.3) {
-                cambiarDireccion(); 
+                cambiarDireccion();
             }
             contadorCambioDireccion = 0;
             intervaloAleatorio = random.nextInt(200) + 100;
@@ -79,31 +79,31 @@ public class Calabaza extends CongelableVisitable {
     }
 
     @Override
-    public void congelar(int estado){
-        if(estado == 1){
+    public void congelar(int estado) {
+        if (estado == 1) {
             detenerPor(2000);
-        }else{
+        } else {
             detenerPor(4000);
         }
     }
 
-    public void lanzarHabilidad(){
-        
+    public void lanzarHabilidad() {
+
     }
 
     @Override
     public void visit(Jugador jugador) {
-        if(!detenido){
-            if(!pausado &&!jugador.esInvencible()){
-            jugador.setVidas(-1);
-            jugador.respawn();
-            }   
+        if (!detenido) {
+            if (!pausado && !jugador.esInvencible()) {
+                jugador.setVidas(-1);
+                jugador.respawn();
+            }
         }
-        
+
     }
 
     @Override
-    public void visit(TrollAmarillo t){
+    public void visit(TrollAmarillo t) {
         if (puedeColisionarConEnemigo()) {
             cambiarDireccion();
             t.cambiarDireccion();
@@ -113,7 +113,7 @@ public class Calabaza extends CongelableVisitable {
     }
 
     @Override
-    public void visit(DemonioRojo d){
+    public void visit(DemonioRojo d) {
         if (puedeColisionarConEnemigo()) {
             cambiarDireccion();
             d.cambiarDireccion();
@@ -123,13 +123,14 @@ public class Calabaza extends CongelableVisitable {
     }
 
     @Override
-    public void visit(Fantasma f){
-        
+    public void visit(Fantasma f) {
+
     }
 
     @Override
-    public void visit(Calabaza c){
-        if (this == c) return; 
+    public void visit(Calabaza c) {
+        if (this == c)
+            return;
         if (this.posicionX <= c.posicionX && puedeColisionarConEnemigo()) {
             cambiarDireccion();
             c.cambiarDireccion();
@@ -140,29 +141,27 @@ public class Calabaza extends CongelableVisitable {
     }
 
     @Override
-    public void visit(ProyectilDeNieve b){
-        
+    public void visit(ProyectilDeNieve b) {
+
     }
 
     @Override
     public void visit(Moghera m) {
-        
+
     }
 
     @Override
     public void visit(Kamakichi k) {
-        
+
     }
 
     @Override
-    public void visit(RanaDeFuego r) {  
+    public void visit(RanaDeFuego r) {
     }
 
     @Override
-    public void accept(Visitor c){
+    public void accept(Visitor c) {
         c.visit(this);
     }
 
 }
-
-

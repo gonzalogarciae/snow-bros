@@ -1,4 +1,5 @@
 package Enemigo;
+
 import Fabricas.*;
 import Logica.HitBox;
 import Logica.Juego;
@@ -10,17 +11,18 @@ public class RanaDeFuego extends CongelableVisitable {
 
     protected int distanciaAlPiso;
     protected int contadorDisparo = 0;
-    protected int frecuenciaDisparo = 180; 
-    
-    public RanaDeFuego(Sprites sprites, int posicionX, int posicionY){
+    protected int frecuenciaDisparo = 180;
+
+    public RanaDeFuego(Sprites sprites, int posicionX, int posicionY) {
         super(sprites, posicionX, posicionY);
         distanciaAlPiso = 20;
-        this.puntajeEmpujado = 150; 
+        this.puntajeEmpujado = 150;
         this.puntajeCongelado = 300;
-        hitbox = new HitBox(posicionX, posicionY, 71, 66); 
+        hitbox = new HitBox(posicionX, posicionY, 71, 66);
+        System.out.println("posicionY: " + getPosicionY());
     }
 
-    public int getDistanciaAlPiso(){
+    public int getDistanciaAlPiso() {
         return distanciaAlPiso;
     }
 
@@ -33,18 +35,19 @@ public class RanaDeFuego extends CongelableVisitable {
             }
         }
 
-        if(congelado){
-            if(!fueEmpujado){
+        if (congelado) {
+            if (!fueEmpujado) {
                 nivel.getJugador().setPuntaje(puntajeEmpujado);
                 fueEmpujado = true;
             }
             empujarBolaDeNieve(jugador);
         }
     }
-    
+
     @Override
     public void verificarDisparo(Juego juego) {
-        if (!juego.estaActivo()) return;
+        if (!juego.estaActivo())
+            return;
         if (contadorDisparo >= frecuenciaDisparo && !detenido) {
             contadorDisparo = 0;
             juego.lanzarBolaDeFuego(this, this.direccionEnX);
@@ -53,30 +56,30 @@ public class RanaDeFuego extends CongelableVisitable {
 
     @Override
     public void mover() {
-        if(!detenido){
+        if (!detenido) {
             contadorCambioDireccion++;
             if (contadorCambioDireccion >= intervaloAleatorio) {
-                if (random.nextDouble() < 0.3) { 
+                if (random.nextDouble() < 0.3) {
                     cambiarDireccion();
                 }
                 contadorCambioDireccion = 0;
                 intervaloAleatorio = random.nextInt(100) + 100;
             }
             moverHorizontalmente();
-            
+
             if (direccionEnX != direccionAnterior) {
                 direccionAnterior = direccionEnX;
             }
-            
+
             this.misSprites.setEstadoActual(direccionEnX);
             hitbox.actualizar(getPosicionX(), getPosicionY());
             notificarObservers();
             contarDisparosLanzados();
         }
-        
+
     }
 
-    protected void contarDisparosLanzados(){
+    protected void contarDisparosLanzados() {
         if (!detenido) {
             contadorDisparo++;
             if (contadorDisparo % 60 == 0) {
@@ -85,18 +88,19 @@ public class RanaDeFuego extends CongelableVisitable {
     }
 
     @Override
-    public void accept(Visitor c){
+    public void accept(Visitor c) {
         c.visit(this);
     }
 
     @Override
-    public void visit(RanaDeFuego r){
-        if(congelado){
+    public void visit(RanaDeFuego r) {
+        if (congelado) {
             r.eliminarYTransformarEnFruta();
             this.eliminarYTransformarEnFruta();
             r.generarPowerUpAleatorio();
         } else {
-            if (this == r) return;
+            if (this == r)
+                return;
 
             if (this.posicionX <= r.posicionX && puedeColisionarConEnemigo()) {
                 cambiarDireccion();
@@ -109,8 +113,8 @@ public class RanaDeFuego extends CongelableVisitable {
     }
 
     @Override
-    public void visit(TrollAmarillo t){
-        if(congelado){
+    public void visit(TrollAmarillo t) {
+        if (congelado) {
             t.eliminarYTransformarEnFruta();
             this.eliminarYTransformarEnFruta();
             t.generarPowerUpAleatorio();
@@ -125,8 +129,8 @@ public class RanaDeFuego extends CongelableVisitable {
     }
 
     @Override
-    public void visit(DemonioRojo d){
-        if(congelado){
+    public void visit(DemonioRojo d) {
+        if (congelado) {
             d.eliminarYTransformarEnFruta();
             this.eliminarYTransformarEnFruta();
             d.generarPowerUpAleatorio();
@@ -141,11 +145,11 @@ public class RanaDeFuego extends CongelableVisitable {
     }
 
     @Override
-    public void visit(Fantasma f){
+    public void visit(Fantasma f) {
     }
 
     @Override
-    public void visit(Calabaza c){
+    public void visit(Calabaza c) {
         if (puedeColisionarConEnemigo()) {
             cambiarDireccion();
             c.cambiarDireccion();
@@ -155,7 +159,7 @@ public class RanaDeFuego extends CongelableVisitable {
     }
 
     @Override
-    public void visit(ProyectilDeNieve b){
+    public void visit(ProyectilDeNieve b) {
     }
 
     @Override

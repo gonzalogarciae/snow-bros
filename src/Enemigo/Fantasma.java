@@ -10,34 +10,34 @@ public class Fantasma extends Enemigo {
 
     protected int distanciaAlPiso;
 
-    public Fantasma(Sprites sprites, int posicionX, int posicionY){
+    public Fantasma(Sprites sprites, int posicionX, int posicionY) {
         super(sprites, posicionX, posicionY);
-        distanciaAlPiso=15;
-        hitbox = new HitBox(posicionX, posicionY, 110, 74); 
+        distanciaAlPiso = 15;
+        hitbox = new HitBox(posicionX, posicionY, 110, 74);
         this.enSuelo = true;
     }
-    
-    public int getDistanciaAlPiso(){
+
+    public int getDistanciaAlPiso() {
         return distanciaAlPiso;
     }
 
     @Override
-    public int getPosicionY(){
-        return posicionY+distanciaAlPiso;
+    public int getPosicionY() {
+        return posicionY + distanciaAlPiso;
     }
 
-     public void setNivel(Nivel nivel) {
+    public void setNivel(Nivel nivel) {
         this.nivel = nivel;
     }
 
     @Override
-    public void mover(){
+    public void mover() {
         if (!detenido) {
             contadorCambioDireccion++;
 
             if (contadorCambioDireccion >= intervaloAleatorio) {
                 if (random.nextDouble() < 0.3) {
-                    cambiarDireccion(); 
+                    cambiarDireccion();
                 }
                 contadorCambioDireccion = 0;
                 intervaloAleatorio = random.nextInt(200) + 100;
@@ -58,20 +58,20 @@ public class Fantasma extends Enemigo {
 
     @Override
     public void actualizarFisica() {
-        
+
     }
 
     @Override
-    public void visit(Jugador jugador){
-        if(!jugador.esInvencible()){
+    public void visit(Jugador jugador) {
+        if (!jugador.esInvencible()) {
             jugador.setVidas(-1);
             jugador.respawn();
         }
     }
 
     @Override
-    public void visit(RanaDeFuego r){
-       if (puedeColisionarConEnemigo()) {
+    public void visit(RanaDeFuego r) {
+        if (puedeColisionarConEnemigo()) {
             cambiarDireccion();
             r.cambiarDireccion();
             tiempoUltimaColisionEnemigo = System.currentTimeMillis();
@@ -79,19 +79,19 @@ public class Fantasma extends Enemigo {
     }
 
     @Override
-    public void visit(TrollAmarillo t){
+    public void visit(TrollAmarillo t) {
     }
 
     @Override
-    public void visit(DemonioRojo d){
-    }
-    
-    @Override
-    public void visit(Fantasma f){      
+    public void visit(DemonioRojo d) {
     }
 
     @Override
-    public void visit(Calabaza c){
+    public void visit(Fantasma f) {
+    }
+
+    @Override
+    public void visit(Calabaza c) {
     }
 
     @Override

@@ -11,7 +11,7 @@ public class Moghera extends Jefe {
 
     protected int distanciaAlPiso;
 
-    public Moghera(Sprites sprites, int posicionX, int posicionY){
+    public Moghera(Sprites sprites, int posicionX, int posicionY) {
         super(sprites, posicionX, posicionY);
         this.distanciaAlPiso = 15;
         enSuelo = false;
@@ -21,21 +21,22 @@ public class Moghera extends Jefe {
         hitbox = new HitBox(posicionX, posicionY, 142, 100);
     }
 
-    public int getDistanciaAlPiso(){
+    public int getDistanciaAlPiso() {
         return distanciaAlPiso;
     }
 
     @Override
-    public int getPosicionY(){
+    public int getPosicionY() {
         return posicionY + distanciaAlPiso;
     }
 
     @Override
-    public void mover(){
-       if (detenido) return;
+    public void mover() {
+        if (detenido)
+            return;
 
-        setEnSuelo(false);         
-        actualizarFisica();        
+        setEnSuelo(false);
+        actualizarFisica();
 
         contadorCambioDireccion++;
         if (contadorCambioDireccion >= intervaloAleatorio) {
@@ -54,13 +55,16 @@ public class Moghera extends Jefe {
 
         misSprites.setEstadoActual(direccionEnX);
         hitbox.actualizar(getPosicionX(), getPosicionY());
+        System.out.println("posicion Y del mogera" + hitbox.getY());
+
         notificarObservers();
         contarDisparosLanzados();
     }
 
     @Override
     public void verificarDisparo(Juego juego) {
-        if (!juego.estaActivo()) return;
+        if (!juego.estaActivo())
+            return;
         if (contadorDisparo >= frecuenciaDisparo && !detenido) {
             contadorDisparo = 0;
             juego.lanzarBolaDeFuego(this, this.direccionEnX);
@@ -69,7 +73,7 @@ public class Moghera extends Jefe {
 
     @Override
     public void visit(Jugador jugador) {
-        if(!jugador.esInvencible()){
+        if (!jugador.esInvencible()) {
             jugador.setVidas(-1);
             jugador.respawn();
         }
@@ -81,42 +85,42 @@ public class Moghera extends Jefe {
     }
 
     @Override
-    public void visit(ProyectilDeNieve b){
+    public void visit(ProyectilDeNieve b) {
 
     }
 
     @Override
     public void visit(RanaDeFuego r) {
-        
+
     }
 
     @Override
     public void visit(TrollAmarillo t) {
-        
+
     }
 
     @Override
     public void visit(DemonioRojo d) {
-        
+
     }
 
     @Override
     public void visit(Fantasma f) {
-        
+
     }
 
     @Override
     public void visit(Calabaza c) {
-        
+
     }
 
     @Override
     public void visit(Moghera m) {
-       
+
     }
 
     @Override
     public void visit(Kamakichi k) {
-        
+
     }
 }

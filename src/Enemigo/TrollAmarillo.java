@@ -8,34 +8,35 @@ import Visitor.Visitor;
 
 public class TrollAmarillo extends CongelableVisitable {
 
-    protected int distanciaAlPiso;  
+    protected int distanciaAlPiso;
 
-    public TrollAmarillo(Sprites sprites, int posicionX, int posicionY){
+    public TrollAmarillo(Sprites sprites, int posicionX, int posicionY) {
         super(sprites, posicionX, posicionY);
-        distanciaAlPiso=20;
-        velocidad = 2;
+        distanciaAlPiso = 20;
+        velocidad = 1;
         enSuelo = false;
         estaCayendo = true;
         this.puntajeEmpujado = 300;
         this.puntajeCongelado = 500;
-        hitbox = new HitBox(posicionX, posicionY, 98, 71); 
+        hitbox = new HitBox(posicionX, posicionY, 98, 71);
     }
 
-    public int getDistanciaAlPiso(){
+    public int getDistanciaAlPiso() {
         return distanciaAlPiso;
     }
 
     @Override
-    public int getPosicionY(){
+    public int getPosicionY() {
         return posicionY + distanciaAlPiso;
     }
 
     @Override
     public void mover() {
-        if (detenido) return;
+        if (detenido)
+            return;
 
-        setEnSuelo(false);         
-        actualizarFisica();        
+        setEnSuelo(false);
+        actualizarFisica();
 
         contadorCambioDireccion++;
         if (contadorCambioDireccion >= intervaloAleatorio) {
@@ -67,8 +68,8 @@ public class TrollAmarillo extends CongelableVisitable {
             }
         }
 
-        if(congelado){
-            if(!fueEmpujado){
+        if (congelado) {
+            if (!fueEmpujado) {
                 nivel.getJugador().setPuntaje(puntajeEmpujado);
                 fueEmpujado = true;
             }
@@ -77,13 +78,13 @@ public class TrollAmarillo extends CongelableVisitable {
     }
 
     @Override
-    public void accept(Visitor c){
+    public void accept(Visitor c) {
         c.visit(this);
     }
 
     @Override
-    public void visit(RanaDeFuego r){
-        if(congelado){
+    public void visit(RanaDeFuego r) {
+        if (congelado) {
             r.eliminarYTransformarEnFruta();
             this.eliminarYTransformarEnFruta();
         } else {
@@ -97,12 +98,13 @@ public class TrollAmarillo extends CongelableVisitable {
     }
 
     @Override
-    public void visit(TrollAmarillo t){
-        if(congelado){
+    public void visit(TrollAmarillo t) {
+        if (congelado) {
             t.eliminarYTransformarEnFruta();
             this.eliminarYTransformarEnFruta();
-        } else{
-            if (this == t) return; 
+        } else {
+            if (this == t)
+                return;
 
             if (this.posicionX <= t.posicionX && puedeColisionarConEnemigo()) {
                 cambiarDireccion();
@@ -112,12 +114,12 @@ public class TrollAmarillo extends CongelableVisitable {
                 tiempoUltimaColisionEnemigo = System.currentTimeMillis();
             }
         }
-        
+
     }
 
     @Override
-    public void visit(DemonioRojo d){
-        if(congelado){
+    public void visit(DemonioRojo d) {
+        if (congelado) {
             d.eliminarYTransformarEnFruta();
             this.eliminarYTransformarEnFruta();
         } else {
@@ -131,28 +133,28 @@ public class TrollAmarillo extends CongelableVisitable {
     }
 
     @Override
-    public void visit(Fantasma f){
-        
+    public void visit(Fantasma f) {
+
     }
 
     @Override
-    public void visit(Calabaza c){
-        
+    public void visit(Calabaza c) {
+
     }
 
     @Override
-    public void visit(ProyectilDeNieve b){
-        
+    public void visit(ProyectilDeNieve b) {
+
     }
 
     @Override
     public void visit(Moghera m) {
-        
+
     }
 
     @Override
     public void visit(Kamakichi k) {
-        
+
     }
 
 }
