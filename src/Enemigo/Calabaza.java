@@ -10,7 +10,8 @@ import Visitor.Visitor;
 
 public class Calabaza extends CongelableVisitable {
 
-    protected long tiempoAparicion = 100;
+    protected long tiempoAparicion = 10000;
+    protected long tiempoParaMorir = 20000;
     protected long tiempoCreacion;
     protected boolean pausado = true;
     protected boolean aparecio = false;
@@ -34,6 +35,11 @@ public class Calabaza extends CongelableVisitable {
         if (!aparecio && System.currentTimeMillis() - tiempoCreacion >= tiempoAparicion) {
             aparecio = true;
             pausado = false;
+        }
+
+        if (aparecio && System.currentTimeMillis() - tiempoCreacion >= tiempoParaMorir) {
+            nivel.eliminarEnemigo(this);
+            nivel.eliminarCongelableVisitable(this);
         }
     }
 

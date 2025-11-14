@@ -9,12 +9,17 @@ import Proyectil.ProyectilDeNieve;
 public class Fantasma extends Enemigo {
 
     protected int distanciaAlPiso;
+    protected long tiempoCreacion;
+    protected long tiempoParaMorir = 20000;
 
     public Fantasma(Sprites sprites, int posicionX, int posicionY) {
         super(sprites, posicionX, posicionY);
         distanciaAlPiso = 15;
         hitbox = new HitBox(posicionX, posicionY, 110, 74);
+
         this.enSuelo = true;
+
+        this.tiempoCreacion = System.currentTimeMillis();
     }
 
     public int getDistanciaAlPiso() {
@@ -30,8 +35,16 @@ public class Fantasma extends Enemigo {
         this.nivel = nivel;
     }
 
+    protected void verificarAparicion() {
+        if (System.currentTimeMillis() - tiempoCreacion >= tiempoParaMorir) {
+            nivel.eliminarEnemigo(this);
+        }
+    }
+
     @Override
     public void mover() {
+
+        verificarAparicion();
         if (!detenido) {
             contadorCambioDireccion++;
 
