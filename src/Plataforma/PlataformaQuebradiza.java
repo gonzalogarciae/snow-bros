@@ -13,7 +13,7 @@ public class PlataformaQuebradiza extends Plataforma {
     protected boolean rota = false;
     protected boolean estaUsada = false;
     protected int contadorFrames = 0;
-    private static final int FRAMES_ANTES_DE_ROMPER = 10; 
+    protected static final int FRAMES_ANTES_DE_ROMPER = 10; 
 
     public PlataformaQuebradiza(Sprites sprites, int posicionX, int posicionY) {
         super(sprites, posicionX, posicionY);
@@ -21,25 +21,28 @@ public class PlataformaQuebradiza extends Plataforma {
     }
 
     @Override
-    public void visit(Jugador j) {
+    public void visit(Jugador jugador) {
         if (rota) {
             return;
         }
+        colisionConEntidad(jugador);
+    }
 
-        if (j.isEstaCayendo()) {
-            j.aterrizoEnSuperficie();
-            j.setEnSuperficieChequeo(true);
+    private void colisionConEntidad(Jugador jugador){
+        if (jugador.isEstaCayendo()) {
+            jugador.aterrizoEnSuperficie();
+            jugador.setEnSuperficieChequeo(true);
             
             if (!estaUsada) {
-                j.setPuntaje(puntaje);
+                jugador.setPuntaje(puntaje);
                 estaUsada = true;
             }
         } else {
-            int jugadorPosY = j.getPosicionY();
+            int jugadorPosY = jugador.getPosicionY();
             
             if (jugadorPosY <= getYSuperficie() + 20) {
                 if (jugadorPosY >= getYSuperficie() - 20) {
-                    j.setEnSuperficieChequeo(true);
+                    jugador.setEnSuperficieChequeo(true);
                     
                     if (estaUsada) {
                         contadorFrames++;
@@ -49,54 +52,17 @@ public class PlataformaQuebradiza extends Plataforma {
                         }
                     }
                     
-                    if (j.getVelocidadY() != 0) {
+                    if (jugador.getVelocidadY() != 0) {
                         return;
                     }
                 }
             }
             
-            int jugadorPosX = j.getPosicionX();
-            int mitadAnchoJugador = j.getHitBox().getAncho() / 2;
-            int margen = 5;
-
-            int paredIzquierda = getXSuperficieParedIzquierda();
-            int paredDerecha = getXSuperficieParedDerecha();
-
-            if (j.estadoDireccion.getDireccion() > 0) {
-                int bordeDerechoJugador = jugadorPosX + mitadAnchoJugador;
-                if (bordeDerechoJugador >= paredIzquierda - margen && jugadorPosX < paredIzquierda) {
-                    if (j.isEstaCayendo() && j.getVelocidadY() < 0) {
-                        j.setVelocidadY(0);
-                    }
-                    j.setPosicionX(paredIzquierda - mitadAnchoJugador - 1);
-                    j.getHitBox().actualizar(j.getPosicionX(), j.getPosicionY());
-                    j.bloqueadoPorParedIzquierda();
-                    return;
-                }
-            }
-
-            if (j.estadoDireccion.getDireccion() < 0) {
-                int bordeIzquierdoJugador = jugadorPosX - mitadAnchoJugador;
-                if (bordeIzquierdoJugador < paredDerecha && jugadorPosX > paredDerecha) {
-                    j.setPosicionX(paredDerecha + mitadAnchoJugador + 1);
-                    j.getHitBox().actualizar(j.getPosicionX(), j.getPosicionY());
-                    j.bloqueadoPorParedDerecha();
-                    return;
-                }
-            }
-
-            if (j.getVelocidadY() > 0) {
-                int mitadAltoJugador = j.getHitBox().getAlto() / 2;
-                int jugadorCabezaY = jugadorPosY + mitadAltoJugador;
-                int techoY = getYSuperficieTecho();
-                
-                if (jugadorCabezaY >= techoY - 5) {
-                    j.setPosicionY(techoY);
-                    j.setVelocidadY(0);
-                    j.setEnSuperficieChequeo(false);
-                    return;
-                }
-            }
+            int jugadorPosX = jugador.getPosicionX();
+            int mitadAnchoJugador = jugador.getHitBox().getAncho() / 2;
+            colisionConParedIzquierda(jugador, jugadorPosX, mitadAnchoJugador, mitadAnchoJugador);
+            colisionConParedDerecha(jugador, jugadorPosX, mitadAnchoJugador, mitadAnchoJugador);
+            colisionConTecho(jugador, jugadorPosY);
         }
     }
 

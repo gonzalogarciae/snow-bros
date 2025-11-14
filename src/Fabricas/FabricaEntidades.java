@@ -33,12 +33,6 @@ public class FabricaEntidades {
         return escalera;
     }
 
-    public Pared getPared(int x, int y) {
-        Sprites spritesPared = fabricaSprites.getPared();
-        Pared pared = new Pared(spritesPared, x, y);
-        return pared;
-    }
-
     public ParedDestructible getParedDestructible(int x, int y) {
         Sprites spritesParedDestructible = fabricaSprites.getParedDestructible();
         ParedDestructible paredDestructible = new ParedDestructible(spritesParedDestructible, x, y);

@@ -17,8 +17,7 @@ public class PlataformaMovil extends Plataforma{
     public PlataformaMovil(Sprites sprites, int posicionX, int posicionY){
         super(sprites, posicionX, posicionY);
         this.velocidad = 1;
-        this.limiteIzquierdo = posicionX - 150;
-        this.limiteDerecho = 0;
+        this.limiteIzquierdo = 0;
         this.limiteDerecho = ConstantesVistas.PANEL_ANCHO - 140;
         hitbox = new HitBox(posicionX, posicionY, 44,10);
     }
@@ -72,20 +71,6 @@ public class PlataformaMovil extends Plataforma{
                 return;
             }
             colisionConTecho(j, jugadorPosY);
-        }
-    }
-
-    private void colisionConTecho(Jugador jugador, int jugadorPosY){
-        if(jugador.getVelocidadY() > 0) { 
-            int mitadAltoJugador = jugador.getHitBox().getAlto() / 2;
-            int jugadorCabezaY = jugadorPosY + mitadAltoJugador;
-            int techoY = getYSuperficieTecho(); 
-
-            if (jugadorCabezaY >= techoY - 5) {
-                jugador.setPosicionY(techoY );
-                jugador.setVelocidadY(0); 
-                jugador.setEnSuperficieChequeo(false);
-            }
         }
     }
 

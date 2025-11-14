@@ -8,7 +8,7 @@ import Proyectil.ProyectilDeNieve;
 
 public class PlataformaEstatica extends Plataforma {
 
-    boolean resbaladiza = false;
+    protected boolean resbaladiza = false;
 
     public PlataformaEstatica(Sprites sprites, int posicionX, int posicionY) {
         super(sprites, posicionX, posicionY);
@@ -26,8 +26,8 @@ public class PlataformaEstatica extends Plataforma {
     }
 
     protected void colisionConEntidad(Jugador j) {
-        if (j.isEstaCayendo() || j.subiendoEscalera) {
-            j.bajarPorEscalera = false;
+        if (j.isEstaCayendo() || j.getSubiendoEscalera()){
+            j.setBajarPorEscalera(false);
             j.aterrizoEnSuperficie();
             j.setEnSuperficieChequeo(true);
         } else {
@@ -42,56 +42,17 @@ public class PlataformaEstatica extends Plataforma {
 
             int jugadorPosX = j.getPosicionX();
             int mitadAnchoJugador = j.getHitBox().getAncho() / 2;
-            int margen = 5; 
-
             int paredIzquierda = getXSuperficieParedIzquierda();
             int paredDerecha = getXSuperficieParedDerecha();
-
-            if (j.estadoDireccion.getDireccion() > 0) {
-                int bordeDerechoJugador = jugadorPosX + mitadAnchoJugador;
-                if (bordeDerechoJugador >= paredIzquierda - margen &&
-                        jugadorPosX < paredIzquierda) {
-                    if (j.isEstaCayendo() && j.getVelocidadY() < 0) {
-                        j.setVelocidadY(0);
-                    }
-                    j.setPosicionX(paredIzquierda - mitadAnchoJugador - 1);
-                    j.getHitBox().actualizar(j.getPosicionX(), j.getPosicionY());
-                    j.bloqueadoPorParedIzquierda();
-                    return;
-                }
-            }
-
-            if (j.estadoDireccion.getDireccion() < 0) {
-                int bordeIzquierdoJugador = jugadorPosX - mitadAnchoJugador;
-
-                if (bordeIzquierdoJugador < paredDerecha && jugadorPosX > paredDerecha) {
-                    j.setPosicionX(paredDerecha + mitadAnchoJugador + 1);
-                    j.getHitBox().actualizar(j.getPosicionX(), j.getPosicionY());
-                    j.bloqueadoPorParedDerecha();
-                    return;
-                }
-            }
-        
-            if (j.getVelocidadY() > 0) {
-
-                int mitadAltoJugador = j.getHitBox().getAlto() / 2;
-                int jugadorCabezaY = jugadorPosY + mitadAltoJugador;
-                int techoY = getYSuperficieTecho();
-
-                if (jugadorCabezaY >= techoY - 5) {
-                    j.setPosicionY(techoY);
-                    j.setVelocidadY(0);
-                    j.setEnSuperficieChequeo(false);
-                    return;
-                }
-            }
+            colisionConParedIzquierda(j, jugadorPosX, mitadAnchoJugador, paredIzquierda);
+            colisionConParedDerecha(j, jugadorPosX, mitadAnchoJugador, paredDerecha);
+            colisionConTecho(j, jugadorPosY);
         }
 
     }
 
     @Override
     public void visit(RanaDeFuego r) {
-
     }
 
     @Override
