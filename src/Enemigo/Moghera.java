@@ -55,8 +55,6 @@ public class Moghera extends Jefe {
 
         misSprites.setEstadoActual(direccionEnX);
         hitbox.actualizar(getPosicionX(), getPosicionY());
-        System.out.println("posicion Y del mogera" + hitbox.getY());
-
         notificarObservers();
         contarDisparosLanzados();
     }

@@ -19,7 +19,6 @@ public class RanaDeFuego extends CongelableVisitable {
         this.puntajeEmpujado = 150;
         this.puntajeCongelado = 300;
         hitbox = new HitBox(posicionX, posicionY, 71, 66);
-        System.out.println("posicionY: " + getPosicionY());
     }
 
     public int getDistanciaAlPiso() {

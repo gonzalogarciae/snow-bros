@@ -11,6 +11,7 @@ public interface ControladorGrafica {
 	public void mostrarPantallaGameOver();
 	public void mostrarPantallaGanaste();
 	public void mostrarPantallaCargarPartida();
+	public void mostrarPantallaRegistrarUsuario();
 	public void actualizarTiempoEnPantalla(int tiempoRestante);
 	public void actualizarNivelEnPantalla(int nivel);
 	public Observer registrarEntidad(EntidadLogica entidadLogica);

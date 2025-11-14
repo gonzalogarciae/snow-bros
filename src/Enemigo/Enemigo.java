@@ -146,7 +146,6 @@ public abstract class Enemigo extends Entidad implements Visitor {
     }
 
     protected void moverVerticalmente() {
-        System.out.println("dirrecion en y:" + direccionEnY);
         if (direccionEnY == 1) {
             moverArriba();
         } else {
@@ -157,28 +156,21 @@ public abstract class Enemigo extends Entidad implements Visitor {
     public void actualizarYnivel(int techo) {
         limiteSuperior = techo - 150;
         limiteInferior = techo - 350;
-        System.out.println("limiteSuperior: " + limiteSuperior + " limiteInferior: " + limiteInferior);
     }
 
     public void moverArriba() {
-        // int limiteSuperior = ConstantesVistas.PANEL_JUEGO_ALTO - 100;
         if (posicionY < limiteSuperior) {
             posicionY += velocidad;
         } else {
             direccionEnY = -1;
-            // posicionY = limiteSuperior;
         }
     }
 
     protected void moverAbajo() {
-        System.out.println("posicionY: " + posicionY + "limiteInferior: " + limiteInferior);
         if (posicionY > limiteInferior) {
             posicionY -= velocidad;
         } else {
-
-            System.out.println("QUE ONDA ACA");
             direccionEnY = 1;
-            // posicionY = limiteInferior;
         }
     }
 
