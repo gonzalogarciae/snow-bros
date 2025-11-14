@@ -9,9 +9,11 @@ import Visitor.Visitor;
 
 public class Kamakichi extends Jefe {
 
+    int offsetVertical = 50;
+
     public Kamakichi(Sprites sprites, int posicionX, int posicionY) {
         super(sprites, posicionX, posicionY);
-        hitbox = new HitBox(posicionX, posicionY, 350, 195);
+        hitbox = new HitBox(posicionX, posicionY - offsetVertical, 350, 100);
     }
 
     @Override
@@ -33,7 +35,7 @@ public class Kamakichi extends Jefe {
             }
 
             this.misSprites.setEstadoActual(0);
-            hitbox.actualizar(getPosicionX(), getPosicionY());
+            hitbox.actualizar(getPosicionX(), getPosicionY() - offsetVertical);
             notificarObservers();
             contarDisparosLanzados();
         }
