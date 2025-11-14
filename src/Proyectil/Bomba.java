@@ -20,10 +20,12 @@ public class Bomba extends Proyectil{
 
     @Override
     public void visit(Jugador j) {
-         if (!eliminado) {
-            j.setVidas(-3);
-            j.respawn();
-            marcarParaEliminacion();
+        if (!eliminado) {
+            if(!j.esInvencible()){
+                j.setVidas(-3);
+                j.respawn();
+                marcarParaEliminacion();
+            }
         }
     }
 
