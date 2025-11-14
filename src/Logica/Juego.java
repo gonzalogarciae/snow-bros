@@ -112,14 +112,7 @@ public class Juego implements ControladorJuego {
             int vidasActuales = jugador.getVidas();
             limpiarNivel();
             cargarNivel();
-             PowerUp.generarPowerUpsAleatorios(nivelActual, fabricaEntidades,  1+random.nextInt(2) );
-               
-            for (PowerUp powerUp : nivelActual.getPowerUps()) {
-                if (powerUp.getObservers().isEmpty()) {
-                Observer observer = controladorGrafica.registrarEntidad(powerUp);
-                powerUp.registrarObserver(observer);
-                } 
-            }
+            
             if (jugador != null) {
                 jugador.setPuntaje(puntajeAcumulado);
                 jugador.setVidasAbsolutas(vidasActuales);
