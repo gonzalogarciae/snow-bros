@@ -11,11 +11,15 @@ import Visitor.Visitor;
 public class Calabaza extends CongelableVisitable {
 
     protected long tiempoAparicion = 10000;
-    protected long tiempoParaMorir = 20000;
+    protected long tiempoParaMorir = 25000;
     protected long tiempoCreacion;
     protected boolean pausado = true;
     protected boolean aparecio = false;
     protected boolean fantasmaGenerado = false;
+    protected int fantasmasGenerados = 0;
+    protected int maxFantasmas = 3;
+    protected long intervaloEntreFantasmas = 5000; 
+    protected long tiempoUltimoFantasma = 0;
 
     public Calabaza(Sprites sprites, int posicionX, int posicionY) {
         super(sprites, posicionX, posicionY);
@@ -36,18 +40,28 @@ public class Calabaza extends CongelableVisitable {
             aparecio = true;
             pausado = false;
         }
-
-        if (aparecio && System.currentTimeMillis() - tiempoCreacion >= tiempoParaMorir) {
-            nivel.eliminarEnemigo(this);
-            nivel.eliminarCongelableVisitable(this);
+        if (aparecio && fantasmasGenerados >= maxFantasmas) {
+            if (System.currentTimeMillis() - tiempoCreacion >= tiempoParaMorir) {
+                nivel.eliminarEnemigo(this);
+                nivel.eliminarCongelableVisitable(this);
+            }
         }
     }
 
-    @Override
+   @Override
     public void verificarDisparo(Juego juego) {
-        if (aparecio && !fantasmaGenerado && !detenido) {
-            juego.generarFantasma(this, direccionEnX);
-            fantasmaGenerado = true;
+        if (aparecio && !detenido && fantasmasGenerados < maxFantasmas) {
+            long tiempoActual = System.currentTimeMillis();
+            if (fantasmasGenerados == 0) {
+                juego.generarFantasma(this, direccionEnX);
+                fantasmasGenerados++;
+                tiempoUltimoFantasma = tiempoActual;
+            }
+            else if (tiempoActual - tiempoUltimoFantasma >= intervaloEntreFantasmas) {
+                juego.generarFantasma(this, direccionEnX);
+                fantasmasGenerados++;
+                tiempoUltimoFantasma = tiempoActual;
+            }
         }
     }
 
