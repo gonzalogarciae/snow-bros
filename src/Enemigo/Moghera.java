@@ -55,6 +55,7 @@ public class Moghera extends Jefe {
         misSprites.setEstadoActual(direccionEnX);
         hitbox.actualizar(getPosicionX(), getPosicionY());
         notificarObservers();
+        contarDisparosLanzados();
     }
 
     @Override
@@ -62,7 +63,7 @@ public class Moghera extends Jefe {
         if (!juego.estaActivo()) return;
         if (contadorDisparo >= frecuenciaDisparo && !detenido) {
             contadorDisparo = 0;
-            juego.lanzarBolaDeFuego(this, -1);
+            juego.lanzarBolaDeFuego(this, this.direccionEnX);
         }
     }
 
