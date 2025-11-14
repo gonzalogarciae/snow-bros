@@ -5,66 +5,66 @@ import Grafica.Observer;
 import java.util.LinkedList;
 import java.util.List;
 
-public class Entidad implements EntidadLogica{
-    
+public class Entidad implements EntidadLogica {
+
     protected int posicionX;
     protected int posicionY;
     protected Sprites misSprites;
     protected List<Observer> misObservers;
     protected HitBox hitbox;
-    protected Juego miJuego; 
+    protected Juego miJuego;
 
-    public Entidad(Sprites sprites, int posicionX, int posicionY){
+    public Entidad(Sprites sprites, int posicionX, int posicionY) {
         this.misSprites = sprites;
         this.misObservers = new LinkedList<Observer>();
         this.posicionX = posicionX;
         this.posicionY = posicionY;
     }
 
-    public void setPosicionX(int p){
+    public void setPosicionX(int p) {
         posicionX = p;
     }
 
-    public void setPosicionY(int p){
+    public void setPosicionY(int p) {
         posicionY = p;
     }
 
-    public int getPosicionX(){
+    public int getPosicionX() {
         return posicionX;
     }
 
-    public int getPosicionY(){
+    public int getPosicionY() {
         return posicionY;
     }
 
     public HitBox getHitBox() {
-       return hitbox;
+        return hitbox;
     }
 
     public Sprites getSprites() {
         return misSprites;
     }
 
-    public List<Observer> getObservers(){
+    public List<Observer> getObservers() {
         return misObservers;
     }
-    
+
     public void registrarObserver(Observer observer) {
-		this.misObservers.add(observer);
-	}
+        this.misObservers.add(observer);
+    }
 
-	public void removerObserver(Observer observer) {
-		this.misObservers.remove(observer);
-	}
+    public void removerObserver(Observer observer) {
+        this.misObservers.remove(observer);
+    }
 
-	public void notificarObservers(){
-		for(Observer o: misObservers){
-			o.actualizar();
-		}
-	}
+    public void notificarObservers() {
+        for (Observer o : misObservers) {
+            o.actualizar();
+        }
+    }
 
     public boolean debeDibujarse() {
-        return true; 
+        return true;
     }
 
 }

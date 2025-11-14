@@ -26,7 +26,7 @@ public abstract class Proyectil extends Entidad implements Visitor {
     protected Random random;
     protected Nivel nivel;
 
-    int offsetVertical = -20;
+    int offsetVertical = 10;
 
     public Proyectil(Sprites sprites, int posicionX, int posicionY) {
         super(sprites, posicionX, posicionY);
@@ -40,7 +40,7 @@ public abstract class Proyectil extends Entidad implements Visitor {
         this.intervaloAleatorio = random.nextInt(200) + 100;
         this.eliminado = false;
         activa = true;
-        hitbox = new HitBox(posicionX, posicionY + offsetVertical, 34, 2);
+        hitbox = new HitBox(posicionX, posicionY + offsetVertical, 34, 20);
     }
 
     public void setDireccion(int direccion) {
