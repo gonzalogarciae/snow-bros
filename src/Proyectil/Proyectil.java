@@ -8,7 +8,7 @@ import Logica.Nivel;
 import Visitor.Visitor;
 import java.util.Random;
 
-public abstract class Proyectil extends Entidad implements Visitor{
+public abstract class Proyectil extends Entidad implements Visitor {
 
     protected int disparosRecibidos;
     protected int velocidad;
@@ -20,27 +20,28 @@ public abstract class Proyectil extends Entidad implements Visitor{
     protected int direccionEmpuje = 0;
     protected int contadorCambioDireccion;
     protected int intervaloAleatorio;
-    protected boolean eliminado; 
+    protected boolean eliminado;
     protected boolean esEmpujable = false;
     protected boolean activa;
     protected Random random;
-    protected Nivel nivel; 
+    protected Nivel nivel;
 
-    public Proyectil(Sprites sprites, int posicionX, int posicionY){
+    int offsetVertical = -20;
+
+    public Proyectil(Sprites sprites, int posicionX, int posicionY) {
         super(sprites, posicionX, posicionY);
         this.limiteIzquierdo = -50;
-        this.limiteDerecho = ConstantesVistas.PANEL_ANCHO + 100; 
+        this.limiteDerecho = ConstantesVistas.PANEL_ANCHO + 100;
         this.velocidad = 1;
         this.random = new Random();
         this.direccion = random.nextBoolean() ? 1 : -1;
         this.direccionAnterior = this.direccion;
         this.contadorCambioDireccion = 0;
         this.intervaloAleatorio = random.nextInt(200) + 100;
-        this.eliminado = false; 
+        this.eliminado = false;
         activa = true;
-        hitbox = new HitBox(posicionX, posicionY, 34, 49); 
+        hitbox = new HitBox(posicionX, posicionY + offsetVertical, 34, 2);
     }
-
 
     public void setDireccion(int direccion) {
         this.direccion = direccion;
@@ -67,30 +68,30 @@ public abstract class Proyectil extends Entidad implements Visitor{
         if (esEmpujable) {
             this.direccionEmpuje = direccion;
             setPosicionX(getPosicionX() + direccion * velocidadEmpuje);
-            hitbox.actualizar(getPosicionX(), getPosicionY());
+            hitbox.actualizar(getPosicionX(), getPosicionY() + offsetVertical);
             notificarObservers();
         }
     }
-    
+
     public void marcarParaEliminacion() {
         this.eliminado = true;
     }
 
-    public void accept(Visitor c){
-        
-    }
-    
-    public boolean debeEliminarse() {
-        return eliminado; 
+    public void accept(Visitor c) {
+
     }
 
-    public void cambiarDireccion(){
-        direccion = direccion * -1; 
+    public boolean debeEliminarse() {
+        return eliminado;
+    }
+
+    public void cambiarDireccion() {
+        direccion = direccion * -1;
     }
 
     public void prepararNuevoFrame() {
     }
- 
+
     public void mover() {
         if (esEmpujable && direccionEmpuje != 0) {
             if (direccionEmpuje == 1) {
@@ -105,11 +106,11 @@ public abstract class Proyectil extends Entidad implements Visitor{
         notificarObservers();
     }
 
-    public void moverDerecha(){
+    public void moverDerecha() {
         if (posicionX < limiteDerecho) {
             posicionX += velocidad;
         } else {
-            marcarParaEliminacion(); 
+            marcarParaEliminacion();
         }
     }
 
@@ -117,11 +118,11 @@ public abstract class Proyectil extends Entidad implements Visitor{
         if (posicionX > limiteIzquierdo) {
             posicionX -= velocidad;
         } else {
-            marcarParaEliminacion(); 
+            marcarParaEliminacion();
         }
     }
 
-    protected void desactivarProyectilSobreLimites(){
+    protected void desactivarProyectilSobreLimites() {
         if (posicionX < limiteIzquierdo - 50 || posicionX > limiteDerecho + 100) {
             activa = false;
         }

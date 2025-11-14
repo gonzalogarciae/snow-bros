@@ -27,7 +27,7 @@ public class GeneradorNivel {
 
         return nivel;
     }
-    
+
     private void procesarLineas(FabricaEntidades fabricaEntidades, Nivel nivel) {
         for (int y = 0; y < lineas.size(); y++) {
             String linea = lineas.get(y);
@@ -59,9 +59,20 @@ public class GeneradorNivel {
                             tipoPlat = "unit";
                         }
 
-                        var plataforma = fabricaEntidades.getPlataformaEstatica(baseWorldX, worldY, tipoPlat);
+                        boolean izquierdaAire = false;
+                        boolean derechaAire = false;
+                        boolean izquierdaEscalera = linea.charAt(x - 1) == 'E';
+                        boolean derechaEscalera = linea.charAt(x + 1) == 'E';
+
+                        if (!nextIsPlat && !derechaEscalera)
+                            derechaAire = true;
+                        if (!prevIsPlat && !izquierdaEscalera)
+                            izquierdaAire = true;
+
+                        var plataforma = fabricaEntidades.getPlataformaEstatica(baseWorldX, worldY, tipoPlat,
+                                izquierdaAire, derechaAire);
                         nivel.agregarPlataforma(plataforma);
-                        
+
                         if (c == 'S') {
                             plataforma.setResbaladiza(true);
                             var suelo = fabricaEntidades.getSueloResbaladizo(baseWorldX, worldY);
@@ -72,7 +83,7 @@ public class GeneradorNivel {
                     }
 
                     case '|': {
-                        
+
                         break;
                     }
 

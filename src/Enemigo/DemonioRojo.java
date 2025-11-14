@@ -6,7 +6,7 @@ import Proyectil.ProyectilDeNieve;
 import Visitor.Visitor;
 
 public class DemonioRojo extends CongelableVisitable {
-    
+
     protected int distanciaAlPiso;
     protected int pasoEscalera = 6;
     protected int topeEscaleraY = 0;
@@ -36,10 +36,10 @@ public class DemonioRojo extends CongelableVisitable {
             return;
         contadorTomarEscalera++;
         if (contadorTomarEscalera >= 50) {
-            if (random.nextDouble() < 0.8) {
-                tomarEscalera();
-                contadorTomarEscalera = 0;
-            }
+            // if (random.nextDouble() < 0.8) {
+            tomarEscalera();
+            // contadorTomarEscalera = 0;
+
         }
     }
 
@@ -119,14 +119,14 @@ public class DemonioRojo extends CongelableVisitable {
         }
 
         if (congelado) {
-            if(!fueEmpujado){
+            if (!fueEmpujado) {
                 nivel.getJugador().setPuntaje(puntajeEmpujado);
                 fueEmpujado = true;
             }
             empujarBolaDeNieve(jugador);
         }
     }
-    
+
     @Override
     public void visit(RanaDeFuego r) {
         if (congelado) {

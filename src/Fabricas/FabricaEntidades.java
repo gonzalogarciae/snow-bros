@@ -129,9 +129,12 @@ public class FabricaEntidades {
         return plataformaMovil;
     }
 
-    public PlataformaEstatica getPlataformaEstatica(int x, int y, String tipo) {
+    public PlataformaEstatica getPlataformaEstatica(int x, int y, String tipo, boolean izquierdaAire,
+            boolean derechaAire) {
         Sprites spritesPlataformaEstatica = fabricaSprites.getPlataformaEstaticaTipo(tipo);
         PlataformaEstatica plataformaEstatica = new PlataformaEstatica(spritesPlataformaEstatica, x, y);
+        plataformaEstatica.izquierdaAire = izquierdaAire;
+        plataformaEstatica.derechaAire = derechaAire;
         return plataformaEstatica;
     }
 

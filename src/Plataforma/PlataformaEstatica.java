@@ -10,6 +10,12 @@ public class PlataformaEstatica extends Plataforma {
 
     protected boolean resbaladiza = false;
 
+    public boolean izquierdaAire = false;
+    public boolean derechaAire = false;
+
+    private long ultimoCambioDireccion = 0;
+    private final long COOLDOWN_CAMBIO = 2000; // ms, ajustar si querés
+
     public PlataformaEstatica(Sprites sprites, int posicionX, int posicionY) {
         super(sprites, posicionX, posicionY);
         hitbox = new HitBox(posicionX, posicionY + distanciaAlPiso, 25, 5);
@@ -26,7 +32,7 @@ public class PlataformaEstatica extends Plataforma {
     }
 
     protected void colisionConEntidad(Jugador j) {
-        if (j.isEstaCayendo() || j.getSubiendoEscalera()){
+        if (j.isEstaCayendo() || j.getSubiendoEscalera()) {
             j.setBajarPorEscalera(false);
             j.aterrizoEnSuperficie();
             j.setEnSuperficieChequeo(true);
@@ -53,6 +59,11 @@ public class PlataformaEstatica extends Plataforma {
 
     @Override
     public void visit(RanaDeFuego r) {
+        if (izquierdaAire || derechaAire) {
+            if (puedeCambiarDireccion()) {
+                r.cambiarDireccion();
+            }
+        }
     }
 
     @Override
@@ -83,7 +94,34 @@ public class PlataformaEstatica extends Plataforma {
 
     @Override
     public void visit(DemonioRojo d) {
+        if (izquierdaAire || derechaAire) {
+            if (puedeCambiarDireccion()) {
+                d.cambiarDireccion();
+            }
+        }
 
+        // int margen = 10;
+        // int margenIzquierdo = getPosicionX() + margen;
+        // int margenDerecho = getPosicionX() + getHitBox().getAncho() - margen;
+
+        // System.out.println("Demonio posicion: " + posicionDelDemonio);
+        // System.out.println("Margen izquierdo: " + margenIzquierdo);
+        // System.out.println("Margen derecho: " + margenDerecho);
+
+        // if (posicionDelDemonio >= margenIzquierdo)
+        // d.cambiarDireccion();
+
+        // if (posicionDelDemonio >= margenDerecho)
+        // d.cambiarDireccion();
+    }
+
+    private boolean puedeCambiarDireccion() {
+        long ahora = System.currentTimeMillis();
+        if (ahora - ultimoCambioDireccion >= COOLDOWN_CAMBIO) {
+            ultimoCambioDireccion = ahora;
+            return true;
+        }
+        return false;
     }
 
     @Override
