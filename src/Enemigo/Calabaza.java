@@ -18,7 +18,7 @@ public class Calabaza extends CongelableVisitable {
     protected boolean fantasmaGenerado = false;
     protected int fantasmasGenerados = 0;
     protected int maxFantasmas = 3;
-    protected long intervaloEntreFantasmas = 5000;
+    protected long intervaloEntreFantasmas = 5000; 
     protected long tiempoUltimoFantasma = 0;
 
     public Calabaza(Sprites sprites, int posicionX, int posicionY) {
@@ -40,10 +40,11 @@ public class Calabaza extends CongelableVisitable {
             aparecio = true;
             pausado = false;
         }
-
-        if (aparecio && System.currentTimeMillis() - tiempoCreacion >= tiempoAparicion + tiempoParaMorir) {
-            nivel.eliminarEnemigo(this);
-            nivel.eliminarCongelableVisitable(this);
+        if (aparecio && fantasmasGenerados >= maxFantasmas) {
+            if (System.currentTimeMillis() - tiempoCreacion >= tiempoParaMorir) {
+                nivel.eliminarEnemigo(this);
+                nivel.eliminarCongelableVisitable(this);
+            }
         }
     }
 
@@ -53,9 +54,9 @@ public class Calabaza extends CongelableVisitable {
             long tiempoActual = System.currentTimeMillis();
             if (fantasmasGenerados == 0) {
                 juego.generarFantasma(this, direccionEnX);
-
-
-             }
+                fantasmasGenerados++;
+                tiempoUltimoFantasma = tiempoActual;
+            }
             else if (tiempoActual - tiempoUltimoFantasma >= intervaloEntreFantasmas) {
                 juego.generarFantasma(this, direccionEnX);
                 fantasmasGenerados++;
@@ -64,6 +65,7 @@ public class Calabaza extends CongelableVisitable {
         }
     }
 
+    @Override
     public void mover() {
         verificarAparicion();
         if (!aparecio || detenido)
@@ -117,7 +119,6 @@ public class Calabaza extends CongelableVisitable {
                 jugador.respawn();
             }
         }
-
     }
 
     @Override

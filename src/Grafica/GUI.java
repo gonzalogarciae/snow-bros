@@ -17,7 +17,6 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 	protected PanelPantallaPuntaje panelPantallaPuntaje;
 	protected PanelPantallaModo panelPantallaModo;
 	protected PanelPantallaCargarPartida panelPantallaCargarPartida;
-	protected PanelPantallaPuntaje panelPantallaPuntajes;
 	protected PanelPantallaRegistrarUsuario panelPantallaRegistrarUsuario;
 	protected PanelPantallaGameOver panelPantallaGameOver;
 	protected PanelPantallaGanaste panelPantallaGanaste;

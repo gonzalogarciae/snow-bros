@@ -71,10 +71,6 @@ public abstract class FabricaSprites {
     public Sprites getEscalera() {
         return new Sprites( getMapeoEstadoImagenHardcoding ("escalera.png"), 0);
     }
-    
-    public Sprites getPared() {
-        return new Sprites( getMapeoEstadoImagenHardcoding ("pared.png"), 0);
-    }
 
     public Sprites getParedDestructible() {
         return new Sprites( getMapeoEstadoImagenHardcoding ("pared_destructible.png"), 0);
