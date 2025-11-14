@@ -71,6 +71,7 @@ public class ParedDestructible extends Obstaculo{
     public void visit(RanaDeFuego r) {
          if(r.getCongelado()){
           nivel.eliminarEnemigo(r);
+          nivel.eliminarCongelableVisitable(r);
           nivel.eliminarObstaculo(this);
         } 
     }
@@ -79,6 +80,7 @@ public class ParedDestructible extends Obstaculo{
     public void visit(TrollAmarillo t) {
          if(t.getCongelado()){
           nivel.eliminarEnemigo(t);
+          nivel.eliminarCongelableVisitable(t);
           nivel.eliminarObstaculo(this);
         } 
         
@@ -88,6 +90,7 @@ public class ParedDestructible extends Obstaculo{
     public void visit(DemonioRojo d) {
         if(d.getCongelado()){
             nivel.eliminarEnemigo(d);
+            nivel.agregarCongelableVisitable(d);
             nivel.eliminarObstaculo(this);
         } 
     }
