@@ -90,7 +90,7 @@ public class ParedDestructible extends Obstaculo{
     public void visit(DemonioRojo d) {
         if(d.getCongelado()){
             nivel.eliminarEnemigo(d);
-            nivel.agregarCongelableVisitable(d);
+            nivel.eliminarCongelableVisitable(d);
             nivel.eliminarObstaculo(this);
         } 
     }
