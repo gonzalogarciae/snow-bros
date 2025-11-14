@@ -16,21 +16,18 @@ public class Escalera extends Obstaculo {
     @Override
     public void visit(Jugador j) {
         if(j.isEstaCayendo())
-        j.subiendoEscalera=true;
-        j.bajarPorEscalera=true;
+        j.setSubiendoEscalera(true);
+        j.setBajarPorEscalera(true);
         j.setEnEscalera(getPosicionY() - hitbox.getAlto(), getPosicionY() + j.getHitBox().getAlto());
         
     }
 
     @Override
     public void visit(RanaDeFuego r) {
-        // r.setEnEscalera(getPosicionY() - hitbox.getAlto(), getPosicionY() +
-        // r.getHitBox().getAlto());
     }
 
     @Override
     public void visit(TrollAmarillo t) {
-
     }
 
     @Override

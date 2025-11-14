@@ -2,13 +2,37 @@ package Logica;
 
 public class Supervivencia implements ModoJuego {
     
-    private static final int PUNTAJE_OBJETIVO = 4500;
-
-    private int nivel = 0;
-    private String ruta = "src/Parser/SUPERVIVENCIA/";
-    private int tiempoRestanteMs;
-    private static final int TIEMPO_INICIAL_MS = 300_000;
+    protected static final int PUNTAJE_OBJETIVO = 4500;
+    protected int nivel = 0;
+    protected String ruta = "src/Parser/SUPERVIVENCIA/";
+    protected int tiempoRestanteMs;
+    protected static final int TIEMPO_INICIAL_MS = 300_000;
     
+
+    @Override
+    public String getNombre() {
+        return "Supervivencia";
+    }
+
+    @Override
+    public int getNumeroNivel() {
+        return nivel + 1; 
+    }
+
+    public int getTiempoRestante(){
+        return tiempoRestanteMs / 1000;
+    }
+
+    @Override
+    public String obtenerNivelActual() {
+        return ruta + "FLOOR_" + nivel + ".txt";
+    }
+
+    @Override
+    public void siguienteNivel() {
+        ++nivel;
+    }
+
     @Override
     public void inicializar(Jugador jugador) {
         jugador.setVidas(1); 
@@ -31,33 +55,9 @@ public class Supervivencia implements ModoJuego {
         return jugador.getPuntaje() >= PUNTAJE_OBJETIVO;
     }
     
-    @Override
+   @Override
     public boolean verificarCondicionDerrota(Jugador jugador) {
-        return !jugador.estaVivo(); 
-    }
-    
-    @Override
-    public String getNombre() {
-        return "Supervivencia";
-    }
-
-    @Override
-    public String obtenerNivelActual() {
-        return ruta + "FLOOR_" + nivel + ".txt";
-    }
-
-    @Override
-    public int getNumeroNivel() {
-        return nivel + 1; 
-    }
-
-    @Override
-    public void siguienteNivel() {
-        ++nivel;
-    }
-
-    public int getTiempoRestante(){
-        return tiempoRestanteMs / 1000;
+        return jugador.getVidas() <= 0; 
     }
 
 }

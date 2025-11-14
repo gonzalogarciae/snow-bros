@@ -6,6 +6,30 @@ public class Clasica implements ModoJuego {
     private String ruta = "src/Parser/CLASICA/";
     private static final int TIEMPO_INICIAL_MS = 300_000;
     private int tiempoRestanteMs;
+
+    @Override
+    public String getNombre() {
+        return "Clásico";
+    }
+
+    @Override
+    public int getNumeroNivel() {
+        return nivel + 1; 
+    }
+
+    public int getTiempoRestante() {
+       return tiempoRestanteMs / 1000;
+    }
+
+    @Override
+    public String obtenerNivelActual() {
+        return ruta + "FLOOR_" + nivel + ".txt";
+    }
+
+    @Override
+    public void siguienteNivel() {
+        ++nivel;
+    }
     
     @Override
     public void inicializar(Jugador jugador) {
@@ -26,35 +50,12 @@ public class Clasica implements ModoJuego {
     
     @Override
     public boolean verificarCondicionVictoria(Jugador jugador) {
-        return jugador.getVidas() > 0 && jugador.estaVivo();
+        return jugador.getVidas() > 0;
     }
     
     @Override
     public boolean verificarCondicionDerrota(Jugador jugador) {
-        return jugador.getVidas() <= 0 && !jugador.estaVivo();
-    }
-    
-    @Override
-    public String getNombre() {
-        return "Clásico";
+        return jugador.getVidas() <= 0;
     }
 
-    @Override
-    public String obtenerNivelActual() {
-        return ruta + "FLOOR_" + nivel + ".txt";
-    }
-
-    @Override
-    public int getNumeroNivel() {
-        return nivel + 1; 
-    }
-
-    @Override
-    public void siguienteNivel() {
-        ++nivel;
-    }
-
-    public int getTiempoRestante() {
-       return tiempoRestanteMs / 1000;
-    }
 }

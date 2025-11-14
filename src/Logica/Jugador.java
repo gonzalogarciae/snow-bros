@@ -4,46 +4,22 @@ import EstadoDireccion.EstadoDireccion;
 import Fabricas.Sprites;
 import Grafica.ConstantesTeclado;
 import Sonido.GestorSonidos;
-import Visitor.Visitable;
-import Visitor.Visitor;
+import Visitor.*;
 
-public class Jugador extends Entidad implements EntidadJugador, Visitable {
+public class Jugador extends ManejadorJugador implements EntidadJugador, Visitable {
 
     protected int nivel;
-    protected int tiempoRestante;
-    protected int vidas;
     protected int puntaje;
-    int velocidadDefault = 3;
-    protected int velocidad;
-    protected boolean estaCorriendo = false;
+    protected int velocidadDefault = 3;
     public EstadoDireccion estadoDireccion;
-    protected boolean enSuelo;
-    protected boolean estaCayendo;
-    protected int velocidadY = 0;
-    protected int velocidadX = 0;
     protected boolean ultimaDireccionDerecha = true;
     protected boolean enSuperficieChequeo = true;
-    protected boolean enParedChequeo = false;
-    protected Integer posicionBloqueadaX = null;
-    protected boolean detenido = false;
-    protected int tiempoDetenido = 0;
-
-    protected float timerGeneral = 0;
     protected int danio = 1;
-    protected boolean invencible = false;
-    protected int tiempoInvencibilidad = 0;
-    protected boolean vivo = true;
     protected int tiempoEfectoVelocidad = 0;
-    public boolean subiendoEscalera = false;
-    public boolean enEscalera = false;
-    public boolean bajarPorEscalera = false;
-    public boolean estaEmpujando = false;
-
-    private int pasoEscalera = 6; 
-    private int topeEscaleraY = 0;
-    private int baseEscaleraY = 0;
+    protected int pasoEscalera = 6; 
+    protected int topeEscaleraY = 0;
+    protected int baseEscaleraY = 0;
     
-
     public Jugador(Sprites sprites, int posicionX, int posicionY) {
         super(sprites, posicionX, posicionY);
         estadoDireccion = new EstadoDireccion(this);
@@ -57,13 +33,32 @@ public class Jugador extends Entidad implements EntidadJugador, Visitable {
         hitbox = new HitBox(posicionX, posicionY, 66, 84);
     }
 
-    public void setDireccion(int direccion) {
-        if (this.estadoDireccion.getDireccion() != direccion) {
-            posicionBloqueadaX = null;
-            enParedChequeo = false;
-        }
-        estadoDireccion.cambiarDireccion(direccion);
-        notificarObservers();
+     public int getVidas() {
+        return vidas;
+    }
+
+    public int getPuntaje() {
+        return puntaje;
+    }
+
+    public int getVelocidad() {
+        return velocidad;
+    }
+
+    public int getNivel() {
+        return nivel;
+    }
+
+    public int getDireccionDerecha() {
+        return ultimaDireccionDerecha ? 1 : 0;
+    }
+
+    public int getDanio() {
+        return danio;
+    }
+
+    public int getVelocidadY() {
+        return velocidadY;
     }
 
     protected int getClaveRepresentandoEstado() {
@@ -132,46 +127,18 @@ public class Jugador extends Entidad implements EntidadJugador, Visitable {
         return ret;
     }
 
-    public boolean esInvencible() {
-        return invencible;
-    }
-
-    public void corriendo(int velocidad, int tiempo) {
-        setVelocidad(velocidad, tiempo);
-
-        timerGeneral = tiempo;
-    }
-
-    public void setEstaCorriendo(boolean corriendo) {
-        this.estaCorriendo = corriendo;
+    public void setDireccion(int direccion) {
+        if (this.estadoDireccion.getDireccion() != direccion) {
+            posicionBloqueadaX = null;
+            enParedChequeo = false;
+        }
+        estadoDireccion.cambiarDireccion(direccion);
+        notificarObservers();
     }
 
     public void setVelocidad(int velocidad, int tiempo) {
         this.velocidad = velocidad;
         timerGeneral = tiempo;
-    }
-
-    public void decrementarTimerGeneral(int deltaMs) {
-        if (timerGeneral > 0)
-            timerGeneral -= deltaMs / 1000f;
-        else if (timerGeneral + 0.05f > 0) {
-            resetEstados();
-            timerGeneral = -0.1f;
-        }
-
-        actualizarInvencibilidad(deltaMs);
-    }
-
-    public void actualizarTimerGeneral(int nuevoTiempoGeneral) {
-        resetEstados();
-        timerGeneral = nuevoTiempoGeneral;
-    }
-
-    protected void resetEstados() {
-        detenido = false;
-        estaCorriendo = false;
-        invencible = false;
-        velocidad = velocidadDefault;
     }
 
     public void setVelocidadResbaladiza(int velocidad, int tiempo) {
@@ -185,28 +152,14 @@ public class Jugador extends Entidad implements EntidadJugador, Visitable {
 
     public void setVidas(int cantidad) {
         vidas += cantidad;
-
         if (vidas <= 0) {
             pierdePartida();
         }
-
         notificarObservers();
-    }
-
-    public void setEnSuelo(boolean enSuelo) {
-        this.enSuelo = enSuelo;
-    }
-
-    public void setEstaCayendo(boolean estaCayendo) {
-        this.estaCayendo = estaCayendo;
     }
 
     public void setEnSuperficieChequeo(boolean enSuperficieChequeo) {
         this.enSuperficieChequeo = enSuperficieChequeo;
-    }
-
-    public void setEnParedChequeo(boolean enParedChequeo) {
-        this.enParedChequeo = enParedChequeo;
     }
 
     public void setVelocidadY(int velocidadY) {
@@ -221,44 +174,23 @@ public class Jugador extends Entidad implements EntidadJugador, Visitable {
         this.nivel = proxNivel;
     }
 
-    public int getVidas() {
-        return vidas;
+    public void setEnEscalera(int minimo, int maximo) {
+        enEscalera = true;
+        topeEscaleraY = maximo;
+        baseEscaleraY = minimo;
     }
 
-    public int getPuntaje() {
-        return puntaje;
+     public void setVidasAbsolutas(int nuevasVidas) {
+        this.vidas = nuevasVidas;
+        if (vidas <= 0) {
+            pierdePartida();
+        }
+        notificarObservers();
     }
 
-    public int getVelocidad() {
-        return velocidad;
-    }
-
-    public int getNivel() {
-        return nivel;
-    }
-
-    public int getDireccionDerecha() {
-        return ultimaDireccionDerecha ? 1 : 0;
-    }
-
-    public int getDanio() {
-        return danio;
-    }
-
-    public int getPosicionjugadorPiesY() {
-        return getPosicionY() - hitbox.getAlto() / 2;
-    }
-
-    public int getPosicionjugadorParedX() {
-        return getPosicionY() - hitbox.getAncho() / 2;
-    }
-
-    public int getVelocidadY() {
-        return velocidadY;
-    }
-
-    public boolean enSuperficieChequeo() {
-        return enParedChequeo;
+    public void corriendo(int velocidad, int tiempo) {
+        setVelocidad(velocidad, tiempo);
+        timerGeneral = tiempo;
     }
 
     public void abajo() {
@@ -273,41 +205,23 @@ public class Jugador extends Entidad implements EntidadJugador, Visitable {
             subirEscalera();
     }
 
-    public void setEnEscalera(int minimo, int maximo) {
-        enEscalera = true;
-        topeEscaleraY = maximo;
-        baseEscaleraY = minimo;
-    }
-
-    public boolean isEscalera() {
-        return enEscalera;
-    }
-
     public void subirEscalera() {
         subiendoEscalera = true;
-       // bajarPorEscalera = true;
-
         int nuevaY = getPosicionY() + pasoEscalera;
-
         if (nuevaY >= topeEscaleraY) {
             nuevaY = topeEscaleraY;
         }
-
         setPosicionY(nuevaY);
     }
 
     public void bajarEscalera() {
         if (!bajarPorEscalera)
             return;
-        //subiendoEscalera = true;
         bajarPorEscalera = true;
-
         int nuevaY = getPosicionY() - pasoEscalera;
-
         if (nuevaY <= baseEscaleraY) {
             nuevaY =  baseEscaleraY;
         }
-
         setPosicionY(nuevaY);
     }
 
@@ -319,32 +233,9 @@ public class Jugador extends Entidad implements EntidadJugador, Visitable {
         }
     }
 
-    public void chocarCabeza() {
-        enSuelo = false;
-        estaCayendo = true;
-    }
-
     public void aterrizoEnSuperficie() {
         enSuelo = true;
         estaCayendo = false;
-    }
-
-    public void actualizarFisica() {
-
-        if (enSuelo)
-            return;
-        if (subiendoEscalera)
-            return;
-
-        velocidadY += ConstantesJugador.GRAVEDAD;
-
-        if (velocidadY < 0)
-            estaCayendo = true;
-        else
-            estaCayendo = false;
-
-        int nuevaY = getPosicionY() + velocidadY;
-        setPosicionY(nuevaY);
     }
 
     public void mover() {
@@ -362,53 +253,17 @@ public class Jugador extends Entidad implements EntidadJugador, Visitable {
         notificarObservers();
     }
 
-    public void bloqueadoPorParedIzquierda() {
-        enParedChequeo = true;
-        posicionBloqueadaX = getPosicionX();
-        velocidadX = 0;
-    }
-
-    public void bloqueadoPorParedDerecha() {
-        enParedChequeo = true;
-        posicionBloqueadaX = getPosicionX();
-        velocidadX = 0;
-    }
-
     public void accept(Visitor v) {
         v.visit(this);
     }
 
-    public boolean isEnSuelo() {
-        return enSuelo;
-    }
-
-    public boolean isEstaCayendo() {
-        return estaCayendo;
-    }
-
-    public boolean isEnSuperficieChequeo() {
-        return enSuperficieChequeo;
-    }
-
-    public void decrementarTiempo() {
-        if (tiempoRestante > 0) {
-            tiempoRestante--;
-        }
-    }
-
-    public boolean estaVivo() {
-        return vivo;
-    }
-
     public void pierdePartida() {
-        if (!vivo) {
+        if (vidas <=0 ) {
             return;
         }
-        vivo = false;
         velocidadY = 0;
         velocidadX = 0;
         this.misSprites.setEstadoActual(ConstantesJugador.JUGADOR_MUERTO);
-
         notificarObservers();
     }
 
@@ -427,60 +282,6 @@ public class Jugador extends Entidad implements EntidadJugador, Visitable {
         estaCayendo = true;
         activarInvencibilidad();
         hitbox.actualizar(getPosicionX(), getPosicionY());
-    }
-
-
-    public void activarInvencibilidad() {
-        invencible = true;
-        tiempoInvencibilidad = ConstantesJugador.DURACION_INVENCIBILIDAD_MS;
-    }
-
-    public boolean isInvencible() {
-        return invencible;
-    }
-
-    public void actualizarInvencibilidad(int deltaMs) {
-        if (invencible) {
-            tiempoInvencibilidad -= deltaMs;
-            if (tiempoInvencibilidad <= 0) {
-                invencible = false;
-                tiempoInvencibilidad = 0;
-            }
-        }
-    }
-
-    public void reiniciarGameplay() {
-        vivo = true;
-        vidas = 3;
-        //puntaje = 0;
-        invencible = false;
-        tiempoInvencibilidad = 0;
-        timerGeneral = 0;
-        estaCorriendo = false;
-    }
-
-    public void reiniciarFisica() {
-        velocidadY = 0;
-        velocidadX = 0;
-        enSuelo = false;
-        estaCayendo = true;
-        posicionBloqueadaX = null;
-        enParedChequeo = false;
-    }
-
-    public void reiniciarEstado() {
-        reiniciarGameplay();
-        reiniciarFisica();
-        misSprites.setEstadoActual(ConstantesJugador.JUGADOR_PARADO_DERECHA);
-        hitbox.actualizar(getPosicionX(), getPosicionY());
-    }
-
-    public void setVidasAbsolutas(int nuevasVidas) {
-        this.vidas = nuevasVidas;
-        if (vidas <= 0) {
-            pierdePartida();
-        }
-        notificarObservers();
     }
 
 }

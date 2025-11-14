@@ -279,7 +279,7 @@ public class Juego implements ControladorJuego {
         Jugador jugador = nivelActual.getJugador();
         jugador.enSuperficieChequeo = false;
 
-        jugador.enEscalera = false;
+        jugador.setEnEscalera(false);
 
         for (Obstaculo obstaculo : new ArrayList<>(nivelActual.getObstaculos())) {
             if (jugador.getHitBox().colisionaCon(obstaculo.getHitBox())) {
@@ -287,9 +287,9 @@ public class Juego implements ControladorJuego {
             }
         }
 
-        if (!jugador.enEscalera) {
-            jugador.subiendoEscalera = false;
-            jugador.bajarPorEscalera=false;
+        if (!jugador.getEnEscalera()) {
+            jugador.setSubiendoEscalera(false);
+            jugador.setBajarPorEscalera(false);
         }
         
         List<Plataforma> todasLasPlataformas = new ArrayList<>(nivelActual.getPlataformas());
@@ -306,7 +306,7 @@ public class Juego implements ControladorJuego {
         }
 
         if (!jugador.enSuperficieChequeo) {
-            jugador.enSuelo = false;
+            jugador.setEnSuelo(false);
         } 
 
         for (Enemigo enemigo : new ArrayList<>(nivelActual.getEnemigos())) {

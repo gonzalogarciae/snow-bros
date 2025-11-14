@@ -73,8 +73,14 @@ public abstract class CongelableVisitable extends Enemigo implements Visitable {
         }
         notificarObservers();
     }
+    
+    protected void eliminarYTransformarEnFruta() {
+        transformarEnFruta();
+        nivel.eliminarEnemigo(this);
+        nivel.eliminarCongelableVisitable(this);
+    }
 
-    public void transformarEnFruta() {
+    private void transformarEnFruta() {
         if (nivel == null)
             return;
 
@@ -86,14 +92,8 @@ public abstract class CongelableVisitable extends Enemigo implements Visitable {
         nivel.eliminarCongelableVisitable(this);
         notificarObservers();
     }
-    
-    protected void eliminarYTransformarEnFruta() {
-        transformarEnFruta();
-        nivel.eliminarEnemigo(this);
-        nivel.eliminarCongelableVisitable(this);
-    }
 
-    public void generarPowerUpAleatorio() {
+    protected void generarPowerUpAleatorio() {
         if (nivel == null) {
             return;
         }
@@ -123,7 +123,7 @@ public abstract class CongelableVisitable extends Enemigo implements Visitable {
 
     }
 
-    public void empujarBolaDeNieve(Jugador jugador) {
+    protected void empujarBolaDeNieve(Jugador jugador) {
         int direccionJugador = jugador.getDireccionDerecha() == 1 ? ConstantesTeclado.DERECHA
                 : ConstantesTeclado.IZQUIERDA;
         int distancia = this.posicionX - jugador.getPosicionX();
@@ -138,7 +138,7 @@ public abstract class CongelableVisitable extends Enemigo implements Visitable {
             setPosicionX(getPosicionX() + direccionEnX * velocidadEmpuje);
             hitbox.actualizar(getPosicionX(), getPosicionY());
             this.misSprites.setEstadoActual(15);
-            jugador.estaEmpujando = true;
+            jugador.setEstaEmpujando(true);
             notificarObservers();
             desactivarBolaDeNieveSobreLimites();
 

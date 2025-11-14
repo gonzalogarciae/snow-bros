@@ -6,6 +6,32 @@ public class Contrareloj implements ModoJuego {
     protected int tiempoRestanteMs;
     protected int nivel = 0;
     protected String ruta = "src/Parser/CONTRARELOJ/";
+
+
+    public int getTiempoRestante() {
+        return tiempoRestanteMs/ 1000;
+    }
+    
+    @Override
+    public String getNombre() {
+        return "Contrareloj";
+    }
+
+    @Override
+    public int getNumeroNivel() {
+        return nivel + 1; 
+    }
+
+    @Override
+    public String obtenerNivelActual() {
+        return ruta + "FLOOR_" + nivel + ".txt";
+    }
+
+    @Override
+    public void siguienteNivel() {
+        ++nivel;
+        this.tiempoRestanteMs = TIEMPO_INICIAL_MS;
+    }
     
     @Override
     public void inicializar(Jugador jugador) {
@@ -26,37 +52,12 @@ public class Contrareloj implements ModoJuego {
     
     @Override
     public boolean verificarCondicionVictoria(Jugador jugador) {
-        return (jugador.getVidas() > 0 && jugador.estaVivo()) && tiempoRestanteMs > 0;
+        return jugador.getVidas() > 0  && tiempoRestanteMs > 0;
     }
     
     @Override
     public boolean verificarCondicionDerrota(Jugador jugador) {
-        return (jugador.getVidas() <= 0 && !jugador.estaVivo()) || tiempoRestanteMs <= 0;
-    }
-    
-    public int getTiempoRestante() {
-        return tiempoRestanteMs/ 1000;
-    }
-    
-    @Override
-    public String getNombre() {
-        return "Contrareloj";
+        return jugador.getVidas() <= 0  || tiempoRestanteMs <= 0;
     }
 
-    @Override
-    public String obtenerNivelActual() {
-        return ruta + "FLOOR_" + nivel + ".txt";
-    }
-
-     @Override
-    public int getNumeroNivel() {
-        return nivel + 1; 
-    }
-
-
-    @Override
-    public void siguienteNivel() {
-        ++nivel;
-        this.tiempoRestanteMs = TIEMPO_INICIAL_MS;
-    }
 }
