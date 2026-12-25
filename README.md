@@ -1,27 +1,39 @@
 # Snow Bros Remake
 
-Recreación del clásico videojuego Snow Bros desarrollada en Java como proyecto universitario.
-
-El proyecto fue desarrollado en equipo aplicando programación orientada a objetos, principios SOLID y distintos patrones de diseño para construir una arquitectura mantenible y escalable. El proceso de desarrollo comenzó con el modelado mediante diagramas de clases UML y continuó con la implementación de mecánicas, lógica de juego e interfaces interactivas.
-
-Además, se utilizó GitHub para el control de versiones y el trabajo colaborativo durante todo el desarrollo.
-
-## Tecnologías utilizadas
-- Java
-- Programación Orientada a Objetos (POO)
-- UML
-- Git & GitHub
-
-## Conceptos aplicados
-- Principios SOLID
-- Patrones de diseño
-- Arquitectura orientada a objetos
-- Trabajo colaborativo
-- Control de versiones
+Recreación en Java del videojuego arcade Snow Bros, desarrollada en equipo para la materia Tecnología de Programación (Universidad Nacional del Sur, 2025).
 
 ## Funcionalidades
-- Movimiento y físicas básicas
-- Sistema de enemigos
-- Colisiones
-- Mecánicas inspiradas en Snow Bros
-- Interfaz gráfica interactiva
+
+- Tres modos de juego: clásico, contrarreloj y supervivencia
+- Enemigos con distintos comportamientos, power-ups, plataformas y obstáculos
+- Dos estilos visuales intercambiables
+- Registro de usuario y ranking de los 5 mejores puntajes
+- Carga de niveles desde archivos de texto
+- Sonido
+
+## Diseño
+
+El proyecto se modeló con diagramas UML antes de implementarlo (carpeta `Diagramas`).
+
+| Patrón | Uso en el juego |
+|---|---|
+| Strategy | Modos de juego |
+| Visitor | Colisiones entre entidades |
+| Observer | Actualización de la interfaz gráfica |
+| Factory | Estilos de sprites |
+
+Se aplicaron programación orientada a objetos (herencia, polimorfismo, clases abstractas e interfaces) y principios SOLID.
+
+## Tecnologías
+
+Java, Java Swing, Java Sound, UML, Git y GitHub.
+
+## Cómo ejecutarlo
+
+1. Clonar el repositorio: `git clone https://github.com/gonzalogarciae/snow-bros.git`
+2. Abrir el proyecto en un IDE de Java
+3. Ejecutar la clase `src/Launcher/Launcher.java`
+
+---
+
+Proyecto académico sin fines comerciales, inspirado en el videojuego Snow Bros de Toaplan.
