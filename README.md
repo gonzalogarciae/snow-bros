@@ -33,7 +33,3 @@ Java, Java Swing, Java Sound, UML, Git y GitHub.
 1. Clonar el repositorio: `git clone https://github.com/gonzalogarciae/snow-bros.git`
 2. Abrir el proyecto en un IDE de Java
 3. Ejecutar la clase `src/Launcher/Launcher.java`
-
----
-
-Proyecto académico sin fines comerciales, inspirado en el videojuego Snow Bros de Toaplan.
